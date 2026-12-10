@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>haptic-button e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/led/led.css" />
+    <link rel="stylesheet" href="/dist/components/haptic-button/haptic-button.css" />
+  </head>
+  <!-- mirrors the doc page: a momentary key in its cell (lamp, label), a latching key with its lamp in it, a key that
+       vibrates, a disabled one, the sizes, a group set edge to edge under a legend, and the three synth looks (on the
+       key, on its cell, on an element around a group) -->
+  <body style="padding: 2rem; display: grid; gap: 1.5rem; width: 800px; margin: 0">
+    <div style="display: flex; gap: 1.5rem; align-items: start">
+      <span class="haptic-button-cell">
+        <span class="led" id="hb-shift-led"></span>
+        <button type="button" class="haptic-button" id="hb-shift"></button>
+        <label class="haptic-button-label" for="hb-shift">Shift</label>
+      </span>
+      <button type="button" class="haptic-button" id="hb-hold" aria-pressed="false" aria-label="Hold"><span class="led" id="hb-hold-led" data-shape="bar"></span></button>
+      <span class="haptic-button-cell">
+        <span class="led" id="hb-latch-led"></span>
+        <button type="button" class="haptic-button" id="hb-latch" aria-pressed="true"></button>
+        <label class="haptic-button-label" for="hb-latch">Arp</label>
+      </span>
+      <button type="button" class="haptic-button" id="hb-tap" data-haptic="20" aria-label="Tap"></button>
+      <button type="button" class="haptic-button" id="hb-off" disabled aria-label="Off"></button>
+      <button type="button" class="haptic-button" id="hb-sm" data-size="sm" aria-label="Small"></button>
+      <button type="button" class="haptic-button" id="hb-lg" data-size="lg" aria-label="Large"></button>
+    </div>
+    <div class="haptic-button-group" id="hb-group" role="group" aria-label="Arpeggio">
+      <span class="haptic-button-cell"><span class="led"></span><button type="button" class="haptic-button" id="hb-up"></button><label class="haptic-button-label" for="hb-up">Up</label></span>
+      <span class="haptic-button-cell"><span class="led"></span><button type="button" class="haptic-button" id="hb-down"></button><label class="haptic-button-label" for="hb-down">Down</label></span>
+      <span class="haptic-button-group-legend">Arpeggio</span>
+    </div>
+    <div style="display: flex; gap: 1.5rem; align-items: start; padding: 1rem; background: #1d3250; color: #e6e9ef">
+      <span class="haptic-button-cell" data-variant="jl8000">
+        <span class="haptic-button-label">Write</span>
+        <button type="button" class="haptic-button" id="hb-jl" aria-label="Write"><span class="led" id="hb-jl-led" data-shape="bar"></span></button>
+      </span>
+      <button type="button" class="haptic-button" id="hb-vb" data-variant="vaccine-b" aria-label="Store"></button>
+      <button type="button" class="haptic-button" id="hb-ls" data-variant="ls101" aria-label="Load"></button>
+      <div data-variant="vaccine-b" class="haptic-button-group">
+        <span class="haptic-button-cell"><span class="led" id="hb-vb-led"></span><button type="button" class="haptic-button" id="hb-vb2" aria-label="Edit"></button></span>
+      </div>
+    </div>
+    <script type="module" src="/dist/components/core.js"></script>
+    <script type="module" src="/dist/components/led/led.js"></script>
+    <script type="module" src="/dist/components/haptic-button/haptic-button.js"></script>
+  </body>
+</html>

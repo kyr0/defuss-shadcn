@@ -1,0 +1,359 @@
+---
+title: "VAE Bookmark"
+description: "A Built with VAE satin ribbon that hangs from the top edge like a bookmark - fixed in the top-right corner of a site, pulled down on hover and focus."
+slug: "vae-bookmark"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="vae-bookmark" title="VAE Bookmark" component="vae-bookmark">
+  A "Built with VAE" satin ribbon that hangs from the top edge like a bookmark - fixed in the top-right corner of a site, pulled down on hover and focus. It links to <DocLink href="https://github.com/kyr0/defuss-vae" target="_blank">defuss-vae</DocLink> on GitHub; the method itself is described on the <DocLink href="architecture.html">Verified Agentic Engineering (VAE)</DocLink> page. Part of the <DocLink href="website-landing-page.html">Landing Page</DocLink> blocks.
+</PageHeader>
+
+<SkillPanel component="vae-bookmark">
+  <SkillField label="Native basis">
+<SkillText>One <code>&lt;a&gt;</code> fixed to the top edge of the viewport: inside it a ribbon body cut by <code>clip-path</code> into a bookmark with a notched end, an icon, the words "Built with" and an <code>&lt;abbr&gt;</code> that expands VAE. Hover and keyboard focus pull it down with a transition; it unfurls once on page load through <code>@starting-style</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path" title="cuts the ribbon and its notched end"><code>clip-path</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style" title="the ribbon unfurls from above the edge when the page loads"><code>@starting-style</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix" title="the satin sheen and the seams derive from the theme's primary color"><code>color-mix()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/drop-shadow" title="the shadow sits on the link, outside the clipped ribbon"><code>filter: drop-shadow()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/writing-mode" title="the slim ribbon sets its words vertically"><code>writing-mode</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible" title="keyboard focus pulls it down like hover and draws a ring"><code>:focus-visible</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/abbr" title="expands VAE to Verified Agentic Engineering"><code>&lt;abbr&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" title="no slide, no unfurl"><code>prefers-reduced-motion</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="the ribbon is painted in the system link color"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.mk-vae-bookmark</code>
+    <code>.mk-vae-bookmark-body</code>
+    <code>.mk-vae-bookmark-kicker</code>
+    <code>.mk-vae-bookmark-mark</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>gold</code>, <code>slim</code>, <code>paper</code>. <code>data-side</code>: <code>start</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+```html example label="Built with VAE" height="15" hint="Default: a ribbon in the theme's primary color, fixed to the top-right corner of the viewport - here a frame with a transform holds it. Hover it, or Tab to it: it slides down. The two long edges are stitched, the cut end is not." previewStyle="align-items:stretch;"
+<div
+  style="
+    position: relative;
+    height: 13rem;
+    width: 100%;
+    overflow: hidden;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    transform: translateZ(0);
+  "
+>
+  <p style="margin: 1.25rem 1.5rem 0.5rem; font-weight: 700">Acme</p>
+  <p style="margin: 0 1.5rem; max-width: 22rem; color: var(--muted-foreground)">
+    A site built with Verified Agentic Engineering - the ribbon credits the method.
+  </p>
+  <a class="mk-vae-bookmark" href="https://github.com/kyr0/defuss-vae" target="_blank" rel="noopener">
+    <span class="mk-vae-bookmark-body">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span class="mk-vae-bookmark-kicker">Built with</span>
+      <abbr class="mk-vae-bookmark-mark" title="Verified Agentic Engineering">VAE</abbr>
+    </span>
+  </a>
+</div>
+```
+
+```html example label="Brand color" height="15" hint="The ribbon takes --primary and --primary-foreground: set them on the page, or on any ancestor of the ribbon, and the satin, the sheen and the seams follow." previewStyle="align-items:stretch;"
+<div
+  style="
+    position: relative;
+    height: 13rem;
+    width: 100%;
+    overflow: hidden;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    transform: translateZ(0);
+    --primary: oklch(0.55 0.19 262);
+    --primary-foreground: oklch(0.98 0 0);
+  "
+>
+  <p style="margin: 1.25rem 1.5rem 0.5rem; font-weight: 700">Acme</p>
+  <p style="margin: 0 1.5rem; max-width: 22rem; color: var(--muted-foreground)">
+    A site built with Verified Agentic Engineering - the ribbon credits the method.
+  </p>
+  <a class="mk-vae-bookmark" href="https://github.com/kyr0/defuss-vae" target="_blank" rel="noopener">
+    <span class="mk-vae-bookmark-body">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span class="mk-vae-bookmark-kicker">Built with</span>
+      <abbr class="mk-vae-bookmark-mark" title="Verified Agentic Engineering">VAE</abbr>
+    </span>
+  </a>
+</div>
+```
+
+```html example label="Gold" height="15" hint="data-variant='gold': a gold ribbon, the same in every theme - for a monochrome site." previewStyle="align-items:stretch;"
+<div
+  style="
+    position: relative;
+    height: 13rem;
+    width: 100%;
+    overflow: hidden;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    transform: translateZ(0);
+  "
+>
+  <p style="margin: 1.25rem 1.5rem 0.5rem; font-weight: 700">Acme</p>
+  <p style="margin: 0 1.5rem; max-width: 22rem; color: var(--muted-foreground)">
+    A site built with Verified Agentic Engineering - the ribbon credits the method.
+  </p>
+  <a
+    class="mk-vae-bookmark"
+    data-variant="gold"
+    href="https://github.com/kyr0/defuss-vae"
+    target="_blank"
+    rel="noopener"
+  >
+    <span class="mk-vae-bookmark-body">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span class="mk-vae-bookmark-kicker">Built with</span>
+      <abbr class="mk-vae-bookmark-mark" title="Verified Agentic Engineering">VAE</abbr>
+    </span>
+  </a>
+</div>
+```
+
+```html example label="Slim" height="15" hint="data-variant='slim': a narrow ribbon, 2.25rem wide, the words running down it - the least room over a site header. It takes the theme's primary color like the default." previewStyle="align-items:stretch;"
+<div
+  style="
+    position: relative;
+    height: 13rem;
+    width: 100%;
+    overflow: hidden;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    transform: translateZ(0);
+  "
+>
+  <p style="margin: 1.25rem 1.5rem 0.5rem; font-weight: 700">Acme</p>
+  <p style="margin: 0 1.5rem; max-width: 22rem; color: var(--muted-foreground)">
+    A site built with Verified Agentic Engineering - the ribbon credits the method.
+  </p>
+  <a
+    class="mk-vae-bookmark"
+    data-variant="slim"
+    href="https://github.com/kyr0/defuss-vae"
+    target="_blank"
+    rel="noopener"
+  >
+    <span class="mk-vae-bookmark-body">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span class="mk-vae-bookmark-kicker">Built with</span>
+      <abbr class="mk-vae-bookmark-mark" title="Verified Agentic Engineering">VAE</abbr>
+    </span>
+  </a>
+</div>
+```
+
+```html example label="Paper" height="15" hint="data-variant='paper': a bookmark of card paper with a primary stripe, the icon in the primary color and a cord with a tassel that swings when you hover or focus it." previewStyle="align-items:stretch;"
+<div
+  style="
+    position: relative;
+    height: 13rem;
+    width: 100%;
+    overflow: hidden;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    transform: translateZ(0);
+  "
+>
+  <p style="margin: 1.25rem 1.5rem 0.5rem; font-weight: 700">Acme</p>
+  <p style="margin: 0 1.5rem; max-width: 22rem; color: var(--muted-foreground)">
+    A site built with Verified Agentic Engineering - the ribbon credits the method.
+  </p>
+  <a
+    class="mk-vae-bookmark"
+    data-variant="paper"
+    href="https://github.com/kyr0/defuss-vae"
+    target="_blank"
+    rel="noopener"
+  >
+    <span class="mk-vae-bookmark-body">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span class="mk-vae-bookmark-kicker">Built with</span>
+      <abbr class="mk-vae-bookmark-mark" title="Verified Agentic Engineering">VAE</abbr>
+    </span>
+  </a>
+</div>
+```
+
+```html example label="Start side" height="15" hint="data-side='start': the top-left corner (top-right in a right-to-left page) - for a header that ends in a menu button." previewStyle="align-items:stretch;"
+<div
+  style="
+    position: relative;
+    height: 13rem;
+    width: 100%;
+    overflow: hidden;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    transform: translateZ(0);
+    padding-inline-start: 6rem;
+  "
+>
+  <p style="margin: 1.25rem 1.5rem 0.5rem; font-weight: 700">Acme</p>
+  <p style="margin: 0 1.5rem; max-width: 22rem; color: var(--muted-foreground)">
+    A site built with Verified Agentic Engineering - the ribbon credits the method.
+  </p>
+  <a class="mk-vae-bookmark" data-side="start" href="https://github.com/kyr0/defuss-vae" target="_blank" rel="noopener">
+    <span class="mk-vae-bookmark-body">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span class="mk-vae-bookmark-kicker">Built with</span>
+      <abbr class="mk-vae-bookmark-mark" title="Verified Agentic Engineering">VAE</abbr>
+    </span>
+  </a>
+</div>
+```
+
+```html example label="Over a sticky Site Header" height="15" hint="Its z-index (55) is above a sticky Site Header (50), so the ribbon hangs over the header bar, and below the Cookie Consent banner (60). Keep the end of the header free for it - here 7rem of padding." previewStyle="align-items:stretch;"
+<div
+  style="
+    position: relative;
+    height: 13rem;
+    width: 100%;
+    overflow: hidden;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--background);
+    transform: translateZ(0);
+  "
+>
+  <header class="mk-header" data-variant="sticky">
+    <div class="mk-header-inner" style="padding-inline-end: 7rem">
+      <a href="#" class="mk-header-brand"><span class="mk-header-name">Acme</span></a>
+      <nav class="mk-header-nav" aria-label="Main">
+        <ul class="nav-menu-list">
+          <li class="nav-menu-item"><a class="nav-menu-link" href="#">Product</a></li>
+          <li class="nav-menu-item"><a class="nav-menu-link" href="#">Pricing</a></li>
+          <li class="nav-menu-item"><a class="nav-menu-link" href="#">Docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <a class="mk-vae-bookmark" href="https://github.com/kyr0/defuss-vae" target="_blank" rel="noopener">
+    <span class="mk-vae-bookmark-body">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+        />
+        <path d="m9 12 2 2 4-4" />
+      </svg>
+      <span class="mk-vae-bookmark-kicker">Built with</span>
+      <abbr class="mk-vae-bookmark-mark" title="Verified Agentic Engineering">VAE</abbr>
+    </span>
+  </a>
+</div>
+```
+
+<SourceFiles component="vae-bookmark" section="css" />
+
+</DocPage>

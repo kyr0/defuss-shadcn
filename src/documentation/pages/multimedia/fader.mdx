@@ -1,0 +1,270 @@
+---
+title: "Faders"
+description: "Fader component - the sliders and switches of an instrument panel over a native range input: an upright slot with marks and a printed scale, a cap with a coloured stripe, a readout in its format, two- and three-way switches with their printed choices, a reset to the default, in the theme's look or the JL-8000, Vaccine B and LS-101 looks."
+slug: "fader"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection, ApiSection, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="fader" title="Faders" component="fader">
+  The sliders of an instrument panel - an envelope's attack, a mixer's level, a filter's cutoff - and its two- and three-way switches. A fader is a native range input stood upright: it keeps the value, the keys, the form submission and the accessible slider; the stylesheet draws a slot with marks and an optional printed scale beside it, and a cap with a coloured stripe. The runtime writes the readout in the fader's format (signed, a percentage, a unit and decimals) into the output and the slider's text, tells the page of every move with <code>fader-change</code> (committed when the move ends), and resets the value to its default on a double click or <kbd>Delete</kbd>. A switch is the same fader with a few steps and its choices printed beside it: a click on a choice sets it, and its name is the value read out. The JL-8000, Vaccine B and LS-101 looks draw each instrument's slot, cap and marks.
+</PageHeader>
+
+<SkillPanel component="fader">
+  <SkillField label="Native basis">
+<SkillText><code>&lt;input type="range"&gt;</code> drawn upright with <code>writing-mode: vertical-lr</code>: the value, the keys, <code>min</code> / <code>max</code> / <code>step</code>, the form and the slider role stay native; <code>&lt;output&gt;</code> shows the value.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range" title="the value, the keys and the form"><code>&lt;input type="range"&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/writing-mode" title="an upright slider"><code>writing-mode</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output" title="the readout"><code>&lt;output&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-valuetext" title="the value read in its format or a choice's name"><code>aria-valuetext</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/::-webkit-slider-thumb" title="the cap"><code>::-webkit-slider-thumb</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.fader</code>
+    <code>.fader-label</code>
+    <code>.fader-input</code>
+    <code>.fader-scale</code>
+    <code>.fader-choices</code>
+    <code>.fader-value</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code> (on the fader or around it); <code>data-size</code> - <code>sm</code>, <code>lg</code>; <code>data-color</code> - <code>orange</code>, <code>green</code>, <code>yellow</code>, <code>red</code>, <code>primary</code></SkillText>
+  <SkillText dense>• <code>data-format</code> - <code>signed</code>, <code>percent</code>; <code>data-unit</code>, <code>data-decimals</code>; <code>data-default</code> - the value a reset goes back to</SkillText>
+  <SkillText dense>• <code>data-orientation="horizontal"</code>, <code>data-reverse</code>, <code>data-ticks="none"</code>, <code>data-readout="hover"</code></SkillText>
+  </SkillField>
+
+  <SkillField label="Keys">
+<SkillText dense>• <kbd>Up</kbd> / <kbd>Down</kbd>, <kbd>Page Up</kbd> / <kbd>Page Down</kbd>, <kbd>Home</kbd> / <kbd>End</kbd> - the native slider keys; <kbd>Delete</kbd> / <kbd>Backspace</kbd> - back to the default; double click - the same</SkillText>
+  </SkillField>
+</SkillPanel>
+
+```html example label="Fader" hint="An upright slider with its marks and a printed scale. Drag the cap, use the arrow keys, or double click it to go back to 64. Use the State tab to set the value or show it being moved."
+<div class="fader" data-default="64" data-state-demo>
+  <label class="fader-label" for="fd-cutoff">Cutoff</label>
+  <span class="fader-scale" aria-hidden="true"><span>10</span><span>5</span><span>0</span></span>
+  <input class="fader-input" type="range" id="fd-cutoff" name="cutoff" min="0" max="127" step="1" value="64" />
+  <output class="fader-value" for="fd-cutoff">64</output>
+</div>
+```
+
+```html example label="Formats" hint="A signed gain in decibels with one decimal, a mix as a percentage of its range and a plain number. The readout is also what a screen reader says (aria-valuetext)."
+<div class="flex flex-wrap items-start gap-8">
+  <div class="fader" data-format="signed" data-unit="dB" data-decimals="1" data-default="0">
+    <label class="fader-label" for="fd-gain">Gain</label>
+    <input class="fader-input" type="range" id="fd-gain" min="-12" max="12" step="0.5" value="0" />
+    <output class="fader-value" for="fd-gain">0.0 dB</output>
+  </div>
+  <div class="fader" data-format="percent">
+    <label class="fader-label" for="fd-mix">Mix</label>
+    <input class="fader-input" type="range" id="fd-mix" min="0" max="127" step="1" value="127" />
+    <output class="fader-value" for="fd-mix">100%</output>
+  </div>
+  <div class="fader">
+    <label class="fader-label" for="fd-level">Level</label>
+    <input class="fader-input" type="range" id="fd-level" min="0" max="10" step="1" value="7" />
+    <output class="fader-value" for="fd-level">7</output>
+  </div>
+</div>
+```
+
+```html example label="Switches" hint="A three-way switch printed top to bottom (data-reverse) and a two-way switch lying down. Click a printed choice, or move the switch with the keys: the choice that is on is marked, and its name is the value read out."
+<div class="flex flex-wrap items-start gap-8">
+  <div class="fader" data-ticks="none" data-reverse>
+    <label class="fader-label" for="fd-pwm">PWM</label>
+    <input class="fader-input" type="range" id="fd-pwm" min="0" max="2" step="1" value="1" />
+    <span class="fader-choices" aria-hidden="true">
+      <button type="button" tabindex="-1" data-value="0">LFO</button>
+      <button type="button" tabindex="-1" data-value="1" aria-label="Manual">Man</button>
+      <button type="button" tabindex="-1" data-value="2">Env</button>
+    </span>
+    <output class="fader-value" for="fd-pwm">Manual</output>
+  </div>
+  <div class="fader" data-orientation="horizontal" data-ticks="none" data-size="sm">
+    <label class="fader-label" for="fd-oct">Octave</label>
+    <input class="fader-input" type="range" id="fd-oct" min="0" max="1" step="1" value="0" />
+    <span class="fader-choices" aria-hidden="true">
+      <button type="button" tabindex="-1" data-value="0">Low</button>
+      <button type="button" tabindex="-1" data-value="1">High</button>
+    </span>
+  </div>
+</div>
+```
+
+```html example label="Sizes, colours and states" hint="The small, default and large slot; a cap's stripe in orange, green, yellow, red and the theme's primary; a readout shown only while the fader is pointed at or moved; and a disabled fader."
+<div class="flex flex-wrap items-start gap-6">
+  <div class="fader" data-size="sm" data-color="orange">
+    <label class="fader-label" for="fd-sm">Small</label>
+    <input class="fader-input" type="range" id="fd-sm" min="0" max="10" step="1" value="5" />
+  </div>
+  <div class="fader" data-color="green">
+    <label class="fader-label" for="fd-green">Green</label>
+    <input class="fader-input" type="range" id="fd-green" min="0" max="10" step="1" value="6" />
+  </div>
+  <div class="fader" data-color="yellow">
+    <label class="fader-label" for="fd-yellow">Yellow</label>
+    <input class="fader-input" type="range" id="fd-yellow" min="0" max="10" step="1" value="4" />
+  </div>
+  <div class="fader" data-color="red">
+    <label class="fader-label" for="fd-red">Red</label>
+    <input class="fader-input" type="range" id="fd-red" min="0" max="10" step="1" value="8" />
+  </div>
+  <div class="fader" data-size="lg" data-color="primary" data-readout="hover">
+    <label class="fader-label" for="fd-lg">Large</label>
+    <input class="fader-input" type="range" id="fd-lg" min="0" max="10" step="1" value="5" />
+    <output class="fader-value" for="fd-lg">5</output>
+  </div>
+  <div class="fader">
+    <label class="fader-label" for="fd-off">Off</label>
+    <input class="fader-input" type="range" id="fd-off" min="0" max="10" step="1" value="5" disabled />
+    <output class="fader-value" for="fd-off">5</output>
+  </div>
+</div>
+```
+
+```html example label="Synth looks" hint="An envelope's four faders in each look: the JL-8000's ringed black slots with marks on the right, the Vaccine B's ribbed caps between white dots, the LS-101's tall caps with an amber stripe. One data-variant on each row hands the look to every fader in it."
+<div class="grid gap-3">
+  <div class="flex gap-5 p-4" data-variant="jl8000" style="background: #1d3250; color: #e6e9ef">
+    <div class="fader"
+      ><label class="fader-label" for="fd-jl-a">A</label
+      ><input class="fader-input" type="range" id="fd-jl-a" min="0" max="127" step="1" value="12"
+    /></div>
+    <div class="fader"
+      ><label class="fader-label" for="fd-jl-d">D</label
+      ><input class="fader-input" type="range" id="fd-jl-d" min="0" max="127" step="1" value="70"
+    /></div>
+    <div class="fader"
+      ><label class="fader-label" for="fd-jl-s">S</label
+      ><input class="fader-input" type="range" id="fd-jl-s" min="0" max="127" step="1" value="96"
+    /></div>
+    <div class="fader"
+      ><label class="fader-label" for="fd-jl-r">R</label
+      ><input class="fader-input" type="range" id="fd-jl-r" min="0" max="127" step="1" value="40"
+    /></div>
+  </div>
+  <div class="flex gap-5 p-4" data-variant="vaccine-b" style="background: #dc2a20; color: #f4f1ec">
+    <div class="fader"
+      ><label class="fader-label" for="fd-vb-a">A</label
+      ><input class="fader-input" type="range" id="fd-vb-a" min="0" max="127" step="1" value="12"
+    /></div>
+    <div class="fader"
+      ><label class="fader-label" for="fd-vb-d">D</label
+      ><input class="fader-input" type="range" id="fd-vb-d" min="0" max="127" step="1" value="70"
+    /></div>
+    <div class="fader"
+      ><label class="fader-label" for="fd-vb-s">S</label
+      ><input class="fader-input" type="range" id="fd-vb-s" min="0" max="127" step="1" value="96"
+    /></div>
+    <div class="fader"
+      ><label class="fader-label" for="fd-vb-r">R</label
+      ><input class="fader-input" type="range" id="fd-vb-r" min="0" max="127" step="1" value="40"
+    /></div>
+  </div>
+  <div class="flex gap-5 p-4" data-variant="ls101" style="background: #7d8082; color: #f6f5f0">
+    <div class="fader"
+      ><label class="fader-label" for="fd-ls-a">A</label
+      ><input class="fader-input" type="range" id="fd-ls-a" min="0" max="127" step="1" value="12"
+    /></div>
+    <div class="fader"
+      ><label class="fader-label" for="fd-ls-d">D</label
+      ><input class="fader-input" type="range" id="fd-ls-d" min="0" max="127" step="1" value="70"
+    /></div>
+    <div class="fader"
+      ><label class="fader-label" for="fd-ls-s">S</label
+      ><input class="fader-input" type="range" id="fd-ls-s" min="0" max="127" step="1" value="96"
+    /></div>
+    <div class="fader"
+      ><label class="fader-label" for="fd-ls-r">R</label
+      ><input class="fader-input" type="range" id="fd-ls-r" min="0" max="127" step="1" value="40"
+    /></div>
+  </div>
+</div>
+```
+
+```html example label="Events and a form" hint="fader-change tells every move, committed when the move ends; the inputs submit their values under their names, and a reset puts the authored values back."
+<form class="grid gap-3" id="fd-form">
+  <div class="flex items-start gap-6">
+    <div class="fader" data-size="sm">
+      <label class="fader-label" for="fd-form-attack">Attack</label>
+      <input class="fader-input" type="range" id="fd-form-attack" name="attack" min="0" max="127" step="1" value="10" />
+      <output class="fader-value" for="fd-form-attack">10</output>
+    </div>
+    <div class="fader" data-size="sm">
+      <label class="fader-label" for="fd-form-release">Release</label>
+      <input
+        class="fader-input"
+        type="range"
+        id="fd-form-release"
+        name="release"
+        min="0"
+        max="127"
+        step="1"
+        value="50"
+      />
+      <output class="fader-value" for="fd-form-release">50</output>
+    </div>
+  </div>
+  <div class="flex gap-2">
+    <button class="btn" type="submit" data-size="sm">Submit</button>
+    <button class="btn" type="reset" data-variant="outline" data-size="sm">Reset</button>
+  </div>
+  <output class="text-sm text-muted-foreground" id="fd-form-log">Move a fader</output>
+</form>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('#fd-form').on('fader-change', (e) => {
+      df$('#fd-form-log').text(
+        `${df$(e.target).find('.fader-label').text()}: ${e.detail.text}${e.detail.committed ? ' (committed)' : ''}`,
+      );
+    });
+    df$('#fd-form').on('submit', (e) => {
+      e.preventDefault();
+      df$('#fd-form-log').text(new URLSearchParams(new FormData(e.target)).toString());
+    });
+  });
+</script>
+```
+
+<StatesSection>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Named states via the shared State API, bound on each <code>.fader</code>:</p>
+  <ul class="text-sm text-muted-foreground m-0 mb-3 ps-5">
+    <li><code>default</code> - at rest</li>
+    <li><code>adjusting</code> - being moved: a pointer holds the cap or a key moves it</li>
+    <li><code>disabled</code> - the input is disabled: no drag, no keys</li>
+  </ul>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Every state takes <code>\{ value \}</code> in the fader's units; it settles on the input's range and step.</p>
+  <p class="text-sm text-muted-foreground">The first example carries <code>data-state-demo</code>; <code>bun run screenshots</code> drives it via <code>el.api.setState(name)</code> and captures <code>screenshots/\{mode\}/fader-\{state\}.png</code>.</p>
+
+Machine contract - verified against <a class="link" href="../schemas/fader.schema.json"><code>fader.schema.json</code></a> by <code>bun run verify</code>:
+
+```states
+| State | Type | Values | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | `number` | | | The value in the fader's units, settled on its range and step; observed from `getState().config.value`. |
+| `adjusting` | `boolean` | `true`, `false` | `false` | Being moved (`setState('adjusting')`). |
+| `disabled` | `boolean` | `true`, `false` | `false` | The input is disabled (`setState('disabled')`): no drag, no keys. |
+```
+
+</StatesSection>
+
+<ApiSection component="fader" />
+
+<SourceFiles component="fader" section="css">
+  <SourceNote for="css">The upright range input, its slot, marks and printed scale, the cap and its stripe, the choices of a switch, the readout, sizes, colours and the three synth looks.</SourceNote>
+</SourceFiles>
+
+<SourceFiles component="fader" section="js">
+  <SourceNote for="js">The readout and aria-valuetext in the fader's format, the choices, the reset to the default, the events and the State API.</SourceNote>
+</SourceFiles>
+
+</DocPage>

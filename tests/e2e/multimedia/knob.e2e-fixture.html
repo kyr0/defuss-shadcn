@@ -155,6 +155,27 @@
       </div>
     </form>
 
+    <!-- the synth looks: on the knob, and from an element around it -->
+    <div style="display: flex; gap: 2rem; align-items: start; padding: 1rem; background: #1d3250">
+      <div class="knob" id="kb-jl" data-variant="jl8000">
+        <input class="knob-input" type="range" id="kb-jl-input" min="0" max="127" step="1" value="64" />
+        <label class="knob-label" for="kb-jl-input">Cutoff</label>
+        <output class="knob-value" for="kb-jl-input">64</output>
+      </div>
+      <div class="knob" id="kb-vb" data-variant="vaccine-b">
+        <input class="knob-input" type="range" id="kb-vb-input" min="0" max="127" step="1" value="64" />
+        <label class="knob-label" for="kb-vb-input">Resonance</label>
+        <output class="knob-value" for="kb-vb-input">64</output>
+      </div>
+      <div data-variant="ls101">
+        <div class="knob" id="kb-ls">
+          <input class="knob-input" type="range" id="kb-ls-input" min="0" max="127" step="1" value="64" />
+          <label class="knob-label" for="kb-ls-input">Tune</label>
+          <output class="knob-value" for="kb-ls-input">64</output>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="/dist/components/core.js"></script>
     <script type="module" src="/dist/components/knob/knob.js"></script>
   </body>

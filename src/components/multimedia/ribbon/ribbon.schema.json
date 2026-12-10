@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "name": "ribbon",
+  "states": {
+    "value": {
+      "type": "number",
+      "target": {
+        "kind": "selector",
+        "selector": ".ribbon"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "@current",
+        "args": {
+          "value": "@value"
+        }
+      },
+      "observation": {
+        "kind": "api",
+        "name": "value"
+      },
+      "editor": {
+        "component": "number"
+      }
+    },
+    "touching": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".ribbon"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "touching",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".ribbon"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "disabled",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    }
+  },
+  "actions": {}
+}

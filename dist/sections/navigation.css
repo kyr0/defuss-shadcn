@@ -3323,10 +3323,12 @@
     grid-template-columns: auto minmax(0, 1fr);
     column-gap: 0.75rem;
     align-items: start;
-
-    & > :not(.nav-menu-icon) {
-      grid-column: 2;
-    }
+  }
+  /* outside the :has() rule: a featureless target (> :not(.nav-menu-icon)) after a :has() made every DOM
+     insertion on the page re-style the whole document (tests/has-invalidation.test.ts); grid-column is inert in a link
+     without the icon, which is no grid */
+  .nav-menu-content-link > :not(.nav-menu-icon) {
+    grid-column: 2;
   }
   .nav-menu-icon {
     grid-row: span 2;

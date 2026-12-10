@@ -2423,7 +2423,8 @@ var engine = {
   ro: null,
   controls: new Set
 };
-var reducedMotion = () => !!globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+var motionQuery = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+var reducedMotion = () => !!motionQuery?.matches;
 var num = (v, fallback) => {
   const n = v === undefined || v === null || v === "" ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
@@ -2433,15 +2434,17 @@ function context() {
     return engine.gl.isContextLost() ? null : engine.gl;
   if (engine.unsupported)
     return null;
-  const canvas = document.createElement("canvas");
-  const gl = canvas.getContext("webgl2", {
-    alpha: true,
-    premultipliedAlpha: true,
-    antialias: false,
-    depth: false,
-    stencil: false,
-    preserveDrawingBuffer: true
-  });
+  const attributes = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false };
+  let canvas = null;
+  let gl = null;
+  if (typeof OffscreenCanvas === "function") {
+    canvas = new OffscreenCanvas(1, 1);
+    gl = canvas.getContext("webgl2", attributes);
+  }
+  if (!gl) {
+    canvas = document.createElement("canvas");
+    gl = canvas.getContext("webgl2", { ...attributes, preserveDrawingBuffer: true });
+  }
   if (!gl) {
     engine.unsupported = true;
     return null;
@@ -3186,8 +3189,13 @@ function draw(inst, dt) {
     pass(inst, inst.prog, null, inst.live);
   if (inst.error)
     return;
-  inst.ctx.clearRect(0, 0, w, h);
-  inst.ctx.drawImage(shared, 0, shared.height - h, w, h, 0, 0, w, h);
+  inst.ctx.globalCompositeOperation = "copy";
+  if (typeof OffscreenCanvas === "function" && shared instanceof OffscreenCanvas) {
+    const frame = shared.transferToImageBitmap();
+    inst.ctx.drawImage(frame, 0, frame.height - h, w, h, 0, 0, w, h);
+    frame.close();
+  } else
+    inst.ctx.drawImage(shared, 0, shared.height - h, w, h, 0, 0, w, h);
   inst.frames++;
   engine.frames++;
   for (const done of inst.waiters.splice(0))
@@ -3877,5 +3885,5 @@ function init() {
 init();
 new MutationObserver(init).observe(document, { childList: true, subtree: true });
 
-//# debugId=9EE2AA5AD5E7C13364756E2164756E21
+//# debugId=59D3A3BD9432181264756E2164756E21
 //# sourceMappingURL=shaders.js.map

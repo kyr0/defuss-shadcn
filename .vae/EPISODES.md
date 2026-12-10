@@ -185,3 +185,11 @@ A lesson recurring ≥2 → test | .agents/VERIFY.py rule | MEMORY line, then de
 2026-11-23T22:30:48Z s=41de57d1 FINDING src/documentation/pages/big-data/data-grid.mdx:Drag and drop between grids learn=none: an example-authoring slip; the ARIA table already documents that the name moves to the viewport
 2026-11-23T22:30:48Z s=41de57d1 FINDING src/components/big-data/data-grid/data-grid.css:.data-grid-check in the head learn=none: a visual detail; a check would pin a token colour of the default theme
 2026-11-25T07:34:32Z s=dcdb118f FINDING src/documentation/data/whats-new.json learn=none: VERIFIED: bun run verify passes in the gate.
+2026-12-03T12:47:35Z s=4a067bca FINDING src/documentation/pages/website/vae-bookmark.mdx 'Start side' + 'Over a sticky Site Header' examples learn=none: visual overlap of demo content is not mechanically checked for CSS-only blocks; judged from screenshots
+2026-12-03T12:47:35Z s=4a067bca FINDING src/documentation/pages/website/vae-bookmark.mdx:12 PageHeader (P01/B01) learn=none: wording judgment, no rule kind expresses it
+2026-12-03T12:47:35Z s=4a067bca FINDING tests/e2e/website/vae-bookmark.e2e.ts place() learn=none: test-only measurement bug, fixed in the test itself
+2026-12-03T16:47:47Z s=4a067bca FINDING src/components/diagrams/diagram/diagram.ts placeLabels + wirePoints learn=none: a timing, not a deterministic invariant - a test would pin a machine-dependent number
+2026-12-03T16:47:47Z s=4a067bca FINDING src/components/shaders/shader/shader.ts context() + draw() learn=none: performance of a presentation path; behavior is covered by shader.e2e pixel reads
+2026-12-03T16:47:47Z s=4a067bca FINDING src/theme/utils/shapes.css .aura animation learn=none: frame-rate trade-off, no invariant to check
+2026-12-03T16:47:47Z s=4a067bca FINDING src/components/diagrams/diagram/diagram.css first child of a node with fields learn=none: visual spacing; diagram.e2e covers the layout
+2026-12-10T04:12:23Z s=65059a2a FINDING src/components/multimedia/keyboard/keyboard.ts:375 init (data-computer-keys="global") learn=none: the e2e check proves the behaviour (no note from a removed keyboard, the new one plays) but not the removal itself - the isConnected guard alone passes it too; 

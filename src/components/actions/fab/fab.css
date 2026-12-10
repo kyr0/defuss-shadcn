@@ -340,7 +340,9 @@
   .fab-menu:has(> .fab-main) {
     padding: 0 !important;
   }
-  .fab-menu:has(> .fab-main) > :not(.fab-main) {
+  /* .fab-action named: a featureless target (> :not(.fab-main)) after a :has() made every DOM insertion on
+     the page re-style the whole document (tests/has-invalidation.test.ts) */
+  .fab-menu:has(> .fab-main) > .fab-action:not(.fab-main) {
     --_i: 1;
   }
 
@@ -392,13 +394,17 @@
       }
     }
     & .fab-menu > * {
-      --_step: var(--_arc);
+      /* n actions: k + m = n - 1, so the arc divides into n - 1 steps; from 5 actions on the
+         radius grows to make room */
+      --_n1: calc(var(--_k, 0) + var(--_m, 0));
+      --_step: calc(var(--_arc) / max(1, var(--_n1)));
+      --_ring: calc(var(--_r) + (var(--_trig) + var(--_act) * 2.1 - var(--_r)) * clamp(0, var(--_n1) - 3, 1));
       --_a: calc(var(--_a0) + var(--_k, 0) * var(--_step));
       position: absolute;
       left: 0;
       top: 0;
-      translate: calc(-50% + var(--_sx) * cos(var(--_a)) * var(--_r))
-        calc(-50% + var(--_sy) * sin(var(--_a)) * var(--_r));
+      translate: calc(-50% + var(--_sx) * cos(var(--_a)) * var(--_ring))
+        calc(-50% + var(--_sy) * sin(var(--_a)) * var(--_ring));
     }
     & .fab-menu:not(:popover-open) > * {
       translate: -50% -50%;
@@ -413,7 +419,10 @@
       border: 0;
     }
 
-    /* k = 0 … n-1 along the arc (the main action, if any, stays centered) */
+    /* k = 0 … n-1 along the arc and m = n-1 … 0 back from its end (the main action, if any, stays
+       centered). No :has() counts the actions: a :has() over :nth-child(N of S) made every DOM
+       insertion anywhere on the page re-style the whole document (VERIFIED: ~40 ms per insertion on
+       a docs page, 0 without - tmp/perf/has.ts) */
     & .fab-menu > :not(.fab-main):nth-child(1 of :not(.fab-main)) {
       --_k: 0;
     }
@@ -432,18 +441,23 @@
     & .fab-menu > :not(.fab-main):nth-child(6 of :not(.fab-main)) {
       --_k: 5;
     }
-    & .fab-menu:has(> :not(.fab-main):nth-child(3 of :not(.fab-main))) > * {
-      --_step: calc(var(--_arc) / 2);
+    & .fab-menu > :not(.fab-main):nth-last-child(1 of :not(.fab-main)) {
+      --_m: 0;
     }
-    & .fab-menu:has(> :not(.fab-main):nth-child(4 of :not(.fab-main))) > * {
-      --_step: calc(var(--_arc) / 3);
+    & .fab-menu > :not(.fab-main):nth-last-child(2 of :not(.fab-main)) {
+      --_m: 1;
     }
-    & .fab-menu:has(> :not(.fab-main):nth-child(5 of :not(.fab-main))) > * {
-      --_step: calc(var(--_arc) / 4);
-      --_r: calc(var(--_trig) + var(--_act) * 2.1);
+    & .fab-menu > :not(.fab-main):nth-last-child(3 of :not(.fab-main)) {
+      --_m: 2;
     }
-    & .fab-menu:has(> :not(.fab-main):nth-child(6 of :not(.fab-main))) > * {
-      --_step: calc(var(--_arc) / 5);
+    & .fab-menu > :not(.fab-main):nth-last-child(4 of :not(.fab-main)) {
+      --_m: 3;
+    }
+    & .fab-menu > :not(.fab-main):nth-last-child(5 of :not(.fab-main)) {
+      --_m: 4;
+    }
+    & .fab-menu > :not(.fab-main):nth-last-child(6 of :not(.fab-main)) {
+      --_m: 5;
     }
     & .fab-menu > .fab-main {
       translate: -50% -50%;

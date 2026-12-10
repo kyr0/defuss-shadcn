@@ -1,0 +1,299 @@
+/* -- Synth Panel component ---------------------------------------- */
+/* The front panel an instrument's controls sit on: its surface, its  */
+/* sections with their titles, rows, groups titled between two rules  */
+/* and printed legends. data-variant picks a look - jl8000, vaccine-b */
+/* or ls101 - and hands it down: every Knob, Fader, Haptic Button,    */
+/* LED, LCD, Keyboard, Lever and Ribbon inside without a data-variant */
+/* of its own takes the panel's.                                       */
+
+@layer components {
+  .synth-panel {
+    --synth-panel-surface: var(--card);
+    /* the panel's ground as one colour (the surface may be a gradient): an inverted legend's lettering */
+    --synth-panel-ground: var(--card);
+    --synth-panel-border: 1px solid var(--border);
+    --synth-panel-text: var(--card-foreground);
+    --synth-panel-title: var(--muted-foreground);
+    --synth-panel-section: color-mix(in oklab, var(--muted) 45%, var(--card));
+    --synth-panel-section-border: 1px solid var(--border);
+    --synth-panel-rule: var(--border);
+    --synth-panel-gap: 0.75rem;
+    --synth-panel-font: var(--font-sans);
+    --synth-panel-label-size: 0.6875rem;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: var(--synth-panel-gap);
+    padding: var(--synth-panel-gap);
+    border: var(--synth-panel-border);
+    border-radius: var(--radius-lg);
+    background: var(--synth-panel-surface);
+    color: var(--synth-panel-text);
+    font-family: var(--synth-panel-font);
+    font-size: var(--synth-panel-label-size);
+    line-height: 1.15;
+    -webkit-user-select: none;
+    user-select: none;
+
+    /* the printed labels of the controls inside take the panel's lettering */
+    & :is(.knob-label, .fader-label, .haptic-button-label) {
+      color: inherit;
+      font-family: inherit;
+    }
+  }
+
+  /* a section: a titled box of controls (LFO 1, FILTER, ENV) */
+  .synth-panel-section {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    min-inline-size: 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+    border: var(--synth-panel-section-border);
+    border-radius: var(--radius-md);
+    background: var(--synth-panel-section);
+  }
+
+  .synth-panel-title {
+    margin: 0;
+    color: var(--synth-panel-title);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* controls side by side, on their tops */
+  .synth-panel-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem 0.875rem;
+  }
+
+  /* controls under a title set between two rules (PANEL SELECT, RIBBON CONTROLLER) */
+  .synth-panel-group {
+    display: grid;
+    justify-items: stretch;
+    gap: 0.375rem;
+  }
+
+  .synth-panel-group-title {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &::before,
+    &::after {
+      flex: 1;
+      border-block-start: 1px solid var(--synth-panel-rule);
+      content: "";
+    }
+  }
+
+  /* a printed legend; inverted, the panel's colours swapped (a shifted function) */
+  .synth-panel-legend {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+
+    &[data-variant="inverted"] {
+      display: inline-block;
+      padding: 0 0.25rem;
+      border-radius: 2px;
+      background: var(--synth-panel-text);
+      color: var(--synth-panel-ground);
+    }
+  }
+
+  /* the maker's and the model's name */
+  .synth-panel-brand {
+    display: grid;
+    align-content: start;
+    gap: 0.125rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+
+    & > :last-child {
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 1;
+    }
+  }
+
+  /* -- the looks */
+
+  /* JL-8000: a dark blue panel in a lighter case, white lettering, the section titles orange on a dark tab */
+  .synth-panel[data-variant="jl8000"] {
+    --synth-panel-surface: #1d3250;
+    --synth-panel-ground: #1d3250;
+    --synth-panel-border: 6px solid #2b3e58;
+    --synth-panel-text: #e6e9ef;
+    --synth-panel-title: #ff6a2a;
+    --synth-panel-section: #1d3250;
+    --synth-panel-section-border: 0;
+    --synth-panel-rule: #e6e9ef;
+    --synth-panel-gap: 0;
+    --synth-panel-font: "Helvetica Neue", "Arial Narrow", Arial, sans-serif;
+    --synth-panel-label-size: 9px;
+
+    border-radius: 10px 10px 4px 4px;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 0 1px #121722;
+
+    & .synth-panel-section {
+      padding: 1.5rem 0.75rem 0.75rem;
+      border-radius: 0;
+      border-inline-end: 2px solid #121722;
+      border-block-end: 2px solid #121722;
+    }
+
+    & .synth-panel-title {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 50%;
+      padding: 1px 1rem 2px;
+      background: #121722;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 8px 100%);
+      font-size: 11px;
+      translate: -50% 0;
+    }
+
+    & .synth-panel-brand > :first-child {
+      font-size: 1.25rem;
+    }
+
+    & .synth-panel-brand > :last-child {
+      font-size: 2.75rem;
+      font-weight: 200;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  /* Vaccine B: a near-black panel with a fine dot texture, red sections with a title tab, rounded white lettering */
+  .synth-panel[data-variant="vaccine-b"] {
+    --synth-panel-surface:
+      radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.03) 0 1px, transparent 1.5px) 0 0 / 6px 6px, #141210;
+    --synth-panel-ground: #141210;
+    --synth-panel-border: 0;
+    --synth-panel-text: #f4f1ec;
+    --synth-panel-title: #f4f1ec;
+    --synth-panel-section:
+      radial-gradient(circle at 60% 40%, rgb(0 0 0 / 0.05) 0 1px, transparent 1.5px) 0 0 / 5px 5px, #dc2a20;
+    --synth-panel-section-border: 0;
+    --synth-panel-rule: #f4f1ec;
+    --synth-panel-gap: 1rem;
+    --synth-panel-font: "Arial Rounded MT Bold", "Helvetica Rounded", "Varela Round", "Nunito", Arial, sans-serif;
+    --synth-panel-label-size: 8.5px;
+
+    border-radius: 6px;
+    box-shadow:
+      inset 18px 0 0 #6a1e14,
+      inset -18px 0 0 #6a1e14,
+      0 20px 50px rgb(0 0 0 / 0.45);
+    padding-inline: calc(18px + 1rem);
+    font-weight: 700;
+    text-transform: uppercase;
+
+    & .synth-panel-section {
+      margin-block-start: 0.875rem;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0 12px 12px 12px;
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+    }
+
+    & .synth-panel-title {
+      position: absolute;
+      inset-block-start: -13px;
+      inset-inline-start: 0;
+      padding: 0 13px 2px;
+      border-radius: 10px 10px 0 0;
+      background: #dc2a20;
+      font-size: 11.5px;
+      line-height: 11px;
+    }
+
+    & .synth-panel-brand > :last-child {
+      color: transparent;
+      font-size: 2.25rem;
+      font-style: italic;
+      font-weight: 900;
+      -webkit-text-stroke: 1.6px #f4f1ec;
+    }
+  }
+
+  /* LS-101: brushed grey aluminium, sections parted by grooves, titles centred over a groove */
+  .synth-panel[data-variant="ls101"] {
+    --synth-panel-surface: linear-gradient(112deg, #707377, #858889 48%, #74767a);
+    --synth-panel-ground: #7d8082;
+    --synth-panel-border: 2px solid #494c4e;
+    --synth-panel-text: #f6f5f0;
+    --synth-panel-title: #f6f5f0;
+    --synth-panel-section: transparent;
+    --synth-panel-section-border: 0;
+    --synth-panel-rule: #dadbd6;
+    --synth-panel-gap: 0;
+    --synth-panel-font: Arial, Helvetica, sans-serif;
+    --synth-panel-label-size: 10px;
+
+    border-radius: 5px 5px 8px 8px;
+    box-shadow:
+      inset 0 2px #b1b2b1,
+      0 6px 12px #07090c88;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    & .synth-panel-section {
+      padding: 0 0.5rem 0.75rem;
+      border-radius: 0;
+      border-inline-end: 2px groove #6a6c6d;
+    }
+
+    & .synth-panel-section:last-child {
+      border-inline-end: 0;
+    }
+
+    & .synth-panel-title {
+      margin-inline: -0.5rem;
+      border-block-end: 2px groove #737577;
+      font-size: 14px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    & .synth-panel-brand > :last-child {
+      color: #fff;
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .synth-panel {
+      --synth-panel-section-border: 1px solid currentColor;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .synth-panel,
+    .synth-panel-section {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    .synth-panel-title {
+      background: Canvas;
+      color: CanvasText;
+    }
+  }
+}

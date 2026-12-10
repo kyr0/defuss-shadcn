@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>led e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/led/led.css" />
+  </head>
+  <!-- mirrors the doc page: a lamp out, lit, dimmed, flashing and pulsing; the shapes, sizes and colours; the three
+       synth looks on the lamp and from an element around it; an LED list -->
+  <body style="padding: 2rem; display: grid; gap: 1.5rem; width: 800px; margin: 0">
+    <div style="display: flex; gap: 1rem; align-items: center">
+      <span class="led" id="ld-off"></span>
+      <span class="led" id="ld-on" data-lit></span>
+      <span class="led" id="ld-half" data-lit style="--led-level: 0.5"></span>
+      <span class="led" id="ld-flash" data-lit data-blink="flash" style="--led-period: 0.5s"></span>
+      <span class="led" id="ld-pulse" data-lit data-blink="pulse"></span>
+    </div>
+    <div style="display: flex; gap: 1rem; align-items: center">
+      <span class="led" id="ld-bar" data-lit data-shape="bar"></span>
+      <span class="led" id="ld-square" data-lit data-shape="square"></span>
+      <span class="led" id="ld-sm" data-lit data-size="sm"></span>
+      <span class="led" id="ld-lg" data-lit data-size="lg"></span>
+      <span class="led" id="ld-amber" data-lit data-color="amber"></span>
+      <span class="led" id="ld-green" data-lit data-color="green"></span>
+      <span class="led" id="ld-blue" data-lit data-color="blue"></span>
+      <span class="led" id="ld-primary" data-lit data-color="primary"></span>
+    </div>
+    <div style="display: flex; gap: 1rem; align-items: center; background: #1d3250; padding: 0.5rem">
+      <span class="led" id="ld-jl" data-variant="jl8000" data-lit></span>
+      <span class="led" id="ld-vb" data-variant="vaccine-b" data-lit></span>
+      <span class="led" id="ld-ls" data-variant="ls101" data-lit></span>
+      <span data-variant="ls101"><span class="led" id="ld-inherit" data-lit></span></span>
+      <span data-variant="ls101"><span class="led" id="ld-own" data-variant="vaccine-b" data-lit></span></span>
+    </div>
+    <ul class="led-list" id="ld-list">
+      <li><span class="led" id="ld-list-0" data-lit></span>Saw</li>
+      <li><span class="led" id="ld-list-1"></span>Square</li>
+      <li><span class="led" id="ld-list-2"></span>Triangle</li>
+    </ul>
+    <ul class="led-list" id="ld-row" data-orientation="horizontal">
+      <li><span class="led" id="ld-row-0"></span>-1</li>
+      <li><span class="led" id="ld-row-1" data-lit></span>0</li>
+      <li><span class="led" id="ld-row-2"></span>+1</li>
+    </ul>
+    <script type="module" src="/dist/components/core.js"></script>
+    <script type="module" src="/dist/components/led/led.js"></script>
+  </body>
+</html>

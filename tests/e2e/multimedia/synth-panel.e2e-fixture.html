@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>synth-panel e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/synth-panel/synth-panel.css" />
+    <link rel="stylesheet" href="/dist/components/knob/knob.css" />
+    <link rel="stylesheet" href="/dist/components/fader/fader.css" />
+    <link rel="stylesheet" href="/dist/components/haptic-button/haptic-button.css" />
+    <link rel="stylesheet" href="/dist/components/led/led.css" />
+    <link rel="stylesheet" href="/dist/components/lcd/lcd.css" />
+    <link rel="stylesheet" href="/dist/components/keyboard/keyboard.css" />
+    <link rel="stylesheet" href="/dist/components/lever/lever.css" />
+    <link rel="stylesheet" href="/dist/components/ribbon/ribbon.css" />
+  </head>
+  <!-- mirrors the doc page: the Synth Panel in the theme's look and in each synth look, every synth component inside
+       it without a data-variant of its own (each takes the panel's look): a knob, two faders, a latching and a
+       momentary Haptic Button with their LEDs, an LED list, an LCD, a lever, a ribbon, a printed legend and an inverted one, and a keyboard -->
+  <body style="padding: 1.5rem; display: grid; gap: 1.5rem; width: 1100px; margin: 0; background: #888">
+    <section class="synth-panel" id="plain-panel" aria-label="Theme front panel">
+      <div class="synth-panel-brand"><span>defuss</span><span>Theme</span></div>
+      <section class="synth-panel-section" aria-labelledby="plain-filter-title">
+        <h3 class="synth-panel-title" id="plain-filter-title">Filter</h3>
+        <div class="synth-panel-row">
+          <div class="knob" id="plain-cutoff" data-size="sm">
+            <input class="knob-input" type="range" id="plain-cutoff-input" min="0" max="127" step="1" value="64" />
+            <label class="knob-label" for="plain-cutoff-input">Cutoff</label>
+            <output class="knob-value" for="plain-cutoff-input">64</output>
+          </div>
+          <div class="fader" id="plain-attack">
+            <label class="fader-label" for="plain-attack-input">A</label>
+            <input class="fader-input" type="range" id="plain-attack-input" min="0" max="127" step="1" value="20" />
+            <output class="fader-value" for="plain-attack-input">20</output>
+          </div>
+          <div class="fader" id="plain-release" data-color="green">
+            <label class="fader-label" for="plain-release-input">R</label>
+            <input class="fader-input" type="range" id="plain-release-input" min="0" max="127" step="1" value="90" />
+            <output class="fader-value" for="plain-release-input">90</output>
+          </div>
+        </div>
+      </section>
+      <section class="synth-panel-section" aria-labelledby="plain-arp-title">
+        <h3 class="synth-panel-title" id="plain-arp-title">Arpeggio</h3>
+        <div class="synth-panel-row">
+          <span class="haptic-button-cell">
+            <span class="led" id="plain-arp-led"></span>
+            <button type="button" class="haptic-button" id="plain-arp" aria-pressed="false"></button>
+            <label class="haptic-button-label" for="plain-arp">On</label>
+          </span>
+          <span class="haptic-button-cell">
+            <span class="led" id="plain-shift-led"></span>
+            <button type="button" class="haptic-button" id="plain-shift"></button>
+            <label class="haptic-button-label" for="plain-shift">Shift</label>
+          </span>
+          <ul class="led-list" id="plain-waves">
+            <li><span class="led" data-lit></span>Saw</li>
+            <li><span class="led"></span>Square</li>
+            <li><span class="led"></span>Triangle</li>
+          </ul>
+        </div>
+        <div class="lcd" id="plain-lcd" data-cols="16" role="group" aria-label="Display">
+          <output class="lcd-text"><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output>
+        </div>
+      </section>
+      <div class="synth-panel-group">
+        <span class="synth-panel-group-title">Ribbon controller</span>
+        <div class="synth-panel-row">
+          <div class="lever" id="plain-lever" role="group" aria-label="Bender">
+            <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+            <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+          </div>
+          <div class="ribbon" id="plain-ribbon">
+            <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+          </div>
+          <span class="synth-panel-legend" id="plain-legend">Compare</span>
+          <span class="synth-panel-legend" id="plain-legend-inv" data-variant="inverted">Shift: Init</span>
+        </div>
+      </div>
+      <div class="keyboard" id="plain-keys" data-low="48" data-keys="25" role="group" aria-label="Keyboard, 25 keys"></div>
+    </section>
+    <section class="synth-panel" data-variant="jl8000" id="jl-panel" aria-label="JL-8000 front panel">
+      <div class="synth-panel-brand"><span>defuss</span><span>JL-8000</span></div>
+      <section class="synth-panel-section" aria-labelledby="jl-filter-title">
+        <h3 class="synth-panel-title" id="jl-filter-title">Filter</h3>
+        <div class="synth-panel-row">
+          <div class="knob" id="jl-cutoff" data-size="sm">
+            <input class="knob-input" type="range" id="jl-cutoff-input" min="0" max="127" step="1" value="64" />
+            <label class="knob-label" for="jl-cutoff-input">Cutoff</label>
+            <output class="knob-value" for="jl-cutoff-input">64</output>
+          </div>
+          <div class="fader" id="jl-attack">
+            <label class="fader-label" for="jl-attack-input">A</label>
+            <input class="fader-input" type="range" id="jl-attack-input" min="0" max="127" step="1" value="20" />
+            <output class="fader-value" for="jl-attack-input">20</output>
+          </div>
+          <div class="fader" id="jl-release" data-color="green">
+            <label class="fader-label" for="jl-release-input">R</label>
+            <input class="fader-input" type="range" id="jl-release-input" min="0" max="127" step="1" value="90" />
+            <output class="fader-value" for="jl-release-input">90</output>
+          </div>
+        </div>
+      </section>
+      <section class="synth-panel-section" aria-labelledby="jl-arp-title">
+        <h3 class="synth-panel-title" id="jl-arp-title">Arpeggio</h3>
+        <div class="synth-panel-row">
+          <span class="haptic-button-cell">
+            <span class="led" id="jl-arp-led"></span>
+            <button type="button" class="haptic-button" id="jl-arp" aria-pressed="false"></button>
+            <label class="haptic-button-label" for="jl-arp">On</label>
+          </span>
+          <span class="haptic-button-cell">
+            <span class="led" id="jl-shift-led"></span>
+            <button type="button" class="haptic-button" id="jl-shift"></button>
+            <label class="haptic-button-label" for="jl-shift">Shift</label>
+          </span>
+          <ul class="led-list" id="jl-waves">
+            <li><span class="led" data-lit></span>Saw</li>
+            <li><span class="led"></span>Square</li>
+            <li><span class="led"></span>Triangle</li>
+          </ul>
+        </div>
+        <div class="lcd" id="jl-lcd" data-cols="16" role="group" aria-label="Display">
+          <output class="lcd-text"><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output>
+        </div>
+      </section>
+      <div class="synth-panel-group">
+        <span class="synth-panel-group-title">Ribbon controller</span>
+        <div class="synth-panel-row">
+          <div class="lever" id="jl-lever" role="group" aria-label="Bender">
+            <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+            <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+          </div>
+          <div class="ribbon" id="jl-ribbon">
+            <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+          </div>
+          <span class="synth-panel-legend" id="jl-legend">Compare</span>
+          <span class="synth-panel-legend" id="jl-legend-inv" data-variant="inverted">Shift: Init</span>
+        </div>
+      </div>
+      <div class="keyboard" id="jl-keys" data-low="48" data-keys="25" role="group" aria-label="Keyboard, 25 keys"></div>
+    </section>
+    <section class="synth-panel" data-variant="vaccine-b" id="vb-panel" aria-label="Vaccine B front panel">
+      <div class="synth-panel-brand"><span>defuss</span><span>Vaccine B</span></div>
+      <section class="synth-panel-section" aria-labelledby="vb-filter-title">
+        <h3 class="synth-panel-title" id="vb-filter-title">Filter</h3>
+        <div class="synth-panel-row">
+          <div class="knob" id="vb-cutoff" data-size="sm">
+            <input class="knob-input" type="range" id="vb-cutoff-input" min="0" max="127" step="1" value="64" />
+            <label class="knob-label" for="vb-cutoff-input">Cutoff</label>
+            <output class="knob-value" for="vb-cutoff-input">64</output>
+          </div>
+          <div class="fader" id="vb-attack">
+            <label class="fader-label" for="vb-attack-input">A</label>
+            <input class="fader-input" type="range" id="vb-attack-input" min="0" max="127" step="1" value="20" />
+            <output class="fader-value" for="vb-attack-input">20</output>
+          </div>
+          <div class="fader" id="vb-release" data-color="green">
+            <label class="fader-label" for="vb-release-input">R</label>
+            <input class="fader-input" type="range" id="vb-release-input" min="0" max="127" step="1" value="90" />
+            <output class="fader-value" for="vb-release-input">90</output>
+          </div>
+        </div>
+      </section>
+      <section class="synth-panel-section" aria-labelledby="vb-arp-title">
+        <h3 class="synth-panel-title" id="vb-arp-title">Arpeggio</h3>
+        <div class="synth-panel-row">
+          <span class="haptic-button-cell">
+            <span class="led" id="vb-arp-led"></span>
+            <button type="button" class="haptic-button" id="vb-arp" aria-pressed="false"></button>
+            <label class="haptic-button-label" for="vb-arp">On</label>
+          </span>
+          <span class="haptic-button-cell">
+            <span class="led" id="vb-shift-led"></span>
+            <button type="button" class="haptic-button" id="vb-shift"></button>
+            <label class="haptic-button-label" for="vb-shift">Shift</label>
+          </span>
+          <ul class="led-list" id="vb-waves">
+            <li><span class="led" data-lit></span>Saw</li>
+            <li><span class="led"></span>Square</li>
+            <li><span class="led"></span>Triangle</li>
+          </ul>
+        </div>
+        <div class="lcd" id="vb-lcd" data-cols="16" role="group" aria-label="Display">
+          <output class="lcd-text"><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output>
+        </div>
+      </section>
+      <div class="synth-panel-group">
+        <span class="synth-panel-group-title">Ribbon controller</span>
+        <div class="synth-panel-row">
+          <div class="lever" id="vb-lever" role="group" aria-label="Bender">
+            <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+            <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+          </div>
+          <div class="ribbon" id="vb-ribbon">
+            <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+          </div>
+          <span class="synth-panel-legend" id="vb-legend">Compare</span>
+          <span class="synth-panel-legend" id="vb-legend-inv" data-variant="inverted">Shift: Init</span>
+        </div>
+      </div>
+      <div class="keyboard" id="vb-keys" data-low="48" data-keys="25" role="group" aria-label="Keyboard, 25 keys"></div>
+    </section>
+    <section class="synth-panel" data-variant="ls101" id="ls-panel" aria-label="LS-101 front panel">
+      <div class="synth-panel-brand"><span>defuss</span><span>LS-101</span></div>
+      <section class="synth-panel-section" aria-labelledby="ls-filter-title">
+        <h3 class="synth-panel-title" id="ls-filter-title">Filter</h3>
+        <div class="synth-panel-row">
+          <div class="knob" id="ls-cutoff" data-size="sm">
+            <input class="knob-input" type="range" id="ls-cutoff-input" min="0" max="127" step="1" value="64" />
+            <label class="knob-label" for="ls-cutoff-input">Cutoff</label>
+            <output class="knob-value" for="ls-cutoff-input">64</output>
+          </div>
+          <div class="fader" id="ls-attack">
+            <label class="fader-label" for="ls-attack-input">A</label>
+            <input class="fader-input" type="range" id="ls-attack-input" min="0" max="127" step="1" value="20" />
+            <output class="fader-value" for="ls-attack-input">20</output>
+          </div>
+          <div class="fader" id="ls-release" data-color="green">
+            <label class="fader-label" for="ls-release-input">R</label>
+            <input class="fader-input" type="range" id="ls-release-input" min="0" max="127" step="1" value="90" />
+            <output class="fader-value" for="ls-release-input">90</output>
+          </div>
+        </div>
+      </section>
+      <section class="synth-panel-section" aria-labelledby="ls-arp-title">
+        <h3 class="synth-panel-title" id="ls-arp-title">Arpeggio</h3>
+        <div class="synth-panel-row">
+          <span class="haptic-button-cell">
+            <span class="led" id="ls-arp-led"></span>
+            <button type="button" class="haptic-button" id="ls-arp" aria-pressed="false"></button>
+            <label class="haptic-button-label" for="ls-arp">On</label>
+          </span>
+          <span class="haptic-button-cell">
+            <span class="led" id="ls-shift-led"></span>
+            <button type="button" class="haptic-button" id="ls-shift"></button>
+            <label class="haptic-button-label" for="ls-shift">Shift</label>
+          </span>
+          <ul class="led-list" id="ls-waves">
+            <li><span class="led" data-lit></span>Saw</li>
+            <li><span class="led"></span>Square</li>
+            <li><span class="led"></span>Triangle</li>
+          </ul>
+        </div>
+        <div class="lcd" id="ls-lcd" data-cols="16" role="group" aria-label="Display">
+          <output class="lcd-text"><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output>
+        </div>
+      </section>
+      <div class="synth-panel-group">
+        <span class="synth-panel-group-title">Ribbon controller</span>
+        <div class="synth-panel-row">
+          <div class="lever" id="ls-lever" role="group" aria-label="Bender">
+            <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+            <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+          </div>
+          <div class="ribbon" id="ls-ribbon">
+            <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+          </div>
+          <span class="synth-panel-legend" id="ls-legend">Compare</span>
+          <span class="synth-panel-legend" id="ls-legend-inv" data-variant="inverted">Shift: Init</span>
+        </div>
+      </div>
+      <div class="keyboard" id="ls-keys" data-low="48" data-keys="25" role="group" aria-label="Keyboard, 25 keys"></div>
+    </section>
+    <script type="module" src="/dist/components/core.js"></script>
+    <script type="module" src="/dist/components/knob/knob.js"></script>
+    <script type="module" src="/dist/components/fader/fader.js"></script>
+    <script type="module" src="/dist/components/haptic-button/haptic-button.js"></script>
+    <script type="module" src="/dist/components/led/led.js"></script>
+    <script type="module" src="/dist/components/lcd/lcd.js"></script>
+    <script type="module" src="/dist/components/keyboard/keyboard.js"></script>
+    <script type="module" src="/dist/components/lever/lever.js"></script>
+    <script type="module" src="/dist/components/ribbon/ribbon.js"></script>
+  </body>
+</html>

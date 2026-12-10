@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>ribbon e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/ribbon/ribbon.css" />
+  </head>
+  <!-- mirrors the doc page: an absolute ribbon, a relative one, one that holds, one with its rest at the low end, an
+       upright one, a disabled one, the sizes and the three synth looks (on the strip and from around it), and a form -->
+  <body style="padding: 2rem; display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; width: 900px; margin: 0">
+    <div class="ribbon" id="rb-abs">
+      <input class="ribbon-input" type="range" id="rb-abs-input" name="ribbon" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+    </div>
+    <div class="ribbon" id="rb-rel" data-mode="relative">
+      <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Relative ribbon" />
+    </div>
+    <div class="ribbon" id="rb-hold" data-hold>
+      <input class="ribbon-input" type="range" min="0" max="127" step="1" value="64" aria-label="Holding ribbon" />
+    </div>
+    <div class="ribbon" id="rb-low">
+      <input class="ribbon-input" type="range" min="0" max="1" step="any" value="0" aria-label="From the low end" />
+    </div>
+    <div class="ribbon" id="rb-up" data-orientation="vertical">
+      <input class="ribbon-input" type="range" min="0" max="100" step="1" value="0" aria-label="Upright ribbon" />
+    </div>
+    <div class="ribbon" id="rb-off" data-size="sm">
+      <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" disabled aria-label="Disabled ribbon" />
+    </div>
+    <div class="ribbon" id="rb-lg" data-size="lg">
+      <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Large ribbon" />
+    </div>
+    <div style="display: flex; gap: 1.5rem; padding: 1rem; background: #1d3250">
+      <div class="ribbon" id="rb-jl" data-variant="jl8000">
+        <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="JL-8000 ribbon" />
+      </div>
+      <div class="ribbon" id="rb-vb" data-variant="vaccine-b">
+        <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Vaccine B ribbon" />
+      </div>
+      <div data-variant="ls101">
+        <div class="ribbon" id="rb-ls">
+          <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="LS-101 ribbon" />
+        </div>
+      </div>
+    </div>
+    <form id="rb-form">
+      <div class="ribbon" id="rb-form-ribbon" data-hold>
+        <input class="ribbon-input" type="range" name="sweep" min="0" max="10" step="1" value="5" aria-label="Sweep" />
+      </div>
+      <button type="reset" id="rb-form-reset">Reset</button>
+    </form>
+    <script type="module" src="/dist/components/core.js"></script>
+    <script type="module" src="/dist/components/ribbon/ribbon.js"></script>
+  </body>
+</html>

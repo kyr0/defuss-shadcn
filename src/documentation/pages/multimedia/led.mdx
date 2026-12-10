@@ -1,0 +1,195 @@
+---
+title: "LEDs"
+description: "LED component - the lamps of an instrument panel: lit to a level, flashing or pulsing once per period, round, square or a bar, in the theme's colours or the JL-8000, Vaccine B and LS-101 looks - drawn by CSS from their attributes, driven through a State API."
+slug: "led"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection, ApiSection, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="led" title="LEDs" component="led">
+  The lamps of an instrument or a device panel: a button's lamp, the LEDs beside a selector, a tempo light, a clip indicator. A lamp is a span the stylesheet lights from its attributes - <code>data-lit</code>, a level from 0 to 1 in <code>--led-level</code>, <code>data-blink</code> to flash or pulse it once per <code>--led-period</code> - so authored markup shows without the runtime, and a hundred blinking lamps cost no timer. The runtime adds the State API: a page sets a lamp's level, flashes or pulses it, and reads it back - also when it wrote the attributes itself. A lamp that stands for several sources shows the share of them that are on as its level. The synth looks - JL-8000, Vaccine B, LS-101 - come from the lamp's own <code>data-variant</code> or from any element around it.
+</PageHeader>
+
+<SkillPanel component="led">
+  <SkillField label="Native basis">
+<SkillText><code>&lt;span class="led"&gt;</code>: a lamp drawn by CSS - <code>color-mix()</code> from its off colour to its lit colour by its level, a glow as bright as the level, CSS animations for flash and pulse. No element of its own, no timer.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix" title="the lamp between off and lit"><code>color-mix()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@property" title="a registered blink factor"><code>@property</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animations" title="flash and pulse"><code>CSS animations</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" title="a blinking lamp shows steadily lit"><code>prefers-reduced-motion</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.led</code>
+    <code>.led-list</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText dense>• <code>data-lit</code> - lit, at <code>--led-level</code> (0 to 1, default 1); <code>data-blink</code> - <code>flash</code>, <code>pulse</code>, once per <code>--led-period</code></SkillText>
+  <SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code> (on the lamp or around it)</SkillText>
+  <SkillText dense>• <code>data-shape</code> - <code>bar</code>, <code>square</code>; <code>data-size</code> - <code>sm</code>, <code>lg</code>; <code>data-color</code> - <code>amber</code>, <code>yellow</code>, <code>green</code>, <code>blue</code>, <code>white</code>, <code>primary</code>, <code>chart-1</code> ... <code>chart-5</code></SkillText>
+  </SkillField>
+</SkillPanel>
+
+```html example label="LED" hint="A lamp that pulses once a second. Use the State tab to light it to a level, flash it or pulse it - the markup the State API writes shows in the source."
+<span class="led" data-lit data-blink="pulse" role="img" aria-label="Signal" data-state-demo></span>
+```
+
+```html example label="Levels and blinking" hint="Out, lit, dimmed to a quarter and a half, flashing twice a second and pulsing once a second - each written as attributes, no script."
+<div class="flex flex-wrap items-center gap-4">
+  <span class="led"></span>
+  <span class="led" data-lit></span>
+  <span class="led" data-lit style="--led-level: 0.25"></span>
+  <span class="led" data-lit style="--led-level: 0.5"></span>
+  <span class="led" data-lit data-blink="flash" style="--led-period: 0.5s"></span>
+  <span class="led" data-lit data-blink="pulse"></span>
+</div>
+```
+
+```html example label="Shapes, sizes and colours" hint="A bar and a square dot, the small and the large lamp, and the colours: amber, yellow, green, blue, white, the theme's primary and a chart colour."
+<div class="flex flex-wrap items-center gap-4">
+  <span class="led" data-lit data-shape="bar"></span>
+  <span class="led" data-lit data-shape="square"></span>
+  <span class="led" data-lit data-size="sm"></span>
+  <span class="led" data-lit data-size="lg"></span>
+  <span class="led" data-lit data-color="amber"></span>
+  <span class="led" data-lit data-color="yellow"></span>
+  <span class="led" data-lit data-color="green"></span>
+  <span class="led" data-lit data-color="blue"></span>
+  <span class="led" data-lit data-color="white"></span>
+  <span class="led" data-lit data-color="primary"></span>
+  <span class="led" data-lit data-color="chart-2"></span>
+</div>
+```
+
+```html example label="Synth looks" hint="The JL-8000's small red lamp, the Vaccine B's yellow one and the LS-101's orange-red bar, each lit, dimmed and out. The look is set once on the row around the lamps - each lamp without a data-variant of its own takes it."
+<div class="grid gap-3">
+  <div class="flex items-center gap-4 p-3" data-variant="jl8000" style="background: #1d3250">
+    <span class="led" data-lit></span>
+    <span class="led" data-lit style="--led-level: 0.5"></span>
+    <span class="led"></span>
+  </div>
+  <div class="flex items-center gap-4 p-3" data-variant="vaccine-b" style="background: #141210">
+    <span class="led" data-lit></span>
+    <span class="led" data-lit style="--led-level: 0.5"></span>
+    <span class="led"></span>
+  </div>
+  <div class="flex items-center gap-4 p-3" data-variant="ls101" style="background: #7d8082">
+    <span class="led" data-lit></span>
+    <span class="led" data-lit style="--led-level: 0.5"></span>
+    <span class="led"></span>
+  </div>
+</div>
+```
+
+```html example label="Beside a selector" hint="A selector key and the LEDs of what it picks, as on a panel: each press lights the next waveform (df$.shadcn.led.select) - a column, and the same as a row."
+<div class="flex flex-wrap items-start gap-8">
+  <div class="flex items-start gap-3">
+    <span class="haptic-button-cell">
+      <button type="button" class="haptic-button" id="ld-wave-key"></button>
+      <label class="haptic-button-label" for="ld-wave-key">Wave</label>
+    </span>
+    <ul class="led-list" id="ld-waves">
+      <li><span class="led" data-lit></span>Saw</li>
+      <li><span class="led"></span>Square</li>
+      <li><span class="led"></span>Triangle</li>
+      <li><span class="led"></span>Noise</li>
+    </ul>
+  </div>
+  <ul class="led-list" data-orientation="horizontal">
+    <li><span class="led" data-size="sm"></span>-1</li>
+    <li><span class="led" data-size="sm" data-lit></span>0</li>
+    <li><span class="led" data-size="sm"></span>+1</li>
+  </ul>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    let wave = 0;
+    df$('#ld-wave-key').on('haptic-button-change', (e) => {
+      if (!e.detail.pressed) return;
+      wave = (wave + 1) % 4;
+      df$.shadcn.led.select('#ld-waves', wave);
+    });
+  });
+</script>
+```
+
+```html example label="A tempo light" hint="A lamp that flashes in time: turn the tempo knob and the State API sets the flash period to one beat (60 / BPM seconds). The lamp's level is the depth knob - a dim flash is a level below 1."
+<div class="flex flex-wrap items-center gap-6">
+  <div class="knob" data-size="sm">
+    <input class="knob-input" type="range" id="ld-tempo" min="40" max="240" step="1" value="120" />
+    <label class="knob-label" for="ld-tempo">Tempo</label>
+    <output class="knob-value" for="ld-tempo">120</output>
+  </div>
+  <div class="knob" data-size="sm" data-format="percent">
+    <input class="knob-input" type="range" id="ld-depth" min="0" max="1" step="0.01" value="1" />
+    <label class="knob-label" for="ld-depth">Level</label>
+    <output class="knob-value" for="ld-depth">100%</output>
+  </div>
+  <span
+    class="led"
+    data-size="lg"
+    data-color="green"
+    data-lit
+    data-blink="flash"
+    style="--led-period: 0.5s"
+    id="ld-beat"
+    role="img"
+    aria-label="Beat"
+  ></span>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const beat = df$('#ld-beat').get(0);
+    const update = () => {
+      const bpm = df$.shadcn.knob.value('#ld-tempo');
+      beat.api.setState('flash', { period: 60 / bpm, level: df$.shadcn.knob.value('#ld-depth') });
+    };
+    df$('#ld-tempo').on('input', update);
+    df$('#ld-depth').on('input', update);
+  });
+</script>
+```
+
+<StatesSection>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Named states via the shared State API, bound on each <code>.led</code>:</p>
+  <ul class="text-sm text-muted-foreground m-0 mb-3 ps-5">
+    <li><code>default</code> - steady: lit to its level, a level of 0 is off</li>
+    <li><code>flash</code> - on at its level and off again, in equal halves of the period</li>
+    <li><code>pulse</code> - rising to its level and falling back smoothly, once per period</li>
+  </ul>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Every state takes <code>\{ level, period \}</code>, merged into the current config. <code>getState()</code> reads the markup, so the attributes a page writes itself are the state too.</p>
+  <p class="text-sm text-muted-foreground">The first example carries <code>data-state-demo</code>; <code>bun run screenshots</code> drives it via <code>el.api.setState(name)</code> and captures <code>screenshots/\{mode\}/led-\{state\}.png</code>.</p>
+
+Machine contract - verified against <a class="link" href="../schemas/led.schema.json"><code>led.schema.json</code></a> by <code>bun run verify</code>:
+
+```states
+| State | Type | Values | Default | Description |
+| --- | --- | --- | --- | --- |
+| `level` | `number` | | | How bright, 0 (off) to 1 (full); observed from `getState().config.level`. |
+| `flash` | `boolean` | `true`, `false` | `false` | Flashing (`setState('flash')`): on and off once per period. |
+| `pulse` | `boolean` | `true`, `false` | `false` | Pulsing (`setState('pulse')`): rising and falling once per period. |
+```
+
+</StatesSection>
+
+<ApiSection component="led" />
+
+<SourceFiles component="led" section="css">
+  <SourceNote for="css">The lamp mixed from its off to its lit colour by its level, the glow, the registered blink factor and the flash and pulse animations, shapes, sizes, colours and the three synth looks.</SourceNote>
+</SourceFiles>
+
+<SourceFiles component="led" section="js">
+  <SourceNote for="js">The State API over the attributes - the level, the blinking and the period read from and written to the markup - and df$.shadcn.led.</SourceNote>
+</SourceFiles>
+
+</DocPage>

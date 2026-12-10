@@ -1,0 +1,461 @@
+/* -- Fader component ---------------------------------------------- */
+/* A native range input standing upright in its slot: the track is   */
+/* the slot, the thumb the cap (a stripe across it), the marks of the */
+/* scale a gradient behind it (::before, in the slot's grid cell),    */
+/* printed values and choices beside it, the readout under it. The    */
+/* synth looks (data-variant on the fader or around it) set the parts.*/
+
+@layer components {
+  .fader {
+    --fader-length: 8rem;
+    --fader-track: 4px;
+    --fader-track-color: color-mix(in oklab, var(--foreground) 75%, var(--background));
+    --fader-track-ring: 0 0 0 1px var(--border);
+    --fader-cap-width: 1.25rem;
+    --fader-cap-height: 0.75rem;
+    --fader-cap: linear-gradient(
+      to bottom,
+      var(--card) 0 40%,
+      var(--fader-stripe) 40% 60%,
+      color-mix(in oklab, var(--secondary) 80%, var(--foreground)) 60%
+    );
+    --fader-cap-border: 1px solid var(--border);
+    --fader-cap-shadow: var(--shadow-sm);
+    --fader-stripe: var(--foreground);
+    --fader-ticks: 11;
+    --fader-tick-color: var(--muted-foreground);
+    --fader-tick-length: 4px;
+    --fader-tick-width: 1px;
+    /* where the marks are: both sides of the slot (or only one, as a look prints them) */
+    --fader-ticks-left: 1;
+    --fader-ticks-right: 1;
+
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: auto auto auto;
+    grid-template-areas:
+      "label label label"
+      "scale slot choices"
+      "value value value";
+    justify-items: center;
+    align-items: stretch;
+    gap: 0.25rem 0.125rem;
+    color: var(--foreground);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    -webkit-user-select: none;
+    user-select: none;
+
+    /* the marks of the scale: a short line every 1 / (ticks - 1) of the travel, on both sides of the slot */
+    &::before {
+      grid-area: slot;
+      justify-self: center;
+      inline-size: calc(var(--fader-cap-width) + 2 * var(--fader-tick-length) + 4px);
+      margin-block: calc(var(--fader-cap-height) / 2);
+      background:
+        repeating-linear-gradient(
+            to bottom,
+            var(--fader-tick-color) 0 var(--fader-tick-width),
+            transparent 0 calc((100% - var(--fader-tick-width)) / (var(--fader-ticks) - 1))
+          )
+          left top / calc(var(--fader-tick-length) * var(--fader-ticks-left)) 100% no-repeat,
+        repeating-linear-gradient(
+            to bottom,
+            var(--fader-tick-color) 0 var(--fader-tick-width),
+            transparent 0 calc((100% - var(--fader-tick-width)) / (var(--fader-ticks) - 1))
+          )
+          right top / calc(var(--fader-tick-length) * var(--fader-ticks-right)) 100% no-repeat;
+      content: "";
+      pointer-events: none;
+    }
+
+    &[data-ticks="none"]::before {
+      content: none;
+    }
+
+    &[data-size="sm"] {
+      --fader-length: 5rem;
+      --fader-cap-width: 1rem;
+      --fader-cap-height: 0.625rem;
+      --fader-ticks: 6;
+
+      font-size: 0.6875rem;
+    }
+
+    &[data-size="lg"] {
+      --fader-length: 12rem;
+      --fader-cap-width: 1.5rem;
+      --fader-cap-height: 0.875rem;
+    }
+
+    &[data-color="orange"] {
+      --fader-stripe: #efb25f;
+    }
+
+    &[data-color="green"] {
+      --fader-stripe: #8ec881;
+    }
+
+    &[data-color="yellow"] {
+      --fader-stripe: #eed25c;
+    }
+
+    &[data-color="red"] {
+      --fader-stripe: #ff5a3c;
+    }
+
+    &[data-color="primary"] {
+      --fader-stripe: var(--primary);
+    }
+
+    &:has(.fader-input:disabled) {
+      opacity: 0.5;
+    }
+  }
+
+  .fader-label {
+    grid-area: label;
+    font-weight: 600;
+    text-align: center;
+    text-wrap: balance;
+    white-space: pre-line;
+  }
+
+  .fader-input {
+    grid-area: slot;
+    position: relative;
+    z-index: 1;
+    width: var(--fader-cap-width);
+    height: var(--fader-length);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    appearance: none;
+    cursor: grab;
+    touch-action: none;
+    writing-mode: vertical-lr;
+    direction: rtl;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    /* physical sizes: in the vertical writing mode the width is across the slot, the height along it */
+    &::-webkit-slider-runnable-track {
+      width: var(--fader-track);
+      height: 100%;
+      margin-left: calc((var(--fader-cap-width) - var(--fader-track)) / 2);
+      border-radius: 2px;
+      background: var(--fader-track-color);
+      box-shadow: var(--fader-track-ring);
+    }
+
+    &::-moz-range-track {
+      width: var(--fader-track);
+      height: 100%;
+      border-radius: 2px;
+      background: var(--fader-track-color);
+    }
+
+    &::-webkit-slider-thumb {
+      width: var(--fader-cap-width);
+      height: var(--fader-cap-height);
+      margin-left: calc((var(--fader-track) - var(--fader-cap-width)) / 2);
+      border: var(--fader-cap-border);
+      border-radius: 2px;
+      background: var(--fader-cap);
+      box-shadow: var(--fader-cap-shadow);
+      appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      width: var(--fader-cap-width);
+      height: var(--fader-cap-height);
+      border: var(--fader-cap-border);
+      border-radius: 2px;
+      background: var(--fader-cap);
+      box-shadow: var(--fader-cap-shadow);
+    }
+  }
+
+  /* min at the top: a switch printed top to bottom */
+  .fader[data-reverse] .fader-input {
+    direction: ltr;
+  }
+
+  /* lying down: a two- or three-way switch, the length across */
+  .fader[data-orientation="horizontal"] {
+    grid-template-columns: auto;
+    grid-template-areas:
+      "label"
+      "slot"
+      "choices"
+      "value";
+
+    &::before {
+      inline-size: auto;
+      justify-self: stretch;
+      margin-block: 0;
+      margin-inline: calc(var(--fader-cap-height) / 2);
+      background:
+        repeating-linear-gradient(
+            to right,
+            var(--fader-tick-color) 0 var(--fader-tick-width),
+            transparent 0 calc((100% - var(--fader-tick-width)) / (var(--fader-ticks) - 1))
+          )
+          left top / 100% calc(var(--fader-tick-length) * var(--fader-ticks-left)) no-repeat,
+        repeating-linear-gradient(
+            to right,
+            var(--fader-tick-color) 0 var(--fader-tick-width),
+            transparent 0 calc((100% - var(--fader-tick-width)) / (var(--fader-ticks) - 1))
+          )
+          left bottom / 100% calc(var(--fader-tick-length) * var(--fader-ticks-right)) no-repeat;
+    }
+
+    & .fader-input {
+      writing-mode: horizontal-tb;
+      direction: ltr;
+      width: var(--fader-length);
+      height: var(--fader-cap-width);
+
+      &::-webkit-slider-runnable-track {
+        width: 100%;
+        height: var(--fader-track);
+        margin-left: 0;
+        margin-top: calc((var(--fader-cap-width) - var(--fader-track)) / 2);
+      }
+
+      &::-webkit-slider-thumb {
+        width: var(--fader-cap-height);
+        height: var(--fader-cap-width);
+        margin-left: 0;
+        margin-top: calc((var(--fader-track) - var(--fader-cap-width)) / 2);
+        background: linear-gradient(
+          to right,
+          var(--card) 0 40%,
+          var(--fader-stripe) 40% 60%,
+          color-mix(in oklab, var(--secondary) 80%, var(--foreground)) 60%
+        );
+      }
+
+      &::-moz-range-track {
+        width: 100%;
+        height: var(--fader-track);
+      }
+
+      &::-moz-range-thumb {
+        width: var(--fader-cap-height);
+        height: var(--fader-cap-width);
+      }
+    }
+
+    & .fader-choices {
+      flex-direction: row;
+      justify-content: space-between;
+      align-self: auto;
+      inline-size: var(--fader-length);
+    }
+  }
+
+  /* the printed values of the scale (10, 5, 0) beside the slot, top to bottom */
+  .fader-scale {
+    grid-area: scale;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-block: calc(var(--fader-cap-height) / 2 - 0.5em);
+    font-size: 0.625rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  /* a switch's printed choices: a button per position (data-value), top to bottom - the one that is on marked */
+  .fader-choices {
+    grid-area: choices;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+    padding-block: calc(var(--fader-cap-height) / 2 - 0.5em);
+
+    & > [data-value] {
+      padding: 0 0.125rem;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      font-size: 0.625rem;
+      font-weight: 600;
+      line-height: 1;
+      text-align: start;
+      white-space: nowrap;
+      cursor: pointer;
+      opacity: 0.7;
+
+      &[data-on] {
+        opacity: 1;
+      }
+    }
+  }
+
+  .fader:not([data-reverse]):not([data-orientation="horizontal"]) .fader-choices {
+    flex-direction: column-reverse;
+  }
+
+  .fader-value {
+    grid-area: value;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* the readout only while the fader is pointed at, focused or moved */
+  .fader[data-readout="hover"] .fader-value {
+    position: absolute;
+    inset-block-start: 100%;
+    z-index: 2;
+    padding: 1px 4px;
+    border-radius: 2px;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    box-shadow: var(--shadow-sm);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+  }
+
+  .fader[data-readout="hover"]:is(:hover, :focus-within, [data-state-name="adjusting"]) .fader-value {
+    opacity: 1;
+  }
+
+  /* -- the synth looks: on the fader, or on any element around it - the fader's own wins */
+
+  /* JL-8000: a black slot ringed in blue-grey, a dark cap with a white stripe, marks on its right */
+  .fader:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
+    --fader-length: 92px;
+    --fader-track: 4px;
+    --fader-track-color: #000;
+    --fader-track-ring: 0 0 0 2px #1a1f2b;
+    --fader-cap-width: 18px;
+    --fader-cap-height: 12px;
+    --fader-cap: linear-gradient(180deg, #2a2f3b 0 42%, var(--fader-stripe) 42% 58%, #0d1017 58%);
+    --fader-cap-border: 0;
+    --fader-cap-shadow: 0 2px 3px rgb(0 0 0 / 0.8);
+    --fader-stripe: #f2f4f8;
+    --fader-tick-color: #c7cdd8;
+    --fader-tick-length: 3px;
+    --fader-tick-width: 1.5px;
+    --fader-ticks: 12;
+    --fader-ticks-left: 0;
+
+    color: #e6e9ef;
+    font:
+      700 8.5px/1.1 "Helvetica Neue",
+      "Arial Narrow",
+      Arial,
+      sans-serif;
+    text-transform: uppercase;
+  }
+
+  /* Vaccine B: a black slot, a ribbed black cap with a white line, white dots both sides */
+  .fader:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
+    --fader-length: 84px;
+    --fader-track: 5px;
+    --fader-track-color: #050404;
+    --fader-track-ring: 0 0 0 1px #2c2825;
+    --fader-cap-width: 20px;
+    --fader-cap-height: 14px;
+    --fader-cap:
+      linear-gradient(180deg, transparent 44%, var(--fader-stripe) 44% 56%, transparent 56%),
+      repeating-linear-gradient(180deg, #0b0a09 0 2px, #24211e 2px 4px);
+    --fader-cap-border: 1px solid #050404;
+    --fader-cap-shadow: 0 3px 4px rgb(0 0 0 / 0.65);
+    --fader-stripe: #f4f1ec;
+    --fader-tick-color: #f4f1ec;
+    --fader-tick-length: 2px;
+    --fader-tick-width: 2px;
+    --fader-ticks: 13;
+
+    color: #f4f1ec;
+    font:
+      700 7.5px/1.1 "Arial Rounded MT Bold",
+      "Helvetica Rounded",
+      "Varela Round",
+      Arial,
+      sans-serif;
+    text-transform: uppercase;
+  }
+
+  /* LS-101: a dark slot in a grey ring, a tall cap with a coloured stripe, light marks both sides, a hover readout */
+  .fader:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
+    --fader-length: 112px;
+    --fader-track: 5px;
+    --fader-track-color: #141518;
+    --fader-track-ring: 0 0 0 2px #555657, 0 0 0 3px #363839;
+    --fader-cap-width: 18px;
+    --fader-cap-height: 27px;
+    --fader-cap: linear-gradient(#3c3d3f 0%, #202125 39%, var(--fader-stripe) 44% 56%, #17181b 60%, #292a2c 100%);
+    --fader-cap-border: 1px solid #242529;
+    --fader-cap-shadow: inset 0 1px #505153, 1px 2px 2px #191919b3;
+    --fader-stripe: #efb25f;
+    --fader-tick-color: #e1e1dc;
+    --fader-tick-length: 4px;
+    --fader-tick-width: 1px;
+
+    color: #f6f5f0;
+    font:
+      700 9px/1.13 Arial,
+      Helvetica,
+      sans-serif;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fader[data-readout="hover"] .fader-value {
+      transition: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .fader {
+      --fader-tick-color: var(--foreground);
+      --fader-cap-border: 1px solid var(--foreground);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fader-input {
+      forced-color-adjust: none;
+
+      &::-webkit-slider-runnable-track {
+        background: GrayText;
+        box-shadow: none;
+      }
+
+      &::-webkit-slider-thumb {
+        border: 1px solid ButtonText;
+        background: ButtonFace;
+      }
+
+      &::-moz-range-thumb {
+        border: 1px solid ButtonText;
+        background: ButtonFace;
+      }
+    }
+
+    .fader::before {
+      background: none;
+    }
+  }
+}

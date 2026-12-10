@@ -1,0 +1,214 @@
+/* -- Haptic Button component -------------------------------------- */
+/* The tactile key of an instrument panel: a cap that travels down    */
+/* while it is held (data-pressed, :active), a lamp inside or beside  */
+/* it (an .led), its printed label above or below it in a cell, and  */
+/* buttons set edge to edge in a group. The synth looks (data-variant */
+/* on the button, its cell or anything around them) set the caps.     */
+
+@layer components {
+  .haptic-button {
+    --haptic-button-width: 2.5rem;
+    --haptic-button-height: 1.5rem;
+    --haptic-button-bg: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--secondary) 70%, var(--card)),
+      var(--secondary)
+    );
+    --haptic-button-bg-pressed: var(--secondary);
+    --haptic-button-border: 1px solid var(--border);
+    --haptic-button-radius: var(--radius-sm);
+    --haptic-button-travel: 2px;
+    --haptic-button-edge: color-mix(in oklab, var(--foreground) 30%, var(--border));
+
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--haptic-button-width);
+    block-size: var(--haptic-button-height);
+    padding: 0;
+    border: var(--haptic-button-border);
+    border-radius: var(--haptic-button-radius);
+    background: var(--haptic-button-bg);
+    box-shadow:
+      0 var(--haptic-button-travel) 0 var(--haptic-button-edge),
+      inset 0 1px 0 rgb(255 255 255 / 0.12);
+    color: var(--foreground);
+    font: inherit;
+    font-size: 0.6875rem;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+
+    &:is([data-pressed], :active):not(:disabled) {
+      translate: 0 calc(var(--haptic-button-travel) / 2);
+      background: var(--haptic-button-bg-pressed);
+      box-shadow:
+        0 calc(var(--haptic-button-travel) / 2) 0 var(--haptic-button-edge),
+        inset 0 1px 2px rgb(0 0 0 / 0.2);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &[data-size="sm"] {
+      --haptic-button-width: 2rem;
+      --haptic-button-height: 1.125rem;
+    }
+
+    &[data-size="lg"] {
+      --haptic-button-width: 3.25rem;
+      --haptic-button-height: 2rem;
+    }
+
+    /* a lamp in the key sits at its top */
+    & > .led {
+      position: absolute;
+      inset-block-start: 3px;
+      inset-inline-start: 50%;
+      translate: -50% 0;
+    }
+
+    /* a latching button lights its lamp while it is on */
+    &[aria-pressed="true"] > .led {
+      --_led-level: 1;
+    }
+  }
+
+  /* a button with its lamp and printed label, stacked */
+  .haptic-button-cell {
+    display: inline-grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.1875rem;
+
+    &:has(> .haptic-button[aria-pressed="true"]) > .led {
+      --_led-level: 1;
+    }
+  }
+
+  .haptic-button-label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-align: center;
+    text-transform: uppercase;
+    text-wrap: balance;
+    white-space: pre-line;
+    cursor: default;
+  }
+
+  /* buttons set edge to edge, as the hardware groups them, with a legend under the group */
+  .haptic-button-group {
+    display: inline-grid;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: start;
+    gap: 2px;
+
+    & > .haptic-button-group-legend {
+      grid-row: 99;
+      grid-column: 1 / -1;
+      border-block-start: 1px solid currentColor;
+      padding-block-start: 0.125rem;
+      font-size: 0.625rem;
+      font-weight: 600;
+      text-align: center;
+      text-transform: uppercase;
+    }
+  }
+
+  /* -- the synth looks: on the button or its cell, or on any element around them - the element's own wins */
+
+  /* JL-8000: a low black key with a lamp bar in it, its label printed above */
+  .haptic-button:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
+    --haptic-button-width: 34px;
+    --haptic-button-height: 18px;
+    --haptic-button-bg: linear-gradient(180deg, #2a2f3b, #0c0f16 60%);
+    --haptic-button-bg-pressed: linear-gradient(180deg, #1c2029, #07090e 60%);
+    --haptic-button-border: 1px solid #000;
+    --haptic-button-radius: 2px;
+    --haptic-button-edge: #000;
+
+    color: #e6e9ef;
+
+    & > .led {
+      inset-block-start: 4px;
+    }
+  }
+
+  .haptic-button-cell:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant]))
+    > .haptic-button-label {
+    order: -1;
+  }
+
+  /* Vaccine B: a flat black key, set edge to edge with its neighbours, its lamp above */
+  .haptic-button:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
+    --haptic-button-width: 28px;
+    --haptic-button-height: 24px;
+    --haptic-button-bg: linear-gradient(180deg, #2a2725, #0d0c0b 70%);
+    --haptic-button-bg-pressed: linear-gradient(180deg, #1f1d1b, #0a0908 70%);
+    --haptic-button-border: 0;
+    --haptic-button-radius: 2px;
+    --haptic-button-edge: #000;
+
+    color: #f4f1ec;
+
+    &:focus-visible {
+      outline-color: #ffd23f;
+    }
+  }
+
+  /* LS-101: a light cap with a dark frame, its lamp above */
+  .haptic-button:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
+    --haptic-button-width: 34px;
+    --haptic-button-height: 19px;
+    --haptic-button-bg: linear-gradient(#fdfbf4, #dadbd5 75%, #adafaa);
+    --haptic-button-bg-pressed: linear-gradient(#ecebe4, #cfd0ca 75%, #a3a59f);
+    --haptic-button-border: 2px solid #252627;
+    --haptic-button-radius: 2px;
+    --haptic-button-travel: 1px;
+    --haptic-button-edge: #343536;
+
+    color: #25272a;
+
+    &:focus-visible {
+      outline-color: #efb25f;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .haptic-button:is([data-pressed], :active) {
+      translate: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .haptic-button {
+      --haptic-button-border: 1px solid var(--foreground);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .haptic-button {
+      border: 1px solid ButtonText;
+      background: ButtonFace;
+      color: ButtonText;
+      forced-color-adjust: none;
+
+      &:is([data-pressed], [aria-pressed="true"]) {
+        background: Highlight;
+        color: HighlightText;
+      }
+    }
+  }
+}

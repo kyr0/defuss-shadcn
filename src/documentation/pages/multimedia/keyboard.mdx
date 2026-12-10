@@ -1,0 +1,241 @@
+---
+title: "Keyboard"
+description: "Keyboard component - piano keys to play that speak no protocol: a keyboard-note event for every key down and up with its velocity, a held pointer and a glissando, several fingers at once, the computer keys, keys lit from outside, any range, in the theme's look or the JL-8000, Vaccine B and LS-101 looks."
+slug: "keyboard"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection, ApiSection, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="keyboard" title="Keyboard" component="keyboard">
+  The keys of an instrument on the page: a synthesizer's keyboard, a scale to pick notes from, a chord shown on the keys. The runtime draws one button per note from <code>data-low</code> for <code>data-keys</code> keys and tells the page of every key down and every key up with a <code>keyboard-note</code> event - the note number (60 is middle C) and a velocity from 1 to 127 - and nothing else: the page decides what a note does (a Web Audio voice, a message to a device, a highlighted chord). A pointer holds a key until it is let go; a finger sliding over the keys plays each key it reaches; several fingers hold a chord. The front edge of a key strikes loud and the back soft, unless the keyboard plays at a fixed velocity. With focus - or on the whole page - the computer keys play: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> ... like a piano row, <kbd>Z</kbd> and <kbd>X</kbd> move the octave. Keys lit from outside show a scale or a chord without a sound. The JL-8000, Vaccine B and LS-101 looks draw each instrument's keys and bed.
+</PageHeader>
+
+<SkillPanel component="keyboard">
+  <SkillField label="Native basis">
+<SkillText><code>&lt;div class="keyboard" role="group"&gt;</code> named by <code>aria-label</code>; the runtime draws a <code>&lt;button&gt;</code> per key, each named by its note (C sharp 4), so a key can also be pressed by assistive technology.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events" title="mouse, pen and fingers, several at once"><code>Pointer Events</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture" title="a release for every key down"><code>setPointerCapture()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/Document/elementFromPoint" title="the key under a sliding finger"><code>elementFromPoint()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/code" title="the computer keys by their place, in any layout"><code>KeyboardEvent.code</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent" title="keyboard-note"><code>CustomEvent</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.keyboard</code>
+    <code>.keyboard-keys</code>
+    <code>.keyboard-key</code>
+    <code>.keyboard-key-label</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText dense>• <code>data-low</code> - the lowest note (default 48, C3); <code>data-keys</code> - how many (default 25); <code>data-labels</code> - <code>c</code>, <code>all</code></SkillText>
+  <SkillText dense>• <code>data-velocity</code> - a fixed velocity; <code>data-computer-keys</code> - <code>focus</code> (default), <code>global</code>, <code>none</code>; <code>aria-disabled="true"</code></SkillText>
+  <SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code> (on the keyboard or around it); <code>data-size</code> - <code>sm</code>, <code>lg</code></SkillText>
+  </SkillField>
+
+  <SkillField label="Keys">
+<SkillText dense>• <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> ... - C4 upward; <kbd>Z</kbd> / <kbd>X</kbd> - an octave down / up</SkillText>
+  </SkillField>
+</SkillPanel>
+
+```html example label="A sound" hint="The page gives each note a voice: a Web Audio oscillator with a short envelope, started on keyboard-note on and stopped on off. Hold several keys for a chord, or focus the keyboard and play A W S E D ... - the keyboard itself makes no sound. Use the State tab to move the octave or disable it."
+<div
+  class="keyboard"
+  data-low="57"
+  data-keys="20"
+  data-labels="c"
+  role="group"
+  aria-label="Keyboard with a sound"
+  id="kb-synth"
+  data-state-demo
+></div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    let audio = null;
+    const voices = new Map();
+    df$('#kb-synth').on('keyboard-note', (e) => {
+      const { note, velocity, on } = e.detail;
+      audio ??= new AudioContext();
+      const now = audio.currentTime;
+      if (on) {
+        const osc = new OscillatorNode(audio, { type: 'sawtooth', frequency: 440 * 2 ** ((note - 69) / 12) });
+        const filter = new BiquadFilterNode(audio, { type: 'lowpass', frequency: 1800 });
+        const amp = new GainNode(audio, { gain: 0 });
+        amp.gain.setTargetAtTime((velocity / 127) * 0.2, now, 0.01);
+        osc.connect(filter).connect(amp).connect(audio.destination);
+        osc.start();
+        voices.set(note, { osc, amp });
+      } else {
+        const voice = voices.get(note);
+        if (!voice) return;
+        voices.delete(note);
+        voice.amp.gain.setTargetAtTime(0, now, 0.08);
+        voice.osc.stop(now + 0.5);
+      }
+    });
+  });
+</script>
+```
+
+```html example label="Keyboard" hint="Two octaves from C3. Click and hold a key, slide over the keys, or focus the keyboard and play A W S E D ... - the readout shows each note and its velocity."
+<div class="grid gap-2">
+  <div
+    class="keyboard"
+    data-low="48"
+    data-keys="25"
+    data-labels="c"
+    role="group"
+    aria-label="Keyboard"
+    id="kb-play"
+  ></div>
+  <output class="text-sm text-muted-foreground" id="kb-play-out">Play a key</output>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('#kb-play').on('keyboard-note', (e) => {
+      const name = df$.shadcn.keyboard.noteName(e.detail.note);
+      df$('#kb-play-out').text(
+        e.detail.on ? `${name} down, velocity ${e.detail.velocity} (${e.detail.source})` : `${name} up`,
+      );
+    });
+  });
+</script>
+```
+
+```html example label="Lit keys" hint="Keys lit from outside without a sound: pick a chord and the page lights its notes (df$.shadcn.keyboard.highlight). Playing keeps the lit keys lit."
+<div class="grid gap-3">
+  <div class="flex flex-wrap gap-2" role="group" aria-label="Chords">
+    <button class="btn" type="button" data-variant="outline" data-size="sm" data-chord="60 64 67">C major</button>
+    <button class="btn" type="button" data-variant="outline" data-size="sm" data-chord="57 60 64">A minor</button>
+    <button class="btn" type="button" data-variant="outline" data-size="sm" data-chord="62 65 69 72">D minor 7</button>
+    <button class="btn" type="button" data-variant="ghost" data-size="sm" data-chord="">None</button>
+  </div>
+  <div
+    class="keyboard"
+    data-low="55"
+    data-keys="20"
+    data-labels="all"
+    role="group"
+    aria-label="Keys of the chord"
+    id="kb-lit"
+  ></div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('[data-chord]').on('click', (e) => {
+      const chord = df$(e.currentTarget).attr('data-chord');
+      df$.shadcn.keyboard.highlight('#kb-lit', chord ? chord.split(' ').map(Number) : []);
+    });
+  });
+</script>
+```
+
+```html example label="Ranges, sizes and states" hint="A small octave from C sharp at a fixed velocity of 90, the default size and a large one, and a disabled keyboard. A keyboard that starts on a black key starts half a key in."
+<div class="grid gap-3">
+  <div
+    class="keyboard"
+    data-low="49"
+    data-keys="12"
+    data-velocity="90"
+    data-size="sm"
+    role="group"
+    aria-label="From C sharp"
+  ></div>
+  <div class="keyboard" data-low="60" data-keys="13" role="group" aria-label="One octave"></div>
+  <div class="keyboard" data-low="48" data-keys="25" data-size="lg" role="group" aria-label="Large keys"></div>
+  <div
+    class="keyboard"
+    data-low="60"
+    data-keys="8"
+    data-size="sm"
+    aria-disabled="true"
+    role="group"
+    aria-label="Disabled keys"
+  ></div>
+</div>
+```
+
+```html example label="Synth looks" hint="The JL-8000's ivory keys on a dark blue bed, the Vaccine B's keys in a brown bed and the LS-101's flat keys in a sunken charcoal bed - lit keys glow orange, yellow and amber. Each look comes from the element around the keyboard."
+<div class="grid gap-3">
+  <div class="p-3" data-variant="jl8000" style="background: #1d3250">
+    <div
+      class="keyboard"
+      data-low="48"
+      data-keys="25"
+      data-computer-keys="none"
+      role="group"
+      aria-label="JL-8000 keys"
+      id="kb-jl"
+    ></div>
+  </div>
+  <div class="p-3" data-variant="vaccine-b" style="background: #141210">
+    <div
+      class="keyboard"
+      data-low="48"
+      data-keys="25"
+      data-computer-keys="none"
+      role="group"
+      aria-label="Vaccine B keys"
+      id="kb-vb"
+    ></div>
+  </div>
+  <div class="p-3" data-variant="ls101" style="background: #7d8082">
+    <div
+      class="keyboard"
+      data-low="41"
+      data-keys="32"
+      data-computer-keys="none"
+      role="group"
+      aria-label="LS-101 keys"
+      id="kb-ls"
+    ></div>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const id of ['#kb-jl', '#kb-vb', '#kb-ls']) df$.shadcn.keyboard.highlight(id, [60, 64, 67]);
+  });
+</script>
+```
+
+<StatesSection>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Named states via the shared State API, bound on each <code>.keyboard</code>:</p>
+  <ul class="text-sm text-muted-foreground m-0 mb-3 ps-5">
+    <li><code>default</code> - no key down</li>
+    <li><code>playing</code> - keys down: entering it with <code>\{ notes \}</code> presses the notes missing and lets the others go, each told; without a note it lands in <code>default</code></li>
+    <li><code>disabled</code> - no key plays; the keys held are let go</li>
+  </ul>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Every state takes <code>\{ notes, highlight, octave \}</code>, merged into the current config: the notes down, the notes lit and the computer keys' octave shift (-3 to 3).</p>
+  <p class="text-sm text-muted-foreground">The first example carries <code>data-state-demo</code>; <code>bun run screenshots</code> drives it via <code>el.api.setState(name)</code> and captures <code>screenshots/\{mode\}/keyboard-\{state\}.png</code>.</p>
+
+Machine contract - verified against <a class="link" href="../schemas/keyboard.schema.json"><code>keyboard.schema.json</code></a> by <code>bun run verify</code>:
+
+```states
+| State | Type | Values | Default | Description |
+| --- | --- | --- | --- | --- |
+| `octave` | `number` | | | The computer keys' octave shift, -3 to 3; observed from `getState().config.octave`. |
+| `disabled` | `boolean` | `true`, `false` | `false` | No key plays (`setState('disabled')`). |
+```
+
+</StatesSection>
+
+<ApiSection component="keyboard" />
+
+<SourceFiles component="keyboard" section="css">
+  <SourceNote for="css">The white keys sharing the width, the black keys over the gaps, a key down and a lit key, the names, sizes and the three synth looks.</SourceNote>
+</SourceFiles>
+
+<SourceFiles component="keyboard" section="js">
+  <SourceNote for="js">The keys drawn from the range, the pointers held and sliding, the velocity, the computer keys, the lit keys, the events and the State API.</SourceNote>
+</SourceFiles>
+
+</DocPage>

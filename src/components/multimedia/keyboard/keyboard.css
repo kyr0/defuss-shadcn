@@ -1,0 +1,220 @@
+/* -- Keyboard component ------------------------------------------- */
+/* A music keyboard: the runtime draws the keys into .keyboard-keys - */
+/* white keys side by side (each --keyboard-i white keys in), black   */
+/* keys over the gaps between them. A key held down shows sunk         */
+/* (data-down), a key lit from outside glows (data-highlight). The    */
+/* synth looks (data-variant on the keyboard or around it) set the    */
+/* keys and the bed they lie in.                                       */
+
+@layer components {
+  .keyboard {
+    --keyboard-height: 8rem;
+    --keyboard-black-height: 62%;
+    --keyboard-black-width: 0.62;
+    --keyboard-gap: 2px;
+    --keyboard-bed: var(--muted);
+    --keyboard-padding: 0.375rem;
+    --keyboard-white: linear-gradient(to bottom, color-mix(in oklab, var(--card) 85%, var(--muted)), var(--card) 15%);
+    --keyboard-white-down: linear-gradient(to bottom, var(--muted), color-mix(in oklab, var(--card) 70%, var(--muted)));
+    --keyboard-white-edge: inset 0 -4px 0 color-mix(in oklab, var(--border) 70%, var(--muted)), 0 0 0 1px var(--border);
+    --keyboard-black: linear-gradient(
+      to bottom,
+      var(--foreground),
+      color-mix(in oklab, var(--foreground) 80%, var(--background)) 85%
+    );
+    --keyboard-black-down: var(--foreground);
+    --keyboard-black-edge: inset 0 -4px 0 color-mix(in oklab, var(--foreground) 85%, #000);
+    --keyboard-highlight: var(--primary);
+    --keyboard-label: var(--muted-foreground);
+
+    display: block;
+    /* in a row of controls it takes the room that is left, at least a hand's width */
+    flex: 1 1 20rem;
+    min-inline-size: 12rem;
+    padding: var(--keyboard-padding);
+    border-radius: var(--radius-md);
+    background: var(--keyboard-bed);
+    -webkit-user-select: none;
+    user-select: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    &[aria-disabled="true"] {
+      opacity: 0.5;
+
+      .keyboard-key {
+        cursor: not-allowed;
+      }
+    }
+
+    &[data-size="sm"] {
+      --keyboard-height: 5rem;
+    }
+
+    &[data-size="lg"] {
+      --keyboard-height: 12rem;
+    }
+  }
+
+  .keyboard-keys {
+    --_keyboard-w: calc(100% / (var(--keyboard-whites, 15) + var(--keyboard-offset, 0)));
+
+    position: relative;
+    block-size: var(--keyboard-height);
+    touch-action: none;
+  }
+
+  .keyboard-key {
+    position: absolute;
+    inset-block-start: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 0 0.375rem;
+    border: 0;
+    color: var(--keyboard-label);
+    font: inherit;
+    font-size: 0.625rem;
+    cursor: pointer;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+
+    /* geometry is physical: a keyboard runs low to high from the left in any writing direction */
+    &:not([data-black]) {
+      left: calc((var(--keyboard-i, 0) + var(--keyboard-offset, 0)) * var(--_keyboard-w));
+      inline-size: calc(var(--_keyboard-w) - var(--keyboard-gap));
+      block-size: 100%;
+      border-radius: 0 0 4px 4px;
+      background: var(--keyboard-white);
+      box-shadow: var(--keyboard-white-edge);
+
+      &[data-down] {
+        background: var(--keyboard-white-down);
+        box-shadow:
+          inset 0 -2px 0 color-mix(in oklab, var(--border) 70%, var(--muted)),
+          0 0 0 1px var(--border);
+      }
+    }
+
+    &[data-black] {
+      z-index: 1;
+      left: calc(
+        (var(--keyboard-i, 0) + var(--keyboard-offset, 0) + 0.5) * var(--_keyboard-w) - var(--_keyboard-w) *
+          var(--keyboard-black-width) / 2
+      );
+      inline-size: calc(var(--_keyboard-w) * var(--keyboard-black-width));
+      block-size: var(--keyboard-black-height);
+      border-radius: 0 0 3px 3px;
+      background: var(--keyboard-black);
+      box-shadow: var(--keyboard-black-edge);
+
+      &[data-down] {
+        background: var(--keyboard-black-down);
+        box-shadow: inset 0 -2px 0 #000;
+      }
+    }
+
+    &[data-highlight] {
+      box-shadow:
+        inset 0 -0.625rem 0.75rem -0.375rem var(--keyboard-highlight),
+        var(--keyboard-white-edge);
+    }
+
+    &[data-black][data-highlight] {
+      box-shadow: inset 0 -0.625rem 0.75rem -0.375rem var(--keyboard-highlight);
+    }
+  }
+
+  .keyboard-key-label {
+    pointer-events: none;
+  }
+
+  /* -- the synth looks: on the keyboard, or on any element around it - the keyboard's own wins */
+
+  /* JL-8000: ivory keys with a lip, glossy black keys, a dark blue bed; the keys the instrument plays glow orange */
+  .keyboard:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
+    --keyboard-bed: linear-gradient(180deg, #05070c, #10172a 14px);
+    --keyboard-padding: 6px 6px 10px;
+    --keyboard-white: linear-gradient(180deg, #d8d8d2, #f7f6f1 12%, #fff 85%, #e6e4dc);
+    --keyboard-white-down: linear-gradient(180deg, #c9c8c1, #ecebe5 20%, #f2f1ec);
+    --keyboard-white-edge: inset 0 -6px 0 #d8d6cd, 0 2px 2px rgb(0 0 0 / 0.5);
+    --keyboard-black: linear-gradient(180deg, #000, #22252d 80%, #0b0c10);
+    --keyboard-black-down: linear-gradient(180deg, #000, #15171c);
+    --keyboard-black-edge: inset 0 -5px 0 #050608, 0 3px 4px rgb(0 0 0 / 0.6);
+    --keyboard-highlight: rgb(255 106 42 / 0.75);
+    --keyboard-label: #6b6f78;
+
+    border-radius: 0;
+  }
+
+  /* Vaccine B: the same keys in a dark wooden-brown bed; the keys it plays glow yellow */
+  .keyboard:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
+    --keyboard-bed: linear-gradient(180deg, #0a0807, #1c1714 14px);
+    --keyboard-padding: 10px 10px 14px;
+    --keyboard-white: linear-gradient(180deg, #d8d8d2, #f7f6f1 12%, #fff 85%, #e6e4dc);
+    --keyboard-white-down: linear-gradient(180deg, #c9c8c1, #ecebe5 20%, #f2f1ec);
+    --keyboard-white-edge: inset 0 -6px 0 #d8d6cd, 0 2px 2px rgb(0 0 0 / 0.5);
+    --keyboard-black: linear-gradient(180deg, #000, #22252d 80%, #0b0c10);
+    --keyboard-black-down: linear-gradient(180deg, #000, #15171c);
+    --keyboard-black-edge: inset 0 -5px 0 #050608, 0 3px 4px rgb(0 0 0 / 0.6);
+    --keyboard-highlight: rgb(255 210 63 / 0.8);
+    --keyboard-label: #6b6f78;
+
+    border-radius: 6px;
+  }
+
+  /* LS-101: flat white keys and long black keys in a sunken charcoal bed; the keys it plays glow amber */
+  .keyboard:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
+    --keyboard-bed: #242526;
+    --keyboard-padding: 0 4px 4px;
+    --keyboard-black-height: 64%;
+    --keyboard-white: linear-gradient(180deg, #e2e2dc, #fbfbf8 8%, #fff 88%, #d9d9d2);
+    --keyboard-white-down: linear-gradient(180deg, #d0d0ca, #efefe9 14%, #f4f4ef);
+    --keyboard-white-edge: inset 0 -5px 0 #d4d4cc, 0 1px 1px rgb(0 0 0 / 0.6);
+    --keyboard-black: linear-gradient(90deg, #111 0 8%, #2a2a2c 30% 70%, #111 92%), #1b1b1d;
+    --keyboard-black-down: linear-gradient(90deg, #0b0b0b 0 8%, #1f1f21 30% 70%, #0b0b0b 92%);
+    --keyboard-black-edge: inset 0 -6px 0 #0d0d0e, 0 2px 3px rgb(0 0 0 / 0.6);
+    --keyboard-highlight: rgb(239 178 95 / 0.85);
+    --keyboard-label: #6a6c6d;
+
+    border-radius: 0;
+    box-shadow: inset 2px 2px 5px #000;
+  }
+
+  @media (prefers-contrast: more) {
+    .keyboard-key:not([data-black]) {
+      box-shadow: 0 0 0 1px var(--foreground);
+    }
+
+    .keyboard-key[data-down] {
+      outline: 2px solid var(--ring);
+      outline-offset: -2px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .keyboard-key {
+      forced-color-adjust: none;
+      border: 1px solid CanvasText;
+      background: Canvas;
+
+      &[data-black] {
+        background: CanvasText;
+      }
+
+      &:is([data-down], [data-highlight]) {
+        background: Highlight;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .keyboard-key {
+      transition: none;
+    }
+  }
+}

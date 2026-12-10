@@ -68,7 +68,7 @@ try {
 
   await check('every knob draws its dial over the input: the value ring, the face, a ring per source; the readout and aria-valuetext', async () => {
     const dials = await page.$$eval('.knob', (els) => els.map((el) => [el.id, el.querySelector('.knob-dial')!.getAttribute('aria-hidden'), el.querySelectorAll('.knob-track').length, el.querySelectorAll('.knob-face .knob-pointer').length, el.querySelectorAll('.knob-ring').length]));
-    assert.equal(dials.length, 23);
+    assert.equal(dials.length, 26);
     assert.ok(dials.every(([, hidden, track, pointer]) => hidden === 'true' && track === 1 && pointer === 1));
     assert.deepEqual(dials.filter((d) => d[4]).map((d) => [d[0], d[4]]), [['kb-cutoff', 4]], 'the cutoff: four rings - a duplicate id is dropped');
     assert.equal(await page.$eval('#kb-cutoff-input', (e) => e.getAttribute('aria-valuetext')), '1.00 kHz');
@@ -434,6 +434,28 @@ try {
     assert.equal(await kn(page, 'value', '#kb-md'), 64);
     assert.equal(await kn(page, 'reset', '#kb-md'), 50);
     assert.ok(Number.isNaN(await kn(page, 'value', '#nothing')));
+  });
+
+  await check('the synth looks: the instrument\'s knob (on the knob or from around it), the label placed, the readout while turned', async () => {
+    const look = (id: string) =>
+      page.$eval(`#${id}`, (el) => {
+        const face = getComputedStyle(el.querySelector('.knob-face')!);
+        const label = el.querySelector('.knob-label')!.getBoundingClientRect();
+        const dial = el.querySelector('.knob-dial')!.getBoundingClientRect();
+        return {
+          size: getComputedStyle(el).getPropertyValue('--knob-size').trim(),
+          face: face.backgroundImage.slice(0, 15),
+          above: label.bottom <= dial.top + 1,
+          readout: getComputedStyle(el.querySelector('.knob-value')!).opacity,
+        };
+      });
+    await page.mouse.move(1, 1);
+    assert.deepEqual(await look('kb-jl'), { size: '34px', face: 'radial-gradient', above: true, readout: '0' });
+    assert.deepEqual(await look('kb-vb'), { size: '38px', face: 'repeating-conic', above: false, readout: '0' });
+    assert.deepEqual(await look('kb-ls'), { size: '44px', face: 'none', above: true, readout: '0' }, 'the LS-101 look from the element around it');
+    await set(page, 'kb-jl', 'adjusting');
+    await page.waitForFunction(() => getComputedStyle(document.querySelector('#kb-jl .knob-value')!).opacity === '1');
+    await set(page, 'kb-jl', 'default');
   });
 
   await check('the form: the input submits its value under its name; a reset puts the authored value back', async () => {

@@ -1,0 +1,416 @@
+---
+title: "Synth Panel"
+description: "Synth Panel component - the front panel of an instrument: titled sections, rows and groups of controls and a brand, in the theme's look or the JL-8000, Vaccine B and LS-101 looks, which every knob, fader, key, lamp, display, lever, ribbon and keyboard inside takes from the panel."
+slug: "synth-panel"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="synth-panel" title="Synth Panel" component="synth-panel">
+  The front panel of an instrument, laid out as the hardware groups it: titled sections (Filter, Envelope, Arpeggio), rows of controls, groups under a title between two rules, printed legends and the maker's and the model's name. A Synth Panel is CSS only; its look is the point: <code>data-variant</code> on the panel - JL-8000, Vaccine B or LS-101 - dresses the panel and every synth component inside it that names no look of its own: <a class="link" href="knob.html">Knobs</a>, <a class="link" href="fader.html">Faders</a>, <a class="link" href="haptic-button.html">Haptic Buttons</a>, <a class="link" href="led.html">LEDs</a>, the <a class="link" href="lcd.html">LCD</a>, the <a class="link" href="lever.html">Lever</a>, the <a class="link" href="ribbon.html">Ribbon</a> and the <a class="link" href="keyboard.html">Keyboard</a>. Each component keeps its own behaviour, events and State API; a component's own attributes - a fader's colour, a knob's size, its own look - win over the panel's. The looks are this system's own designs and names.
+</PageHeader>
+
+<SkillPanel component="synth-panel">
+  <SkillField label="Native basis">
+<SkillText><code>&lt;section class="synth-panel"&gt;</code> named by <code>aria-label</code>, its sections <code>&lt;section&gt;</code> labelled by their <code>&lt;h3&gt;</code> titles; the look is inherited by the components inside through zero-specificity <code>:where()</code> selectors.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:where" title="a look that never outweighs a component's own attributes"><code>:where()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" title="each component's look as its own custom properties"><code>Custom properties</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@layer" title="the panel and its components in the components layer"><code>@layer</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="system colours in high contrast"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.synth-panel</code>
+    <code>.synth-panel-section</code>
+    <code>.synth-panel-title</code>
+    <code>.synth-panel-row</code>
+    <code>.synth-panel-group</code>
+    <code>.synth-panel-group-title</code>
+    <code>.synth-panel-legend</code>
+    <code>.synth-panel-brand</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code>; none - the theme's look</SkillText>
+  <SkillText dense>• <code>.synth-panel-legend[data-variant="inverted"]</code> - a legend in the panel's colours swapped (a shifted function)</SkillText>
+  </SkillField>
+</SkillPanel>
+
+```html example label="Parts" hint="A section with its title and a row, a group under a title between two rules with a printed legend and an inverted one (a shifted function), and the brand."
+<section class="synth-panel" aria-label="Parts of a panel">
+  <div class="synth-panel-brand"><span>defuss</span><span>Parts</span></div>
+  <section class="synth-panel-section" aria-labelledby="sp-parts-osc">
+    <h3 class="synth-panel-title" id="sp-parts-osc">Oscillator</h3>
+    <div class="synth-panel-row">
+      <div class="knob" data-size="sm">
+        <input class="knob-input" type="range" id="sp-parts-wave" min="0" max="127" step="1" value="40" />
+        <label class="knob-label" for="sp-parts-wave">Shape</label>
+        <output class="knob-value" for="sp-parts-wave">40</output>
+      </div>
+      <div class="knob" data-size="sm">
+        <input class="knob-input" type="range" id="sp-parts-detune" min="-64" max="63" step="1" value="0" />
+        <label class="knob-label" for="sp-parts-detune">Detune</label>
+        <output class="knob-value" for="sp-parts-detune">0</output>
+      </div>
+    </div>
+  </section>
+  <div class="synth-panel-group">
+    <span class="synth-panel-group-title">Patch</span>
+    <div class="synth-panel-row">
+      <span class="haptic-button-cell">
+        <button type="button" class="haptic-button" id="sp-parts-write"></button>
+        <label class="haptic-button-label" for="sp-parts-write">Write</label>
+      </span>
+      <span class="synth-panel-legend">Compare</span>
+      <span class="synth-panel-legend" data-variant="inverted">Shift: Init</span>
+    </div>
+  </div>
+</section>
+```
+
+```html example label="Theme look" hint="The theme's look: a card with muted, bordered sections and the components in the theme's colours - the panel hands down no look."
+<section class="synth-panel" aria-label="Theme front panel">
+  <div class="synth-panel-brand"><span>defuss</span><span>Theme</span></div>
+  <section class="synth-panel-section" aria-labelledby="sp-th-filter">
+    <h3 class="synth-panel-title" id="sp-th-filter">Filter</h3>
+    <div class="synth-panel-row">
+      <div class="knob">
+        <input class="knob-input" type="range" id="sp-th-cutoff" min="0" max="127" step="1" value="64" />
+        <label class="knob-label" for="sp-th-cutoff">Cutoff</label>
+        <output class="knob-value" for="sp-th-cutoff">64</output>
+      </div>
+      <div class="knob">
+        <input class="knob-input" type="range" id="sp-th-res" min="0" max="127" step="1" value="30" />
+        <label class="knob-label" for="sp-th-res">Reso</label>
+        <output class="knob-value" for="sp-th-res">30</output>
+      </div>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-th-env">
+    <h3 class="synth-panel-title" id="sp-th-env">Envelope</h3>
+    <div class="synth-panel-row">
+      <div class="fader"
+        ><label class="fader-label" for="sp-th-a">A</label
+        ><input class="fader-input" type="range" id="sp-th-a" min="0" max="127" step="1" value="12"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-th-d">D</label
+        ><input class="fader-input" type="range" id="sp-th-d" min="0" max="127" step="1" value="70"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-th-s">S</label
+        ><input class="fader-input" type="range" id="sp-th-s" min="0" max="127" step="1" value="96"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-th-r">R</label
+        ><input class="fader-input" type="range" id="sp-th-r" min="0" max="127" step="1" value="40"
+      /></div>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-th-arp">
+    <h3 class="synth-panel-title" id="sp-th-arp">Arpeggio</h3>
+    <div class="synth-panel-row">
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="sp-th-arp-on" aria-pressed="true"></button>
+        <label class="haptic-button-label" for="sp-th-arp-on">On</label>
+      </span>
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="sp-th-hold" aria-pressed="false"></button>
+        <label class="haptic-button-label" for="sp-th-hold">Hold</label>
+      </span>
+      <ul class="led-list">
+        <li><span class="led" data-lit></span>Up</li>
+        <li><span class="led"></span>Down</li>
+        <li><span class="led"></span>Random</li>
+      </ul>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-th-display">
+    <h3 class="synth-panel-title" id="sp-th-display">Display</h3>
+    <div class="lcd" data-size="sm" role="group" aria-label="Display">
+      <output class="lcd-text"
+        ><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output
+      >
+    </div>
+  </section>
+  <div class="synth-panel-group">
+    <span class="synth-panel-group-title">Performance</span>
+    <div class="synth-panel-row">
+      <div class="lever" role="group" aria-label="Bender">
+        <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+        <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+      </div>
+      <div class="ribbon" data-size="sm">
+        <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+      </div>
+    </div>
+  </div>
+  <div class="keyboard" data-low="48" data-keys="25" data-computer-keys="none" role="group" aria-label="Keyboard"></div>
+</section>
+```
+
+```html example label="JL-8000" hint="A dark blue panel in a lighter case, orange section titles on dark tabs, white lettering. Every component inside takes the look from the panel: the JL-8000's knobs, ringed faders, low black keys with lamp bars and the label above, a negative LCD, the oval lever, the ribbed ribbon and the ivory keys."
+<section class="synth-panel" data-variant="jl8000" aria-label="JL-8000 front panel">
+  <div class="synth-panel-brand"><span>defuss</span><span>JL-8000</span></div>
+  <section class="synth-panel-section" aria-labelledby="sp-jl-filter">
+    <h3 class="synth-panel-title" id="sp-jl-filter">Filter</h3>
+    <div class="synth-panel-row">
+      <div class="knob">
+        <input class="knob-input" type="range" id="sp-jl-cutoff" min="0" max="127" step="1" value="64" />
+        <label class="knob-label" for="sp-jl-cutoff">Cutoff</label>
+        <output class="knob-value" for="sp-jl-cutoff">64</output>
+      </div>
+      <div class="knob">
+        <input class="knob-input" type="range" id="sp-jl-res" min="0" max="127" step="1" value="30" />
+        <label class="knob-label" for="sp-jl-res">Reso</label>
+        <output class="knob-value" for="sp-jl-res">30</output>
+      </div>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-jl-env">
+    <h3 class="synth-panel-title" id="sp-jl-env">Envelope</h3>
+    <div class="synth-panel-row">
+      <div class="fader"
+        ><label class="fader-label" for="sp-jl-a">A</label
+        ><input class="fader-input" type="range" id="sp-jl-a" min="0" max="127" step="1" value="12"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-jl-d">D</label
+        ><input class="fader-input" type="range" id="sp-jl-d" min="0" max="127" step="1" value="70"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-jl-s">S</label
+        ><input class="fader-input" type="range" id="sp-jl-s" min="0" max="127" step="1" value="96"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-jl-r">R</label
+        ><input class="fader-input" type="range" id="sp-jl-r" min="0" max="127" step="1" value="40"
+      /></div>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-jl-arp">
+    <h3 class="synth-panel-title" id="sp-jl-arp">Arpeggio</h3>
+    <div class="synth-panel-row">
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="sp-jl-arp-on" aria-pressed="true"></button>
+        <label class="haptic-button-label" for="sp-jl-arp-on">On</label>
+      </span>
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="sp-jl-hold" aria-pressed="false"></button>
+        <label class="haptic-button-label" for="sp-jl-hold">Hold</label>
+      </span>
+      <ul class="led-list">
+        <li><span class="led" data-lit></span>Up</li>
+        <li><span class="led"></span>Down</li>
+        <li><span class="led"></span>Random</li>
+      </ul>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-jl-display">
+    <h3 class="synth-panel-title" id="sp-jl-display">Display</h3>
+    <div class="lcd" data-size="sm" role="group" aria-label="Display">
+      <output class="lcd-text"
+        ><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output
+      >
+    </div>
+  </section>
+  <div class="synth-panel-group">
+    <span class="synth-panel-group-title">Performance</span>
+    <div class="synth-panel-row">
+      <div class="lever" role="group" aria-label="Bender">
+        <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+        <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+      </div>
+      <div class="ribbon" data-size="sm">
+        <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+      </div>
+    </div>
+  </div>
+  <div class="keyboard" data-low="48" data-keys="25" data-computer-keys="none" role="group" aria-label="Keyboard"></div>
+</section>
+```
+
+```html example label="Vaccine B" hint="Red sections with a title tab on a black panel, rounded white lettering: ribbed black knobs, ribbed fader caps between white dots, flat black keys edge to edge with yellow lamps, a positive LCD, a black rubber ribbon and a keyboard in a brown bed."
+<section class="synth-panel" data-variant="vaccine-b" aria-label="Vaccine B front panel">
+  <div class="synth-panel-brand"><span>defuss</span><span>Vaccine B</span></div>
+  <section class="synth-panel-section" aria-labelledby="sp-vb-filter">
+    <h3 class="synth-panel-title" id="sp-vb-filter">Filter</h3>
+    <div class="synth-panel-row">
+      <div class="knob">
+        <input class="knob-input" type="range" id="sp-vb-cutoff" min="0" max="127" step="1" value="64" />
+        <label class="knob-label" for="sp-vb-cutoff">Cutoff</label>
+        <output class="knob-value" for="sp-vb-cutoff">64</output>
+      </div>
+      <div class="knob">
+        <input class="knob-input" type="range" id="sp-vb-res" min="0" max="127" step="1" value="30" />
+        <label class="knob-label" for="sp-vb-res">Reso</label>
+        <output class="knob-value" for="sp-vb-res">30</output>
+      </div>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-vb-env">
+    <h3 class="synth-panel-title" id="sp-vb-env">Envelope</h3>
+    <div class="synth-panel-row">
+      <div class="fader"
+        ><label class="fader-label" for="sp-vb-a">A</label
+        ><input class="fader-input" type="range" id="sp-vb-a" min="0" max="127" step="1" value="12"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-vb-d">D</label
+        ><input class="fader-input" type="range" id="sp-vb-d" min="0" max="127" step="1" value="70"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-vb-s">S</label
+        ><input class="fader-input" type="range" id="sp-vb-s" min="0" max="127" step="1" value="96"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-vb-r">R</label
+        ><input class="fader-input" type="range" id="sp-vb-r" min="0" max="127" step="1" value="40"
+      /></div>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-vb-arp">
+    <h3 class="synth-panel-title" id="sp-vb-arp">Arpeggio</h3>
+    <div class="synth-panel-row">
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="sp-vb-arp-on" aria-pressed="true"></button>
+        <label class="haptic-button-label" for="sp-vb-arp-on">On</label>
+      </span>
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="sp-vb-hold" aria-pressed="false"></button>
+        <label class="haptic-button-label" for="sp-vb-hold">Hold</label>
+      </span>
+      <ul class="led-list">
+        <li><span class="led" data-lit></span>Up</li>
+        <li><span class="led"></span>Down</li>
+        <li><span class="led"></span>Random</li>
+      </ul>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-vb-display">
+    <h3 class="synth-panel-title" id="sp-vb-display">Display</h3>
+    <div class="lcd" data-size="sm" role="group" aria-label="Display">
+      <output class="lcd-text"
+        ><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output
+      >
+    </div>
+  </section>
+  <div class="synth-panel-group">
+    <span class="synth-panel-group-title">Performance</span>
+    <div class="synth-panel-row">
+      <div class="lever" role="group" aria-label="Bender">
+        <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+        <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+      </div>
+      <div class="ribbon" data-size="sm">
+        <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+      </div>
+    </div>
+  </div>
+  <div class="keyboard" data-low="48" data-keys="25" data-computer-keys="none" role="group" aria-label="Keyboard"></div>
+</section>
+```
+
+```html example label="LS-101" hint="Brushed aluminium, sections parted by grooves, the titles centred: dark knobs with a pointer line, tall fader caps with an amber stripe, light caps with orange-red bar lamps, an amber LCD, a flat bender bar, a slot ribbon and flat keys in a sunken bed."
+<section class="synth-panel" data-variant="ls101" aria-label="LS-101 front panel">
+  <div class="synth-panel-brand"><span>defuss</span><span>LS-101</span></div>
+  <section class="synth-panel-section" aria-labelledby="sp-ls-filter">
+    <h3 class="synth-panel-title" id="sp-ls-filter">Filter</h3>
+    <div class="synth-panel-row">
+      <div class="knob">
+        <input class="knob-input" type="range" id="sp-ls-cutoff" min="0" max="127" step="1" value="64" />
+        <label class="knob-label" for="sp-ls-cutoff">Cutoff</label>
+        <output class="knob-value" for="sp-ls-cutoff">64</output>
+      </div>
+      <div class="knob">
+        <input class="knob-input" type="range" id="sp-ls-res" min="0" max="127" step="1" value="30" />
+        <label class="knob-label" for="sp-ls-res">Reso</label>
+        <output class="knob-value" for="sp-ls-res">30</output>
+      </div>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-ls-env">
+    <h3 class="synth-panel-title" id="sp-ls-env">Envelope</h3>
+    <div class="synth-panel-row">
+      <div class="fader"
+        ><label class="fader-label" for="sp-ls-a">A</label
+        ><input class="fader-input" type="range" id="sp-ls-a" min="0" max="127" step="1" value="12"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-ls-d">D</label
+        ><input class="fader-input" type="range" id="sp-ls-d" min="0" max="127" step="1" value="70"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-ls-s">S</label
+        ><input class="fader-input" type="range" id="sp-ls-s" min="0" max="127" step="1" value="96"
+      /></div>
+      <div class="fader"
+        ><label class="fader-label" for="sp-ls-r">R</label
+        ><input class="fader-input" type="range" id="sp-ls-r" min="0" max="127" step="1" value="40"
+      /></div>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-ls-arp">
+    <h3 class="synth-panel-title" id="sp-ls-arp">Arpeggio</h3>
+    <div class="synth-panel-row">
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="sp-ls-arp-on" aria-pressed="true"></button>
+        <label class="haptic-button-label" for="sp-ls-arp-on">On</label>
+      </span>
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="sp-ls-hold" aria-pressed="false"></button>
+        <label class="haptic-button-label" for="sp-ls-hold">Hold</label>
+      </span>
+      <ul class="led-list">
+        <li><span class="led" data-lit></span>Up</li>
+        <li><span class="led"></span>Down</li>
+        <li><span class="led"></span>Random</li>
+      </ul>
+    </div>
+  </section>
+  <section class="synth-panel-section" aria-labelledby="sp-ls-display">
+    <h3 class="synth-panel-title" id="sp-ls-display">Display</h3>
+    <div class="lcd" data-size="sm" role="group" aria-label="Display">
+      <output class="lcd-text"
+        ><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output
+      >
+    </div>
+  </section>
+  <div class="synth-panel-group">
+    <span class="synth-panel-group-title">Performance</span>
+    <div class="synth-panel-row">
+      <div class="lever" role="group" aria-label="Bender">
+        <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+        <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+      </div>
+      <div class="ribbon" data-size="sm">
+        <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+      </div>
+    </div>
+  </div>
+  <div class="keyboard" data-low="48" data-keys="25" data-computer-keys="none" role="group" aria-label="Keyboard"></div>
+</section>
+```
+
+<SourceFiles component="synth-panel" section="css">
+  <SourceNote for="css">The panel, its sections, rows, groups, legends and brand, and the three synth looks - the surfaces and lettering a look gives the panel; each component's own sheet holds what the look gives it.</SourceNote>
+</SourceFiles>
+
+</DocPage>

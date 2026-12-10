@@ -263,7 +263,19 @@
     & > .diagram-node-meta {
       padding-inline: 0.75rem;
     }
-    & > :first-child {
+    /* the first part, named (:where keeps the old weight): a featureless target (> :first-child) after a
+       :has() made every DOM insertion on the page re-style the whole document (tests/has-invalidation.test.ts) */
+    &
+      > :where(
+        .diagram-node-eyebrow,
+        .diagram-node-name,
+        .diagram-node-meta,
+        .diagram-node-body,
+        .diagram-node-fields,
+        .diagram-node-ops,
+        .diagram-node-chips,
+        .diagram-node-more
+      ):first-child {
       padding-block-start: 0.5rem;
     }
     & > .diagram-node-name:has(+ .diagram-node-fields, + .diagram-node-ops),

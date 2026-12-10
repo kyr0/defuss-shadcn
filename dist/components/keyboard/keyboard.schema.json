@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "name": "keyboard",
+  "states": {
+    "octave": {
+      "type": "number",
+      "target": {
+        "kind": "selector",
+        "selector": ".keyboard"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "@current",
+        "args": {
+          "octave": "@value"
+        }
+      },
+      "observation": {
+        "kind": "api",
+        "name": "octave"
+      },
+      "editor": {
+        "component": "number"
+      }
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".keyboard"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "disabled",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    }
+  },
+  "actions": {}
+}

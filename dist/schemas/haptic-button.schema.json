@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "name": "haptic-button",
+  "states": {
+    "pressed": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".haptic-button"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "pressed",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".haptic-button"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "disabled",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    }
+  },
+  "actions": {}
+}

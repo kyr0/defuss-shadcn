@@ -1,0 +1,172 @@
+---
+title: "Lever"
+description: "Lever component - a bender: a handle moved sideways and forward over two native range inputs, springing back to rest when let go (both axes, one or none), keys that move and release it, a single-axis lever, in the theme's look or the JL-8000, Vaccine B and LS-101 looks."
+slug: "lever"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection, ApiSection, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="lever" title="Lever" component="lever">
+  The bender of a synthesizer: a lever pushed left and right bends the pitch, pushed away it adds modulation, and let go it springs back. A Lever is two native range inputs - <code>.lever-x</code> sideways, <code>.lever-y</code> forward, either one alone - drawn as one handle in a slot: each axis keeps its value, its range, its keys and its form field, and its rest is the value it is authored with. A pointer anywhere on the lever moves the handle to it, measured from the lever's centre - from rest to each end, so a rest off centre still reaches both ends - and when it is let go each springing axis goes back to rest; <code>data-spring</code> chooses which axes spring. The keys move the focused axis and release it when they are let go. Every move is a <code>lever-change</code> event (committed when it ends), and the inputs fire <code>input</code> and <code>change</code> as a slider does. The JL-8000, Vaccine B and LS-101 looks draw each instrument's lever.
+</PageHeader>
+
+<SkillPanel component="lever">
+  <SkillField label="Native basis">
+<SkillText>Two <code>&lt;input type="range"&gt;</code> - the values, the keys, the form fields and the slider roles stay native; with scripting the runtime hides them visually and draws one handle for both.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range" title="each axis"><code>&lt;input type="range"&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture" title="the lever is held until let go"><code>setPointerCapture()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/scripting" title="the inputs stay usable without scripting"><code>@media (scripting)</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent" title="lever-change"><code>CustomEvent</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.lever</code>
+    <code>.lever-x</code>
+    <code>.lever-y</code>
+    <code>.lever-handle</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText dense>• <code>data-spring</code> - <code>both</code> (default), <code>x</code>, <code>y</code>, <code>none</code>: which axes go back to rest when let go</SkillText>
+  <SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code> (on the lever or around it); <code>data-size</code> - <code>sm</code>, <code>lg</code></SkillText>
+  </SkillField>
+
+  <SkillField label="Keys">
+<SkillText dense>• the native slider keys on the focused axis; let go, a springing axis goes back to rest</SkillText>
+  </SkillField>
+</SkillPanel>
+
+```html example label="Lever" hint="A bender: push it left or right for the pitch bend, away for the modulation, and let go - it springs back. The readout shows both values. Use the State tab to set them or show it being moved."
+<div class="flex flex-wrap items-center gap-6">
+  <div class="lever" role="group" aria-label="Bender" id="lv-bender" data-state-demo>
+    <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+    <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+  </div>
+  <output class="text-sm text-muted-foreground" id="lv-bender-out">Bend 0, modulation 0</output>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('#lv-bender').on('lever-change', (e) => {
+      df$('#lv-bender-out').text(`Bend ${e.detail.x}, modulation ${e.detail.y}`);
+    });
+  });
+</script>
+```
+
+```html example label="Springs and axes" hint="A lever whose forward axis stays where it is let go (data-spring='x') - the modulation is held, the bend springs back; a single-axis lever; and one whose rest is a quarter of the way along, which a release returns to."
+<div class="flex flex-wrap items-center gap-8">
+  <div class="lever" data-spring="x" role="group" aria-label="Bend, modulation held">
+    <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+    <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+  </div>
+  <div class="lever" role="group" aria-label="Pitch">
+    <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Pitch" />
+  </div>
+  <div class="lever" role="group" aria-label="Rest at a quarter">
+    <input class="lever-x" type="range" min="0" max="100" step="1" value="25" aria-label="Amount" />
+  </div>
+</div>
+```
+
+```html example label="Sizes and states" hint="The small, default and large lever, and a disabled one."
+<div class="flex flex-wrap items-center gap-6">
+  <div class="lever" data-size="sm" role="group" aria-label="Small"
+    ><input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Small"
+  /></div>
+  <div class="lever" role="group" aria-label="Default"
+    ><input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Default"
+  /></div>
+  <div class="lever" data-size="lg" role="group" aria-label="Large"
+    ><input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Large"
+  /></div>
+  <div class="lever" role="group" aria-label="Disabled"
+    ><input class="lever-x" type="range" min="-1" max="1" step="any" value="0" disabled aria-label="Disabled"
+  /></div>
+</div>
+```
+
+```html example label="Synth looks" hint="The JL-8000's and the Vaccine B's oval two-way levers and the LS-101's flat bender bar, each from the look on the element around it."
+<div class="flex flex-wrap items-center gap-8 p-4" style="background: #1d3250">
+  <div data-variant="jl8000">
+    <div class="lever" role="group" aria-label="JL-8000 lever">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+      <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+    </div>
+  </div>
+  <div data-variant="vaccine-b">
+    <div class="lever" role="group" aria-label="Vaccine B lever">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+      <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+    </div>
+  </div>
+  <div data-variant="ls101">
+    <div class="lever" role="group" aria-label="LS-101 bender">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bender" />
+    </div>
+  </div>
+</div>
+```
+
+```html example label="In a form" hint="The axes are form fields: they submit under their names, and a reset puts the authored values back. This lever does not spring (data-spring='none')."
+<form class="flex flex-wrap items-center gap-4" id="lv-form">
+  <div class="lever" data-spring="none" role="group" aria-label="Position">
+    <input class="lever-x" type="range" name="x" min="0" max="10" step="1" value="5" aria-label="X" />
+    <input class="lever-y" type="range" name="y" min="0" max="10" step="1" value="5" aria-label="Y" />
+  </div>
+  <button class="btn" type="submit" data-size="sm">Submit</button>
+  <button class="btn" type="reset" data-variant="outline" data-size="sm">Reset</button>
+  <output class="text-sm text-muted-foreground" id="lv-form-data">x=5&amp;y=5</output>
+</form>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('#lv-form').on('submit', (e) => {
+      e.preventDefault();
+      df$('#lv-form-data').text(new URLSearchParams(new FormData(e.target)).toString());
+    });
+  });
+</script>
+```
+
+<StatesSection>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Named states via the shared State API, bound on each <code>.lever</code>:</p>
+  <ul class="text-sm text-muted-foreground m-0 mb-3 ps-5">
+    <li><code>default</code> - at rest, or where it was left</li>
+    <li><code>moving</code> - held by a pointer or a key</li>
+    <li><code>disabled</code> - the inputs are disabled: no drag, no keys</li>
+  </ul>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Every state takes <code>\{ x, y \}</code> in each axis's units (<code>null</code> for an axis the lever lacks); a value set this way stays until a pointer or a key lets go.</p>
+  <p class="text-sm text-muted-foreground">The first example carries <code>data-state-demo</code>; <code>bun run screenshots</code> drives it via <code>el.api.setState(name)</code> and captures <code>screenshots/\{mode\}/lever-\{state\}.png</code>.</p>
+
+Machine contract - verified against <a class="link" href="../schemas/lever.schema.json"><code>lever.schema.json</code></a> by <code>bun run verify</code>:
+
+```states
+| State | Type | Values | Default | Description |
+| --- | --- | --- | --- | --- |
+| `x` | `number` | | | The sideways value in its input's units; observed from `getState().config.x`. |
+| `y` | `number` | | | The forward value in its input's units; observed from `getState().config.y`. |
+| `moving` | `boolean` | `true`, `false` | `false` | Held (`setState('moving')`). |
+| `disabled` | `boolean` | `true`, `false` | `false` | The inputs are disabled (`setState('disabled')`). |
+```
+
+</StatesSection>
+
+<ApiSection component="lever" />
+
+<SourceFiles component="lever" section="css">
+  <SourceNote for="css">The slot and the handle placed by --lever-x / --lever-y, the inputs hidden only with scripting, sizes and the three synth looks.</SourceNote>
+</SourceFiles>
+
+<SourceFiles component="lever" section="js">
+  <SourceNote for="js">The pointer mapped from the centre to each axis's rest and ends, the spring, the keys, the handle, the events and the State API.</SourceNote>
+</SourceFiles>
+
+</DocPage>

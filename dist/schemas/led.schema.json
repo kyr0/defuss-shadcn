@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "name": "led",
+  "states": {
+    "level": {
+      "type": "number",
+      "target": {
+        "kind": "selector",
+        "selector": ".led"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "@current",
+        "args": {
+          "level": "@value"
+        }
+      },
+      "observation": {
+        "kind": "api",
+        "name": "level"
+      },
+      "editor": {
+        "component": "number"
+      }
+    },
+    "flash": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".led"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "flash",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    },
+    "pulse": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".led"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "pulse",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    }
+  },
+  "actions": {}
+}

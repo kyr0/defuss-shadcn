@@ -3321,7 +3321,7 @@ df$7.knob = {
 init7();
 new MutationObserver(init7).observe(document, { childList: true, subtree: true });
 
-// dist/components/envelope/envelope.js
+// dist/components/fader/fader.js
 var __df$core8 = globalThis.df$;
 var __df$shared8 = __df$core8 && __df$core8.shadcn && __df$core8.shadcn.shared;
 if (!__df$shared8 || __df$shared8.abi !== "0.10.2") {
@@ -3330,6 +3330,1568 @@ if (!__df$shared8 || __df$shared8.abi !== "0.10.2") {
 var { defussGlobals: defussGlobals8, defussQuery: defussQuery8, componentState: componentState8, bindComponent: bindComponent8, textLocale: textLocale3 } = __df$shared8;
 var df$8 = defussGlobals8();
 var dfDollar8 = defussQuery8();
+var faderStates = ["default", "adjusting", "disabled"];
+var clamp5 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+var num4 = (v, fallback) => {
+  const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
+  return Number.isFinite(n) ? n : fallback;
+};
+var runtimeOf4 = (el) => el._fader;
+var inputOf2 = (el) => dfDollar8(el).find("input.fader-input").get(0);
+var minOf = (input) => num4(input.getAttribute("min"), 0);
+var maxOf = (input) => num4(input.getAttribute("max"), 100);
+var positionOf2 = (input, v) => {
+  const lo = minOf(input);
+  const hi = maxOf(input);
+  return hi === lo ? 0 : clamp5((v - lo) / (hi - lo), 0, 1);
+};
+function settle2(input, v) {
+  const was = input.value;
+  input.value = String(v);
+  const out = Number(input.value);
+  input.value = was;
+  return out;
+}
+var choiceOf = (el, v) => dfDollar8(el).find(".fader-choices [data-value]").toArray().find((b) => num4(b.getAttribute("data-value"), NaN) === v);
+function textOf2(el, v) {
+  const choice = choiceOf(el, v);
+  if (choice)
+    return (choice.getAttribute("aria-label") || dfDollar8(choice).text()).trim();
+  const input = runtimeOf4(el).input;
+  const step = Number(input.getAttribute("step"));
+  const d = Number.parseInt(el.getAttribute("data-decimals") ?? "", 10);
+  const decimals = Number.isFinite(d) && d >= 0 ? Math.min(d, 20) : step > 0 ? (String(step).split(".")[1] ?? "").length : 2;
+  const unit = el.getAttribute("data-unit") ?? "";
+  const format = el.getAttribute("data-format");
+  if (format === "percent")
+    return new Intl.NumberFormat(textLocale3(el), { style: "percent" }).format(positionOf2(input, v));
+  const text = new Intl.NumberFormat(textLocale3(el), {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+    signDisplay: format === "signed" ? "exceptZero" : "auto"
+  }).format(v);
+  return unit ? `${text} ${unit}` : text;
+}
+function paint4(el) {
+  const input = runtimeOf4(el).input;
+  const v = Number(input.value);
+  const text = textOf2(el, v);
+  if (input.getAttribute("aria-valuetext") !== text)
+    dfDollar8(input).attr("aria-valuetext", text);
+  dfDollar8(el).find(".fader-value").each((_i, out) => {
+    if (dfDollar8(out).text() !== text)
+      dfDollar8(out).text(text);
+  });
+  dfDollar8(el).find(".fader-choices [data-value]").each((_i, b) => {
+    const on = num4(b.getAttribute("data-value"), NaN) === v;
+    if (b.hasAttribute("data-on") !== on)
+      dfDollar8(b).attr("data-on", on ? "" : null);
+  });
+}
+function tell(el, committed) {
+  const rt = runtimeOf4(el);
+  const value = Number(rt.input.value);
+  if (committed)
+    rt.committed = value;
+  el.dispatchEvent(new CustomEvent("fader-change", {
+    bubbles: true,
+    detail: { value, position: positionOf2(rt.input, value), text: textOf2(el, value), committed }
+  }));
+}
+function show2(el, v) {
+  const rt = runtimeOf4(el);
+  const value = settle2(rt.input, v);
+  if (value === Number(rt.input.value) && value === rt.committed)
+    return;
+  const changed = value !== Number(rt.input.value);
+  rt.input.value = String(value);
+  paint4(el);
+  if (changed)
+    rt.input.dispatchEvent(new Event("input", { bubbles: true }));
+  rt.input.dispatchEvent(new Event("change", { bubbles: true }));
+}
+var defaultOf2 = (el) => num4(el.getAttribute("data-default"), num4(runtimeOf4(el).input.defaultValue, minOf(runtimeOf4(el).input)));
+function applyMarkup8(el, stateName) {
+  const input = inputOf2(el);
+  if (!input)
+    return;
+  if (stateName === "disabled") {
+    if (!input.hasAttribute("disabled"))
+      dfDollar8(input).attr("disabled", "");
+  } else if (input.hasAttribute("disabled"))
+    dfDollar8(input).attr("disabled", null);
+}
+function triggerStateChange8(el, stateName, incoming) {
+  applyMarkup8(el, stateName);
+  const rt = runtimeOf4(el);
+  if (!rt)
+    return;
+  if (stateName !== "adjusting")
+    rt.pointer = null;
+  if ("value" in incoming)
+    show2(el, num4(incoming.value, Number(rt.input.value)));
+}
+var faderApi = componentState8({
+  component: "fader",
+  states: faderStates,
+  mergeConfig: true,
+  apply: (el, state, _previous, incoming) => triggerStateChange8(el, state.name, incoming),
+  read: (el, state) => {
+    const rt = runtimeOf4(el);
+    if (!rt)
+      return state;
+    const value = Number(rt.input.value);
+    const name = rt.input.disabled ? "disabled" : state.name === "disabled" ? "default" : state.name;
+    if (name === state.name && state.config.value === value)
+      return state;
+    return { name, config: { ...state.config, value } };
+  },
+  markup: (el, state) => applyMarkup8(el, state.name),
+  events: ["input", "change"]
+});
+df$8.faderApi = faderApi;
+df$8.faderStates = faderStates;
+function init8() {
+  dfDollar8(".fader:not([data-init])").toArray().forEach((el) => {
+    el.dataset.init = "";
+    const input = inputOf2(el);
+    if (!input)
+      return;
+    const rt = { input, pointer: null, committed: Number(input.value) };
+    el._fader = rt;
+    paint4(el);
+    bindComponent8(el, faderApi, {
+      name: input.disabled ? "disabled" : "default",
+      config: { value: Number(input.value) }
+    });
+    dfDollar8(input).on("input", () => {
+      paint4(el);
+      if (rt.pointer !== null)
+        tell(el, false);
+    });
+    dfDollar8(input).on("change", () => {
+      paint4(el);
+      tell(el, true);
+    });
+    dfDollar8(input).on("pointerdown", (e) => {
+      if (input.disabled || e.button !== 0)
+        return;
+      rt.pointer = e.pointerId;
+      faderApi.setState(el, "adjusting");
+    });
+    const end = (e) => {
+      if (e.pointerId !== rt.pointer)
+        return;
+      rt.pointer = null;
+      if (el.dataset.stateName === "adjusting")
+        faderApi.setState(el, "default");
+    };
+    dfDollar8(input).on("pointerup", end);
+    dfDollar8(input).on("pointercancel", end);
+    dfDollar8(input).on("lostpointercapture", end);
+    dfDollar8(input).on("dblclick", () => {
+      if (!input.disabled)
+        show2(el, defaultOf2(el));
+    });
+    dfDollar8(input).on("keydown", (e) => {
+      if (!input.disabled && (e.key === "Delete" || e.key === "Backspace")) {
+        e.preventDefault();
+        show2(el, defaultOf2(el));
+      }
+    });
+    dfDollar8(el).find(".fader-choices [data-value]").each((_i, b) => {
+      dfDollar8(b).on("click", () => {
+        if (!input.disabled)
+          show2(el, num4(b.getAttribute("data-value"), Number(input.value)));
+      });
+    });
+    if (input.form)
+      dfDollar8(input.form).on("reset", () => {
+        setTimeout(() => {
+          rt.committed = Number(input.value);
+          paint4(el);
+        });
+      });
+  });
+}
+var resolve8 = (target) => {
+  const el = typeof target === "string" ? dfDollar8(target).get(0) : target;
+  const fader = el?.closest?.(".fader");
+  return fader?._fader ? fader : undefined;
+};
+df$8.fader = {
+  value: (target, value) => {
+    const el = resolve8(target);
+    if (!el)
+      return NaN;
+    if (value !== undefined)
+      faderApi.setState(el, el.dataset.stateName === "disabled" ? "disabled" : "default", { value });
+    return Number(runtimeOf4(el).input.value);
+  },
+  reset: (target) => {
+    const el = resolve8(target);
+    if (!el)
+      return NaN;
+    show2(el, defaultOf2(el));
+    return Number(runtimeOf4(el).input.value);
+  }
+};
+init8();
+new MutationObserver(init8).observe(document, { childList: true, subtree: true });
+
+// dist/components/haptic-button/haptic-button.js
+var __df$core9 = globalThis.df$;
+var __df$shared9 = __df$core9 && __df$core9.shadcn && __df$core9.shadcn.shared;
+if (!__df$shared9 || __df$shared9.abi !== "0.10.2") {
+  throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
+}
+var { defussGlobals: defussGlobals9, defussQuery: defussQuery9, componentState: componentState9, bindComponent: bindComponent9 } = __df$shared9;
+var df$9 = defussGlobals9();
+var dfDollar9 = defussQuery9();
+var hapticButtonStates = ["default", "pressed", "disabled"];
+var CLICK_AFTER_RELEASE_MS = 500;
+var runtimeOf5 = (el) => el._hapticButton;
+var latching = (el) => el.hasAttribute("aria-pressed");
+var onOf = (el) => latching(el) ? el.getAttribute("aria-pressed") === "true" : null;
+function applyMarkup9(el, stateName, config) {
+  const pressed = stateName === "pressed";
+  if (el.hasAttribute("data-pressed") !== pressed)
+    dfDollar9(el).attr("data-pressed", pressed ? "" : null);
+  const disabled = stateName === "disabled";
+  if (el.hasAttribute("disabled") !== disabled)
+    dfDollar9(el).attr("disabled", disabled ? "" : null);
+  if (latching(el) && typeof config.on === "boolean" && onOf(el) !== config.on)
+    dfDollar9(el).attr("aria-pressed", String(config.on));
+}
+function emit(el, pressed, source) {
+  el.dispatchEvent(new CustomEvent("haptic-button-change", {
+    bubbles: true,
+    detail: { pressed, on: onOf(el), source }
+  }));
+}
+function buzz(el) {
+  const attr = el.getAttribute("data-haptic");
+  if (attr === null || typeof navigator.vibrate !== "function")
+    return;
+  const ms = Number(attr);
+  try {
+    navigator.vibrate(Number.isFinite(ms) && ms > 0 ? Math.min(ms, 200) : 12);
+  } catch {}
+}
+function press(el, source) {
+  if (el.disabled || el.hasAttribute("data-pressed"))
+    return;
+  const on = onOf(el);
+  dfDollar9(el).attr("data-pressed", "");
+  if (on !== null)
+    dfDollar9(el).attr("aria-pressed", String(!on));
+  hapticButtonApi.commit(el, "pressed", { on: onOf(el) });
+  buzz(el);
+  emit(el, true, source);
+}
+function release(el, source) {
+  const rt = runtimeOf5(el);
+  rt.pointer = null;
+  rt.key = null;
+  if (!el.hasAttribute("data-pressed"))
+    return;
+  dfDollar9(el).attr("data-pressed", null);
+  hapticButtonApi.commit(el, el.disabled ? "disabled" : "default", { on: onOf(el) });
+  emit(el, false, source);
+}
+function triggerStateChange9(el, stateName, config) {
+  const rt = runtimeOf5(el);
+  if (stateName === "pressed" && rt && !el.hasAttribute("data-pressed")) {
+    if (el.hasAttribute("disabled"))
+      dfDollar9(el).attr("disabled", null);
+    dfDollar9(el).attr("data-pressed", "");
+    applyMarkup9(el, stateName, config);
+    buzz(el);
+    emit(el, true, "api");
+    return;
+  }
+  const was = el.hasAttribute("data-pressed");
+  applyMarkup9(el, stateName, config);
+  if (rt && was && stateName !== "pressed") {
+    rt.pointer = null;
+    rt.key = null;
+    emit(el, false, "api");
+  }
+}
+var hapticButtonApi = componentState9({
+  component: "haptic-button",
+  states: hapticButtonStates,
+  apply: (el, state) => triggerStateChange9(el, state.name, state.config),
+  read: (el, state) => {
+    const name = el.hasAttribute("data-pressed") ? "pressed" : el.disabled ? "disabled" : "default";
+    const on = onOf(el);
+    if (name === state.name && state.config.on === on)
+      return state;
+    return { name, config: { ...state.config, on } };
+  },
+  markup: (el, state) => applyMarkup9(el, state.name, state.config)
+});
+df$9.hapticButtonApi = hapticButtonApi;
+df$9.hapticButtonStates = hapticButtonStates;
+var KEYS = new Set([" ", "Enter"]);
+function init9() {
+  dfDollar9(".haptic-button:not([data-init])").toArray().forEach((el) => {
+    el.dataset.init = "";
+    const rt = { pointer: null, key: null, releasedAt: -Infinity };
+    el._hapticButton = rt;
+    bindComponent9(el, hapticButtonApi, {
+      name: el.disabled ? "disabled" : "default",
+      config: { on: onOf(el) }
+    });
+    dfDollar9(el).on("pointerdown", (e) => {
+      if (e.button !== 0 || rt.pointer !== null || el.disabled)
+        return;
+      rt.pointer = e.pointerId;
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch {}
+      press(el, "pointer");
+    });
+    const up = (e) => {
+      if (e.pointerId !== rt.pointer)
+        return;
+      if (e.type === "pointerup")
+        rt.releasedAt = e.timeStamp;
+      release(el, "pointer");
+    };
+    dfDollar9(el).on("pointerup", up);
+    dfDollar9(el).on("pointercancel", up);
+    dfDollar9(el).on("lostpointercapture", up);
+    dfDollar9(el).on("keydown", (e) => {
+      if (!KEYS.has(e.key))
+        return;
+      e.preventDefault();
+      if (e.repeat || rt.key !== null || rt.pointer !== null)
+        return;
+      rt.key = e.key;
+      press(el, "key");
+    });
+    dfDollar9(el).on("keyup", (e) => {
+      if (e.key !== rt.key)
+        return;
+      e.preventDefault();
+      rt.releasedAt = e.timeStamp;
+      release(el, "key");
+    });
+    dfDollar9(el).on("blur", () => {
+      if (rt.key !== null)
+        release(el, "key");
+    });
+    dfDollar9(el).on("click", (e) => {
+      if (e.timeStamp - rt.releasedAt < CLICK_AFTER_RELEASE_MS)
+        return;
+      if (rt.pointer !== null || rt.key !== null || el.disabled)
+        return;
+      press(el, "click");
+      release(el, "click");
+    });
+  });
+}
+var resolve9 = (target) => {
+  const el = typeof target === "string" ? dfDollar9(target).get(0) : target;
+  return el?._hapticButton ? el : undefined;
+};
+df$9.hapticButton = {
+  pressed: (target) => !!resolve9(target)?.hasAttribute("data-pressed"),
+  on: (target, on) => {
+    const el = resolve9(target);
+    if (!el || !latching(el))
+      return null;
+    if (typeof on === "boolean" && onOf(el) !== on) {
+      dfDollar9(el).attr("aria-pressed", String(on));
+      hapticButtonApi.commit(el, el.dataset.stateName || "default", { on });
+    }
+    return onOf(el);
+  }
+};
+init9();
+new MutationObserver(init9).observe(document, { childList: true, subtree: true });
+
+// dist/components/led/led.js
+var __df$core10 = globalThis.df$;
+var __df$shared10 = __df$core10 && __df$core10.shadcn && __df$core10.shadcn.shared;
+if (!__df$shared10 || __df$shared10.abi !== "0.10.2") {
+  throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
+}
+var { defussGlobals: defussGlobals10, defussQuery: defussQuery10, componentState: componentState10, bindComponent: bindComponent10 } = __df$shared10;
+var df$10 = defussGlobals10();
+var dfDollar10 = defussQuery10();
+var ledStates = ["default", "flash", "pulse"];
+var clamp6 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+var num5 = (v, fallback) => {
+  const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
+  return Number.isFinite(n) ? n : fallback;
+};
+var round3 = (v) => Math.round(v * 1000) / 1000;
+function levelOf(el) {
+  if (!el.hasAttribute("data-lit"))
+    return 0;
+  return clamp6(num5(el.style.getPropertyValue("--led-level").trim(), 1), 0, 1);
+}
+function periodOf(el) {
+  const raw = el.style.getPropertyValue("--led-period").trim();
+  const ms = /^([\d.]+)ms$/.exec(raw);
+  if (ms)
+    return num5(ms[1], 1000) / 1000;
+  return num5(raw.replace(/s$/, ""), 1);
+}
+function stateOf(el) {
+  const blink = el.getAttribute("data-blink");
+  return {
+    name: blink === "flash" || blink === "pulse" ? blink : "default",
+    config: { level: levelOf(el), period: periodOf(el) }
+  };
+}
+function applyMarkup10(el, stateName, config) {
+  const host = el;
+  const level = round3(clamp6(num5(config.level, levelOf(el)), 0, 1));
+  const period = Math.max(0.05, num5(config.period, periodOf(el)));
+  if (level > 0 && !el.hasAttribute("data-lit"))
+    dfDollar10(el).attr("data-lit", "");
+  if (level === 0 && el.hasAttribute("data-lit"))
+    dfDollar10(el).attr("data-lit", null);
+  const shown = host.style.getPropertyValue("--led-level").trim();
+  if (level > 0 && level < 1) {
+    if (shown !== String(level))
+      host.style.setProperty("--led-level", String(level));
+  } else if (shown)
+    host.style.removeProperty("--led-level");
+  const blink = stateName === "flash" || stateName === "pulse" ? stateName : null;
+  if (el.getAttribute("data-blink") !== blink)
+    dfDollar10(el).attr("data-blink", blink);
+  const p = host.style.getPropertyValue("--led-period").trim();
+  if (blink && period !== 1) {
+    if (p !== `${round3(period)}s`)
+      host.style.setProperty("--led-period", `${round3(period)}s`);
+  } else if (p)
+    host.style.removeProperty("--led-period");
+  if (!host.getAttribute("style"))
+    dfDollar10(el).attr("style", null);
+}
+function triggerStateChange10(el, stateName, config) {
+  applyMarkup10(el, stateName, config);
+}
+var ledApi = componentState10({
+  component: "led",
+  states: ledStates,
+  mergeConfig: true,
+  apply: (el, state) => triggerStateChange10(el, state.name, state.config),
+  read: (el, state) => {
+    const shown = stateOf(el);
+    const config = state.config;
+    if (shown.name === state.name && config.level === shown.config.level && config.period === shown.config.period)
+      return state;
+    return { name: shown.name, config: { ...state.config, ...shown.config } };
+  },
+  markup: (el, state) => applyMarkup10(el, state.name, state.config)
+});
+df$10.ledApi = ledApi;
+df$10.ledStates = ledStates;
+function init10() {
+  dfDollar10(".led:not([data-init])").toArray().forEach((el) => {
+    el.dataset.init = "";
+    bindComponent10(el, ledApi, stateOf(el));
+  });
+}
+var lampsOf = (target) => {
+  const els = typeof target === "string" ? dfDollar10(target).toArray() : target ? [target] : [];
+  return els.flatMap((el) => el.matches?.(".led") ? [el] : dfDollar10(el).find(".led").toArray());
+};
+df$10.led = {
+  level: (target, level) => {
+    const el = lampsOf(target)[0];
+    if (!el)
+      return NaN;
+    if (level !== undefined)
+      ledApi.setState(el, el.dataset.stateName || "default", { level });
+    return levelOf(el);
+  },
+  select: (target, index) => {
+    const lamps = typeof target === "string" ? lampsOf(dfDollar10(target).get(0)) : lampsOf(target);
+    const at = index === null || !Number.isInteger(index) || index < 0 || index >= lamps.length ? -1 : index;
+    lamps.forEach((el, i) => ledApi.setState(el, "default", { level: i === at ? 1 : 0 }));
+    return at;
+  }
+};
+init10();
+new MutationObserver(init10).observe(document, { childList: true, subtree: true });
+
+// dist/components/lcd/lcd.js
+var __df$core11 = globalThis.df$;
+var __df$shared11 = __df$core11 && __df$core11.shadcn && __df$core11.shadcn.shared;
+if (!__df$shared11 || __df$shared11.abi !== "0.10.2") {
+  throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
+}
+var { defussGlobals: defussGlobals11, defussQuery: defussQuery11, componentState: componentState11, bindComponent: bindComponent11 } = __df$shared11;
+var df$11 = defussGlobals11();
+var dfDollar11 = defussQuery11();
+var lcdStates = ["default", "off"];
+var FONT_CHARS = String.fromCharCode(...Array.from({ length: 95 }, (_, i) => 32 + i)) + "→←↑↓°·█♪";
+var FONT_HEX = "00000000002108420080529400000052beafa94023e8e2f880c644444c6064a88ac9a0211000000011108410404104211100012aea90000109f2100000000030880001f000000000003180004444400074675cc5c023084211c074422223e0f88820c5c011952f8840fc3c10c5c03221e8c5c0f8444421007462e8c5c07462f08980031806300003180611001111041040003e0f8000410411110074422200807442dad5c074631fc620f463e8c7c074610845c0e4a318cb80fc21e843e0fc21e84200746178c5e08c63f8c62071084211c038842149808ca98a4a2084210843e08eeb58c6208c7359c620746318c5c0f463e8420074631ac9a0f463ea4a207c20e087c0f9084210808c6318c5c08c6318a8808c635ad5408c544546208c62a21080f8444443e072108421c0041041040070842109c022a200000000000003e04104000000001c17c5e0842d98c7c0001d0845c0085b38c5e0001d1fc1c03251c42100001f18bc2e842d98c62020184211c0100c210a4c84254c524061084211c000355ac620002d98c620001d18c5c0003d18fa10001f18bc21002d984200001d0707c042388424c0002318cda0002318a88000231ad5400022a22a20002318bc2e003e2223e011088210402108421080410822110000115100000105f110000111f4100023aa42108021084ab88064a4c000000000c60000ffffffffff218a467100";
+var MISSING = [31, 17, 17, 17, 17, 17, 31, 0];
+var FONT = new Map;
+[...FONT_CHARS].forEach((ch, i) => {
+  const n = parseInt(FONT_HEX.slice(i * 10, i * 10 + 10), 16);
+  FONT.set(ch, Array.from({ length: 8 }, (_, r) => Math.floor(n / 2 ** (5 * (7 - r))) % 32));
+});
+var DOT = 3;
+var PITCH = 4;
+var ROW_GAP = 8;
+var MARGIN_X = 8;
+var MARGIN_Y = 10;
+var CHAR_W = 6 * PITCH;
+var ROW_H = 8 * PITCH + ROW_GAP;
+var clampInt = (v, lo, hi, fallback) => {
+  const n = Number.parseInt(String(v ?? ""), 10);
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
+};
+var runtimeOf6 = (el) => el._lcd;
+var textOf3 = (el) => dfDollar11(el).find("output.lcd-text").get(0);
+var linesOf = (el) => dfDollar11(el).find("output.lcd-text .lcd-line").toArray();
+var glyphChar = (i) => String.fromCharCode(57344 + i);
+var normalize = (s) => Array.from(s, (c) => c.charCodeAt(0) < 8 ? glyphChar(c.charCodeAt(0)) : c).join("");
+var markupLines = (el) => linesOf(el).map((l) => dfDollar11(l).text());
+function fit(line, cols) {
+  const chars = [...normalize(line ?? "")].slice(0, cols);
+  while (chars.length < cols)
+    chars.push(" ");
+  return chars.join("");
+}
+function rowsOf(lines, rows, cols) {
+  const list = Array.isArray(lines) ? lines.map((l) => String(l ?? "")) : [];
+  return Array.from({ length: rows }, (_, i) => fit(list[i] ?? "", cols));
+}
+function glyphsOf(raw) {
+  const list = Array.isArray(raw) ? raw : [];
+  return Array.from({ length: 8 }, (_, i) => {
+    const rows = Array.isArray(list[i]) ? list[i] : [];
+    return Array.from({ length: 8 }, (_, r) => (Number(rows[r]) || 0) & 31);
+  });
+}
+var plain = (row) => row.replace(/[-]/g, "·").replace(/\s+$/, "");
+var probe = null;
+function rgba(css) {
+  probe ??= document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  if (!probe || !css)
+    return "transparent";
+  probe.clearRect(0, 0, 1, 1);
+  probe.fillStyle = "#000";
+  probe.fillStyle = css;
+  probe.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data;
+  return `rgba(${r}, ${g}, ${b}, ${Math.round(a / 255 * 1000) / 1000})`;
+}
+function resolveColors(el) {
+  const span = dfDollar11('<span aria-hidden="true" style="position: absolute; display: none"></span>').get(0);
+  dfDollar11(el).append(span);
+  const read = (name, fallback) => {
+    span.style.setProperty("color", `var(${name}, ${fallback})`);
+    return rgba(getComputedStyle(span).color);
+  };
+  const colors = {
+    back: read("--lcd-back", "#000"),
+    dot: read("--lcd-dot", "#fff"),
+    ghost: read("--lcd-ghost", "transparent"),
+    offBack: read("--lcd-off-back", "#000"),
+    offDot: read("--lcd-off-dot", "transparent"),
+    offGhost: read("--lcd-off-ghost", "transparent")
+  };
+  span.remove();
+  return colors;
+}
+function dotsOf(rt, ch) {
+  const code = ch.charCodeAt(0);
+  if (code >= 57344 && code <= 57351)
+    return rt.glyphs[code - 57344];
+  return FONT.get(ch) ?? MISSING;
+}
+function draw3(el) {
+  const rt = runtimeOf6(el);
+  const { ctx, colors } = rt;
+  const w = MARGIN_X * 2 + rt.cols * CHAR_W - PITCH;
+  const h = MARGIN_Y * 2 + rt.rows * ROW_H - ROW_GAP;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = rt.lit ? colors.back : colors.offBack;
+  ctx.fillRect(0, 0, w, h);
+  const on = rt.lit ? colors.dot : colors.offDot;
+  const ghost = rt.lit ? colors.ghost : colors.offGhost;
+  rt.lines.forEach((line, y) => [...line].forEach((ch, x) => {
+    const dots = rt.lit ? dotsOf(rt, ch) : MISSING.map(() => 0);
+    for (let r = 0;r < 8; r++)
+      for (let c = 0;c < 5; c++) {
+        ctx.fillStyle = dots[r] & 16 >> c ? on : ghost;
+        ctx.fillRect(MARGIN_X + x * CHAR_W + c * PITCH, MARGIN_Y + y * ROW_H + r * PITCH, DOT, DOT);
+      }
+  }));
+}
+function later(el) {
+  const rt = runtimeOf6(el);
+  if (rt.queued)
+    return;
+  rt.queued = true;
+  requestAnimationFrame(() => {
+    rt.queued = false;
+    draw3(el);
+  });
+}
+function applyMarkup11(el, stateName, config) {
+  const lines = linesOf(el);
+  const rows = lines.length;
+  const cols = clampInt(el.getAttribute("data-cols"), 1, 80, 16);
+  if (config.lines) {
+    const next = rowsOf(config.lines, rows, cols);
+    lines.forEach((span, i) => {
+      const text = plain(next[i]);
+      if (dfDollar11(span).text() !== text)
+        dfDollar11(span).text(text);
+    });
+  }
+  const off = stateName === "off";
+  if (el.hasAttribute("data-off") !== off)
+    dfDollar11(el).attr("data-off", off ? "" : null);
+  const out = textOf3(el);
+  if (out && out.hasAttribute("hidden") !== off)
+    dfDollar11(out).attr("hidden", off ? "" : null);
+}
+function triggerStateChange11(el, stateName, config) {
+  const rt = runtimeOf6(el);
+  if (rt) {
+    if (config.lines)
+      rt.lines = rowsOf(config.lines, rt.rows, rt.cols);
+    if (config.glyphs)
+      rt.glyphs = glyphsOf(config.glyphs);
+    rt.lit = stateName !== "off";
+  }
+  applyMarkup11(el, stateName, { ...config, lines: rt ? rt.lines : config.lines });
+  if (rt)
+    later(el);
+}
+var lcdApi = componentState11({
+  component: "lcd",
+  states: lcdStates,
+  mergeConfig: true,
+  apply: (el, state) => triggerStateChange11(el, state.name, state.config),
+  read: (el, state) => {
+    const rt = runtimeOf6(el);
+    if (!rt)
+      return state;
+    const config = state.config;
+    const same = JSON.stringify(config.lines) === JSON.stringify(rt.lines) && JSON.stringify(config.glyphs) === JSON.stringify(rt.glyphs);
+    return same ? state : { name: state.name, config: { ...state.config, lines: [...rt.lines], glyphs: rt.glyphs } };
+  },
+  markup: (el, state) => applyMarkup11(el, state.name, state.config)
+});
+df$11.lcdApi = lcdApi;
+df$11.lcdStates = lcdStates;
+function size(el) {
+  const rt = runtimeOf6(el);
+  const w = MARGIN_X * 2 + rt.cols * CHAR_W - PITCH;
+  const h = MARGIN_Y * 2 + rt.rows * ROW_H - ROW_GAP;
+  const scale = Math.max(1, Math.round(globalThis.devicePixelRatio || 1));
+  rt.canvas.width = w * scale;
+  rt.canvas.height = h * scale;
+  rt.canvas.style.setProperty("aspect-ratio", `${w} / ${h}`);
+  rt.ctx.setTransform(scale, 0, 0, scale, 0, 0);
+}
+function init11() {
+  dfDollar11(".lcd:not([data-init])").toArray().forEach((el) => {
+    el.dataset.init = "";
+    const cols = clampInt(el.getAttribute("data-cols"), 1, 80, 16);
+    const spans = linesOf(el);
+    const rows = spans.length || 1;
+    const canvas = dfDollar11('<canvas class="lcd-screen" aria-hidden="true" data-ce-chrome></canvas>').get(0);
+    const ctx = canvas.getContext("2d");
+    if (!ctx)
+      return;
+    dfDollar11(el).prepend(canvas);
+    const off = el.hasAttribute("data-off");
+    const rt = {
+      canvas,
+      ctx,
+      cols,
+      rows,
+      lines: rowsOf(markupLines(el), rows, cols),
+      glyphs: glyphsOf(null),
+      lit: !off,
+      colors: resolveColors(el),
+      queued: false
+    };
+    el._lcd = rt;
+    size(el);
+    draw3(el);
+    bindComponent11(el, lcdApi, {
+      name: off ? "off" : "default",
+      config: { lines: [...rt.lines], glyphs: rt.glyphs }
+    });
+  });
+}
+var resolve10 = (target) => {
+  const el = typeof target === "string" ? dfDollar11(target).get(0) : target;
+  const lcd = el?.closest?.(".lcd");
+  return lcd?._lcd ? lcd : undefined;
+};
+function recolor() {
+  for (const el of dfDollar11(".lcd[data-init]").toArray()) {
+    const rt = runtimeOf6(el);
+    if (!rt)
+      continue;
+    rt.colors = resolveColors(el);
+    later(el);
+  }
+}
+if (!document.__lcdInit) {
+  document.__lcdInit = true;
+  dfDollar11(document).on("defuss-theme-change", recolor);
+  document.addEventListener("load", (e) => e.target instanceof HTMLLinkElement && recolor(), true);
+  new MutationObserver(recolor).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class", "style", "data-theme"]
+  });
+}
+df$11.lcd = {
+  write: (target, text, at) => {
+    const el = resolve10(target);
+    if (!el)
+      return [];
+    const rt = runtimeOf6(el);
+    let lines = [...rt.lines];
+    if (Array.isArray(text))
+      lines = rowsOf(text, rt.rows, rt.cols);
+    else {
+      let row = clampInt(at?.row, 0, rt.rows - 1, 0);
+      let col = clampInt(at?.col, 0, rt.cols - 1, 0);
+      for (const ch of normalize(String(text ?? ""))) {
+        if (ch === `
+`) {
+          row++;
+          col = 0;
+          continue;
+        }
+        if (row >= rt.rows)
+          break;
+        if (col < rt.cols) {
+          const chars = [...lines[row]];
+          chars[col] = ch;
+          lines[row] = chars.join("");
+        }
+        col++;
+      }
+    }
+    lcdApi.setState(el, el.dataset.stateName || "default", { lines });
+    return [...rt.lines];
+  },
+  clear: (target) => {
+    const el = resolve10(target);
+    if (el)
+      lcdApi.setState(el, el.dataset.stateName || "default", { lines: [] });
+  },
+  glyph: (target, index, rows) => {
+    const el = resolve10(target);
+    if (!el || !Number.isInteger(index) || index < 0 || index > 7)
+      return "";
+    const glyphs = runtimeOf6(el).glyphs.map((g) => [...g]);
+    glyphs[index] = glyphsOf([...Array(index).fill(null), rows])[index];
+    lcdApi.setState(el, el.dataset.stateName || "default", { glyphs });
+    return glyphChar(index);
+  },
+  text: (target) => {
+    const el = resolve10(target);
+    if (!el || el.dataset.stateName === "off")
+      return [];
+    return runtimeOf6(el).lines.map(plain);
+  }
+};
+init11();
+new MutationObserver(init11).observe(document, { childList: true, subtree: true });
+
+// dist/components/keyboard/keyboard.js
+var __df$core12 = globalThis.df$;
+var __df$shared12 = __df$core12 && __df$core12.shadcn && __df$core12.shadcn.shared;
+if (!__df$shared12 || __df$shared12.abi !== "0.10.2") {
+  throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
+}
+var { defussGlobals: defussGlobals12, defussQuery: defussQuery12, componentState: componentState12, bindComponent: bindComponent12 } = __df$shared12;
+var df$12 = defussGlobals12();
+var dfDollar12 = defussQuery12();
+var keyboardStates = ["default", "playing", "disabled"];
+var CLICK_AFTER_RELEASE_MS2 = 500;
+var NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+var BLACK = new Set([1, 3, 6, 8, 10]);
+var COMPUTER_KEYS = {
+  KeyA: 0,
+  KeyW: 1,
+  KeyS: 2,
+  KeyE: 3,
+  KeyD: 4,
+  KeyF: 5,
+  KeyT: 6,
+  KeyG: 7,
+  KeyY: 8,
+  KeyH: 9,
+  KeyU: 10,
+  KeyJ: 11,
+  KeyK: 12,
+  KeyO: 13,
+  KeyL: 14,
+  KeyP: 15,
+  Semicolon: 16
+};
+var clampInt2 = (v, lo, hi, fallback) => {
+  const n = Number.parseInt(String(v ?? ""), 10);
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : fallback;
+};
+var runtimeOf7 = (el) => el._keyboard;
+var nameOf = (n) => `${NAMES[n % 12]}${Math.floor(n / 12) - 1}`;
+var noteList = (v) => Array.isArray(v) ? [...new Set(v.map((n) => Math.round(Number(n))).filter((n) => Number.isFinite(n) && n >= 0 && n <= 127))] : [];
+var keyOf = (el, n) => dfDollar12(runtimeOf7(el).keys).children(`[data-note="${n}"]`).get(0);
+var disabledOf = (el) => el.getAttribute("aria-disabled") === "true";
+function tell2(el, note, velocity, on, source) {
+  el.dispatchEvent(new CustomEvent("keyboard-note", {
+    bubbles: true,
+    detail: { note, velocity: on ? velocity : 0, on, source }
+  }));
+}
+var landing = (el) => disabledOf(el) ? "disabled" : runtimeOf7(el).down.size ? "playing" : "default";
+function record(el) {
+  const rt = runtimeOf7(el);
+  keyboardApi.commit(el, landing(el), {
+    notes: [...rt.down.keys()],
+    highlight: [...rt.highlight],
+    octave: rt.octave
+  });
+}
+function noteOn(el, n, velocity, holder, source) {
+  const rt = runtimeOf7(el);
+  if (n < 0 || n > 127 || rt.down.has(n) || disabledOf(el))
+    return false;
+  rt.down.set(n, holder);
+  const key = keyOf(el, n);
+  if (key)
+    dfDollar12(key).attr("data-down", "");
+  tell2(el, n, Math.max(1, Math.min(127, Math.round(velocity))), true, source);
+  return true;
+}
+function noteOff(el, n, source) {
+  const rt = runtimeOf7(el);
+  if (!rt.down.delete(n))
+    return false;
+  const key = keyOf(el, n);
+  if (key)
+    dfDollar12(key).attr("data-down", null);
+  tell2(el, n, 0, false, source);
+  return true;
+}
+function allOff(el, source) {
+  const rt = runtimeOf7(el);
+  for (const n of rt.down.keys())
+    noteOff(el, n, source);
+  rt.pointers.clear();
+  rt.typed.clear();
+}
+function velocityAt(el, key, y) {
+  const fixed = Number(el.getAttribute("data-velocity"));
+  if (el.hasAttribute("data-velocity") && Number.isFinite(fixed))
+    return fixed;
+  const r = key.getBoundingClientRect();
+  return Math.max(20, Math.min(127, Math.round(30 + (y - r.top) / Math.max(1, r.height) * 97)));
+}
+function renderKeys(el) {
+  const rt = runtimeOf7(el);
+  const low = clampInt2(el.getAttribute("data-low"), 0, 127, 48);
+  const count = clampInt2(el.getAttribute("data-keys"), 1, 128 - low, Math.min(25, 128 - low));
+  const labels = el.getAttribute("data-labels");
+  let white = 0;
+  let markup = "";
+  for (let n = low;n < low + count; n++) {
+    const black = BLACK.has(n % 12);
+    const at = black ? white - 0.5 : white;
+    const label = labels === "c" && n % 12 === 0 ? nameOf(n) : labels === "all" && !black ? nameOf(n) : "";
+    markup += `<button type="button" class="keyboard-key" data-note="${n}"${black ? " data-black" : ""}${rt.down.has(n) ? " data-down" : ""}${rt.highlight.has(n) ? " data-highlight" : ""} style="--keyboard-i: ${at}" aria-label="${nameOf(n)}" tabindex="-1">${label ? `<span class="keyboard-key-label">${label}</span>` : ""}</button>`;
+    if (!black)
+      white++;
+  }
+  rt.keys.style.setProperty("--keyboard-whites", String(Math.max(1, white)));
+  rt.keys.style.setProperty("--keyboard-offset", BLACK.has(low % 12) ? "0.5" : "0");
+  dfDollar12(rt.keys).html(markup);
+}
+function applyMarkup12(el, stateName, config) {
+  const octave = clampInt2(config.octave, -3, 3, 0);
+  const shown = octave === 0 ? null : String(octave);
+  if (el.getAttribute("data-octave") !== shown)
+    dfDollar12(el).attr("data-octave", shown);
+  const disabled = stateName === "disabled";
+  if (disabledOf(el) !== disabled)
+    dfDollar12(el).attr("aria-disabled", disabled ? "true" : null);
+}
+function triggerStateChange12(el, stateName, config) {
+  applyMarkup12(el, stateName, config);
+  const rt = runtimeOf7(el);
+  if (!rt)
+    return;
+  rt.octave = clampInt2(config.octave, -3, 3, 0);
+  const lit = new Set(noteList(config.highlight));
+  for (const n of new Set([...lit, ...rt.highlight])) {
+    const key = keyOf(el, n);
+    if (key && key.hasAttribute("data-highlight") !== lit.has(n))
+      dfDollar12(key).attr("data-highlight", lit.has(n) ? "" : null);
+  }
+  rt.highlight = lit;
+  const notes = stateName === "playing" ? noteList(config.notes) : [];
+  for (const n of rt.down.keys())
+    if (!notes.includes(n))
+      noteOff(el, n, "api");
+  for (const n of notes)
+    noteOn(el, n, 100, "api", "api");
+  const landed = landing(el);
+  if (el.dataset.stateName !== landed)
+    el.dataset.stateName = landed;
+}
+var keyboardApi = componentState12({
+  component: "keyboard",
+  states: keyboardStates,
+  mergeConfig: true,
+  apply: (el, state) => triggerStateChange12(el, state.name, state.config),
+  read: (el, state) => {
+    const rt = runtimeOf7(el);
+    if (!rt)
+      return state;
+    const config = state.config;
+    const notes = [...rt.down.keys()];
+    const name = landing(el);
+    if (name === state.name && JSON.stringify(config.notes ?? []) === JSON.stringify(notes) && (config.octave ?? 0) === rt.octave)
+      return state;
+    return { name, config: { ...state.config, notes, highlight: [...rt.highlight], octave: rt.octave } };
+  },
+  markup: (el, state) => applyMarkup12(el, state.name, state.config)
+});
+df$12.keyboardApi = keyboardApi;
+df$12.keyboardStates = keyboardStates;
+function keyAt(el, x, y) {
+  const hit = document.elementFromPoint(x, y)?.closest(".keyboard-key");
+  return hit && runtimeOf7(el).keys.contains(hit) ? hit : null;
+}
+var typing = (t) => t instanceof HTMLInputElement && !["range", "checkbox", "radio", "button"].includes(t.type) || t instanceof HTMLTextAreaElement || t instanceof HTMLSelectElement || t instanceof HTMLElement && t.isContentEditable;
+function onKeyDown(el, e) {
+  const rt = runtimeOf7(el);
+  if (e.metaKey || e.ctrlKey || e.altKey || typing(e.target) || disabledOf(el))
+    return;
+  if (e.code === "KeyZ" || e.code === "KeyX") {
+    e.preventDefault();
+    if (e.repeat)
+      return;
+    keyboardApi.setState(el, landing(el), {
+      octave: Math.max(-3, Math.min(3, rt.octave + (e.code === "KeyZ" ? -1 : 1)))
+    });
+    return;
+  }
+  const step = COMPUTER_KEYS[e.code];
+  if (step === undefined)
+    return;
+  e.preventDefault();
+  if (e.repeat || rt.typed.has(e.code))
+    return;
+  const n = 60 + 12 * rt.octave + step;
+  if (noteOn(el, n, Number(el.getAttribute("data-velocity")) || 100, e.code, "key")) {
+    rt.typed.set(e.code, n);
+    record(el);
+  }
+}
+function onKeyUp(el, e) {
+  const rt = runtimeOf7(el);
+  const n = rt.typed.get(e.code);
+  if (n === undefined)
+    return;
+  rt.typed.delete(e.code);
+  if (rt.down.get(n) === e.code)
+    noteOff(el, n, "key");
+  record(el);
+}
+function init12() {
+  dfDollar12(".keyboard:not([data-init])").toArray().forEach((el) => {
+    el.dataset.init = "";
+    const keys = dfDollar12('<div class="keyboard-keys" data-ce-chrome></div>').get(0);
+    dfDollar12(el).append(keys);
+    const rt = {
+      keys,
+      down: new Map,
+      pointers: new Map,
+      typed: new Map,
+      highlight: new Set,
+      octave: clampInt2(el.getAttribute("data-octave"), -3, 3, 0),
+      releasedAt: -Infinity
+    };
+    el._keyboard = rt;
+    renderKeys(el);
+    bindComponent12(el, keyboardApi, {
+      name: disabledOf(el) ? "disabled" : "default",
+      config: { notes: [], highlight: [], octave: rt.octave }
+    });
+    dfDollar12(keys).on("pointerdown", (e) => {
+      const key = e.target.closest?.(".keyboard-key");
+      if (!key || e.button !== 0 || disabledOf(el))
+        return;
+      e.preventDefault();
+      try {
+        keys.setPointerCapture(e.pointerId);
+      } catch {}
+      const n = Number(key.getAttribute("data-note"));
+      rt.pointers.set(e.pointerId, noteOn(el, n, velocityAt(el, key, e.clientY), `p${e.pointerId}`, "pointer") ? n : -1);
+      record(el);
+    });
+    dfDollar12(keys).on("pointermove", (e) => {
+      const was = rt.pointers.get(e.pointerId);
+      if (was === undefined)
+        return;
+      const key = keyAt(el, e.clientX, e.clientY);
+      const n = key ? Number(key.getAttribute("data-note")) : -1;
+      if (n === was)
+        return;
+      if (!key) {
+        const r = keys.getBoundingClientRect();
+        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom)
+          return;
+      }
+      if (was >= 0)
+        noteOff(el, was, "pointer");
+      rt.pointers.set(e.pointerId, -1);
+      if (key && noteOn(el, n, velocityAt(el, key, e.clientY), `p${e.pointerId}`, "pointer"))
+        rt.pointers.set(e.pointerId, n);
+      record(el);
+    });
+    const up = (e) => {
+      const n = rt.pointers.get(e.pointerId);
+      if (n === undefined)
+        return;
+      rt.pointers.delete(e.pointerId);
+      if (n >= 0)
+        noteOff(el, n, "pointer");
+      if (e.type === "pointerup")
+        rt.releasedAt = e.timeStamp;
+      record(el);
+    };
+    dfDollar12(keys).on("pointerup", up);
+    dfDollar12(keys).on("pointercancel", up);
+    dfDollar12(keys).on("lostpointercapture", up);
+    dfDollar12(keys).on("click", (e) => {
+      const key = e.target.closest?.(".keyboard-key");
+      if (!key || e.timeStamp - rt.releasedAt < CLICK_AFTER_RELEASE_MS2 || disabledOf(el))
+        return;
+      const n = Number(key.getAttribute("data-note"));
+      if (noteOn(el, n, 100, "click", "click"))
+        noteOff(el, n, "click");
+      record(el);
+    });
+    const mode = el.getAttribute("data-computer-keys") ?? "focus";
+    if (mode === "global") {
+      const gone = () => {
+        if (el.isConnected)
+          return false;
+        dfDollar12(document).off("keydown", down);
+        dfDollar12(document).off("keyup", up);
+        dfDollar12(globalThis).off("blur", blur);
+        return true;
+      };
+      const down = (e) => {
+        if (!gone() && !e.defaultPrevented)
+          onKeyDown(el, e);
+      };
+      const up = (e) => {
+        if (!gone())
+          onKeyUp(el, e);
+      };
+      const blur = () => {
+        if (gone())
+          return;
+        allOff(el, "key");
+        record(el);
+      };
+      dfDollar12(document).on("keydown", down);
+      dfDollar12(document).on("keyup", up);
+      dfDollar12(globalThis).on("blur", blur);
+    } else if (mode !== "none") {
+      if (!el.hasAttribute("tabindex"))
+        dfDollar12(el).attr("tabindex", "0");
+      dfDollar12(el).on("keydown", (e) => onKeyDown(el, e));
+      dfDollar12(el).on("keyup", (e) => onKeyUp(el, e));
+      dfDollar12(el).on("focusout", () => {
+        for (const [code, n] of rt.typed)
+          if (rt.down.get(n) === code)
+            noteOff(el, n, "key");
+        rt.typed.clear();
+        record(el);
+      });
+    }
+    new MutationObserver(() => {
+      allOff(el, "api");
+      renderKeys(el);
+      record(el);
+    }).observe(el, { attributes: true, attributeFilter: ["data-low", "data-keys", "data-labels"] });
+  });
+}
+var resolve11 = (target) => {
+  const el = typeof target === "string" ? dfDollar12(target).get(0) : target;
+  const kb = el?.closest?.(".keyboard");
+  return kb?._keyboard ? kb : undefined;
+};
+df$12.keyboard = {
+  press: (target, note, velocity = 100) => {
+    const el = resolve11(target);
+    if (!el || !noteOn(el, Math.round(note), velocity, "api", "api"))
+      return false;
+    record(el);
+    return true;
+  },
+  release: (target, note) => {
+    const el = resolve11(target);
+    if (!el || !noteOff(el, Math.round(note), "api"))
+      return false;
+    record(el);
+    return true;
+  },
+  highlight: (target, notes) => {
+    const el = resolve11(target);
+    if (!el)
+      return [];
+    keyboardApi.setState(el, landing(el), { highlight: noteList(notes) });
+    return [...runtimeOf7(el).highlight];
+  },
+  held: (target) => {
+    const el = resolve11(target);
+    return el ? [...runtimeOf7(el).down.keys()] : [];
+  },
+  noteName: (note) => nameOf(Math.max(0, Math.min(127, Math.round(note))))
+};
+init12();
+new MutationObserver(init12).observe(document, { childList: true, subtree: true });
+
+// dist/components/lever/lever.js
+var __df$core13 = globalThis.df$;
+var __df$shared13 = __df$core13 && __df$core13.shadcn && __df$core13.shadcn.shared;
+if (!__df$shared13 || __df$shared13.abi !== "0.10.2") {
+  throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
+}
+var { defussGlobals: defussGlobals13, defussQuery: defussQuery13, componentState: componentState13, bindComponent: bindComponent13 } = __df$shared13;
+var df$13 = defussGlobals13();
+var dfDollar13 = defussQuery13();
+var leverStates = ["default", "moving", "disabled"];
+var clamp7 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+var num6 = (v, fallback) => {
+  const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
+  return Number.isFinite(n) ? n : fallback;
+};
+var runtimeOf8 = (el) => el._lever;
+var axisOf = (el, name) => dfDollar13(el).find(`input.lever-${name}`).get(0) ?? null;
+var lo = (i) => num6(i.getAttribute("min"), 0);
+var hi = (i) => num6(i.getAttribute("max"), 100);
+var restOf = (i) => clamp7(num6(i.defaultValue, (lo(i) + hi(i)) / 2), lo(i), hi(i));
+var springs = (el, axis) => {
+  const s = el.getAttribute("data-spring") ?? "both";
+  return s === "both" || s === axis;
+};
+function shareOf(i, v) {
+  const rest = restOf(i);
+  const span = v >= rest ? hi(i) - rest : rest - lo(i);
+  return span === 0 ? 0 : clamp7((v - rest) / span, -1, 1);
+}
+function valueAt2(i, share) {
+  const rest = restOf(i);
+  return share >= 0 ? rest + share * (hi(i) - rest) : rest + share * (rest - lo(i));
+}
+function settle3(i, v) {
+  const was = i.value;
+  i.value = String(v);
+  const out = Number(i.value);
+  i.value = was;
+  return out;
+}
+function paint5(el) {
+  const rt = runtimeOf8(el);
+  const x = rt.x ? shareOf(rt.x, Number(rt.x.value)) : 0;
+  const y = rt.y ? shareOf(rt.y, Number(rt.y.value)) : 0;
+  rt.handle.style.setProperty("--lever-x", String(Math.round(x * 1000) / 1000));
+  rt.handle.style.setProperty("--lever-y", String(Math.round(y * 1000) / 1000));
+}
+function tell3(el, committed, changed) {
+  const rt = runtimeOf8(el);
+  for (const i of changed)
+    i.dispatchEvent(new Event("input", { bubbles: true }));
+  if (committed)
+    for (const i of [rt.x, rt.y])
+      i?.dispatchEvent(new Event("change", { bubbles: true }));
+  el.dispatchEvent(new CustomEvent("lever-change", {
+    bubbles: true,
+    detail: { x: rt.x ? Number(rt.x.value) : null, y: rt.y ? Number(rt.y.value) : null, committed }
+  }));
+}
+function show3(el, x, y, committed) {
+  const rt = runtimeOf8(el);
+  const changed = [];
+  for (const [i, v] of [
+    [rt.x, x],
+    [rt.y, y]
+  ]) {
+    if (!i || v === null || v === undefined)
+      continue;
+    const next = settle3(i, v);
+    if (next !== Number(i.value)) {
+      i.value = String(next);
+      changed.push(i);
+    }
+  }
+  paint5(el);
+  if (!changed.length && !(committed && rt.moving))
+    return;
+  rt.moving = !committed;
+  tell3(el, committed, changed);
+}
+function springBack(el) {
+  const rt = runtimeOf8(el);
+  show3(el, rt.x && springs(el, "x") ? restOf(rt.x) : undefined, rt.y && springs(el, "y") ? restOf(rt.y) : undefined, true);
+}
+function applyMarkup13(el, stateName) {
+  for (const i of [axisOf(el, "x"), axisOf(el, "y")]) {
+    if (!i)
+      continue;
+    const disabled = stateName === "disabled";
+    if (i.hasAttribute("disabled") !== disabled)
+      dfDollar13(i).attr("disabled", disabled ? "" : null);
+  }
+}
+function triggerStateChange13(el, stateName, incoming) {
+  applyMarkup13(el, stateName);
+  const rt = runtimeOf8(el);
+  if (!rt)
+    return;
+  if (stateName !== "moving")
+    rt.pointer = null;
+  if ("x" in incoming || "y" in incoming)
+    show3(el, incoming.x, incoming.y, true);
+}
+var leverApi = componentState13({
+  component: "lever",
+  states: leverStates,
+  mergeConfig: true,
+  apply: (el, state, _previous, incoming) => triggerStateChange13(el, state.name, incoming),
+  read: (el, state) => {
+    const rt = runtimeOf8(el);
+    if (!rt)
+      return state;
+    const x = rt.x ? Number(rt.x.value) : null;
+    const y = rt.y ? Number(rt.y.value) : null;
+    const disabled = !!(rt.x ?? rt.y)?.disabled;
+    const name = disabled ? "disabled" : state.name === "disabled" ? "default" : state.name;
+    const config = state.config;
+    if (name === state.name && config.x === x && config.y === y)
+      return state;
+    return { name, config: { ...state.config, x, y } };
+  },
+  markup: (el, state) => applyMarkup13(el, state.name),
+  events: ["input", "change"]
+});
+df$13.leverApi = leverApi;
+df$13.leverStates = leverStates;
+function follow2(el, e) {
+  const rt = runtimeOf8(el);
+  const r = el.getBoundingClientRect();
+  const sx = clamp7((e.clientX - r.left) / Math.max(1, r.width) * 2 - 1, -1, 1);
+  const sy = clamp7((r.bottom - e.clientY) / Math.max(1, r.height) * 2 - 1, -1, 1);
+  show3(el, rt.x ? valueAt2(rt.x, sx) : undefined, rt.y ? valueAt2(rt.y, sy) : undefined, false);
+}
+var ARROWS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
+function init13() {
+  dfDollar13(".lever:not([data-init])").toArray().forEach((el) => {
+    el.dataset.init = "";
+    const x = axisOf(el, "x");
+    const y = axisOf(el, "y");
+    if (!x && !y)
+      return;
+    const handle = dfDollar13('<span class="lever-handle" aria-hidden="true" data-ce-chrome></span>').get(0);
+    dfDollar13(el).append(handle);
+    const rt = { x, y, handle, pointer: null, moving: false };
+    el._lever = rt;
+    if (!x)
+      dfDollar13(el).attr("data-axis", "y");
+    else if (!y)
+      dfDollar13(el).attr("data-axis", "x");
+    paint5(el);
+    bindComponent13(el, leverApi, {
+      name: (x ?? y).disabled ? "disabled" : "default",
+      config: { x: x ? Number(x.value) : null, y: y ? Number(y.value) : null }
+    });
+    dfDollar13(el).on("pointerdown", (e) => {
+      if (e.button !== 0 || rt.pointer !== null || (x ?? y).disabled || e.target instanceof HTMLInputElement)
+        return;
+      e.preventDefault();
+      rt.pointer = e.pointerId;
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch {}
+      leverApi.setState(el, "moving");
+      follow2(el, e);
+    });
+    dfDollar13(el).on("pointermove", (e) => {
+      if (e.pointerId === rt.pointer)
+        follow2(el, e);
+    });
+    const letGo = (e) => {
+      if (e.pointerId !== rt.pointer)
+        return;
+      rt.pointer = null;
+      springBack(el);
+      if (el.dataset.stateName === "moving")
+        leverApi.setState(el, "default");
+    };
+    dfDollar13(el).on("pointerup", letGo);
+    dfDollar13(el).on("pointercancel", letGo);
+    dfDollar13(el).on("lostpointercapture", letGo);
+    for (const i of [x, y]) {
+      if (!i)
+        continue;
+      dfDollar13(i).on("input", () => {
+        paint5(el);
+      });
+      dfDollar13(i).on("keyup", (e) => {
+        if (ARROWS.has(e.key) && springs(el, i === x ? "x" : "y")) {
+          const rest = restOf(i);
+          if (Number(i.value) !== rest)
+            show3(el, i === x ? rest : undefined, i === y ? rest : undefined, true);
+        }
+      });
+      dfDollar13(i).on("blur", () => {
+        if (springs(el, i === x ? "x" : "y") && Number(i.value) !== restOf(i))
+          show3(el, i === x ? restOf(i) : undefined, i === y ? restOf(i) : undefined, true);
+      });
+    }
+  });
+}
+var resolve12 = (target) => {
+  const el = typeof target === "string" ? dfDollar13(target).get(0) : target;
+  const lever = el?.closest?.(".lever");
+  return lever?._lever ? lever : undefined;
+};
+df$13.lever = {
+  value: (target, values) => {
+    const el = resolve12(target);
+    if (!el)
+      return { x: null, y: null };
+    if (values)
+      leverApi.setState(el, el.dataset.stateName === "disabled" ? "disabled" : "default", { ...values });
+    const rt = runtimeOf8(el);
+    return { x: rt.x ? Number(rt.x.value) : null, y: rt.y ? Number(rt.y.value) : null };
+  },
+  release: (target) => {
+    const el = resolve12(target);
+    if (el)
+      springBack(el);
+  }
+};
+init13();
+new MutationObserver(init13).observe(document, { childList: true, subtree: true });
+
+// dist/components/ribbon/ribbon.js
+var __df$core14 = globalThis.df$;
+var __df$shared14 = __df$core14 && __df$core14.shadcn && __df$core14.shadcn.shared;
+if (!__df$shared14 || __df$shared14.abi !== "0.10.2") {
+  throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
+}
+var { defussGlobals: defussGlobals14, defussQuery: defussQuery14, componentState: componentState14, bindComponent: bindComponent14 } = __df$shared14;
+var df$14 = defussGlobals14();
+var dfDollar14 = defussQuery14();
+var ribbonStates = ["default", "touching", "disabled"];
+var clamp8 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+var num7 = (v, fallback) => {
+  const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
+  return Number.isFinite(n) ? n : fallback;
+};
+var runtimeOf9 = (el) => el._ribbon;
+var inputOf3 = (el) => dfDollar14(el).find("input.ribbon-input").get(0);
+var lo2 = (i) => num7(i.getAttribute("min"), 0);
+var hi2 = (i) => num7(i.getAttribute("max"), 100);
+var restOf2 = (i) => clamp8(num7(i.defaultValue, (lo2(i) + hi2(i)) / 2), lo2(i), hi2(i));
+var positionOf3 = (i, v) => hi2(i) === lo2(i) ? 0 : clamp8((v - lo2(i)) / (hi2(i) - lo2(i)), 0, 1);
+var vertical = (el) => el.getAttribute("data-orientation") === "vertical";
+var touching = (el) => runtimeOf9(el)?.pointer !== null;
+function settle4(i, v) {
+  const was = i.value;
+  i.value = String(v);
+  const out = Number(i.value);
+  i.value = was;
+  return out;
+}
+function paint6(el) {
+  const rt = runtimeOf9(el);
+  const p = positionOf3(rt.input, Number(rt.input.value));
+  rt.marker.style.setProperty("--ribbon-p", String(Math.round(p * 1e4) / 1e4));
+  rt.marker.style.setProperty("--ribbon-rest", String(Math.round(positionOf3(rt.input, restOf2(rt.input)) * 1e4) / 1e4));
+}
+function show4(el, v, committed) {
+  const rt = runtimeOf9(el);
+  const value = settle4(rt.input, v);
+  const changed = value !== Number(rt.input.value);
+  if (changed)
+    rt.input.value = String(value);
+  paint6(el);
+  if (!changed && !(committed && rt.sliding))
+    return;
+  rt.sliding = !committed;
+  if (changed)
+    rt.input.dispatchEvent(new Event("input", { bubbles: true }));
+  if (committed)
+    rt.input.dispatchEvent(new Event("change", { bubbles: true }));
+  el.dispatchEvent(new CustomEvent("ribbon-change", {
+    bubbles: true,
+    detail: { value, position: positionOf3(rt.input, value), touching: touching(el), committed }
+  }));
+}
+function shareAt(el, e) {
+  const r = el.getBoundingClientRect();
+  return vertical(el) ? clamp8((r.bottom - e.clientY) / Math.max(1, r.height), 0, 1) : clamp8((e.clientX - r.left) / Math.max(1, r.width), 0, 1);
+}
+function follow3(el, e) {
+  const rt = runtimeOf9(el);
+  const at = shareAt(el, e);
+  const p = rt.from ? clamp8(rt.from.p + (at - rt.from.at), 0, 1) : at;
+  show4(el, lo2(rt.input) + p * (hi2(rt.input) - lo2(rt.input)), false);
+}
+function applyMarkup14(el, stateName) {
+  const input = inputOf3(el);
+  if (!input)
+    return;
+  const disabled = stateName === "disabled";
+  if (input.hasAttribute("disabled") !== disabled)
+    dfDollar14(input).attr("disabled", disabled ? "" : null);
+}
+function triggerStateChange14(el, stateName, incoming) {
+  applyMarkup14(el, stateName);
+  const rt = runtimeOf9(el);
+  if (!rt)
+    return;
+  if (stateName !== "touching") {
+    rt.pointer = null;
+    rt.from = null;
+  }
+  if ("value" in incoming)
+    show4(el, num7(incoming.value, Number(rt.input.value)), true);
+}
+var ribbonApi = componentState14({
+  component: "ribbon",
+  states: ribbonStates,
+  mergeConfig: true,
+  apply: (el, state, _previous, incoming) => triggerStateChange14(el, state.name, incoming),
+  read: (el, state) => {
+    const rt = runtimeOf9(el);
+    if (!rt)
+      return state;
+    const value = Number(rt.input.value);
+    const name = rt.input.disabled ? "disabled" : state.name === "disabled" ? "default" : state.name;
+    if (name === state.name && state.config.value === value)
+      return state;
+    return { name, config: { ...state.config, value } };
+  },
+  markup: (el, state) => applyMarkup14(el, state.name),
+  events: ["input", "change"]
+});
+df$14.ribbonApi = ribbonApi;
+df$14.ribbonStates = ribbonStates;
+function letGo(el) {
+  const rt = runtimeOf9(el);
+  rt.pointer = null;
+  rt.from = null;
+  show4(el, el.hasAttribute("data-hold") ? Number(rt.input.value) : restOf2(rt.input), true);
+  if (el.dataset.stateName === "touching")
+    ribbonApi.setState(el, "default");
+}
+var KEYS2 = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
+function init14() {
+  dfDollar14(".ribbon:not([data-init])").toArray().forEach((el) => {
+    el.dataset.init = "";
+    const input = inputOf3(el);
+    if (!input)
+      return;
+    const marker = dfDollar14('<span class="ribbon-track" aria-hidden="true" data-ce-chrome></span>').get(0);
+    dfDollar14(el).append(marker);
+    const rt = { input, marker, pointer: null, from: null, sliding: false };
+    el._ribbon = rt;
+    paint6(el);
+    bindComponent14(el, ribbonApi, {
+      name: input.disabled ? "disabled" : "default",
+      config: { value: Number(input.value) }
+    });
+    dfDollar14(el).on("pointerdown", (e) => {
+      if (e.button !== 0 || rt.pointer !== null || input.disabled)
+        return;
+      e.preventDefault();
+      input.focus({ preventScroll: true, focusVisible: false });
+      rt.pointer = e.pointerId;
+      try {
+        el.setPointerCapture(e.pointerId);
+      } catch {}
+      rt.from = el.getAttribute("data-mode") === "relative" ? { at: shareAt(el, e), p: positionOf3(input, Number(input.value)) } : null;
+      ribbonApi.setState(el, "touching");
+      follow3(el, e);
+    });
+    dfDollar14(el).on("pointermove", (e) => {
+      if (e.pointerId === rt.pointer)
+        follow3(el, e);
+    });
+    const up = (e) => {
+      if (e.pointerId === rt.pointer)
+        letGo(el);
+    };
+    dfDollar14(el).on("pointerup", up);
+    dfDollar14(el).on("pointercancel", up);
+    dfDollar14(el).on("lostpointercapture", up);
+    dfDollar14(input).on("input", () => paint6(el));
+    dfDollar14(input).on("keyup", (e) => {
+      if (KEYS2.has(e.key) && !el.hasAttribute("data-hold"))
+        show4(el, restOf2(input), true);
+    });
+    new MutationObserver(() => {
+      if (!el.hasAttribute("data-hold") && rt.pointer === null)
+        show4(el, restOf2(input), true);
+    }).observe(el, { attributes: true, attributeFilter: ["data-hold"] });
+  });
+}
+var resolve13 = (target) => {
+  const el = typeof target === "string" ? dfDollar14(target).get(0) : target;
+  const ribbon = el?.closest?.(".ribbon");
+  return ribbon?._ribbon ? ribbon : undefined;
+};
+df$14.ribbon = {
+  value: (target, value) => {
+    const el = resolve13(target);
+    if (!el)
+      return NaN;
+    if (value !== undefined)
+      ribbonApi.setState(el, el.dataset.stateName === "disabled" ? "disabled" : "default", { value });
+    return Number(runtimeOf9(el).input.value);
+  },
+  hold: (target, on) => {
+    const el = resolve13(target);
+    if (!el)
+      return false;
+    if (typeof on === "boolean" && el.hasAttribute("data-hold") !== on)
+      dfDollar14(el).attr("data-hold", on ? "" : null);
+    return el.hasAttribute("data-hold");
+  }
+};
+init14();
+new MutationObserver(init14).observe(document, { childList: true, subtree: true });
+
+// dist/components/envelope/envelope.js
+var __df$core15 = globalThis.df$;
+var __df$shared15 = __df$core15 && __df$core15.shadcn && __df$core15.shadcn.shared;
+if (!__df$shared15 || __df$shared15.abi !== "0.10.2") {
+  throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
+}
+var { defussGlobals: defussGlobals15, defussQuery: defussQuery15, componentState: componentState15, bindComponent: bindComponent15, textLocale: textLocale4 } = __df$shared15;
+var df$15 = defussGlobals15();
+var dfDollar15 = defussQuery15();
 var envelopeStates = ["default", "playing", "editing", "disabled"];
 var MAX_TIME = 32;
 var F_MIN = 20;
@@ -3369,15 +4931,15 @@ var DEFAULTS = {
   dynamics: { threshold: -18, ratio: 4, knee: 6, makeup: 0, attack: 0.01, release: 0.1 }
 };
 var described2 = 0;
-var clamp5 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-var num4 = (v, fallback) => {
+var clamp9 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+var num8 = (v, fallback) => {
   const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
 var esc6 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 var tidy2 = (v) => Number(v.toPrecision(6));
 var r1 = (v) => String(Math.round(v * 10) / 10);
-var runtimeOf4 = (el) => el._envelope;
+var runtimeOf10 = (el) => el._envelope;
 var kindOf = (el) => {
   const k = el.getAttribute("data-kind");
   return k === "dynamics" || k === "filter" ? k : "adsr";
@@ -3388,7 +4950,7 @@ function shape(t, curve) {
     return t;
   return (1 - Math.exp(-k * t)) / (1 - Math.exp(-k));
 }
-var bendFor = (share) => clamp5(2 * Math.log(share / (1 - share)) / 8, -1, 1);
+var bendFor = (share) => clamp9(2 * Math.log(share / (1 - share)) / 8, -1, 1);
 function levelAt(p, t, gateOff, v0 = 0) {
   const held = (s) => {
     let u = s;
@@ -3483,10 +5045,10 @@ function bandOf(raw) {
   const [qlo, qhi] = isCut(type) ? QS.cut : QS.q;
   const band = {
     type,
-    frequency: tidy2(clamp5(num4(r.frequency, 1000), F_MIN, F_MAX)),
-    Q: hasQ(type) ? tidy2(clamp5(num4(r.Q, isCut(type) ? 0 : 1), qlo, qhi)) : 1,
-    gain: hasGain(type) ? tidy2(clamp5(num4(r.gain, 0), -24, 24)) : 0,
-    slope: isCut(type) ? clamp5(Math.round(num4(r.slope, 12) / 12) * 12, 12, 48) : 12,
+    frequency: tidy2(clamp9(num8(r.frequency, 1000), F_MIN, F_MAX)),
+    Q: hasQ(type) ? tidy2(clamp9(num8(r.Q, isCut(type) ? 0 : 1), qlo, qhi)) : 1,
+    gain: hasGain(type) ? tidy2(clamp9(num8(r.gain, 0), -24, 24)) : 0,
+    slope: isCut(type) ? clamp9(Math.round(num8(r.slope, 12) / 12) * 12, 12, 48) : 12,
     on: r.on !== false
   };
   const out = {};
@@ -3506,7 +5068,7 @@ function paramsOf(kind, raw, base) {
     return { bands: list.map(bandOf).filter((b) => !!b) };
   }
   const b = base ?? DEFAULTS[kind];
-  const pick = (key, lo, hi, fallback) => tidy2(clamp5(num4(r[key], num4(b[key], fallback)), lo, hi));
+  const pick = (key, lo, hi, fallback) => tidy2(clamp9(num8(r[key], num8(b[key], fallback)), lo, hi));
   if (kind === "dynamics")
     return {
       threshold: pick("threshold", -96, 0, -18),
@@ -3532,9 +5094,9 @@ function paramsOf(kind, raw, base) {
   return out;
 }
 var clone = (p) => JSON.parse(JSON.stringify(p));
-var keyOf = (b, i) => b.id ?? String(i + 1);
+var keyOf2 = (b, i) => b.id ?? String(i + 1);
 function liveBand(rt, b, i) {
-  const m = rt.mod.get(keyOf(b, i));
+  const m = rt.mod.get(keyOf2(b, i));
   return m ? bandOf({ ...b, ...m }) ?? b : b;
 }
 var fmt = (locale, o) => new Intl.NumberFormat(locale, o);
@@ -3569,8 +5131,8 @@ function bandText(locale, b) {
   return parts.join(", ");
 }
 function summary(el) {
-  const rt = runtimeOf4(el);
-  const locale = textLocale3(el);
+  const rt = runtimeOf10(el);
+  const locale = textLocale4(el);
   if (rt.kind === "filter") {
     const bands = rt.params.bands;
     return bands.length ? bands.map((b, i) => `${bandName(b, i)}: ${TYPE_NAMES[b.type].toLowerCase()}, ${bandText(locale, b)}`).join("; ") : "No bands";
@@ -3598,22 +5160,22 @@ function colorOf3(color, i) {
   return `var(--chart-${i % 5 + 1})`;
 }
 function viewOf(el, p, kind) {
-  const range = Math.abs(num4(el.getAttribute("data-range"), kind === "dynamics" ? 60 : 24)) || 24;
+  const range = Math.abs(num8(el.getAttribute("data-range"), kind === "dynamics" ? 60 : 24)) || 24;
   if (kind !== "adsr")
     return { T: 1, sustainWidth: 0, floor: -range, range };
   const a = p;
   const span = sustainStart(a) + a.release;
   const sustainWidth = Math.max(span * 0.25, 0.05);
-  const T = Math.max(span + sustainWidth, num4(el.getAttribute("data-length"), 0));
+  const T = Math.max(span + sustainWidth, num8(el.getAttribute("data-length"), 0));
   return { T, sustainWidth, floor: -range, range };
 }
 var gateAt = (p, v) => sustainStart(p) + v.sustainWidth;
 var fxFreq = (f) => Math.log(f / F_MIN) / Math.log(F_MAX / F_MIN);
 var freqFx = (fx) => F_MIN * (F_MAX / F_MIN) ** fx;
 function handlesOf(el) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   const v = rt.view;
-  const locale = textLocale3(el);
+  const locale = textLocale4(el);
   const time = (key, from) => ({
     setX: (fx) => set(el, { [key]: Math.max(0, fx * v.T - from()) }, key),
     keyX: (dir, fine) => {
@@ -3639,9 +5201,9 @@ function handlesOf(el) {
       now: p[key],
       min: -1,
       max: 1,
-      setY: (fy) => set(el, { [key]: bendFor(clamp5(share(fy), 0.02, 0.98)) }, key),
-      keyY: (dir, fine) => set(el, { [key]: clamp5(p[key] + dir * (fine ? 0.01 : 0.05), -1, 1) }, key),
-      keyX: (dir, fine) => set(el, { [key]: clamp5(p[key] + dir * (fine ? 0.01 : 0.05), -1, 1) }, key)
+      setY: (fy) => set(el, { [key]: bendFor(clamp9(share(fy), 0.02, 0.98)) }, key),
+      keyY: (dir, fine) => set(el, { [key]: clamp9(p[key] + dir * (fine ? 0.01 : 0.05), -1, 1) }, key),
+      keyX: (dir, fine) => set(el, { [key]: clamp9(p[key] + dir * (fine ? 0.01 : 0.05), -1, 1) }, key)
     });
     if (p.delay !== undefined)
       out.push({
@@ -3690,8 +5252,8 @@ function handlesOf(el) {
       min: 0,
       max: MAX_TIME,
       ...time("decay", () => held),
-      setY: (fy) => set(el, { sustain: clamp5(fy, 0, 1) }, "sustain"),
-      keyY: (dir, fine) => set(el, { sustain: clamp5(p.sustain + dir * (fine ? 0.001 : 0.01), 0, 1) }, "sustain")
+      setY: (fy) => set(el, { sustain: clamp9(fy, 0, 1) }, "sustain"),
+      keyY: (dir, fine) => set(el, { sustain: clamp9(p.sustain + dir * (fine ? 0.001 : 0.01), 0, 1) }, "sustain")
     });
     if (p.decay > 0 && p.sustain < 0.999)
       bend("decayCurve", "Decay curve", held + p.decay / 2, 1 + (p.sustain - 1) * shape(0.5, p.decayCurve), (fy) => (1 - fy) / (1 - p.sustain));
@@ -3725,9 +5287,9 @@ function handlesOf(el) {
         now: p.threshold,
         min: v.floor,
         max: 0,
-        setX: (fx) => set(el, { threshold: clamp5(v.floor + fx * span, v.floor, 0) }, "threshold"),
-        keyX: (dir, fine) => set(el, { threshold: clamp5(p.threshold + dir * (fine ? 0.1 : 1), v.floor, 0) }, "threshold"),
-        keyY: (dir, fine) => set(el, { knee: clamp5(p.knee + dir * (fine ? 0.1 : 1), 0, 24) }, "knee")
+        setX: (fx) => set(el, { threshold: clamp9(v.floor + fx * span, v.floor, 0) }, "threshold"),
+        keyX: (dir, fine) => set(el, { threshold: clamp9(p.threshold + dir * (fine ? 0.1 : 1), v.floor, 0) }, "threshold"),
+        keyY: (dir, fine) => set(el, { knee: clamp9(p.knee + dir * (fine ? 0.1 : 1), 0, 24) }, "knee")
       },
       {
         id: "ratio",
@@ -3741,11 +5303,11 @@ function handlesOf(el) {
         setY: (fyv) => {
           const o = v.floor + fyv * span - p.makeup;
           const ratio = o <= p.threshold + 0.01 ? 100 : o >= 0 ? 1 : -p.threshold / (o - p.threshold);
-          set(el, { ratio: clamp5(ratio, 1, 100) }, "ratio");
+          set(el, { ratio: clamp9(ratio, 1, 100) }, "ratio");
         },
         keyY: (dir, fine) => {
           const f = fine ? 1.01 : 1.1;
-          set(el, { ratio: clamp5(dir < 0 ? p.ratio * f : p.ratio / f, 1, 100) }, "ratio");
+          set(el, { ratio: clamp9(dir < 0 ? p.ratio * f : p.ratio / f, 1, 100) }, "ratio");
         }
       }
     ];
@@ -3753,46 +5315,46 @@ function handlesOf(el) {
   const bands = rt.params.bands;
   const R = v.range;
   return bands.map((b, i) => {
-    const key = keyOf(b, i);
+    const key = keyOf2(b, i);
     const put = (patch, param) => {
       const next = rt.params.bands.map((x, j) => j === i ? { ...x, ...patch } : x);
       set(el, { bands: next }, `${key}.${param}`);
     };
     const yParam = (dbv) => {
       if (b.type === "peaking")
-        return { gain: clamp5(dbv, -24, 24) };
+        return { gain: clamp9(dbv, -24, 24) };
       if (b.type === "lowshelf" || b.type === "highshelf")
-        return { gain: clamp5(dbv * 2, -24, 24) };
+        return { gain: clamp9(dbv * 2, -24, 24) };
       if (isCut(b.type))
-        return { Q: clamp5(dbv / stages(b), QS.cut[0], QS.cut[1]) };
+        return { Q: clamp9(dbv / stages(b), QS.cut[0], QS.cut[1]) };
       return null;
     };
     const q = (dir, fine) => {
       if (!hasQ(b.type))
         return;
       if (isCut(b.type))
-        put({ Q: clamp5(b.Q + dir * (fine ? 0.1 : 0.5), QS.cut[0], QS.cut[1]) }, "Q");
+        put({ Q: clamp9(b.Q + dir * (fine ? 0.1 : 0.5), QS.cut[0], QS.cut[1]) }, "Q");
       else
-        put({ Q: clamp5(b.Q * (dir > 0 ? fine ? 1.01 : 1.1 : 1 / (fine ? 1.01 : 1.1)), QS.q[0], QS.q[1]) }, "Q");
+        put({ Q: clamp9(b.Q * (dir > 0 ? fine ? 1.01 : 1.1 : 1 / (fine ? 1.01 : 1.1)), QS.q[0], QS.q[1]) }, "Q");
     };
     return {
       id: key,
       label: bandName(b, i),
       x: fxFreq(b.frequency),
-      y: (clamp5(bandY(b), -R, R) + R) / (2 * R),
+      y: (clamp9(bandY(b), -R, R) + R) / (2 * R),
       text: `${bandName(b, i)} ${bandText(locale, b)}`,
       now: b.frequency,
       min: F_MIN,
       max: F_MAX,
       color: colorOf3(b.color, i),
       off: !b.on,
-      setX: (fx) => put({ frequency: clamp5(freqFx(fx), F_MIN, F_MAX) }, "frequency"),
+      setX: (fx) => put({ frequency: clamp9(freqFx(fx), F_MIN, F_MAX) }, "frequency"),
       setY: (fy) => {
         const patch = yParam(fy * 2 * R - R);
         if (patch)
           put(patch, Object.keys(patch)[0]);
       },
-      keyX: (dir, fine) => put({ frequency: clamp5(b.frequency * 2 ** (dir * (fine ? 0.1 : 1) / 12), F_MIN, F_MAX) }, "frequency"),
+      keyX: (dir, fine) => put({ frequency: clamp9(b.frequency * 2 ** (dir * (fine ? 0.1 : 1) / 12), F_MIN, F_MAX) }, "frequency"),
       keyY: (dir, fine) => {
         const patch = yParam(bandY(b) + dir * (fine ? 0.1 : 0.5));
         if (patch)
@@ -3806,7 +5368,7 @@ var X = (fx) => r1(fx * 1000);
 var Y = (fy) => r1((1 - fy) * 1000);
 var line = (pts) => pts.length ? `M${pts.map(([x, y]) => `${X(x)} ${Y(y)}`).join("L")}` : "";
 function paths(el) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   const v = rt.view;
   const out = {
     grid: "",
@@ -3869,14 +5431,14 @@ function paths(el) {
     const pts = [];
     for (let i = 0;i <= 160; i++) {
       const x = v.floor + span * i / 160;
-      pts.push([fy(x), clamp5(fy(staticCurve(p, x) + p.makeup), -0.05, 1.05)]);
+      pts.push([fy(x), clamp9(fy(staticCurve(p, x) + p.makeup), -0.05, 1.05)]);
     }
     out.curve = line(pts);
     out.fill = `${line(pts)}L1000 1000L0 1000Z`;
     return out;
   }
   const R = v.range;
-  const fy = (db) => (clamp5(db, -R * 1.2, R * 1.2) + R) / (2 * R);
+  const fy = (db) => (clamp9(db, -R * 1.2, R * 1.2) + R) / (2 * R);
   for (let dec = 10;dec <= 1e4; dec *= 10)
     for (let m = 1;m <= 9; m++) {
       const f = dec * m;
@@ -3922,16 +5484,16 @@ function paths(el) {
     out.ghost = line(xs.map((x, j) => [x, fy(sum(bands)[j])]));
   return out;
 }
-function draw3(el) {
-  const rt = runtimeOf4(el);
+function draw4(el) {
+  const rt = runtimeOf10(el);
   if (!rt.frozen)
     rt.view = viewOf(el, rt.params, rt.kind);
   const d = paths(el);
-  const svg = dfDollar8(rt.svg);
+  const svg = dfDollar15(rt.svg);
   const put = (sel, value) => {
     const path = svg.find(sel).get(0);
     if (path && path.getAttribute("d") !== value)
-      dfDollar8(path).attr("d", value || null);
+      dfDollar15(path).attr("d", value || null);
   };
   put(".envelope-grid", d.grid);
   put(".envelope-grid-major", d.major);
@@ -3947,7 +5509,7 @@ function draw3(el) {
       p.remove();
     const markup = d.bands.map(() => '<path class="envelope-band-curve"></path>').join("");
     if (markup) {
-      const made = dfDollar8(`<svg>${markup}</svg>`).children().toArray();
+      const made = dfDollar15(`<svg>${markup}</svg>`).children().toArray();
       const ref = svg.find(".envelope-fill").get(0);
       for (const p of made)
         ref?.before(p);
@@ -3956,22 +5518,22 @@ function draw3(el) {
   svg.find(".envelope-band-curve").toArray().forEach((p, i) => {
     const b = d.bands[i];
     if (p.getAttribute("d") !== b.d)
-      dfDollar8(p).attr("d", b.d);
+      dfDollar15(p).attr("d", b.d);
     p.style.setProperty("--envelope-band-color", b.color);
-    dfDollar8(p).attr("data-off", b.off ? "" : null);
+    dfDollar15(p).attr("data-off", b.off ? "" : null);
   });
-  const labels = dfDollar8(rt.plot).find(".envelope-ticks");
+  const labels = dfDollar15(rt.plot).find(".envelope-ticks");
   if (labels.html() !== d.labels)
     labels.html(d.labels);
   drawHandles(el);
   drawPhases(el);
   const text = summary(el);
-  if (dfDollar8(rt.desc).text() !== text)
-    dfDollar8(rt.desc).text(text);
+  if (dfDollar15(rt.desc).text() !== text)
+    dfDollar15(rt.desc).text(text);
 }
 function drawHandles(el) {
-  const rt = runtimeOf4(el);
-  const box = dfDollar8(rt.plot).find(".envelope-handles");
+  const rt = runtimeOf10(el);
+  const box = dfDollar15(rt.plot).find(".envelope-handles");
   const readonly = el.hasAttribute("data-readonly");
   const list = readonly ? [] : handlesOf(el);
   const disabled = rt.status === "disabled";
@@ -3985,10 +5547,10 @@ function drawHandles(el) {
   for (const h of list) {
     let node = have.get(h.id);
     if (!node) {
-      node = dfDollar8(`<span class="envelope-handle" role="slider" data-handle="${esc6(h.id)}"></span>`).get(0);
+      node = dfDollar15(`<span class="envelope-handle" role="slider" data-handle="${esc6(h.id)}"></span>`).get(0);
       box.append(node);
     }
-    const n = dfDollar8(node);
+    const n = dfDollar15(node);
     const attrs = {
       tabindex: disabled ? "-1" : "0",
       "aria-label": h.label,
@@ -4011,8 +5573,8 @@ function drawHandles(el) {
   }
 }
 function drawPhases(el) {
-  const rt = runtimeOf4(el);
-  const strip = dfDollar8(rt.graph).find(".envelope-phases");
+  const rt = runtimeOf10(el);
+  const strip = dfDollar15(rt.graph).find(".envelope-phases");
   if (!strip.length)
     return;
   if (rt.kind !== "adsr") {
@@ -4037,20 +5599,20 @@ function drawPhases(el) {
   showPhase(el, rt.play?.phase ?? rt.live?.phase ?? "idle");
 }
 function showPhase(el, phase) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   const active = rt.status === "playing" && phase !== "idle" ? phase : null;
   if (rt.graph.getAttribute("data-phase") !== active)
-    dfDollar8(rt.graph).attr("data-phase", active);
-  for (const node of dfDollar8(rt.graph).find(".envelope-stage, .envelope-phase").toArray()) {
+    dfDollar15(rt.graph).attr("data-phase", active);
+  for (const node of dfDollar15(rt.graph).find(".envelope-stage, .envelope-phase").toArray()) {
     const on = (node.getAttribute("data-stage") ?? node.getAttribute("data-phase")) === active;
     if (node.hasAttribute("data-active") !== on)
-      dfDollar8(node).attr("data-active", on ? "" : null);
+      dfDollar15(node).attr("data-active", on ? "" : null);
   }
 }
 function showDot(el, x, y = 0) {
-  const rt = runtimeOf4(el);
-  const dot = dfDollar8(rt.plot).find(".envelope-dot").get(0);
-  const head = dfDollar8(rt.plot).find(".envelope-playhead").get(0);
+  const rt = runtimeOf10(el);
+  const dot = dfDollar15(rt.plot).find(".envelope-dot").get(0);
+  const head = dfDollar15(rt.plot).find(".envelope-playhead").get(0);
   for (const n of [dot, head]) {
     if (!n)
       continue;
@@ -4060,23 +5622,23 @@ function showDot(el, x, y = 0) {
       continue;
     }
     n.hidden = false;
-    n.style.setProperty("--envelope-x", String(Math.round(clamp5(x, 0, 1) * 1e4) / 1e4));
-    n.style.setProperty("--envelope-y", String(Math.round(clamp5(y, 0, 1) * 1e4) / 1e4));
+    n.style.setProperty("--envelope-x", String(Math.round(clamp9(x, 0, 1) * 1e4) / 1e4));
+    n.style.setProperty("--envelope-y", String(Math.round(clamp9(y, 0, 1) * 1e4) / 1e4));
   }
 }
 function boundOf3(el, sel) {
-  const out = dfDollar8(el).find(sel).toArray();
+  const out = dfDollar15(el).find(sel).toArray();
   if (el.id)
-    for (const bound of dfDollar8(`[data-envelope-for="${CSS.escape(el.id)}"]`).toArray()) {
+    for (const bound of dfDollar15(`[data-envelope-for="${CSS.escape(el.id)}"]`).toArray()) {
       if (bound.matches(sel))
         out.push(bound);
-      out.push(...dfDollar8(bound).find(sel).toArray());
+      out.push(...dfDollar15(bound).find(sel).toArray());
     }
   return out;
 }
 function ownerOf(node) {
   const forId = node.closest("[data-envelope-for]")?.getAttribute("data-envelope-for");
-  const el = forId ? dfDollar8(`#${CSS.escape(forId)}`).get(0) : node.closest(".envelope");
+  const el = forId ? dfDollar15(`#${CSS.escape(forId)}`).get(0) : node.closest(".envelope");
   return el?._envelope ? el : undefined;
 }
 function paramValue(rt, name) {
@@ -4084,7 +5646,7 @@ function paramValue(rt, name) {
     return rt.params[name];
   const [band, key] = name.split(".");
   const bands = rt.params.bands;
-  const b = bands.find((x, i) => keyOf(x, i) === band);
+  const b = bands.find((x, i) => keyOf2(x, i) === band);
   return b ? b[key] : undefined;
 }
 function paramPatch(rt, name, value) {
@@ -4092,15 +5654,15 @@ function paramPatch(rt, name, value) {
     return name in rt.params || name === "delay" || name === "hold" ? { [name]: value } : null;
   const [band, key] = name.split(".");
   const bands = rt.params.bands;
-  const i = bands.findIndex((x, j) => keyOf(x, j) === band);
+  const i = bands.findIndex((x, j) => keyOf2(x, j) === band);
   if (i < 0 || !key)
     return null;
   return { bands: bands.map((b, j) => j === i ? { ...b, [key]: value } : b) };
 }
 var fieldValue = (field) => field instanceof HTMLInputElement && field.type === "checkbox" ? field.checked : field.tagName === "SELECT" && Number.isNaN(Number(field.value)) ? field.value : Number(field.value);
-var fieldOf = (ctl) => ctl.matches("input, select") ? ctl : dfDollar8(ctl).find("input, select").get(0) ?? null;
+var fieldOf = (ctl) => ctl.matches("input, select") ? ctl : dfDollar15(ctl).find("input, select").get(0) ?? null;
 function syncControls(el, except) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   rt.writing = true;
   try {
     for (const ctl of boundOf3(el, "[data-envelope-param]")) {
@@ -4122,8 +5684,8 @@ function syncControls(el, except) {
       if (field.value === String(value))
         continue;
       const knob = ctl.closest(".knob");
-      if (knob && df$8.knob)
-        df$8.knob.value(knob, Number(value));
+      if (knob && df$15.knob)
+        df$15.knob.value(knob, Number(value));
       else {
         field.value = String(value);
         field.dispatchEvent(new Event("input", { bubbles: true }));
@@ -4134,8 +5696,8 @@ function syncControls(el, except) {
   }
 }
 function writeOutputs(el) {
-  const rt = runtimeOf4(el);
-  const locale = textLocale3(el);
+  const rt = runtimeOf10(el);
+  const locale = textLocale4(el);
   for (const out of boundOf3(el, "[data-envelope-output]")) {
     const what = out.getAttribute("data-envelope-output");
     let text = "";
@@ -4145,23 +5707,23 @@ function writeOutputs(el) {
       text = rt.live ? dbText(locale, -rt.live.gr) : dbText(locale, 0);
     else if (what === "value")
       text = rt.kind === "adsr" ? pctText(locale, rt.play?.value ?? 0) : rt.live?.input != null ? dbText(locale, rt.live.input - rt.live.gr + rt.params.makeup) : "";
-    if (dfDollar8(out).text() !== text)
-      dfDollar8(out).text(text);
+    if (dfDollar15(out).text() !== text)
+      dfDollar15(out).text(text);
   }
   for (const btn of boundOf3(el, '[data-envelope-action="gate"]')) {
     const on = String(!!rt.play && rt.play.gateOff === null);
     if (btn.getAttribute("aria-pressed") !== on)
-      dfDollar8(btn).attr("aria-pressed", on);
+      dfDollar15(btn).attr("aria-pressed", on);
   }
 }
 var sourceText = (json, authored) => json === authored.json ? authored.text : json;
-function set(el, patch, handle, committed = !runtimeOf4(el).drag, from = null) {
-  const rt = runtimeOf4(el);
+function set(el, patch, handle, committed = !runtimeOf10(el).drag, from = null) {
+  const rt = runtimeOf10(el);
   const next = paramsOf(rt.kind, { ...rt.params, ...patch }, rt.params);
   const changed = JSON.stringify(next) !== JSON.stringify(rt.params);
   rt.params = next;
   if (changed) {
-    draw3(el);
+    draw4(el);
     syncControls(el, from);
     for (const c of rt.chains)
       tune(el, c);
@@ -4176,8 +5738,8 @@ function set(el, patch, handle, committed = !runtimeOf4(el).drag, from = null) {
   }));
 }
 function writeSource(el) {
-  const rt = runtimeOf4(el);
-  const script = dfDollar8(el).children("script.envelope-source");
+  const rt = runtimeOf10(el);
+  const script = dfDollar15(el).children("script.envelope-source");
   if (!script.length)
     return;
   const text = sourceText(JSON.stringify(rt.params), rt.authored);
@@ -4185,7 +5747,7 @@ function writeSource(el) {
     script.text(text);
 }
 function tick(el) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   rt.frame = 0;
   const play = rt.play;
   if (!play || !el.isConnected)
@@ -4219,22 +5781,22 @@ function told(el, type, detail) {
   else
     el.dispatchEvent(new CustomEvent("envelope-value", { bubbles: true, detail }));
 }
-function noteOn(el, gate) {
-  const rt = runtimeOf4(el);
+function noteOn2(el, gate) {
+  const rt = runtimeOf10(el);
   if (rt.kind !== "adsr" || rt.status === "disabled")
     return;
   const v0 = rt.play?.value ?? 0;
   rt.play = { start: performance.now(), gateOff: null, gateLen: gate, v0, phase: "", value: v0 };
   if (rt.status !== "playing") {
     rt.status = "playing";
-    dfDollar8(el).attr("data-state-name", "playing");
+    dfDollar15(el).attr("data-state-name", "playing");
   }
   if (!rt.frame)
     rt.frame = requestAnimationFrame(() => tick(el));
   writeOutputs(el);
 }
-function noteOff(el) {
-  const rt = runtimeOf4(el);
+function noteOff2(el) {
+  const rt = runtimeOf10(el);
   const play = rt.play;
   if (!play || play.gateOff !== null)
     return;
@@ -4242,24 +5804,24 @@ function noteOff(el) {
   writeOutputs(el);
 }
 function finish(el) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   if (rt.frame)
     cancelAnimationFrame(rt.frame);
   rt.frame = 0;
   const had = !!rt.play || !!rt.live || rt.mod.size > 0;
   rt.play = null;
   rt.live = null;
-  dfDollar8(rt.graph).find(".envelope-meter").get(0)?.style.removeProperty("--envelope-reduction");
+  dfDollar15(rt.graph).find(".envelope-meter").get(0)?.style.removeProperty("--envelope-reduction");
   if (rt.mod.size) {
     rt.mod.clear();
-    draw3(el);
+    draw4(el);
     for (const c of rt.chains)
       tune(el, c);
   }
   showDot(el, null);
   if (rt.status === "playing") {
     rt.status = "default";
-    dfDollar8(el).attr("data-state-name", "default");
+    dfDollar15(el).attr("data-state-name", "default");
   }
   showPhase(el, "idle");
   writeOutputs(el);
@@ -4267,9 +5829,9 @@ function finish(el) {
     told(el, "envelope-phase", { value: 0, phase: "idle", time: 0 });
 }
 function feed(el, db, time, reduction) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   const p = rt.params;
-  const x = clamp5(db, -120, 24);
+  const x = clamp9(db, -120, 24);
   const target = Math.max(0, x - staticCurve(p, x));
   const live = rt.live ?? { gr: 0, input: null, at: time, phase: "idle", quiet: 0 };
   const before = live.gr;
@@ -4286,13 +5848,13 @@ function feed(el, db, time, reduction) {
   rt.live = live;
   if (rt.status !== "playing" && rt.status !== "disabled") {
     rt.status = "playing";
-    dfDollar8(el).attr("data-state-name", "playing");
+    dfDollar15(el).attr("data-state-name", "playing");
   }
   const v = rt.view;
   const output = x - live.gr + p.makeup;
   showDot(el, (x - v.floor) / -v.floor, (output - v.floor) / -v.floor);
-  const meter = dfDollar8(rt.graph).find(".envelope-meter").get(0);
-  meter?.style.setProperty("--envelope-reduction", String(Math.round(clamp5(live.gr / 24, 0, 1) * 1e4) / 1e4));
+  const meter = dfDollar15(rt.graph).find(".envelope-meter").get(0);
+  meter?.style.setProperty("--envelope-reduction", String(Math.round(clamp9(live.gr / 24, 0, 1) * 1e4) / 1e4));
   if (phase !== live.phase) {
     live.phase = phase;
     showPhase(el, phase);
@@ -4303,7 +5865,7 @@ function feed(el, db, time, reduction) {
   return live.gr;
 }
 function tune(el, c) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   if (rt.kind === "dynamics") {
     const p = rt.params;
     if (!c.comp || !c.makeup)
@@ -4346,9 +5908,9 @@ function tune(el, c) {
       f.gain.value = b.gain;
     }
 }
-function follow2(el, c) {
+function follow4(el, c) {
   c.frame = 0;
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   if (!c.analyser || !c.comp || !rt.chains.includes(c) || !el.isConnected)
     return;
   if (c.ctx instanceof AudioContext && c.ctx.state === "running") {
@@ -4363,13 +5925,13 @@ function follow2(el, c) {
     else if (rt.live && c.ctx.currentTime - rt.live.at > 0.3)
       finish(el);
   }
-  c.frame = requestAnimationFrame(() => follow2(el, c));
+  c.frame = requestAnimationFrame(() => follow4(el, c));
 }
-function applyMarkup8(el, stateName, config = {}) {
+function applyMarkup15(el, stateName, config = {}) {
   const disabled = stateName === "disabled" ? "true" : null;
   if (el.getAttribute("aria-disabled") !== disabled)
-    dfDollar8(el).attr("aria-disabled", disabled);
-  const script = dfDollar8(el).children("script.envelope-source");
+    dfDollar15(el).attr("aria-disabled", disabled);
+  const script = dfDollar15(el).children("script.envelope-source");
   if (!config.params || !script.length)
     return;
   const rt = el._envelope;
@@ -4387,36 +5949,36 @@ function applyMarkup8(el, stateName, config = {}) {
   if (script.text() !== text)
     script.text(text);
 }
-function triggerStateChange8(el, stateName, incoming) {
-  const rt = runtimeOf4(el);
+function triggerStateChange15(el, stateName, incoming) {
+  const rt = runtimeOf10(el);
   if (!rt) {
-    applyMarkup8(el, stateName, incoming);
+    applyMarkup15(el, stateName, incoming);
     return;
   }
   const was = rt.status;
   if (incoming.params)
     set(el, incoming.params, null, true);
-  applyMarkup8(el, stateName, { params: rt.params });
+  applyMarkup15(el, stateName, { params: rt.params });
   if (stateName !== "editing" && rt.drag)
     endDrag2(el, false, false);
   rt.status = stateName;
   rt.editHandle = stateName === "editing" ? incoming.handle ?? rt.drag?.handle ?? rt.editHandle : null;
   if (stateName === "playing") {
     if (was !== "playing" && rt.kind === "adsr")
-      noteOn(el, incoming.gate !== undefined && Number.isFinite(Number(incoming.gate)) ? Math.max(0, Number(incoming.gate)) : null);
+      noteOn2(el, incoming.gate !== undefined && Number.isFinite(Number(incoming.gate)) ? Math.max(0, Number(incoming.gate)) : null);
   } else if (was === "playing")
     finish(el);
   rt.status = stateName;
-  draw3(el);
+  draw4(el);
   writeOutputs(el);
 }
-var envelopeApi = componentState8({
+var envelopeApi = componentState15({
   component: "envelope",
   states: envelopeStates,
   mergeConfig: true,
-  apply: (el, state, _previous, incoming) => triggerStateChange8(el, state.name, incoming),
+  apply: (el, state, _previous, incoming) => triggerStateChange15(el, state.name, incoming),
   read: (el, state) => {
-    const rt = runtimeOf4(el);
+    const rt = runtimeOf10(el);
     if (!rt)
       return state;
     const c = state.config;
@@ -4429,13 +5991,13 @@ var envelopeApi = componentState8({
       config.handle = handle;
     return { name: rt.status, config };
   },
-  markup: (el, state) => applyMarkup8(el, state.name, state.config),
+  markup: (el, state) => applyMarkup15(el, state.name, state.config),
   events: ["envelope-change", "envelope-phase"]
 });
-df$8.envelopeApi = envelopeApi;
-df$8.envelopeStates = envelopeStates;
+df$15.envelopeApi = envelopeApi;
+df$15.envelopeStates = envelopeStates;
 function onPointerDown2(el, e) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   const node = e.target.closest?.(".envelope-handle");
   if (!rt || !node || rt.status === "disabled" || e.button !== 0)
     return;
@@ -4469,7 +6031,7 @@ function onPointerDown2(el, e) {
     drawHandles(el);
 }
 function onPointerMove2(el, e) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   const d = rt?.drag;
   if (!d || e.pointerId !== d.id)
     return;
@@ -4481,10 +6043,10 @@ function onPointerMove2(el, e) {
   d.y = e.clientY;
   const h = handlesOf(el).find((x) => x.id === d.handle);
   h?.setX?.(Math.max(0, d.fx));
-  handlesOf(el).find((x) => x.id === d.handle)?.setY?.(clamp5(d.fy, 0, 1));
+  handlesOf(el).find((x) => x.id === d.handle)?.setY?.(clamp9(d.fy, 0, 1));
 }
 function endDrag2(el, cancel, rest = true) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   const d = rt.drag;
   if (!d)
     return;
@@ -4498,12 +6060,12 @@ function endDrag2(el, cancel, rest = true) {
     set(el, JSON.parse(d.start), d.handle, true);
   else
     set(el, {}, d.handle, true);
-  draw3(el);
+  draw4(el);
   if (rest && rt.status === "editing")
     el.api?.setState("default");
 }
 function resetHandle(el, id) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   let authored;
   try {
     authored = paramsOf(rt.kind, JSON.parse(rt.authored.text || "null"));
@@ -4512,8 +6074,8 @@ function resetHandle(el, id) {
   }
   if (rt.kind === "filter") {
     const bands = rt.params.bands;
-    const i = bands.findIndex((b, j) => keyOf(b, j) === id);
-    const was = authored.bands.find((b, j) => keyOf(b, j) === id);
+    const i = bands.findIndex((b, j) => keyOf2(b, j) === id);
+    const was = authored.bands.find((b, j) => keyOf2(b, j) === id);
     if (i >= 0 && was)
       set(el, { bands: bands.map((b, j) => j === i ? was : b) }, id, true);
     return;
@@ -4527,7 +6089,7 @@ function resetHandle(el, id) {
   set(el, patch, id, true);
 }
 function onKey3(el, e) {
-  const rt = runtimeOf4(el);
+  const rt = runtimeOf10(el);
   const node = e.target.closest?.(".envelope-handle");
   if (!rt || !node || rt.status === "disabled" || e.altKey || e.ctrlKey || e.metaKey)
     return;
@@ -4560,11 +6122,11 @@ function onKey3(el, e) {
   fn();
 }
 var GRAPH = `<div class="envelope-graph"><div class="envelope-plot"><svg class="envelope-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="envelope-grid"></path><path class="envelope-grid-major"></path><path class="envelope-ref"></path><path class="envelope-fill"></path><path class="envelope-ghost"></path><path class="envelope-curve"></path>${STAGES.map((s) => `<path class="envelope-stage" data-stage="${s}"></path>`).join("")}</svg><div class="envelope-ticks" aria-hidden="true"></div><span class="envelope-playhead" hidden></span><span class="envelope-dot" hidden></span><div class="envelope-handles"></div></div><span class="envelope-meter" aria-hidden="true"></span><div class="envelope-phases" aria-hidden="true"></div></div>`;
-function init8() {
-  dfDollar8(".envelope:not([data-init])").toArray().forEach((el) => {
+function init15() {
+  dfDollar15(".envelope:not([data-init])").toArray().forEach((el) => {
     el.dataset.init = "";
     const kind = kindOf(el);
-    const script = dfDollar8(el).children("script.envelope-source");
+    const script = dfDollar15(el).children("script.envelope-source");
     const text = script.length ? script.text() : "";
     let raw = null;
     try {
@@ -4573,25 +6135,25 @@ function init8() {
       raw = null;
     }
     const params = paramsOf(kind, raw);
-    const graph = dfDollar8(GRAPH).get(0);
+    const graph = dfDollar15(GRAPH).get(0);
     if (script.length)
       script.after(graph);
     else
-      dfDollar8(el).prepend(graph);
-    const desc = dfDollar8(`<span class="envelope-desc" id="envelope-desc-${++described2}" hidden></span>`).get(0);
-    dfDollar8(graph).after(desc);
+      dfDollar15(el).prepend(graph);
+    const desc = dfDollar15(`<span class="envelope-desc" id="envelope-desc-${++described2}" hidden></span>`).get(0);
+    dfDollar15(graph).after(desc);
     if (!el.hasAttribute("role"))
-      dfDollar8(el).attr("role", "group");
+      dfDollar15(el).attr("role", "group");
     const by = (el.getAttribute("aria-describedby") ?? "").split(/\s+/).filter(Boolean);
-    dfDollar8(el).attr("aria-describedby", [...by, desc.id].join(" "));
+    dfDollar15(el).attr("aria-describedby", [...by, desc.id].join(" "));
     const rt = {
       kind,
       params,
       authored: { text, json: JSON.stringify(params) },
       status: el.getAttribute("aria-disabled") === "true" ? "disabled" : "default",
       graph,
-      plot: dfDollar8(graph).find(".envelope-plot").get(0),
-      svg: dfDollar8(graph).find("svg").get(0),
+      plot: dfDollar15(graph).find(".envelope-plot").get(0),
+      svg: dfDollar15(graph).find("svg").get(0),
       view: viewOf(el, params, kind),
       frozen: false,
       drag: null,
@@ -4606,23 +6168,23 @@ function init8() {
       pressed: null
     };
     el._envelope = rt;
-    draw3(el);
+    draw4(el);
     syncControls(el);
     writeOutputs(el);
-    bindComponent8(el, envelopeApi, { name: rt.status, config: { params: clone(params) } });
-    dfDollar8(rt.plot).on("pointerdown", (e) => onPointerDown2(el, e));
-    dfDollar8(rt.plot).on("pointermove", (e) => onPointerMove2(el, e));
-    dfDollar8(rt.plot).on("pointerup", () => endDrag2(el, false));
-    dfDollar8(rt.plot).on("pointercancel", () => endDrag2(el, false));
-    dfDollar8(rt.plot).on("lostpointercapture", () => endDrag2(el, false));
-    dfDollar8(rt.plot).on("dblclick", (e) => {
+    bindComponent15(el, envelopeApi, { name: rt.status, config: { params: clone(params) } });
+    dfDollar15(rt.plot).on("pointerdown", (e) => onPointerDown2(el, e));
+    dfDollar15(rt.plot).on("pointermove", (e) => onPointerMove2(el, e));
+    dfDollar15(rt.plot).on("pointerup", () => endDrag2(el, false));
+    dfDollar15(rt.plot).on("pointercancel", () => endDrag2(el, false));
+    dfDollar15(rt.plot).on("lostpointercapture", () => endDrag2(el, false));
+    dfDollar15(rt.plot).on("dblclick", (e) => {
       const node = e.target.closest?.(".envelope-handle");
       const id = node?.getAttribute("data-handle") ?? (rt.pressed && performance.now() - rt.pressed.at < 800 ? rt.pressed.id : null);
       if (id && rt.status !== "disabled")
         resetHandle(el, id);
     });
-    dfDollar8(rt.plot).on("keydown", (e) => onKey3(el, e));
-    dfDollar8(rt.plot).on("wheel", (e) => {
+    dfDollar15(rt.plot).on("keydown", (e) => onKey3(el, e));
+    dfDollar15(rt.plot).on("wheel", (e) => {
       const node = e.target.closest?.(".envelope-handle");
       if (!node || rt.status === "disabled" || rt.kind !== "filter")
         return;
@@ -4632,7 +6194,7 @@ function init8() {
       e.preventDefault();
       h.keyQ(e.deltaY < 0 ? 1 : -1, e.shiftKey);
     });
-    new MutationObserver(() => draw3(el)).observe(el, {
+    new MutationObserver(() => draw4(el)).observe(el, {
       attributes: true,
       attributeFilter: ["data-range", "data-length", "data-readonly", "lang"]
     });
@@ -4646,7 +6208,7 @@ if (!document.__envelopeInit) {
     if (!ctl)
       return;
     const el = ownerOf(ctl);
-    const rt = el && runtimeOf4(el);
+    const rt = el && runtimeOf10(el);
     if (!el || !rt || rt.writing || rt.status === "disabled")
       return;
     const field = fieldOf(ctl);
@@ -4668,9 +6230,9 @@ if (!document.__envelopeInit) {
       return;
     e.preventDefault();
     a.btn.focus?.({ preventScroll: true, focusVisible: false });
-    noteOn(a.el, null);
+    noteOn2(a.el, null);
     const up = () => {
-      noteOff(a.el);
+      noteOff2(a.el);
       document.removeEventListener("pointerup", up);
       document.removeEventListener("pointercancel", up);
     };
@@ -4683,19 +6245,19 @@ if (!document.__envelopeInit) {
       return;
     e.preventDefault();
     if (!e.repeat)
-      noteOn(a.el, null);
+      noteOn2(a.el, null);
   });
   document.addEventListener("keyup", (e) => {
     const a = action(e);
     if (!a || a.name !== "gate" || e.key !== " " && e.key !== "Enter")
       return;
     e.preventDefault();
-    noteOff(a.el);
+    noteOff2(a.el);
   });
   document.addEventListener("reset", (e) => {
     const form = e.target;
     setTimeout(() => {
-      const reads = dfDollar8(form).find("[data-envelope-param]").toArray().map((ctl) => {
+      const reads = dfDollar15(form).find("[data-envelope-param]").toArray().map((ctl) => {
         const field = fieldOf(ctl);
         return {
           el: ownerOf(ctl),
@@ -4706,7 +6268,7 @@ if (!document.__envelopeInit) {
       for (const { el, name, value } of reads) {
         if (!el || value === null)
           continue;
-        const patch = paramPatch(runtimeOf4(el), name, value);
+        const patch = paramPatch(runtimeOf10(el), name, value);
         if (patch)
           set(el, patch, name, true);
       }
@@ -4716,67 +6278,67 @@ if (!document.__envelopeInit) {
     const a = action(e);
     if (!a)
       return;
-    const rt = runtimeOf4(a.el);
+    const rt = runtimeOf10(a.el);
     if (a.name === "trigger") {
-      const gate = num4(a.btn.getAttribute("data-value"), NaN);
-      noteOn(a.el, Number.isFinite(gate) ? gate : sustainStart(rt.params) + 0.25);
+      const gate = num8(a.btn.getAttribute("data-value"), NaN);
+      noteOn2(a.el, Number.isFinite(gate) ? gate : sustainStart(rt.params) + 0.25);
     } else if (a.name === "stop")
       finish(a.el);
     else if (a.name === "reset")
       set(a.el, JSON.parse(rt.authored.json), null, true);
   });
 }
-var resolve8 = (target) => {
-  const el = typeof target === "string" ? dfDollar8(target).get(0) : target;
+var resolve14 = (target) => {
+  const el = typeof target === "string" ? dfDollar15(target).get(0) : target;
   const env = el?.closest?.(".envelope");
   return env?._envelope ? env : undefined;
 };
-df$8.envelope = {
+df$15.envelope = {
   params: (target, params) => {
-    const el = resolve8(target);
+    const el = resolve14(target);
     if (!el)
       return null;
     if (params)
       set(el, params, null, true);
-    return clone(runtimeOf4(el).params);
+    return clone(runtimeOf10(el).params);
   },
   noteOn: (target) => {
-    const el = resolve8(target);
+    const el = resolve14(target);
     if (el)
-      noteOn(el, null);
+      noteOn2(el, null);
   },
   noteOff: (target) => {
-    const el = resolve8(target);
+    const el = resolve14(target);
     if (el)
-      noteOff(el);
+      noteOff2(el);
   },
   trigger: (target, gate) => {
-    const el = resolve8(target);
+    const el = resolve14(target);
     if (!el)
       return;
-    const p = runtimeOf4(el).params;
-    noteOn(el, gate !== undefined && Number.isFinite(gate) ? Math.max(0, gate) : sustainStart(p) + 0.25);
+    const p = runtimeOf10(el).params;
+    noteOn2(el, gate !== undefined && Number.isFinite(gate) ? Math.max(0, gate) : sustainStart(p) + 0.25);
   },
   stop: (target) => {
-    const el = resolve8(target);
+    const el = resolve14(target);
     if (el)
       finish(el);
   },
   valueAt: (target, time, gate) => {
-    const el = resolve8(target);
-    if (!el || runtimeOf4(el).kind !== "adsr")
+    const el = resolve14(target);
+    if (!el || runtimeOf10(el).kind !== "adsr")
       return { value: 0, phase: "idle" };
-    return levelAt(runtimeOf4(el).params, time, gate ?? null);
+    return levelAt(runtimeOf10(el).params, time, gate ?? null);
   },
   schedule: (target, param, options = {}) => {
-    const el = resolve8(target);
-    if (!el || runtimeOf4(el).kind !== "adsr" || !param)
+    const el = resolve14(target);
+    if (!el || runtimeOf10(el).kind !== "adsr" || !param)
       return NaN;
-    const p = runtimeOf4(el).params;
-    const start = num4(options.start, 0);
-    const gate = Math.max(0, num4(options.gate, sustainStart(p) + 0.25));
-    const min = num4(options.min, 0);
-    const max = num4(options.max, 1);
+    const p = runtimeOf10(el).params;
+    const start = num8(options.start, 0);
+    const gate = Math.max(0, num8(options.gate, sustainStart(p) + 0.25));
+    const min = num8(options.min, 0);
+    const max = num8(options.max, 1);
     const map = (v) => options.scale === "exponential" && min > 0 && max > 0 ? min * (max / min) ** v : min + (max - min) * v;
     const write = (from, length) => {
       if (length <= 0)
@@ -4795,29 +6357,29 @@ df$8.envelope = {
     return start + gate + p.release;
   },
   input: (target, level, time) => {
-    const el = resolve8(target);
-    if (!el || runtimeOf4(el).kind !== "dynamics")
+    const el = resolve14(target);
+    if (!el || runtimeOf10(el).kind !== "dynamics")
       return 0;
     if (level === null || !Number.isFinite(Number(level))) {
       finish(el);
       return 0;
     }
-    if (runtimeOf4(el).status === "disabled")
+    if (runtimeOf10(el).status === "disabled")
       return 0;
     return feed(el, Number(level), time !== undefined && Number.isFinite(time) ? time : performance.now() / 1000);
   },
   transfer: (target, level) => {
-    const el = resolve8(target);
-    if (!el || runtimeOf4(el).kind !== "dynamics")
+    const el = resolve14(target);
+    if (!el || runtimeOf10(el).kind !== "dynamics")
       return NaN;
-    const p = runtimeOf4(el).params;
+    const p = runtimeOf10(el).params;
     return staticCurve(p, level) + p.makeup;
   },
   modulate: (target, values) => {
-    const el = resolve8(target);
+    const el = resolve14(target);
     if (!el)
       return;
-    const rt = runtimeOf4(el);
+    const rt = runtimeOf10(el);
     if (rt.kind !== "filter" || rt.status === "disabled")
       return;
     if (values === null)
@@ -4835,7 +6397,7 @@ df$8.envelope = {
         }
       }
     if (!rt.mod.size) {
-      draw3(el);
+      draw4(el);
       for (const c of rt.chains)
         tune(el, c);
       finish(el);
@@ -4843,17 +6405,17 @@ df$8.envelope = {
     }
     if (rt.status !== "playing") {
       rt.status = "playing";
-      dfDollar8(el).attr("data-state-name", "playing");
+      dfDollar15(el).attr("data-state-name", "playing");
     }
-    draw3(el);
+    draw4(el);
     for (const c of rt.chains)
       tune(el, c);
   },
   response: (target, frequencies) => {
-    const el = resolve8(target);
-    if (!el || runtimeOf4(el).kind !== "filter")
+    const el = resolve14(target);
+    if (!el || runtimeOf10(el).kind !== "filter")
       return [];
-    const rt = runtimeOf4(el);
+    const rt = runtimeOf10(el);
     const at = Float32Array.from(frequencies ?? []);
     const total = Array.from({ length: at.length }, () => 0);
     rt.params.bands.forEach((b, i) => {
@@ -4867,10 +6429,10 @@ df$8.envelope = {
     return total.map((v) => Math.round(v * 1000) / 1000);
   },
   connect: (target, context) => {
-    const el = resolve8(target);
+    const el = resolve14(target);
     if (!el || !context)
       return null;
-    const rt = runtimeOf4(el);
+    const rt = runtimeOf10(el);
     if (rt.kind === "adsr")
       return null;
     const c = {
@@ -4898,7 +6460,7 @@ df$8.envelope = {
     rt.chains.push(c);
     tune(el, c);
     if (c.comp)
-      c.frame = requestAnimationFrame(() => follow2(el, c));
+      c.frame = requestAnimationFrame(() => follow4(el, c));
     return {
       input: c.input,
       output: c.output,
@@ -4915,20 +6477,20 @@ df$8.envelope = {
     };
   }
 };
-init8();
-new MutationObserver(init8).observe(document, { childList: true, subtree: true });
+init15();
+new MutationObserver(init15).observe(document, { childList: true, subtree: true });
 
 // dist/components/tacho/tacho.js
-var __df$core9 = globalThis.df$;
-var __df$shared9 = __df$core9 && __df$core9.shadcn && __df$core9.shadcn.shared;
-if (!__df$shared9 || __df$shared9.abi !== "0.10.2") {
+var __df$core16 = globalThis.df$;
+var __df$shared16 = __df$core16 && __df$core16.shadcn && __df$core16.shadcn.shared;
+if (!__df$shared16 || __df$shared16.abi !== "0.10.2") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
-var { defussGlobals: defussGlobals9, defussQuery: defussQuery9, componentState: componentState9, bindComponent: bindComponent9, textLocale: textLocale4 } = __df$shared9;
-var df$9 = defussGlobals9();
-var dfDollar9 = defussQuery9();
+var { defussGlobals: defussGlobals16, defussQuery: defussQuery16, componentState: componentState16, bindComponent: bindComponent16, textLocale: textLocale5 } = __df$shared16;
+var df$16 = defussGlobals16();
+var dfDollar16 = defussQuery16();
 var tachoStates = ["default", "idle"];
-var NAMES = {
+var NAMES2 = {
   sharp: ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"],
   flat: ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"]
 };
@@ -4939,22 +6501,22 @@ var R = 100;
 var MAJOR = 12;
 var MINOR = 6;
 var LABEL = 13;
-var clamp6 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-var num5 = (v, fallback) => {
+var clamp10 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+var num9 = (v, fallback) => {
   const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
 var esc7 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 var r2 = (v) => String(Math.round(v * 100) / 100);
-var runtimeOf5 = (el) => el._tacho;
-var meterOf = (el) => dfDollar9(el).children("meter.tacho-meter").get(0) ?? undefined;
+var runtimeOf11 = (el) => el._tacho;
+var meterOf = (el) => dfDollar16(el).children("meter.tacho-meter").get(0) ?? undefined;
 function rangeOf2(meter) {
-  const min = num5(meter.getAttribute("min"), 0);
-  const max = Math.max(min, num5(meter.getAttribute("max"), 1));
-  const low = clamp6(num5(meter.getAttribute("low"), min), min, max);
-  const high = clamp6(num5(meter.getAttribute("high"), max), low, max);
-  const optimum = clamp6(num5(meter.getAttribute("optimum"), (min + max) / 2), min, max);
-  const value = clamp6(num5(meter.getAttribute("value"), 0), min, max);
+  const min = num9(meter.getAttribute("min"), 0);
+  const max = Math.max(min, num9(meter.getAttribute("max"), 1));
+  const low = clamp10(num9(meter.getAttribute("low"), min), min, max);
+  const high = clamp10(num9(meter.getAttribute("high"), max), low, max);
+  const optimum = clamp10(num9(meter.getAttribute("optimum"), (min + max) / 2), min, max);
+  const value = clamp10(num9(meter.getAttribute("value"), 0), min, max);
   const zoned = meter.hasAttribute("low") || meter.hasAttribute("high");
   return { min, max, low, high, optimum, value, zoned };
 }
@@ -4973,9 +6535,9 @@ function zoneOf(r, v) {
   const regions = regionsOf(r);
   return (v < r.low ? regions[0] : v > r.high ? regions[2] : regions[1]).zone;
 }
-var sweepOf = (el) => clamp6(num5(el.getAttribute("data-sweep"), 120), 30, 300);
-var fractionOf = (r, v) => r.max > r.min ? (clamp6(v, r.min, r.max) - r.min) / (r.max - r.min) : 0.5;
-var restOf = (el, r) => clamp6(num5(el.getAttribute("data-rest"), r.zoned ? r.optimum : (r.min + r.max) / 2), r.min, r.max);
+var sweepOf = (el) => clamp10(num9(el.getAttribute("data-sweep"), 120), 30, 300);
+var fractionOf = (r, v) => r.max > r.min ? (clamp10(v, r.min, r.max) - r.min) / (r.max - r.min) : 0.5;
+var restOf3 = (el, r) => clamp10(num9(el.getAttribute("data-rest"), r.zoned ? r.optimum : (r.min + r.max) / 2), r.min, r.max);
 function niceStep(span) {
   const raw = span / 10;
   const p = 10 ** Math.floor(Math.log10(raw));
@@ -5006,7 +6568,7 @@ function formatted(el, meter, v, tick) {
   const context = {
     unit: el.getAttribute("data-unit") ?? "",
     decimals: tick || d === null || d === "" || !Number.isFinite(Number(d)) ? null : Math.max(0, Math.min(6, Math.round(Number(d)))),
-    locale: textLocale4(el),
+    locale: textLocale5(el),
     min: r.min,
     max: r.max,
     tick
@@ -5033,10 +6595,10 @@ function ticksOf2(el, r) {
   const span = r.max - r.min;
   if (span <= 0)
     return [];
-  const major = num5(el.getAttribute("data-ticks"), niceStep(span));
+  const major = num9(el.getAttribute("data-ticks"), niceStep(span));
   if (major <= 0 || span / major > 100)
     return [];
-  const minors = clamp6(Math.round(num5(el.getAttribute("data-minor"), 1)), 0, 9);
+  const minors = clamp10(Math.round(num9(el.getAttribute("data-minor"), 1)), 0, 9);
   const step = major / (minors + 1);
   const out = [];
   const first = Math.ceil((r.min - 0.000000001) / step);
@@ -5107,37 +6669,37 @@ function dialMarkup(el, meter) {
     }
   }
   parts += `<path class="tacho-tick" d="${minors}"></path><path class="tacho-tick" data-major="" d="${majors}"></path>${labels}`;
-  parts += `<g class="tacho-needle" transform="rotate(${r2(angle(restOf(el, r)))})"><path class="tacho-needle-blade" d="M-2.4 0L-0.6 ${-(R - 4)}L0.6 ${-(R - 4)}L2.4 0L1.6 14L-1.6 14Z"></path></g>`;
+  parts += `<g class="tacho-needle" transform="rotate(${r2(angle(restOf3(el, r)))})"><path class="tacho-needle-blade" d="M-2.4 0L-0.6 ${-(R - 4)}L0.6 ${-(R - 4)}L2.4 0L1.6 14L-1.6 14Z"></path></g>`;
   parts += `<circle class="tacho-pivot" r="7"></circle><circle class="tacho-pivot-cap" r="2.5"></circle>`;
   return `<svg class="tacho-dial" viewBox="${box}" aria-hidden="true" focusable="false">${parts}</svg>`;
 }
 function redraw2(el) {
-  const rt = runtimeOf5(el);
-  const svg = dfDollar9(dialMarkup(el, rt.meter)).get(0);
-  dfDollar9(rt.dial).replaceWith(svg);
+  const rt = runtimeOf11(el);
+  const svg = dfDollar16(dialMarkup(el, rt.meter)).get(0);
+  dfDollar16(rt.dial).replaceWith(svg);
   rt.dial = svg;
-  rt.needle = dfDollar9(svg).find(".tacho-needle").get(0);
+  rt.needle = dfDollar16(svg).find(".tacho-needle").get(0);
   point(el);
   writeAngle(el);
 }
 function writeAngle(el) {
-  const rt = runtimeOf5(el);
+  const rt = runtimeOf11(el);
   const sweep = sweepOf(el);
   const t = `rotate(${r2(-sweep / 2 + rt.p * sweep)})`;
   if (rt.needle.getAttribute("transform") !== t)
-    dfDollar9(rt.needle).attr("transform", t);
+    dfDollar16(rt.needle).attr("transform", t);
 }
 var reduced3 = () => globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 function point(el) {
-  const rt = runtimeOf5(el);
+  const rt = runtimeOf11(el);
   const r = rangeOf2(rt.meter);
-  rt.target = fractionOf(r, rt.status === "idle" ? restOf(el, r) : r.value);
+  rt.target = fractionOf(r, rt.status === "idle" ? restOf3(el, r) : r.value);
   const mode = el.getAttribute("data-needle") ?? "spring";
   if (mode === "instant" || !NEEDLES[mode] || reduced3()) {
     rt.p = rt.target;
     rt.v = 0;
     writeAngle(el);
-    settle2(rt);
+    settle5(rt);
     return;
   }
   if (!rt.frame) {
@@ -5146,7 +6708,7 @@ function point(el) {
   }
 }
 function tick2(el, now) {
-  const rt = runtimeOf5(el);
+  const rt = runtimeOf11(el);
   rt.frame = 0;
   if (!el.isConnected)
     return;
@@ -5158,7 +6720,7 @@ function tick2(el, now) {
     rt.v += (-k * (rt.p - rt.target) - c * rt.v) * h;
     rt.p += rt.v * h;
     if (rt.p < -STOP || rt.p > 1 + STOP) {
-      rt.p = clamp6(rt.p, -STOP, 1 + STOP);
+      rt.p = clamp10(rt.p, -STOP, 1 + STOP);
       rt.v = -rt.v * BOUNCE;
     }
     dt -= h;
@@ -5167,32 +6729,32 @@ function tick2(el, now) {
     rt.p = rt.target;
     rt.v = 0;
     writeAngle(el);
-    settle2(rt);
+    settle5(rt);
     return;
   }
   writeAngle(el);
   rt.frame = requestAnimationFrame((t) => tick2(el, t));
 }
-function settle2(rt) {
+function settle5(rt) {
   const waiting = rt.waiting;
   rt.waiting = [];
   for (const done of waiting)
     done();
 }
-var textOf2 = (el, sel) => dfDollar9(el).children(sel).text();
-function applyMarkup9(el, stateName, config) {
+var textOf4 = (el, sel) => dfDollar16(el).children(sel).text();
+function applyMarkup16(el, stateName, config) {
   const meter = meterOf(el);
   if (!meter)
     return;
   if (config.value !== undefined && Number.isFinite(Number(config.value))) {
     const r = rangeOf2(meter);
-    const v = String(Number(clamp6(Number(config.value), r.min, r.max).toPrecision(12)));
+    const v = String(Number(clamp10(Number(config.value), r.min, r.max).toPrecision(12)));
     if (meter.getAttribute("value") !== v)
-      dfDollar9(meter).attr("value", v);
+      dfDollar16(meter).attr("value", v);
   }
   const r = rangeOf2(meter);
   const write = (sel, text) => {
-    const node = dfDollar9(el).children(sel);
+    const node = dfDollar16(el).children(sel);
     if (node.length && text !== undefined && node.text() !== text)
       node.text(text);
   };
@@ -5200,34 +6762,34 @@ function applyMarkup9(el, stateName, config) {
   const text = typeof config.text === "string" ? config.text : formatted(el, meter, r.value, false);
   write(".tacho-value", text);
   write(".tacho-caption", config.caption);
-  const label = config.label ?? textOf2(el, ".tacho-label");
-  const caption = config.caption ?? textOf2(el, ".tacho-caption");
+  const label = config.label ?? textOf4(el, ".tacho-label");
+  const caption = config.caption ?? textOf4(el, ".tacho-caption");
   const spoken = typeof config.text === "string" ? [label, text, caption].filter(Boolean).join(", ") : text;
   if (meter.getAttribute("aria-valuetext") !== spoken)
-    dfDollar9(meter).attr("aria-valuetext", spoken || null);
+    dfDollar16(meter).attr("aria-valuetext", spoken || null);
   const zone = zoneOf(r, r.value);
   if (el.getAttribute("data-zone") !== zone)
-    dfDollar9(el).attr("data-zone", zone);
+    dfDollar16(el).attr("data-zone", zone);
   const idle = stateName === "idle" ? "" : null;
   if (el.getAttribute("data-idle") !== idle)
-    dfDollar9(el).attr("data-idle", idle);
+    dfDollar16(el).attr("data-idle", idle);
 }
 function configOf3(el) {
-  const rt = runtimeOf5(el);
+  const rt = runtimeOf11(el);
   return {
     value: rangeOf2(rt.meter).value,
-    label: textOf2(el, ".tacho-label"),
+    label: textOf4(el, ".tacho-label"),
     text: rt.text,
-    caption: textOf2(el, ".tacho-caption")
+    caption: textOf4(el, ".tacho-caption")
   };
 }
-function show2(el, stateName, incoming) {
-  const rt = runtimeOf5(el);
+function show5(el, stateName, incoming) {
+  const rt = runtimeOf11(el);
   if ("text" in incoming)
     rt.text = typeof incoming.text === "string" ? incoming.text : null;
   const before = JSON.stringify(configOf3(el)) + rt.status;
   rt.status = stateName;
-  applyMarkup9(el, stateName, { ...configOf3(el), ...incoming, text: rt.text });
+  applyMarkup16(el, stateName, { ...configOf3(el), ...incoming, text: rt.text });
   point(el);
   const now = configOf3(el);
   if (JSON.stringify(now) + rt.status === before)
@@ -5238,25 +6800,25 @@ function show2(el, stateName, incoming) {
       value: now.value,
       zone: el.getAttribute("data-zone"),
       label: now.label,
-      text: textOf2(el, ".tacho-value"),
+      text: textOf4(el, ".tacho-value"),
       caption: now.caption
     }
   }));
 }
-function triggerStateChange9(el, stateName, config, incoming) {
-  if (!runtimeOf5(el))
-    applyMarkup9(el, stateName, config);
+function triggerStateChange16(el, stateName, config, incoming) {
+  if (!runtimeOf11(el))
+    applyMarkup16(el, stateName, config);
   else
-    show2(el, stateName, incoming);
+    show5(el, stateName, incoming);
   return;
 }
-var tachoApi = componentState9({
+var tachoApi = componentState16({
   component: "tacho",
   states: tachoStates,
   mergeConfig: true,
-  apply: (el, state, _previous, incoming) => triggerStateChange9(el, state.name, state.config, incoming),
+  apply: (el, state, _previous, incoming) => triggerStateChange16(el, state.name, state.config, incoming),
   read: (el, state) => {
-    const rt = runtimeOf5(el);
+    const rt = runtimeOf11(el);
     if (!rt)
       return state;
     const c = state.config;
@@ -5265,11 +6827,11 @@ var tachoApi = componentState9({
       return state;
     return { name: rt.status, config: now };
   },
-  markup: (el, state) => applyMarkup9(el, state.name, state.config),
+  markup: (el, state) => applyMarkup16(el, state.name, state.config),
   events: ["tacho-change"]
 });
-df$9.tachoApi = tachoApi;
-df$9.tachoStates = tachoStates;
+df$16.tachoApi = tachoApi;
+df$16.tachoStates = tachoStates;
 function midiOf(name) {
   const m = /^\s*([A-Ga-g])([#♯b♭]?)(-?\d+)\s*$/.exec(name);
   if (!m)
@@ -5279,11 +6841,11 @@ function midiOf(name) {
   return base + shift + (Number(m[3]) + 1) * 12;
 }
 function pitchOf(hz, options = {}) {
-  const a4 = num5(options.a4, 440) > 0 ? num5(options.a4, 440) : 440;
+  const a4 = num9(options.a4, 440) > 0 ? num9(options.a4, 440) : 440;
   const exact = 69 + 12 * Math.log2(hz / a4);
   const strings = (options.strings ?? []).map(midiOf).filter((n) => n !== null);
   const midi = strings.length ? strings.reduce((a, b) => Math.abs(b - exact) < Math.abs(a - exact) ? b : a) : Math.round(exact);
-  const names = options.notation === "flat" ? NAMES.flat : NAMES.sharp;
+  const names = options.notation === "flat" ? NAMES2.flat : NAMES2.sharp;
   return {
     note: names[(midi % 12 + 12) % 12],
     octave: Math.floor(midi / 12) - 1,
@@ -5344,12 +6906,12 @@ function detectPitch(x, sampleRate) {
 }
 function tuneTo(el, hz, options = {}) {
   if (hz === null || !Number.isFinite(Number(hz)) || Number(hz) <= 0) {
-    if (runtimeOf5(el).status !== "idle")
+    if (runtimeOf11(el).status !== "idle")
       el.api?.setState("idle");
     return null;
   }
   const p = pitchOf(Number(hz), options);
-  const locale = textLocale4(el);
+  const locale = textLocale5(el);
   const cents = new Intl.NumberFormat(locale, { maximumFractionDigits: 0, signDisplay: "exceptZero" }).format(p.cents);
   el.api?.setState("default", {
     value: p.cents,
@@ -5360,7 +6922,7 @@ function tuneTo(el, hz, options = {}) {
   return p;
 }
 function listenFrame(el) {
-  const rt = runtimeOf5(el);
+  const rt = runtimeOf11(el);
   const l = rt.listen;
   if (!l || !el.isConnected)
     return;
@@ -5378,23 +6940,23 @@ function listenFrame(el) {
   }
   l.frame = requestAnimationFrame(() => listenFrame(el));
 }
-function init9() {
-  dfDollar9(".tacho:not([data-init])").toArray().forEach((el) => {
+function init16() {
+  dfDollar16(".tacho:not([data-init])").toArray().forEach((el) => {
     el.dataset.init = "";
     const meter = meterOf(el);
     if (!meter)
       return;
-    const dial = dfDollar9(dialMarkup(el, meter)).get(0);
-    dfDollar9(meter).before(dial);
-    const authored = textOf2(el, ".tacho-value").trim();
+    const dial = dfDollar16(dialMarkup(el, meter)).get(0);
+    dfDollar16(meter).before(dial);
+    const authored = textOf4(el, ".tacho-value").trim();
     const r = rangeOf2(meter);
     const rt = {
       meter,
       dial,
-      needle: dfDollar9(dial).find(".tacho-needle").get(0),
+      needle: dfDollar16(dial).find(".tacho-needle").get(0),
       status: el.hasAttribute("data-idle") ? "idle" : "default",
       text: authored && authored !== formatted(el, meter, r.value, false) ? authored : null,
-      p: fractionOf(r, restOf(el, r)),
+      p: fractionOf(r, restOf3(el, r)),
       v: 0,
       target: 0,
       frame: 0,
@@ -5403,21 +6965,21 @@ function init9() {
       listen: null
     };
     el._tacho = rt;
-    applyMarkup9(el, rt.status, configOf3(el));
+    applyMarkup16(el, rt.status, configOf3(el));
     point(el);
-    bindComponent9(el, tachoApi, { name: rt.status, config: configOf3(el) });
+    bindComponent16(el, tachoApi, { name: rt.status, config: configOf3(el) });
     new MutationObserver((records) => {
       const scale = records.some((m) => m.attributeName !== "value" && m.attributeName !== "aria-valuetext");
       if (scale)
         redraw2(el);
       if (records.some((m) => m.attributeName === "value"))
-        show2(el, rt.status, {});
+        show5(el, rt.status, {});
       else if (scale)
-        applyMarkup9(el, rt.status, configOf3(el));
+        applyMarkup16(el, rt.status, configOf3(el));
     }).observe(meter, { attributes: true, attributeFilter: ["value", "min", "max", "low", "high", "optimum"] });
     new MutationObserver(() => {
       redraw2(el);
-      applyMarkup9(el, rt.status, configOf3(el));
+      applyMarkup16(el, rt.status, configOf3(el));
     }).observe(el, {
       attributes: true,
       attributeFilter: [
@@ -5441,35 +7003,35 @@ if (!document.__tachoInit) {
     const field = e.target;
     if (!node || !(field instanceof HTMLInputElement))
       return;
-    const el = dfDollar9(`#${CSS.escape(node.getAttribute("data-tacho-for") ?? "")}`).get(0);
+    const el = dfDollar16(`#${CSS.escape(node.getAttribute("data-tacho-for") ?? "")}`).get(0);
     if (!el?._tacho || !Number.isFinite(field.valueAsNumber))
       return;
     el.api?.setState("default", { value: field.valueAsNumber });
   });
 }
-var resolve9 = (target) => {
-  const el = typeof target === "string" ? dfDollar9(target).get(0) : target;
+var resolve15 = (target) => {
+  const el = typeof target === "string" ? dfDollar16(target).get(0) : target;
   const tacho = el?.closest?.(".tacho");
   return tacho?._tacho ? tacho : undefined;
 };
-df$9.tacho = {
+df$16.tacho = {
   value: (target, value) => {
-    const el = resolve9(target);
+    const el = resolve15(target);
     if (!el)
       return NaN;
     if (value !== undefined && Number.isFinite(value))
       el.api?.setState("default", { value });
-    return rangeOf2(runtimeOf5(el).meter).value;
+    return rangeOf2(runtimeOf11(el).meter).value;
   },
   tune: (target, frequency, options) => {
-    const el = resolve9(target);
+    const el = resolve15(target);
     return el ? tuneTo(el, frequency, options) : null;
   },
   listen: (target, source, options = {}) => {
-    const el = resolve9(target);
+    const el = resolve15(target);
     if (!el)
       return null;
-    const rt = runtimeOf5(el);
+    const rt = runtimeOf11(el);
     if (rt.listen) {
       if (rt.listen.frame)
         cancelAnimationFrame(rt.listen.frame);
@@ -5492,24 +7054,24 @@ df$9.tacho = {
   pitch: (frequency, options) => pitchOf(frequency, options),
   detect: (samples, sampleRate) => detectPitch(samples, sampleRate),
   settled: (target) => {
-    const el = resolve9(target);
-    if (!el || !runtimeOf5(el).frame)
+    const el = resolve15(target);
+    if (!el || !runtimeOf11(el).frame)
       return Promise.resolve();
-    return new Promise((done) => runtimeOf5(el).waiting.push(done));
+    return new Promise((done) => runtimeOf11(el).waiting.push(done));
   },
   format: (name, format) => {
     if (!name || typeof format !== "function")
       return;
     FORMATS2[name] = format;
-    for (const el of dfDollar9(`.tacho[data-init][data-format="${CSS.escape(name)}"]`).toArray())
+    for (const el of dfDollar16(`.tacho[data-init][data-format="${CSS.escape(name)}"]`).toArray())
       if (el._tacho) {
         redraw2(el);
-        applyMarkup9(el, runtimeOf5(el).status, configOf3(el));
+        applyMarkup16(el, runtimeOf11(el).status, configOf3(el));
       }
   }
 };
-init9();
-new MutationObserver(init9).observe(document, { childList: true, subtree: true });
+init16();
+new MutationObserver(init16).observe(document, { childList: true, subtree: true });
 
-//# debugId=0CAA5DD5F0BF0B5664756E2164756E21
+//# debugId=781CDC6CE4638B2964756E2164756E21
 //# sourceMappingURL=multimedia.js.map

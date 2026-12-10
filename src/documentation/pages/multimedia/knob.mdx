@@ -398,6 +398,62 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
 </script>
 ```
 
+```html example label="Synth looks" hint="The JL-8000's small black knobs with a white pointer and the label above, the Vaccine B's ribbed knobs and the LS-101's dark knobs with a pointer line. Each look shows the value only while the knob is turned, pointed at or focused - as the panel prints no numbers. One data-variant on each row hands the look to every knob in it, as a Synth Panel does."
+<div class="grid gap-3">
+  <div class="flex flex-wrap items-start gap-6 p-4" data-variant="jl8000" style="background: #1d3250">
+    <div class="knob">
+      <input class="knob-input" type="range" id="kn-jl-cutoff" min="0" max="127" step="1" value="64" />
+      <label class="knob-label" for="kn-jl-cutoff">Cutoff</label>
+      <output class="knob-value" for="kn-jl-cutoff">64</output>
+    </div>
+    <div class="knob">
+      <input class="knob-input" type="range" id="kn-jl-res" min="0" max="127" step="1" value="30" />
+      <label class="knob-label" for="kn-jl-res">Reso</label>
+      <output class="knob-value" for="kn-jl-res">30</output>
+    </div>
+    <div class="knob">
+      <input class="knob-input" type="range" id="kn-jl-env" min="0" max="127" step="1" value="100" />
+      <label class="knob-label" for="kn-jl-env">Env</label>
+      <output class="knob-value" for="kn-jl-env">100</output>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-start gap-6 p-4" data-variant="vaccine-b" style="background: #dc2a20">
+    <div class="knob">
+      <input class="knob-input" type="range" id="kn-vb-cutoff" min="0" max="127" step="1" value="64" />
+      <label class="knob-label" for="kn-vb-cutoff">Cutoff</label>
+      <output class="knob-value" for="kn-vb-cutoff">64</output>
+    </div>
+    <div class="knob">
+      <input class="knob-input" type="range" id="kn-vb-res" min="0" max="127" step="1" value="30" />
+      <label class="knob-label" for="kn-vb-res">Reso</label>
+      <output class="knob-value" for="kn-vb-res">30</output>
+    </div>
+    <div class="knob">
+      <input class="knob-input" type="range" id="kn-vb-env" min="0" max="127" step="1" value="100" />
+      <label class="knob-label" for="kn-vb-env">Env</label>
+      <output class="knob-value" for="kn-vb-env">100</output>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-start gap-6 p-4" data-variant="ls101" style="background: #7d8082">
+    <div class="knob">
+      <input class="knob-input" type="range" id="kn-ls-cutoff" min="0" max="127" step="1" value="64" />
+      <label class="knob-label" for="kn-ls-cutoff">Cutoff</label>
+      <output class="knob-value" for="kn-ls-cutoff">64</output>
+    </div>
+    <div class="knob">
+      <input class="knob-input" type="range" id="kn-ls-res" min="0" max="127" step="1" value="30" />
+      <label class="knob-label" for="kn-ls-res">Reso</label>
+      <output class="knob-value" for="kn-ls-res">30</output>
+    </div>
+    <div class="knob">
+      <input class="knob-input" type="range" id="kn-ls-env" min="0" max="127" step="1" value="100" />
+      <label class="knob-label" for="kn-ls-env">Env</label>
+      <output class="knob-value" for="kn-ls-env">100</output>
+    </div>
+  </div>
+</div>
+```
+
 <StatesSection>
   <p class="text-sm text-muted-foreground m-0 mb-3">Named states via the shared State API, bound on each <code>.knob</code>:</p>
   <ul class="text-sm text-muted-foreground m-0 mb-3 ps-5">

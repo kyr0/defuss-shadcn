@@ -331,6 +331,224 @@
     box-shadow: none;
   }
 
+  /* -- the synth looks: on the knob, or on any element around it (a Synth Panel) - the knob's own wins. They draw
+     the instrument's knob instead of the value ring: its face, its pointer and the printed scale around it; the label
+     sits as the panel prints it, the readout shows while the knob is turned or focused. */
+
+  /* JL-8000: a black knob with a polished silver cap and a white line, a ring of marks, its label above */
+  .knob:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
+    --knob-size: 34px;
+    --knob-thickness: 3px;
+    --knob-color: transparent;
+    --knob-track-color: transparent;
+    --knob-face-gap: 3px;
+
+    gap: 6px;
+    color: #e6e9ef;
+
+    & .knob-dial::after {
+      display: none;
+    }
+
+    & .knob-dial::before {
+      inline-size: calc(100% + 8px);
+      border: 0;
+      background: repeating-conic-gradient(from -138deg, #b8c0cf 0 6deg, transparent 6deg 27deg);
+      opacity: 1;
+      -webkit-mask: radial-gradient(farthest-side, transparent 80%, #000 82%);
+      mask: radial-gradient(farthest-side, transparent 80%, #000 82%);
+      clip-path: polygon(50% 50%, 0 100%, 0 0, 100% 0, 100% 100%);
+    }
+
+    & .knob-face {
+      inset: 4px;
+      border: 0;
+      background: radial-gradient(
+        circle at 46% 40%,
+        #fff 0,
+        #d9dce2 20%,
+        #a3a8b1 34%,
+        #5d626c 39%,
+        #1d2027 41%,
+        #0b0d12 72%
+      );
+      box-shadow:
+        0 0 0 2px #000,
+        0 2px 3px rgb(0 0 0 / 0.7),
+        inset 0 0 0 4px #13161d,
+        inset 0 0 0 5px #2d3240;
+    }
+
+    & .knob-pointer::before {
+      top: 6%;
+      left: calc(50% - 1px);
+      block-size: 38%;
+      background: linear-gradient(180deg, #f2f4f8 0 60%, #2c2f36 60%);
+    }
+
+    & .knob-label {
+      order: -1;
+      color: inherit;
+      font:
+        700 9px/1.1 "Helvetica Neue",
+        "Arial Narrow",
+        Arial,
+        sans-serif;
+      text-transform: uppercase;
+    }
+
+    & .knob-value {
+      position: absolute;
+      top: calc(100% - 2px);
+      padding: 0 3px;
+      border-radius: 2px;
+      background: #000;
+      color: #e6e9ef;
+      font-size: 10px;
+    }
+  }
+
+  /* Vaccine B: a knurled black knob with a white line, a ring of white dots, its label below */
+  .knob:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
+    --knob-size: 38px;
+    --knob-thickness: 3px;
+    --knob-color: transparent;
+    --knob-track-color: transparent;
+    --knob-face-gap: 4px;
+
+    gap: 2px;
+    color: #f4f1ec;
+
+    & .knob-dial::before {
+      inline-size: calc(100% + 10px);
+      border: 0;
+      background: repeating-conic-gradient(from -137deg, #f4f1ec 0 4deg, transparent 4deg 22.5deg);
+      opacity: 1;
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2.4px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2.4px));
+      clip-path: polygon(50% 50%, 0 100%, 0 0, 100% 0, 100% 100%);
+    }
+
+    & .knob-face {
+      inset: 4px;
+      border: 0;
+      background: repeating-conic-gradient(#0b0a09 0 6deg, #24211e 6deg 12deg);
+      box-shadow:
+        0 0 0 2px #050404,
+        0 3px 4px rgb(0 0 0 / 0.65),
+        inset 0 0 0 5px #0c0b0a,
+        inset 0 0 0 6px #2c2825;
+    }
+
+    & .knob-pointer::before {
+      top: 4%;
+      left: calc(50% - 1.25px);
+      inline-size: 2.5px;
+      block-size: 40%;
+      border-radius: 1px;
+      background: #f4f1ec;
+    }
+
+    & .knob-label {
+      color: inherit;
+      font:
+        700 8.5px/1.1 "Arial Rounded MT Bold",
+        "Helvetica Rounded",
+        "Varela Round",
+        Arial,
+        sans-serif;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    & .knob-value {
+      position: absolute;
+      top: calc(100% + 2px);
+      padding: 0 3px;
+      border-radius: 2px;
+      background: #050404;
+      color: #f4f1ec;
+      font-size: 10px;
+    }
+  }
+
+  /* LS-101: a round black knob with an amber line, its label above, no printed scale */
+  .knob:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
+    --knob-size: 44px;
+    --knob-color: transparent;
+    --knob-track-color: transparent;
+
+    gap: 8px;
+    color: #f6f5f0;
+
+    & .knob-dial {
+      border: 1px solid #2f3031;
+      background: radial-gradient(ellipse at 42% 33%, #414144 0%, #2b2c2e 59%, #161618 73%, #08090a 95%);
+      box-shadow:
+        2px 3px 3px #313235,
+        inset 0 1px 2px #616165;
+    }
+
+    & .knob-face {
+      inset: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+    }
+
+    & .knob-pointer::before {
+      top: 6%;
+      left: calc(50% - 1.5px);
+      inline-size: 3px;
+      block-size: 24%;
+      background: #e9b86b;
+    }
+
+    & .knob-label {
+      order: -1;
+      color: inherit;
+      font:
+        700 10px/1.13 Arial,
+        Helvetica,
+        sans-serif;
+      text-transform: uppercase;
+    }
+
+    & .knob-value {
+      position: absolute;
+      top: 100%;
+      z-index: 5;
+      padding: 1px 3px;
+      border-radius: 2px;
+      background: #232629;
+      color: #fff;
+      font-size: 10px;
+    }
+  }
+
+  /* the looks show the readout only while the knob is turned, focused or pointed at */
+  .knob:where(
+      [data-variant="jl8000"],
+      [data-variant="vaccine-b"],
+      [data-variant="ls101"],
+      :is([data-variant="jl8000"], [data-variant="vaccine-b"], [data-variant="ls101"]) :not([data-variant])
+    )
+    .knob-value {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 120ms ease;
+  }
+
+  .knob:where(
+      [data-variant="jl8000"],
+      [data-variant="vaccine-b"],
+      [data-variant="ls101"],
+      :is([data-variant="jl8000"], [data-variant="vaccine-b"], [data-variant="ls101"]) :not([data-variant])
+    ):is([data-state-name="adjusting"], :focus-within, :hover)
+    .knob-value {
+    opacity: 1;
+  }
+
   .knob-rings-text {
     position: absolute;
     inline-size: 1px;

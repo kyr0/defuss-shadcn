@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": "lcd",
+  "states": {
+    "off": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".lcd"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "off",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    }
+  },
+  "actions": {}
+}

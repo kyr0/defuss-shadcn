@@ -4388,6 +4388,257 @@
   }
 }
 
+/* ── components/vae-bookmark/vae-bookmark.css ── */
+/* -- VAE Bookmark (website · Landing Page) ---------------------------------
+   A "Built with VAE" satin ribbon that hangs from the top edge of the viewport like a bookmark
+   from a book - fixed in the top-right corner; hover or focus pulls it down. */
+
+@layer components {
+  /* every box in the block measures border-box - the same on any page */
+  :where(.mk-vae-bookmark, .mk-vae-bookmark *, .mk-vae-bookmark ::before, .mk-vae-bookmark ::after) {
+    box-sizing: border-box;
+  }
+
+  .mk-vae-bookmark {
+    --_bg: var(--primary);
+    --_fg: var(--primary-foreground);
+    --_tail: 0.875rem;
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-end: 1.5rem;
+    /* above a sticky site-header (50), below the cookie-consent banner (60) */
+    z-index: 55;
+    display: block;
+    inline-size: 4.5rem;
+    color: var(--_fg);
+    text-decoration: none;
+    /* a drop shadow on the link, not on the clipped ribbon: clip-path cuts an element's own shadow */
+    filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.16)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.18));
+    /* the top 10px rest above the edge, so the ribbon reads as tucked under it */
+    translate: 0 -0.625rem;
+    transition: translate 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+
+    &:hover,
+    &:focus-visible {
+      translate: 0 0;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 3px;
+    }
+    &[data-side="start"] {
+      inset-inline: 1.5rem auto;
+    }
+    /* a fixed material, the same in every theme (like shapes.css aura-gold); every variant
+       keeps the root's specificity (:where), so the accessibility rules at the end win */
+    &:where([data-variant="gold"]) {
+      --_bg: oklch(0.72 0.12 80);
+      --_fg: oklch(0.25 0.05 70);
+    }
+  }
+  /* it unfurls once when the page loads */
+  @starting-style {
+    .mk-vae-bookmark {
+      translate: 0 -100%;
+    }
+  }
+
+  .mk-vae-bookmark-body {
+    --_seam: repeating-linear-gradient(color-mix(in oklch, var(--_fg) 55%, transparent) 0 4px, transparent 4px 7px);
+    display: grid;
+    justify-items: center;
+    gap: 0.125rem;
+    padding: 1.5rem 0.375rem calc(var(--_tail) + 0.875rem);
+    font-family: var(--font-sans);
+    line-height: 1;
+    text-align: center;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - var(--_tail)), 0 100%);
+    /* stitched along both long edges (a cut end carries no seam), the shade where it comes out
+       from under the top edge, then the satin sheen across the ribbon */
+    background:
+      var(--_seam) left 3px top 0 / 1px 100% no-repeat,
+      var(--_seam) right 3px top 0 / 1px 100% no-repeat,
+      linear-gradient(rgb(0 0 0 / 0.28), transparent 0.75rem),
+      linear-gradient(
+        90deg,
+        color-mix(in oklch, var(--_bg), black 14%),
+        var(--_bg) 24%,
+        color-mix(in oklch, var(--_bg), white 12%) 46%,
+        var(--_bg) 70%,
+        color-mix(in oklch, var(--_bg), black 14%)
+      );
+
+    & svg {
+      inline-size: 1.25rem;
+      block-size: 1.25rem;
+      margin-block-end: 0.375rem;
+      color: var(--_icon, currentColor);
+    }
+  }
+  .mk-vae-bookmark-kicker {
+    color: var(--_kicker, currentColor);
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .mk-vae-bookmark-mark {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  /* -- Slim: a narrow ribbon, the words run down it ------------ */
+  .mk-vae-bookmark:where([data-variant="slim"]) {
+    --_tail: 0.75rem;
+    inline-size: 2.25rem;
+    filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.2));
+  }
+  :where(.mk-vae-bookmark[data-variant="slim"]) {
+    & .mk-vae-bookmark-body {
+      gap: 0.25rem;
+      padding: 1.25rem 0 calc(var(--_tail) + 0.75rem);
+      background:
+        linear-gradient(rgb(0 0 0 / 0.25), transparent 0.6rem),
+        linear-gradient(
+          90deg,
+          color-mix(in oklch, var(--_bg), black 12%),
+          var(--_bg) 30% 70%,
+          color-mix(in oklch, var(--_bg), black 12%)
+        );
+
+      & svg {
+        inline-size: 1rem;
+        block-size: 1rem;
+        margin-block-end: 0.25rem;
+      }
+    }
+    & .mk-vae-bookmark-kicker,
+    & .mk-vae-bookmark-mark {
+      writing-mode: vertical-rl;
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+    }
+    & .mk-vae-bookmark-mark {
+      letter-spacing: 0.08em;
+    }
+  }
+
+  /* -- Paper: a card bookmark with a primary stripe, a cord and a tassel -- */
+  .mk-vae-bookmark:where([data-variant="paper"]) {
+    --_bg: var(--card);
+    --_fg: var(--card-foreground);
+    --_icon: var(--primary);
+    --_kicker: var(--muted-foreground);
+    --_tail: 0.75rem;
+    display: grid;
+    inline-size: 4rem;
+    filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.14)) drop-shadow(0 0 0.5px var(--border));
+
+    /* the cord hangs from the notch, the tassel swings on hover and focus */
+    &::after {
+      content: "";
+      justify-self: center;
+      inline-size: 0.625rem;
+      block-size: 2.375rem;
+      margin-block-start: calc(-1 * var(--_tail));
+      background:
+        linear-gradient(var(--primary), var(--primary)) top / 1px 1.25rem no-repeat,
+        repeating-linear-gradient(90deg, var(--primary) 0 1px, color-mix(in oklch, var(--primary), black 18%) 1px 2px)
+          bottom / 100% 1.125rem no-repeat;
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 1.25rem,
+        70% 1.25rem,
+        70% 1.5rem,
+        100% 100%,
+        0 100%,
+        30% 1.5rem,
+        30% 1.25rem,
+        0 1.25rem
+      );
+      transform-origin: 50% 0;
+      transition: rotate 0.5s cubic-bezier(0.3, 1.8, 0.5, 1);
+    }
+    &:is(:hover, :focus-visible)::after {
+      rotate: 6deg;
+    }
+  }
+  :where(.mk-vae-bookmark[data-variant="paper"]) {
+    & .mk-vae-bookmark-body {
+      gap: 0.25rem;
+      padding: 1.5rem 0.25rem calc(var(--_tail) + 0.75rem);
+      /* the stripe sits 0.75rem down, just below the edge at rest */
+      background:
+        linear-gradient(rgb(0 0 0 / 0.12), transparent 0.6rem),
+        linear-gradient(var(--primary), var(--primary)) center 0.75rem / 100% 0.25rem no-repeat,
+        var(--_bg);
+
+      & svg {
+        inline-size: 1.125rem;
+        block-size: 1.125rem;
+        margin-block-end: 0.25rem;
+      }
+    }
+    & .mk-vae-bookmark-mark {
+      font-size: 1.125rem;
+    }
+  }
+
+  /* -- Accessibility ------------------------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    .mk-vae-bookmark,
+    .mk-vae-bookmark::after {
+      transition: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    /* icon and words in the ribbon's own foreground (the paper's muted kicker too) */
+    .mk-vae-bookmark {
+      --_icon: currentColor;
+      --_kicker: currentColor;
+    }
+    .mk-vae-bookmark-body {
+      --_seam: repeating-linear-gradient(var(--_fg) 0 4px, transparent 4px 7px);
+      background:
+        var(--_seam) left 3px top 0 / 1px 100% no-repeat,
+        var(--_seam) right 3px top 0 / 1px 100% no-repeat,
+        var(--_bg);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .mk-vae-bookmark {
+      --_icon: currentColor;
+      --_kicker: currentColor;
+      filter: none;
+    }
+    /* forced colors drop gradients: paint the ribbon in the link color instead */
+    .mk-vae-bookmark-body {
+      forced-color-adjust: none;
+      background: LinkText;
+      color: Canvas;
+    }
+    /* the paper's cord and tassel */
+    .mk-vae-bookmark::after {
+      forced-color-adjust: none;
+      background:
+        linear-gradient(LinkText, LinkText) top / 1px 1.25rem no-repeat,
+        linear-gradient(LinkText, LinkText) bottom / 100% 1.125rem no-repeat;
+    }
+  }
+
+  @media print {
+    .mk-vae-bookmark {
+      display: none;
+    }
+  }
+}
+
 /* ── components/site-footer/site-footer.css ── */
 /* -- Site Footer (marketing) ---------------------------------------
    Link columns + rule + brand/social/copyright row. Named .mk-footer

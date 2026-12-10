@@ -1,0 +1,174 @@
+/* -- Lever component ---------------------------------------------- */
+/* A bender: a well the handle moves in - sideways one value, forward */
+/* another - drawn from the share of the way from rest to each end   */
+/* the runtime writes (--lever-x, --lever-y: -1 to 1). The inputs     */
+/* stay the keyboard targets, out of sight once the runtime runs.     */
+
+@layer components {
+  .lever {
+    --lever-width: 6.75rem;
+    --lever-height: 4rem;
+    --lever-radius: 999px;
+    --lever-well: radial-gradient(
+      ellipse at 50% 40%,
+      var(--muted),
+      color-mix(in oklab, var(--muted) 70%, var(--foreground)) 75%
+    );
+    --lever-border: 1px solid var(--border);
+    --lever-handle-width: 1.125rem;
+    --lever-handle-height: 1.75rem;
+    --lever-handle: linear-gradient(90deg, var(--secondary), var(--card) 50%, var(--secondary));
+    --lever-handle-border: 1px solid var(--border);
+    --lever-handle-shadow: var(--shadow-md);
+    --lever-travel-x: calc((var(--lever-width) - var(--lever-handle-width)) / 2 - 0.5rem);
+    --lever-travel-y: calc((var(--lever-height) - var(--lever-handle-height)) / 2 - 0.125rem);
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    inline-size: var(--lever-width);
+    block-size: var(--lever-height);
+    border: var(--lever-border);
+    border-radius: var(--lever-radius);
+    background: var(--lever-well);
+    cursor: grab;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+
+    &[data-state-name="moving"] {
+      cursor: grabbing;
+    }
+
+    &:has(> input:focus-visible) {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    &:has(> input:disabled) {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &[data-size="sm"] {
+      --lever-width: 4.5rem;
+      --lever-height: 2.75rem;
+      --lever-handle-width: 0.875rem;
+      --lever-handle-height: 1.25rem;
+    }
+
+    &[data-size="lg"] {
+      --lever-width: 9rem;
+      --lever-height: 5.25rem;
+      --lever-handle-width: 1.375rem;
+      --lever-handle-height: 2.25rem;
+    }
+  }
+
+  /* the inputs: the keyboard targets and the sliders assistive technology reads - out of sight once drawn; without
+     scripting the plain ranges */
+  @media (scripting: enabled) {
+    .lever > :is(.lever-x, .lever-y) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (scripting: none) {
+    .lever {
+      display: inline-grid;
+      align-content: center;
+      block-size: auto;
+      padding: 0.5rem;
+    }
+  }
+
+  /* geometry is physical: right raises the sideways value in any writing direction */
+  .lever-handle {
+    position: absolute;
+    left: calc(50% - var(--lever-handle-width) / 2 + var(--lever-x, 0) * var(--lever-travel-x));
+    top: calc(50% - var(--lever-handle-height) / 2 - var(--lever-y, 0) * var(--lever-travel-y));
+    inline-size: var(--lever-handle-width);
+    block-size: var(--lever-handle-height);
+    border: var(--lever-handle-border);
+    border-radius: 4px;
+    background: var(--lever-handle);
+    box-shadow: var(--lever-handle-shadow);
+    pointer-events: none;
+  }
+
+  /* -- the synth looks: on the lever, or on any element around it - the lever's own wins */
+
+  /* JL-8000: a dark blue oval well, a ribbed metal handle */
+  .lever:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
+    --lever-width: 108px;
+    --lever-height: 64px;
+    --lever-well: radial-gradient(ellipse at 50% 40%, #222a3e, #070a12 70%);
+    --lever-border: 2px solid #03050a;
+    --lever-handle-width: 18px;
+    --lever-handle-height: 28px;
+    --lever-handle: linear-gradient(90deg, #11151f, #3a4255 50%, #11151f);
+    --lever-handle-border: 0;
+    --lever-handle-shadow: 0 3px 4px rgb(0 0 0 / 0.6);
+    --lever-travel-x: 38px;
+    --lever-travel-y: 14px;
+  }
+
+  /* Vaccine B: a near-black oval well, a dark handle */
+  .lever:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
+    --lever-width: 108px;
+    --lever-height: 64px;
+    --lever-well: radial-gradient(ellipse at 50% 40%, #2b2522, #0a0807 70%);
+    --lever-border: 2px solid #050404;
+    --lever-handle-width: 18px;
+    --lever-handle-height: 28px;
+    --lever-handle: linear-gradient(90deg, #141110, #45403c 50%, #141110);
+    --lever-handle-border: 0;
+    --lever-handle-shadow: 0 3px 4px rgb(0 0 0 / 0.6);
+    --lever-travel-x: 38px;
+    --lever-travel-y: 14px;
+  }
+
+  /* LS-101: a flat black bar, a wide rubber grip */
+  .lever:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
+    --lever-width: 112px;
+    --lever-height: 38px;
+    --lever-radius: 4px;
+    --lever-well: linear-gradient(#101113, #373739, #171819);
+    --lever-border: 1px solid #0b0c0d;
+    --lever-handle-width: 36px;
+    --lever-handle-height: 22px;
+    --lever-handle: linear-gradient(#343436, #18181a, #39393c);
+    --lever-handle-border: 1px solid #0b0c0d;
+    --lever-handle-shadow: 0 1px 2px #000;
+    --lever-travel-x: 29px;
+    --lever-travel-y: 5px;
+  }
+
+  @media (prefers-contrast: more) {
+    .lever {
+      --lever-border: 1px solid var(--foreground);
+      --lever-handle-border: 1px solid var(--foreground);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .lever {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      forced-color-adjust: none;
+    }
+
+    .lever-handle {
+      border: 1px solid CanvasText;
+      background: Highlight;
+    }
+  }
+}

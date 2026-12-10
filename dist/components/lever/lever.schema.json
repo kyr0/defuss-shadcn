@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "name": "lever",
+  "states": {
+    "x": {
+      "type": "number",
+      "target": {
+        "kind": "selector",
+        "selector": ".lever"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "@current",
+        "args": {
+          "x": "@value"
+        }
+      },
+      "observation": {
+        "kind": "api",
+        "name": "x"
+      },
+      "editor": {
+        "component": "number"
+      }
+    },
+    "y": {
+      "type": "number",
+      "target": {
+        "kind": "selector",
+        "selector": ".lever"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "@current",
+        "args": {
+          "y": "@value"
+        }
+      },
+      "observation": {
+        "kind": "api",
+        "name": "y"
+      },
+      "editor": {
+        "component": "number"
+      }
+    },
+    "moving": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".lever"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "moving",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "target": {
+        "kind": "selector",
+        "selector": ".lever"
+      },
+      "mutation": {
+        "kind": "api",
+        "name": "disabled",
+        "args": {}
+      },
+      "observation": {
+        "kind": "api",
+        "name": "@state"
+      },
+      "editor": {
+        "component": "checkbox"
+      }
+    }
+  },
+  "actions": {}
+}

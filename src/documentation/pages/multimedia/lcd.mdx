@@ -1,0 +1,169 @@
+---
+title: "LCD"
+description: "LCD component - an instrument's character display drawn dot by dot: rows of 5 x 8 cells from its own font, eight custom glyphs, a text twin in the page that says what it shows, a backlight that goes off, in the theme's colours or the JL-8000 (negative), Vaccine B (positive) and LS-101 (amber) looks."
+slug: "lcd"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection, ApiSection, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="lcd" title="LCD" component="lcd">
+  The character display of an instrument or a device: a patch name and a parameter, a sequencer's step, a menu. An LCD draws its rows of 5 x 8 dot cells into a canvas - every dot of a character, and the faint dots that are not set, as a real display shows them - from a font drawn for this system: printable ASCII, arrows, a degree sign, a block and a note. Eight more characters are the page's own, defined dot by dot, as a display's custom glyphs are. What it shows stays in the page as text: an <code>&lt;output&gt;</code> of one line per row, which a screen reader reads, a search finds and the markup authors - the runtime only hides it once it draws. Write rows with the State API or <code>df$.shadcn.lcd.write</code>, at a position, over what is there. Its colours are custom properties: the theme's by default, a negative green on black (JL-8000), a positive display on a yellow-green backlight (Vaccine B) or amber on smoked glass (LS-101).
+</PageHeader>
+
+<SkillPanel component="lcd">
+  <SkillField label="Native basis">
+<SkillText><code>&lt;output class="lcd-text"&gt;</code> holds the rows as text - authored, read by assistive technology and search; a <code>&lt;canvas aria-hidden&gt;</code> the runtime adds draws them dot by dot.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output" title="the text of the display"><code>&lt;output&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D" title="the dots"><code>Canvas 2D</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio" title="sharp dots on every screen"><code>devicePixelRatio</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio" title="the display keeps its proportions"><code>aspect-ratio</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast" title="no faint dots"><code>prefers-contrast</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.lcd</code>
+    <code>.lcd-text</code>
+    <code>.lcd-line</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText dense>• <code>data-cols</code> - the characters per row (default 16); the rows are the <code>.lcd-line</code>s</SkillText>
+  <SkillText dense>• <code>data-off</code> - the backlight off; <code>data-size</code> - <code>sm</code>, <code>lg</code></SkillText>
+  <SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code> (on the display or around it); <code>--lcd-back</code>, <code>--lcd-dot</code>, <code>--lcd-ghost</code>, <code>--lcd-frame</code></SkillText>
+  </SkillField>
+</SkillPanel>
+
+```html example label="LCD" hint="Two rows of sixteen characters in the theme's colours. Use the State tab to turn the backlight off; the source shows the markup the State API writes."
+<div class="lcd" data-cols="16" role="group" aria-label="Display" data-state-demo>
+  <output class="lcd-text"><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output>
+</div>
+```
+
+```html example label="Synth looks" hint="The JL-8000's negative display, the Vaccine B's positive display on its backlight and the LS-101's amber glass - each from the look on the element around it."
+<div class="grid gap-3">
+  <div class="p-3" data-variant="jl8000" style="background: #1d3250">
+    <div class="lcd" role="group" aria-label="JL-8000 display">
+      <output class="lcd-text"
+        ><span class="lcd-line">P:A11 Pad Sweep</span><span class="lcd-line">Key Mode Dual</span></output
+      >
+    </div>
+  </div>
+  <div class="p-3" data-variant="vaccine-b" style="background: #141210">
+    <div class="lcd" role="group" aria-label="Vaccine B display">
+      <output class="lcd-text"
+        ><span class="lcd-line">Single A 014</span><span class="lcd-line">Soft Bells</span></output
+      >
+    </div>
+  </div>
+  <div class="p-3" data-variant="ls101" style="background: #7d8082">
+    <div class="lcd" role="group" aria-label="LS-101 display">
+      <output class="lcd-text"
+        ><span class="lcd-line">Seq 12/100</span><span class="lcd-line">Transpose +3</span></output
+      >
+    </div>
+  </div>
+</div>
+```
+
+```html example label="Sizes and rows" hint="A small display, and a large one of four rows of twenty - the rows are the lines in its text."
+<div class="grid gap-3">
+  <div class="lcd" data-size="sm" role="group" aria-label="Small display">
+    <output class="lcd-text"><span class="lcd-line">Tempo 120.0</span><span class="lcd-line">Swing 54%</span></output>
+  </div>
+  <div class="lcd" data-cols="20" data-size="lg" role="group" aria-label="Four rows">
+    <output class="lcd-text"
+      ><span class="lcd-line">Arpeggiator</span><span class="lcd-line">Mode Up+Down</span
+      ><span class="lcd-line">Range 2 Oct</span><span class="lcd-line">Clock 1/16</span></output
+    >
+  </div>
+</div>
+```
+
+```html example label="Writing and custom glyphs" hint="Turn the knob: the page writes the value into the second row (df$.shadcn.lcd.write at a position) and draws a bar of custom glyphs - eight characters defined dot by dot, a column of dots each (df$.shadcn.lcd.glyph)."
+<div class="flex flex-wrap items-center gap-6">
+  <div class="knob">
+    <input class="knob-input" type="range" id="lc-level" min="0" max="80" step="1" value="40" />
+    <label class="knob-label" for="lc-level">Level</label>
+    <output class="knob-value" for="lc-level">40</output>
+  </div>
+  <div class="lcd" id="lc-meter" data-size="sm" role="group" aria-label="Level display">
+    <output class="lcd-text"><span class="lcd-line">Level</span><span class="lcd-line"></span></output>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const lcd = df$('#lc-meter').get(0);
+    // glyph i lights the left i + 1 columns of its cell: a bar of 5 x 16 steps
+    const bars = [0, 1, 2, 3, 4].map((i) => df$.shadcn.lcd.glyph(lcd, i, Array(8).fill((31 << (4 - i)) & 31)));
+    const show = () => {
+      const v = df$.shadcn.knob.value('#lc-level');
+      const bar = bars[4].repeat(Math.floor(v / 5)) + (v % 5 ? bars[(v % 5) - 1] : '');
+      df$.shadcn.lcd.write(lcd, String(v).padStart(3), { row: 0, col: 13 });
+      df$.shadcn.lcd.write(lcd, bar.padEnd(16), { row: 1, col: 0 });
+    };
+    df$('#lc-level').on('input', show);
+    show();
+  });
+</script>
+```
+
+```html example label="Backlight" hint="A display that is off keeps its text in the markup but shows and reads nothing; turn it on and the rows are back."
+<div class="flex flex-wrap items-center gap-4">
+  <div class="lcd" id="lc-light" data-size="sm" data-off role="group" aria-label="A display with a backlight switch">
+    <output class="lcd-text" hidden><span class="lcd-line">Hello</span><span class="lcd-line">again</span></output>
+  </div>
+  <button class="btn" type="button" data-variant="outline" data-size="sm" id="lc-light-toggle" aria-pressed="false"
+    >Light</button
+  >
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const lcd = df$('#lc-light').get(0);
+    df$('#lc-light-toggle').on('click', (e) => {
+      const on = lcd.api.getState().name === 'off';
+      lcd.api.setState(on ? 'default' : 'off');
+      df$(e.currentTarget).attr('aria-pressed', String(on));
+    });
+  });
+</script>
+```
+
+<StatesSection>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Named states via the shared State API, bound on each <code>.lcd</code>:</p>
+  <ul class="text-sm text-muted-foreground m-0 mb-3 ps-5">
+    <li><code>default</code> - lit, showing its rows</li>
+    <li><code>off</code> - the backlight off: the rows kept in the markup, not shown and not read</li>
+  </ul>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Every state takes <code>\{ lines, glyphs \}</code>, merged into the current config: the rows (cut and padded to the columns) and the eight custom glyphs (eight rows of five bits each).</p>
+  <p class="text-sm text-muted-foreground">The first example carries <code>data-state-demo</code>; <code>bun run screenshots</code> drives it via <code>el.api.setState(name)</code> and captures <code>screenshots/\{mode\}/lcd-\{state\}.png</code>.</p>
+
+Machine contract - verified against <a class="link" href="../schemas/lcd.schema.json"><code>lcd.schema.json</code></a> by <code>bun run verify</code>:
+
+```states
+| State | Type | Values | Default | Description |
+| --- | --- | --- | --- | --- |
+| `off` | `boolean` | `true`, `false` | `false` | The backlight off (`setState('off')`): the rows kept, not shown. |
+```
+
+</StatesSection>
+
+<ApiSection component="lcd" />
+
+<SourceFiles component="lcd" section="css">
+  <SourceNote for="css">The frame and the glass, the text twin hidden once the canvas draws, the colour custom properties, sizes and the three synth looks.</SourceNote>
+</SourceFiles>
+
+<SourceFiles component="lcd" section="js">
+  <SourceNote for="js">The 5 x 8 font (drawn for this system), the custom glyphs, the dots drawn per frame at the pixel ratio, the colours resolved from the cascade and followed on a theme change, the text twin and the State API.</SourceNote>
+</SourceFiles>
+
+</DocPage>

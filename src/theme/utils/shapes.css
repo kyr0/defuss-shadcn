@@ -1281,7 +1281,12 @@
     padding: var(--_aura-w);
     border-radius: calc(var(--shape-round, var(--radius-xl)) + var(--_aura-w));
     background: var(--_aura-light), linear-gradient(var(--_aura-track) 0 0);
-    animation: shape-aura-spin var(--shape-duration, 4s) linear infinite;
+    /* the light turns in 3° steps (120 a turn - 30 fps at 4s): the browser paints only when the angle
+       changes, so a step every other frame halves the repaints of the ring (glow: its blur) - VERIFIED:
+       tmp/perf/aura-ab.ts, 20 auras: ring 374 -> 249 ms, glow 964 -> 536 ms of CPU per 3 s. A transform
+       rotation would be cheaper still, but needs the wrapper to clip its content (focus rings, shadows,
+       a toast's pile badge) */
+    animation: shape-aura-spin var(--shape-duration, 4s) steps(120) infinite;
   }
   :where(.aura-dual) {
     --_aura-light: conic-gradient(

@@ -768,17 +768,98 @@ function sideDotLabels(nodes, wires, rectOf) {
     dot.el.dataset.labelSide = best.side;
   }
 }
+function pathPoints(d, step = 5) {
+  const tok = d.match(/[A-Za-z]|-?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/g) ?? [];
+  const runs = [];
+  let run = [];
+  let i = 0;
+  let cmd = "";
+  let x = 0;
+  let y = 0;
+  const num = () => Number(tok[i++]);
+  const curve = (f) => {
+    for (let k = 1;k <= 16; k++)
+      run.push(...f(k / 16));
+  };
+  while (i < tok.length) {
+    if (/[A-Za-z]/.test(tok[i]))
+      cmd = tok[i++];
+    if (cmd === "M") {
+      if (run.length)
+        runs.push(run);
+      x = num();
+      y = num();
+      run = [x, y];
+      cmd = "L";
+    } else if (cmd === "L") {
+      x = num();
+      y = num();
+      run.push(x, y);
+    } else if (cmd === "H") {
+      x = num();
+      run.push(x, y);
+    } else if (cmd === "V") {
+      y = num();
+      run.push(x, y);
+    } else if (cmd === "Q") {
+      const [x0, y0, cx, cy, ex, ey] = [x, y, num(), num(), num(), num()];
+      curve((t) => [
+        (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t * t * ex,
+        (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t * t * ey
+      ]);
+      x = ex;
+      y = ey;
+    } else if (cmd === "C") {
+      const [x0, y0, c1x, c1y, c2x, c2y, ex, ey] = [x, y, num(), num(), num(), num(), num(), num()];
+      const b = (a, p, q, e, t) => (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * p + 3 * (1 - t) * t * t * q + t ** 3 * e;
+      curve((t) => [b(x0, c1x, c2x, ex, t), b(y0, c1y, c2y, ey, t)]);
+      x = ex;
+      y = ey;
+    } else
+      return null;
+    if (!Number.isFinite(x) || !Number.isFinite(y))
+      return null;
+  }
+  if (run.length)
+    runs.push(run);
+  const out = [];
+  let next = 0;
+  let walked = 0;
+  for (const r of runs) {
+    for (let k = 2;k < r.length; k += 2) {
+      const [ax, ay, bx, by] = [r[k - 2], r[k - 1], r[k], r[k + 1]];
+      const len = Math.hypot(bx - ax, by - ay);
+      while (next <= walked + len) {
+        const t = len ? (next - walked) / len : 0;
+        out.push({ x: ax + (bx - ax) * t, y: ay + (by - ay) * t });
+        next += step;
+      }
+      walked += len;
+    }
+  }
+  return out;
+}
+var pointsOf = new WeakMap;
 function wirePoints(wires) {
   const out = new Map;
   for (const g of dfDollar(wires).children(".diagram-wire").toArray()) {
     const path = dfDollar(g).children(".diagram-wire-line").get(0);
     if (!path?.getTotalLength)
       continue;
-    const len = path.getTotalLength();
-    const pts = [];
-    for (let t = 0;t <= len; t += 5)
-      pts.push(path.getPointAtLength(t));
-    out.set(g, pts);
+    const d = path.getAttribute("d") ?? "";
+    let kept = pointsOf.get(path);
+    if (kept?.d !== d) {
+      let pts = pathPoints(d);
+      if (!pts) {
+        pts = [];
+        const len = path.getTotalLength();
+        for (let t = 0;t <= len; t += 5)
+          pts.push(path.getPointAtLength(t));
+      }
+      kept = { d, pts };
+      pointsOf.set(path, kept);
+    }
+    out.set(g, kept.pts);
   }
   return out;
 }
@@ -790,8 +871,8 @@ function placeLabels(queue, layerEl, wires, nodes, texts) {
     ...texts
   ];
   const points = wirePoints(wires);
-  for (const item of queue) {
-    const { text, at, edge, cls, along, g } = item;
+  const spans = queue.map((item) => {
+    const { text, edge, cls } = item;
     const span = document.createElement("span");
     span.className = cls;
     dfDollar(span).text(text);
@@ -805,9 +886,14 @@ function placeLabels(queue, layerEl, wires, nodes, texts) {
     const i = edge?.style.getPropertyValue("--step-i");
     if (i)
       span.style.setProperty("--step-i", i);
-    dfDollar(layerEl).append(span);
-    const w = span.offsetWidth + 4;
-    const h = span.offsetHeight + 2;
+    return span;
+  });
+  dfDollar(layerEl).append(spans);
+  const sizes = spans.map((span) => [span.offsetWidth + 4, span.offsetHeight + 2]);
+  queue.forEach((item, n) => {
+    const { at, cls, along, g } = item;
+    const span = spans[n];
+    const [w, h] = sizes[n];
     const centered = cls === "diagram-wire-label" || cls.includes("diagram-wire-end");
     const box = (q) => centered ? { x: q.x - w / 2, y: q.y - h / 2, w, h } : { x: q.x, y: q.y - h / 2, w, h };
     const cover = (b) => {
@@ -860,7 +946,7 @@ function placeLabels(queue, layerEl, wires, nodes, texts) {
     placed.push(box(pos));
     span.style.left = `${r1(pos.x)}px`;
     span.style.top = `${r1(pos.y)}px`;
-  }
+  });
 }
 function drawEdges(canvas, nodes, list, panel, rectOf, wireGroup, line, label, drawn, texts = []) {
   const plans = [];
@@ -2305,5 +2391,5 @@ function init2() {
 init2();
 new MutationObserver(init2).observe(document, { childList: true, subtree: true });
 
-//# debugId=B23E4B8D5C6D52E064756E2164756E21
+//# debugId=90159B4AF94EE17164756E2164756E21
 //# sourceMappingURL=diagrams.js.map

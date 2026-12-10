@@ -1,0 +1,191 @@
+/* -- Ribbon component --------------------------------------------- */
+/* A touch strip: the runtime lays a track over it that carries the   */
+/* value's place (--ribbon-p, 0 to 1) and the rest's (--ribbon-rest): */
+/* a mark at rest (::before) and the marker at the value (::after),   */
+/* glowing while a finger rests on the strip.                         */
+
+@layer components {
+  .ribbon {
+    --ribbon-length: 14rem;
+    --ribbon-thickness: 1.75rem;
+    --ribbon-strip:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 3px,
+        color-mix(in oklab, var(--foreground) 6%, transparent) 3px 4px
+      ),
+      var(--muted);
+    --ribbon-border: 1px solid var(--border);
+    --ribbon-radius: var(--radius-sm);
+    --ribbon-marker: var(--primary);
+    --ribbon-marker-size: 6px;
+    --ribbon-rest-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+
+    position: relative;
+    display: inline-block;
+    flex: none;
+    inline-size: var(--ribbon-length);
+    block-size: var(--ribbon-thickness);
+    border: var(--ribbon-border);
+    border-radius: var(--ribbon-radius);
+    background: var(--ribbon-strip);
+    cursor: pointer;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+
+    &:has(> .ribbon-input:focus-visible) {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    &:has(> .ribbon-input:disabled) {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &[data-size="sm"] {
+      --ribbon-length: 9rem;
+      --ribbon-thickness: 1.25rem;
+    }
+
+    &[data-size="lg"] {
+      --ribbon-length: 20rem;
+      --ribbon-thickness: 2.25rem;
+    }
+
+    &[data-orientation="vertical"] {
+      inline-size: var(--ribbon-thickness);
+      block-size: var(--ribbon-length);
+    }
+  }
+
+  /* the input: the keyboard target and the slider assistive technology reads - out of sight once drawn */
+  @media (scripting: enabled) {
+    .ribbon-input {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  /* geometry is physical: the strip runs from the left (or the bottom) in any writing direction */
+  .ribbon-track {
+    position: absolute;
+    inset: 3px;
+    pointer-events: none;
+
+    &::before,
+    &::after {
+      position: absolute;
+      content: "";
+    }
+
+    /* rest */
+    &::before {
+      inset-block: 25%;
+      left: calc(var(--ribbon-rest, 0.5) * 100% - 0.5px);
+      inline-size: 1px;
+      background: var(--ribbon-rest-color);
+    }
+
+    /* the value */
+    &::after {
+      inset-block: 0;
+      left: calc(var(--ribbon-p, 0.5) * (100% - var(--ribbon-marker-size)));
+      inline-size: var(--ribbon-marker-size);
+      border-radius: 2px;
+      background: var(--ribbon-marker);
+      opacity: 0.55;
+      transition: opacity 120ms ease;
+    }
+  }
+
+  .ribbon[data-state-name="touching"] .ribbon-track::after {
+    box-shadow: 0 0 8px var(--ribbon-marker);
+    opacity: 1;
+  }
+
+  .ribbon[data-orientation="vertical"] .ribbon-track {
+    &::before {
+      inset-inline: 25%;
+      inset-block: auto;
+      left: 25%;
+      bottom: calc(var(--ribbon-rest, 0.5) * 100% - 0.5px);
+      inline-size: auto;
+      block-size: 1px;
+    }
+
+    &::after {
+      inset-inline: 0;
+      inset-block: auto;
+      left: 0;
+      bottom: calc(var(--ribbon-p, 0.5) * (100% - var(--ribbon-marker-size)));
+      inline-size: auto;
+      block-size: var(--ribbon-marker-size);
+    }
+  }
+
+  /* -- the synth looks: on the ribbon, or on any element around it - the ribbon's own wins */
+
+  /* JL-8000: a ribbed dark blue strip, an orange marker */
+  .ribbon:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
+    --ribbon-strip: repeating-linear-gradient(90deg, #0d111a 0 2px, #161c29 2px 4px);
+    --ribbon-border: 2px solid #03050a;
+    --ribbon-radius: 3px;
+    --ribbon-marker: #ff6a2a;
+    --ribbon-rest-color: rgb(230 233 239 / 0.4);
+  }
+
+  /* Vaccine B: a black rubber strip, a yellow marker */
+  .ribbon:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
+    --ribbon-strip: linear-gradient(180deg, #0d0c0b, #24211e 45%, #0d0c0b);
+    --ribbon-border: 2px solid #050404;
+    --ribbon-radius: 6px;
+    --ribbon-marker: #ffd23f;
+    --ribbon-rest-color: rgb(244 241 236 / 0.45);
+  }
+
+  /* LS-101: a dark slot in the aluminium, an amber marker */
+  .ribbon:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
+    --ribbon-strip: linear-gradient(#101113, #2a2b2d 50%, #171819);
+    --ribbon-border: 2px solid #252627;
+    --ribbon-radius: 2px;
+    --ribbon-marker: #efb25f;
+    --ribbon-rest-color: rgb(225 225 220 / 0.5);
+
+    box-shadow: inset 1px 1px 3px #000;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ribbon-track::after {
+      transition: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .ribbon {
+      --ribbon-border: 1px solid var(--foreground);
+      --ribbon-rest-color: var(--foreground);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ribbon {
+      border: 1px solid CanvasText;
+      background: Canvas;
+      forced-color-adjust: none;
+    }
+
+    .ribbon-track::after {
+      background: Highlight;
+      opacity: 1;
+    }
+  }
+}

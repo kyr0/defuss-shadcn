@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>keyboard e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/keyboard/keyboard.css" />
+  </head>
+  <!-- mirrors the doc page: two octaves from C3 with the C names, one starting on a black key with a fixed velocity,
+       one that plays the computer keys on the whole page, a disabled one, the sizes and the three synth looks (on the
+       keyboard and from around it) -->
+  <body style="padding: 2rem; display: grid; gap: 1.25rem; width: 900px; margin: 0">
+    <div class="keyboard" id="kb-main" data-low="48" data-keys="25" data-labels="c" role="group" aria-label="Keyboard, 25 keys"></div>
+    <div class="keyboard" id="kb-black" data-low="49" data-keys="12" data-velocity="90" data-size="sm" role="group" aria-label="From C sharp"></div>
+    <div class="keyboard" id="kb-global" data-low="60" data-keys="13" data-computer-keys="global" data-size="sm" role="group" aria-label="Global keys"></div>
+    <div class="keyboard" id="kb-off" data-low="60" data-keys="8" aria-disabled="true" data-size="sm" role="group" aria-label="Disabled"></div>
+    <div class="keyboard" id="kb-jl" data-variant="jl8000" data-low="36" data-keys="13" data-computer-keys="none" role="group" aria-label="JL-8000 keys"></div>
+    <div class="keyboard" id="kb-vb" data-variant="vaccine-b" data-low="36" data-keys="13" data-computer-keys="none" role="group" aria-label="Vaccine B keys"></div>
+    <div data-variant="ls101">
+      <div class="keyboard" id="kb-ls" data-low="41" data-keys="32" data-size="lg" data-computer-keys="none" role="group" aria-label="LS-101 keys"></div>
+    </div>
+    <input id="kb-field" aria-label="A field to type into" />
+    <script type="module" src="/dist/components/core.js"></script>
+    <script type="module" src="/dist/components/keyboard/keyboard.js"></script>
+  </body>
+</html>

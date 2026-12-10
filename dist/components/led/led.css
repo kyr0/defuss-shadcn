@@ -1,0 +1,227 @@
+/* -- LED component ----------------------------------------------- */
+/* A panel lamp: a dot (or a bar) mixed from its off colour to its    */
+/* lit colour by its level, with a glow as bright as the level.       */
+/* data-lit lights it (at --led-level, else fully), data-blink        */
+/* flashes or pulses it once per --led-period. The synth looks        */
+/* (data-variant on the lamp or on any element around it) set the     */
+/* colours and the shape.                                             */
+
+/* the blink as a factor on the level: registered, so a pulse interpolates; an at-rule, outside the layer */
+@property --_led-blink {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@layer components {
+  .led {
+    --led-color: oklch(0.64 0.23 28);
+    --led-off: color-mix(in oklab, var(--led-color) 22%, var(--muted));
+    --led-size: 0.5rem;
+    --led-glow: 0.375rem;
+    --_led-level: 0;
+    --_led-on: calc(var(--_led-level) * var(--_led-blink) * 100%);
+
+    display: inline-block;
+    flex: none;
+    inline-size: var(--led-size);
+    block-size: var(--led-size);
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--led-color) var(--_led-on), var(--led-off));
+    box-shadow:
+      0 0 calc(var(--_led-level) * var(--_led-blink) * var(--led-glow))
+        color-mix(in oklab, var(--led-color) var(--_led-on), transparent),
+      inset 0 0 0 1px rgb(0 0 0 / 0.25);
+    vertical-align: middle;
+
+    &[data-lit] {
+      --_led-level: var(--led-level, 1);
+    }
+
+    &[data-blink="flash"] {
+      animation: led-flash var(--led-period, 1s) infinite;
+    }
+
+    &[data-blink="pulse"] {
+      animation: led-pulse var(--led-period, 1s) ease-in-out infinite;
+    }
+
+    &[data-shape="bar"] {
+      inline-size: calc(var(--led-size) * 2);
+      block-size: calc(var(--led-size) * 0.5);
+      border-radius: 1px;
+    }
+
+    &[data-shape="square"] {
+      border-radius: 1px;
+    }
+
+    &[data-size="sm"] {
+      --led-size: 0.375rem;
+      --led-glow: 0.25rem;
+    }
+
+    &[data-size="lg"] {
+      --led-size: 0.75rem;
+      --led-glow: 0.5rem;
+    }
+
+    &[data-color="amber"] {
+      --led-color: oklch(0.79 0.17 70);
+    }
+
+    &[data-color="yellow"] {
+      --led-color: oklch(0.88 0.17 95);
+    }
+
+    &[data-color="green"] {
+      --led-color: oklch(0.8 0.2 140);
+    }
+
+    &[data-color="blue"] {
+      --led-color: oklch(0.68 0.17 250);
+    }
+
+    &[data-color="white"] {
+      --led-color: oklch(0.97 0.01 90);
+    }
+
+    &[data-color="primary"] {
+      --led-color: var(--primary);
+    }
+
+    &[data-color="chart-1"] {
+      --led-color: var(--chart-1);
+    }
+
+    &[data-color="chart-2"] {
+      --led-color: var(--chart-2);
+    }
+
+    &[data-color="chart-3"] {
+      --led-color: var(--chart-3);
+    }
+
+    &[data-color="chart-4"] {
+      --led-color: var(--chart-4);
+    }
+
+    &[data-color="chart-5"] {
+      --led-color: var(--chart-5);
+    }
+  }
+
+  /* a row or column of labelled lamps - the LEDs beside a selector button */
+  .led-list {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.75rem;
+    list-style: none;
+
+    & > li {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      white-space: nowrap;
+    }
+
+    &[data-orientation="horizontal"] {
+      grid-auto-flow: column;
+      justify-content: start;
+      gap: 0.75rem;
+    }
+  }
+
+  /* -- the synth looks: on the lamp, or on any element around it (a panel, a button) - the lamp's own wins */
+
+  /* JL-8000: a small round red lamp with a glow, dark red when out */
+  .led:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
+    --led-color: #ff3b2f;
+    --led-off: #3a1411;
+    --led-size: 6px;
+    --led-glow: 5px;
+  }
+
+  /* Vaccine B: a round yellow lamp in a dark rim */
+  .led:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
+    --led-color: #ffd23f;
+    --led-off: #4a3b12;
+    --led-size: 6px;
+    --led-glow: 6px;
+
+    box-shadow:
+      0 0 calc(var(--_led-level) * var(--_led-blink) * var(--led-glow))
+        color-mix(in oklab, var(--led-color) var(--_led-on), transparent),
+      inset 0 0 0 1px color-mix(in oklab, rgb(255 255 255 / 0.4) var(--_led-on), rgb(0 0 0 / 0.45));
+  }
+
+  /* LS-101: a flat orange-red bar in a dark frame */
+  .led:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
+    --led-color: #ff6547;
+    --led-off: #572c34;
+    --led-size: 6px;
+    --led-glow: 4px;
+
+    inline-size: 12px;
+    block-size: 4px;
+    border: 1px solid #4f3439;
+    border-radius: 0;
+    box-sizing: content-box;
+    box-shadow: 0 0 calc(var(--_led-level) * var(--_led-blink) * var(--led-glow))
+      color-mix(in oklab, #ff8761 var(--_led-on), transparent);
+  }
+
+  @keyframes led-flash {
+    0%,
+    49.99% {
+      --_led-blink: 1;
+    }
+
+    50%,
+    100% {
+      --_led-blink: 0;
+    }
+  }
+
+  @keyframes led-pulse {
+    0%,
+    100% {
+      --_led-blink: 0;
+    }
+
+    50% {
+      --_led-blink: 1;
+    }
+  }
+
+  /* no blinking: a flashing or pulsing lamp shows steadily lit */
+  @media (prefers-reduced-motion: reduce) {
+    .led[data-blink] {
+      animation: none;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .led {
+      --led-off: color-mix(in oklab, var(--led-color) 8%, var(--background));
+
+      outline: 1px solid var(--foreground);
+      outline-offset: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .led {
+      forced-color-adjust: none;
+      background: Canvas;
+      box-shadow: none;
+      outline: 1px solid CanvasText;
+    }
+
+    .led[data-lit] {
+      background: Highlight;
+    }
+  }
+}

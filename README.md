@@ -13,10 +13,10 @@
 
 Themeable, stateful components, built on semantic HTML, modern CSS, and vanilla JavaScript. No framework. No build step for consumers - `dist/` is committed and ready to use as-is. A foundation for agentic-first frontend engineering.
 
-Built using [Verified Agentic Engineering (VAE)](https://vae.defuss.org).
+Built using [Verified Agentic Engineering (VAE)](https://vae.defuss.org) - a site built the same way can say so with the [VAE Bookmark](https://shadcn.defuss.org/website/vae-bookmark.html) block.
 
-**272 components - 92 with JavaScript, 180 CSS-only - 803.9 KiB minified + compressed - 408.2 KiB as the all.css/all.js bundle**
-180 of 272 components need no JavaScript - native HTML and modern CSS cover them entirely.
+**281 components - 99 with JavaScript, 182 CSS-only - 831.9 KiB minified + compressed - 428.2 KiB as the all.css/all.js bundle**
+182 of 281 components need no JavaScript - native HTML and modern CSS cover them entirely.
 <!-- parity anchor: README and index (AGENTS.md) - the footprint sentence and pillar set must match src/documentation/pages/index.mdx; commit both files together -->
 The footprint is measured from the shipped `dist/` files on every build and published as [`dist/stats.json`](dist/stats.json); `verify` fails the build if this sentence and that file disagree.
 

@@ -1,0 +1,212 @@
+---
+title: "Haptic Buttons"
+description: "Haptic Button component - the tactile keys of an instrument panel: held, not clicked - a press and its release told for pointers and Space / Enter, latching with aria-pressed, a lamp in or beside the key, an opt-in vibration, in the theme's look or the JL-8000, Vaccine B and LS-101 looks."
+slug: "haptic-button"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection, ApiSection, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="haptic-button" title="Haptic Buttons" component="haptic-button">
+  The keys of an instrument panel act while they are held: a shift key changes what the others do, two keys held together start a function, an emulated panel scan has to see a real key go down and come up. A Haptic Button is a native button the runtime turns into such a key - a pointer press captures the pointer, so a release always follows wherever the finger goes (a cancelled touch releases too); Space and Enter hold it while they are down, without key repeat; a lost focus lets it go. Every press and every release is a <code>haptic-button-change</code> event. With <code>aria-pressed</code> the key latches - each press toggles it, and its lamp lights while it is on. On a phone, <code>data-haptic</code> adds a short vibration to the press. The JL-8000, Vaccine B and LS-101 looks set the caps, the lamps and where the label is printed.
+</PageHeader>
+
+<SkillPanel component="haptic-button">
+  <SkillField label="Native basis">
+<SkillText><code>&lt;button type="button" class="haptic-button"&gt;</code>: focusable, named, disabled natively. The runtime adds the hold - pointer capture, Space / Enter down and up - and tells the page of each press and release.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture" title="a release for every press"><code>setPointerCapture()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-pressed" title="a latching key"><code>aria-pressed</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/vibrate" title="an opt-in tap"><code>navigator.vibrate()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has" title="a lamp beside a latching key follows it"><code>:has()</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.haptic-button</code>
+    <code>.haptic-button-cell</code>
+    <code>.haptic-button-label</code>
+    <code>.haptic-button-group</code>
+    <code>.haptic-button-group-legend</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Attributes">
+<SkillText dense>• <code>aria-pressed</code> - a latching key, toggled by each press; <code>disabled</code></SkillText>
+  <SkillText dense>• <code>data-haptic</code> - vibrate on the press (the ms, default 12) where the device can</SkillText>
+  <SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code> (on the key, its cell or around them); <code>data-size</code> - <code>sm</code>, <code>lg</code></SkillText>
+  </SkillField>
+
+  <SkillField label="Pointer and keys">
+<SkillText dense>• Press and hold - the press; let go (anywhere) - the release; a cancelled touch releases</SkillText>
+  <SkillText dense>• <kbd>Space</kbd> / <kbd>Enter</kbd> - held while down, no repeat; leaving the key releases it</SkillText>
+  </SkillField>
+</SkillPanel>
+
+```html example label="Haptic Button" hint="A shift key: hold it with the mouse, a finger or Space - the readout shows the press and the release. Move the pointer away while holding: the key stays down until you let go."
+<div class="flex items-center gap-4">
+  <span class="haptic-button-cell">
+    <span class="led"></span>
+    <button type="button" class="haptic-button" id="hb-shift" data-state-demo></button>
+    <label class="haptic-button-label" for="hb-shift">Shift</label>
+  </span>
+  <output class="text-sm text-muted-foreground" id="hb-shift-out">Up</output>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('#hb-shift').on('haptic-button-change', (e) => {
+      df$('#hb-shift-out').text(`${e.detail.pressed ? 'Down' : 'Up'} (${e.detail.source})`);
+    });
+  });
+</script>
+```
+
+```html example label="Latching" hint="A key with aria-pressed toggles on each press; its lamp - in the key, or beside it in its cell - lights while it is on. The second key starts on."
+<div class="flex items-start gap-6">
+  <button type="button" class="haptic-button" aria-pressed="false" aria-label="Hold"
+    ><span class="led" data-shape="bar"></span
+  ></button>
+  <span class="haptic-button-cell">
+    <span class="led"></span>
+    <button type="button" class="haptic-button" id="hb-arp" aria-pressed="true"></button>
+    <label class="haptic-button-label" for="hb-arp">Arp</label>
+  </span>
+</div>
+```
+
+```html example label="Sizes, states and vibration" hint="The small, default and large keys, a disabled key, and one with data-haptic: on a phone that vibrates, each press is a short tap (desktop browsers have no vibration)."
+<div class="flex flex-wrap items-end gap-4">
+  <button type="button" class="haptic-button" data-size="sm" aria-label="Small"></button>
+  <button type="button" class="haptic-button" aria-label="Default"></button>
+  <button type="button" class="haptic-button" data-size="lg" aria-label="Large"></button>
+  <button type="button" class="haptic-button" disabled aria-label="Disabled"></button>
+  <button type="button" class="haptic-button" data-haptic="20" aria-label="Vibrates">Tap</button>
+</div>
+```
+
+```html example label="A group" hint="Keys set edge to edge under a legend, as the hardware groups them."
+<div class="haptic-button-group" role="group" aria-label="Arpeggio">
+  <span class="haptic-button-cell">
+    <span class="led"></span>
+    <button type="button" class="haptic-button" id="hb-up"></button>
+    <label class="haptic-button-label" for="hb-up">Up</label>
+  </span>
+  <span class="haptic-button-cell">
+    <span class="led"></span>
+    <button type="button" class="haptic-button" id="hb-down"></button>
+    <label class="haptic-button-label" for="hb-down">Down</label>
+  </span>
+  <span class="haptic-button-cell">
+    <span class="led"></span>
+    <button type="button" class="haptic-button" id="hb-random"></button>
+    <label class="haptic-button-label" for="hb-random">Rnd</label>
+  </span>
+  <span class="haptic-button-group-legend">Arpeggio</span>
+</div>
+```
+
+```html example label="Synth looks" hint="The JL-8000's low black keys with a lamp bar in them and the label printed above; the Vaccine B's flat black keys edge to edge with their lamps above; the LS-101's light caps in a dark frame. One data-variant on each row hands the look to every key, cell and lamp in it. Press the latching keys."
+<div class="grid gap-3">
+  <div class="flex items-start gap-4 p-3" data-variant="jl8000" style="background: #1d3250; color: #e6e9ef">
+    <span class="haptic-button-cell">
+      <span class="haptic-button-label">Relative</span>
+      <button type="button" class="haptic-button" aria-pressed="false" aria-label="Relative"
+        ><span class="led" data-shape="bar"></span
+      ></button>
+    </span>
+    <span class="haptic-button-cell">
+      <span class="haptic-button-label">Hold</span>
+      <button type="button" class="haptic-button" aria-pressed="true" aria-label="Hold"
+        ><span class="led" data-shape="bar"></span
+      ></button>
+    </span>
+  </div>
+  <div class="flex items-start gap-4 p-3" data-variant="vaccine-b" style="background: #141210; color: #f4f1ec">
+    <div class="haptic-button-group" role="group" aria-label="Mode">
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="hb-vb-multi" aria-pressed="false"></button>
+        <label class="haptic-button-label" for="hb-vb-multi">Multi</label>
+      </span>
+      <span class="haptic-button-cell">
+        <span class="led"></span>
+        <button type="button" class="haptic-button" id="hb-vb-single" aria-pressed="true"></button>
+        <label class="haptic-button-label" for="hb-vb-single">Single</label>
+      </span>
+    </div>
+  </div>
+  <div class="flex items-start gap-4 p-3" data-variant="ls101" style="background: #7d8082; color: #f6f5f0">
+    <span class="haptic-button-cell">
+      <span class="led"></span>
+      <button type="button" class="haptic-button" id="hb-ls-load" aria-pressed="false"></button>
+      <label class="haptic-button-label" for="hb-ls-load">Load</label>
+    </span>
+    <span class="haptic-button-cell">
+      <span class="led"></span>
+      <button type="button" class="haptic-button" id="hb-ls-play" aria-pressed="true"></button>
+      <label class="haptic-button-label" for="hb-ls-play">Play</label>
+    </span>
+  </div>
+</div>
+```
+
+```html example label="Held together" hint="A function that needs two keys held at once - as an instrument's shift plus another key. Hold Shift, then press Write: the readout says what the page heard."
+<div class="flex flex-wrap items-center gap-4">
+  <span class="haptic-button-cell">
+    <button type="button" class="haptic-button" id="hb-combo-shift"></button>
+    <label class="haptic-button-label" for="hb-combo-shift">Shift</label>
+  </span>
+  <span class="haptic-button-cell">
+    <button type="button" class="haptic-button" id="hb-combo-write"></button>
+    <label class="haptic-button-label" for="hb-combo-write">Write</label>
+  </span>
+  <output class="text-sm text-muted-foreground" id="hb-combo-out">Hold Shift, then press Write</output>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('#hb-combo-write').on('haptic-button-change', (e) => {
+      if (!e.detail.pressed) return;
+      const shift = df$.shadcn.hapticButton.pressed('#hb-combo-shift');
+      df$('#hb-combo-out').text(shift ? 'Shift + Write: saved as a new patch' : 'Write: saved over the patch');
+    });
+  });
+</script>
+```
+
+<StatesSection>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Named states via the shared State API, bound on each <code>.haptic-button</code>:</p>
+  <ul class="text-sm text-muted-foreground m-0 mb-3 ps-5">
+    <li><code>default</code> - up: at rest</li>
+    <li><code>pressed</code> - held down: entering it presses the key (told), leaving it releases it (told)</li>
+    <li><code>disabled</code> - the button is disabled: no press, no keys</li>
+  </ul>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Every state takes <code>\{ on \}</code> - a latching key's value (its <code>aria-pressed</code>), <code>null</code> for a momentary key. A click without a press of its own - its label, <code>element.click()</code>, assistive technology - is a press and its release; the click that follows a key's own release is not.</p>
+  <p class="text-sm text-muted-foreground">The first example carries <code>data-state-demo</code>; <code>bun run screenshots</code> drives it via <code>el.api.setState(name)</code> and captures <code>screenshots/\{mode\}/haptic-button-\{state\}.png</code>.</p>
+
+Machine contract - verified against <a class="link" href="../schemas/haptic-button.schema.json"><code>haptic-button.schema.json</code></a> by <code>bun run verify</code>:
+
+```states
+| State | Type | Values | Default | Description |
+| --- | --- | --- | --- | --- |
+| `pressed` | `boolean` | `true`, `false` | `false` | Held down (`setState('pressed')`): the press told; back to `default` releases it. |
+| `disabled` | `boolean` | `true`, `false` | `false` | The button is disabled (`setState('disabled')`). |
+```
+
+</StatesSection>
+
+<ApiSection component="haptic-button" />
+
+<SourceFiles component="haptic-button" section="css">
+  <SourceNote for="css">The key and its travel while held, the lamp in it or beside it (lit while a latching key is on), the cell, the group set edge to edge and the three synth looks.</SourceNote>
+</SourceFiles>
+
+<SourceFiles component="haptic-button" section="js">
+  <SourceNote for="js">The hold: pointer capture, Space / Enter without repeat, a lost focus, a click without a press; the latch, the opt-in vibration, the events and the State API.</SourceNote>
+</SourceFiles>
+
+</DocPage>

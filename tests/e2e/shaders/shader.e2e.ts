@@ -485,6 +485,11 @@ try {
       HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
         return type === 'webgl2' ? null : (get as any).call(this, type, ...rest);
       } as typeof get;
+      // a browser without WebGL2 has it on no canvas - the engine asks an OffscreenCanvas first
+      const getOff = OffscreenCanvas.prototype.getContext;
+      OffscreenCanvas.prototype.getContext = function (this: OffscreenCanvas, type: string, ...rest: unknown[]) {
+        return type === 'webgl2' ? null : (getOff as any).call(this, type, ...rest);
+      } as typeof getOff;
       (globalThis as any).__errors = [];
       document.addEventListener('shader-error', (e) => (globalThis as any).__errors.push((e as CustomEvent).detail.message));
     });

@@ -2,6 +2,45 @@
   "version": 1,
   "releases": [
     {
+      "version": "unreleased",
+      "created": [
+        "fader",
+        "haptic-button",
+        "keyboard",
+        "lcd",
+        "led",
+        "lever",
+        "ribbon",
+        "synth-panel",
+        "vae-bookmark"
+      ],
+      "updated": [
+        "diagram",
+        "fab",
+        "index",
+        "knob",
+        "navigation-menu",
+        "shader",
+        "system-in-numbers",
+        "teaser",
+        "website-landing-page"
+      ],
+      "examples": {
+        "knob": {
+          "created": [
+            "Synth looks"
+          ],
+          "updated": []
+        },
+        "system-in-numbers": {
+          "created": [],
+          "updated": [
+            "Design System Report"
+          ]
+        }
+      }
+    },
+    {
       "version": "0.10.2",
       "created": [],
       "updated": [

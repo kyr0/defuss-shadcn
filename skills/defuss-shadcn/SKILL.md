@@ -9,7 +9,7 @@ description: Build UI prototypes and pages with defuss-shadcn - shadcn-style com
 
 # defuss-shadcn 0.10.2 - Agent Skill
 
-272 components (180 CSS-only, 92 with a small ES module) built on native HTML elements, themed entirely by CSS custom properties (tweakcn-compatible tokens). You write **plain HTML markup** with the documented classes and `data-*` attributes; the shipped CSS styles it and the shipped JS wires behavior from those attributes. There is nothing to compile.
+281 components (182 CSS-only, 99 with a small ES module) built on native HTML elements, themed entirely by CSS custom properties (tweakcn-compatible tokens). You write **plain HTML markup** with the documented classes and `data-*` attributes; the shipped CSS styles it and the shipped JS wires behavior from those attributes. There is nothing to compile.
 
 ## 0. Quick start - do exactly this, in this order
 
@@ -820,6 +820,48 @@ Grouped like the documentation sidebar. **Type:** ATM atom · MOL molecule (comp
 - **When:** The parameters of an audio plugin, a synthesizer or a mixer - frequency, gain, time, depth, pan - where many controls share little room and a value moves on a curve. A plain value on a line is the Slider; a number typed in is the Number Input.
 - **States:** `default`, `adjusting`, `disabled` · **Skill:** [references/components/knob.md](references/components/knob.md) · **Examples:** [src/documentation/pages/multimedia/knob.mdx](../../src/documentation/pages/multimedia/knob.mdx)
 
+#### Fader · ATM · JS
+
+- **Why:** A native range input standing in a slot - the form value, the keys and the accessible slider stay the browser's; the stylesheet makes the track the slot and the thumb the cap, the runtime writes the readout, turns printed choices into buttons and tells the page as the Knob does.
+- **When:** The sliders of a mixer, a synthesizer's envelope or a two- / three-way switch on a panel - a value moved along a slot with its scale printed beside it. A rotary control is the Knob, a plain form slider the Slider.
+- **States:** `default`, `adjusting`, `disabled` · **Skill:** [references/components/fader.md](references/components/fader.md) · **Examples:** [src/documentation/pages/multimedia/fader.mdx](../../src/documentation/pages/multimedia/fader.mdx)
+
+#### Haptic Button · MOL · JS
+
+- **Why:** A native `<button>` held, not clicked - the runtime captures the pointer and Space / Enter, so a page hears every press AND its release (a shift key, a button held while another is pressed); aria-pressed makes it a latching toggle, data-haptic adds an opt-in vibration.
+- **When:** The tactile keys of an instrument or device panel - buttons that act while held, momentary or latching, with a lamp and a printed label. An ordinary action is the Button, an on / off setting the Switch or Toggle.
+- **States:** `default`, `pressed`, `disabled` · **Skill:** [references/components/haptic-button.md](references/components/haptic-button.md) · **Examples:** [src/documentation/pages/multimedia/haptic-button.mdx](../../src/documentation/pages/multimedia/haptic-button.mdx)
+
+#### LED · ATM · JS
+
+- **Why:** A `<span>` the stylesheet lights from its attributes (data-lit, --led-level, data-blink) - authored markup shows without the runtime; the runtime adds the State API, so a page drives a lamp by level, flash or pulse without knowing how it is drawn.
+- **When:** The lamps of an instrument or a device panel - a button's lamp, the LEDs beside a selector, a tempo light, a clip or signal indicator. A status word is the Badge, a status dot beside a name the Indicator.
+- **States:** `default`, `flash`, `pulse` · **Skill:** [references/components/led.md](references/components/led.md) · **Examples:** [src/documentation/pages/multimedia/led.mdx](../../src/documentation/pages/multimedia/led.mdx)
+
+#### LCD · ATM · JS
+
+- **Why:** The display's text stays an `<output>` of lines - read by assistive technology and tests, plain text without the runtime - while the runtime draws it dot by dot on a canvas in the display's colours, with eight glyphs a page defines itself.
+- **When:** The character display of an instrument or a device - a patch name, a parameter and its value, a bar graph of custom glyphs. A terminal session is the Terminal, a code listing the Code mockup.
+- **States:** `default`, `off` · **Skill:** [references/components/lcd.md](references/components/lcd.md) · **Examples:** [src/documentation/pages/multimedia/lcd.mdx](../../src/documentation/pages/multimedia/lcd.mdx)
+
+#### Keyboard · ATM · JS
+
+- **Why:** A music keyboard that speaks no protocol - every key down or up is a keyboard-note event with its MIDI note number and velocity, struck with a pointer (held, slid across, velocity by where it hits) or the computer keys; a page lights keys of its own without a sound.
+- **When:** Playing an instrument in the page - a synthesizer, a sampler, a lesson - and showing notes on keys (what an instrument plays back, a scale, a chord). Strings and frets are the Fretboard Neck.
+- **States:** `default`, `playing`, `disabled` · **Skill:** [references/components/keyboard.md](references/components/keyboard.md) · **Examples:** [src/documentation/pages/multimedia/keyboard.mdx](../../src/documentation/pages/multimedia/keyboard.mdx)
+
+#### Lever · ATM · JS
+
+- **Why:** Each axis is a native range input - the form value, the keys and the accessible slider stay the browser's; the runtime lays a handle over them that follows the pointer and springs back to rest when let go, as a synthesizer's bender does.
+- **When:** Pitch bend and modulation - a value pushed away from rest and returning by itself, on one axis or two. A value that stays where it is set is the Knob or the Fader, a strip touched along its length the Ribbon.
+- **States:** `default`, `moving`, `disabled` · **Skill:** [references/components/lever.md](references/components/lever.md) · **Examples:** [src/documentation/pages/multimedia/lever.mdx](../../src/documentation/pages/multimedia/lever.mdx)
+
+#### Ribbon · ATM · JS
+
+- **Why:** A touch strip over a native range input - the value, its keys and the accessible slider stay the browser's; the runtime follows a finger along the strip (absolute or relative), returns the value to rest on release unless the ribbon holds, and tells the page.
+- **When:** A ribbon controller - pitch, a filter or an effect swept by sliding a finger along a strip, held or springing back. A value that stays where it is set is the Fader, a two-axis spring-back control the Lever.
+- **States:** `default`, `touching`, `disabled` · **Skill:** [references/components/ribbon.md](references/components/ribbon.md) · **Examples:** [src/documentation/pages/multimedia/ribbon.mdx](../../src/documentation/pages/multimedia/ribbon.mdx)
+
 #### Envelope · ATM · JS
 
 - **Why:** One JSON object of parameters drawn as the curve of an audio plugin and edited by its handles - an ADSR, a compressor's transfer curve, a filter's or an EQ's response (Web Audio's own, from BiquadFilterNode.getFrequencyResponse) - and the same parameters drive Web Audio.
@@ -831,6 +873,12 @@ Grouped like the documentation sidebar. **Type:** ATM atom · MOL molecule (comp
 - **Why:** A native `<meter>` is the value - its range, its low / high / optimum regions, the accessible meter and the plain bar without scripting; the runtime draws a dial with a needle that moves like a real one.
 - **When:** A value around a middle or along a scale read at a glance - a tuner's cents, a pan position, a rev counter, a VU meter; a value someone sets is a knob, a progress a progress bar.
 - **States:** `default`, `idle` · **Skill:** [references/components/tacho.md](references/components/tacho.md) · **Examples:** [src/documentation/pages/multimedia/tacho.mdx](../../src/documentation/pages/multimedia/tacho.mdx)
+
+#### Synth Panel · ORG · CSS
+
+- **Why:** Pure CSS - the surface, the titled sections and the printed lettering an instrument's controls sit on, and the look it hands down: one data-variant on the panel styles every Knob, Fader, Haptic Button, LED, LCD, Keyboard, Lever and Ribbon inside.
+- **When:** Laying out an instrument or a device front panel - a synthesizer, a drum machine, an effect - in one of the synth looks or the theme's. A plain group of form controls is a Card or a Fieldset.
+- **States:** `default` · **Skill:** [references/components/synth-panel.md](references/components/synth-panel.md) · **Examples:** [src/documentation/pages/multimedia/synth-panel.mdx](../../src/documentation/pages/multimedia/synth-panel.mdx)
 
 ### Big Data
 
@@ -1369,6 +1417,12 @@ Grouped like the documentation sidebar. **Type:** ATM atom · MOL molecule (comp
 - **Why:** Built from the library - a Dialog (native modal, focus, Escape, backdrop) holding Buttons, a Select, Tabs, Checkbox rows and Badges; defuss-query owns querying and DOM writes, so consent logic is the only new code.
 - **When:** Collect, persist, reopen, or withdraw service-specific privacy choices and gate optional scripts or embeds.
 - **States:** `default`, `open`, `preferences`, `services` · **Skill:** [references/components/cookie-consent.md](references/components/cookie-consent.md) · **Examples:** [src/documentation/pages/website/cookie-consent.mdx](../../src/documentation/pages/website/cookie-consent.mdx)
+
+#### VAE Bookmark · BLK · CSS
+
+- **Why:** One link styled as a satin ribbon - clip-path cuts the notch, gradients paint the seams and the sheen, a transition pulls it down on hover and focus; no script.
+- **When:** A "Built with VAE" mark for a site made with Verified Agentic Engineering, fixed in the top-right corner. Credits in the page flow belong in the site-footer; news is announcement.
+- **States:** `default` · **Skill:** [references/components/vae-bookmark.md](references/components/vae-bookmark.md) · **Examples:** [src/documentation/pages/website/vae-bookmark.mdx](../../src/documentation/pages/website/vae-bookmark.mdx)
 
 #### Site Footer · BLK · CSS
 

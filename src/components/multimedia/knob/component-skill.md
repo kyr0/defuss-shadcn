@@ -119,6 +119,9 @@ value moved by every running source.
 | Attribute | Does |
 |---|---|
 | `data-variant="flat"` | No face - the rings and the pointer only |
+| `data-variant="jl8000"` | JL-8000: a black knob with a polished silver cap and a white line, a ring of marks, its label above; the readout while it is turned, focused or pointed at |
+| `data-variant="vaccine-b"` | Vaccine B: a knurled black knob with a white line, a ring of white dots, its label below; the readout while it is turned, focused or pointed at |
+| `data-variant="ls101"` | LS-101: a round black knob with an amber line, its label above, no printed scale; the readout while it is turned, focused or pointed at |
 | `data-color="chart-1"` ... `"chart-5"` / `"destructive"` | The value arc's colour (default `--primary`) |
 | `data-origin="0"` | The value arc starts at this value - a bipolar knob (pan, detune) fills from its centre |
 | `data-ticks` | A mark at every step of a stepped knob (`step="1"`), between the value ring and the face - none for more than 49 steps |
@@ -126,6 +129,10 @@ value moved by every running source.
 | `data-default="1000"` | The value a reset goes back to (double click, Ctrl / Cmd + click, Delete) - default the input's authored value |
 | `data-radius="96"` | The precision radius in px (default the dial's width): within it a drag turns at full speed, beyond it the speed is the radius over the distance |
 | `data-travel="200"` | The horizontal drag in px that turns the knob from end to end at full speed (default 200) |
+
+A synth look set on any element around the knob - a [Synth Panel](../synth-panel/component-skill.md) - applies to
+every knob inside that has no `data-variant` of its own. The looks draw the instrument's knob instead of the value
+ring and its rings.
 
 ## Sizes
 

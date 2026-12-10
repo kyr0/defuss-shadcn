@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>lever e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/lever/lever.css" />
+  </head>
+  <!-- mirrors the doc page: a two-axis bender (pitch bend, modulation), a single-axis lever, one whose forward axis
+       stays where it is let go (data-spring="x"), one with a rest off centre, a disabled one, the sizes and the three
+       synth looks (on the lever and from around it), and a form -->
+  <body style="padding: 2rem; display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; width: 900px; margin: 0">
+    <div class="lever" id="lv-bender" role="group" aria-label="Bender">
+      <input class="lever-x" type="range" id="lv-bend" name="bend" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+      <input class="lever-y" type="range" id="lv-mod" name="mod" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+    </div>
+    <div class="lever" id="lv-single" role="group" aria-label="Pitch">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Pitch" />
+    </div>
+    <div class="lever" id="lv-hold" data-spring="x" role="group" aria-label="Bend and hold the modulation">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+      <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+    </div>
+    <div class="lever" id="lv-rest" role="group" aria-label="A rest off centre">
+      <input class="lever-x" type="range" min="0" max="100" step="1" value="25" aria-label="Amount" />
+    </div>
+    <div class="lever" id="lv-off" data-size="sm" role="group" aria-label="Disabled">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" disabled aria-label="Off" />
+    </div>
+    <div class="lever" id="lv-lg" data-size="lg" role="group" aria-label="Large">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Large" />
+    </div>
+    <div style="display: flex; gap: 1.5rem; padding: 1rem; background: #1d3250">
+      <div class="lever" id="lv-jl" data-variant="jl8000" role="group" aria-label="JL-8000 lever">
+        <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+        <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+      </div>
+      <div class="lever" id="lv-vb" data-variant="vaccine-b" role="group" aria-label="Vaccine B lever">
+        <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+        <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+      </div>
+      <div data-variant="ls101">
+        <div class="lever" id="lv-ls" role="group" aria-label="LS-101 bender">
+          <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bender" />
+        </div>
+      </div>
+    </div>
+    <form id="lv-form">
+      <div class="lever" id="lv-form-lever" data-spring="none" role="group" aria-label="In a form">
+        <input class="lever-x" type="range" name="x" min="0" max="10" step="1" value="5" aria-label="X" />
+        <input class="lever-y" type="range" name="y" min="0" max="10" step="1" value="5" aria-label="Y" />
+      </div>
+      <button type="reset" id="lv-form-reset">Reset</button>
+    </form>
+    <script type="module" src="/dist/components/core.js"></script>
+    <script type="module" src="/dist/components/lever/lever.js"></script>
+  </body>
+</html>

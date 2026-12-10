@@ -990,6 +990,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Screenshots:** screenshots/{light,dark}/fab.png
 **Skill:** [components/fab/component-skill.md](components/fab/component-skill.md)
 
+## Fader
+
+**Type:** ATM
+**Why:** A native range input standing in a slot - the form value, the keys and the accessible slider stay the browser's; the stylesheet makes the track the slot and the thumb the cap, the runtime writes the readout, turns printed choices into buttons and tells the page as the Knob does.
+**When:** The sliders of a mixer, a synthesizer's envelope or a two- / three-way switch on a panel - a value moved along a slot with its scale printed beside it. A rotary control is the Knob, a plain form slider the Slider.
+**Files:** dist/components/fader/fader.css + dist/components/fader/fader.js
+**Supported states:** default, adjusting, disabled
+**Screenshots:** screenshots/{light,dark}/fader.png, screenshots/{light,dark}/fader-adjusting.png, screenshots/{light,dark}/fader-disabled.png
+**Skill:** [components/fader/component-skill.md](components/fader/component-skill.md)
+
 ## FAQ
 
 **Type:** BLK
@@ -1129,6 +1139,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Supported states:** default, selected, focused
 **Screenshots:** screenshots/{light,dark}/graph-explorer.png, screenshots/{light,dark}/graph-explorer-selected.png, screenshots/{light,dark}/graph-explorer-focused.png
 **Skill:** [components/graph-explorer/component-skill.md](components/graph-explorer/component-skill.md)
+
+## Haptic Button
+
+**Type:** MOL
+**Why:** A native <button> held, not clicked - the runtime captures the pointer and Space / Enter, so a page hears every press AND its release (a shift key, a button held while another is pressed); aria-pressed makes it a latching toggle, data-haptic adds an opt-in vibration.
+**When:** The tactile keys of an instrument or device panel - buttons that act while held, momentary or latching, with a lamp and a printed label. An ordinary action is the Button, an on / off setting the Switch or Toggle.
+**Files:** dist/components/haptic-button/haptic-button.css + dist/components/haptic-button/haptic-button.js
+**Supported states:** default, pressed, disabled
+**Screenshots:** screenshots/{light,dark}/haptic-button.png, screenshots/{light,dark}/haptic-button-pressed.png, screenshots/{light,dark}/haptic-button-disabled.png
+**Skill:** [components/haptic-button/component-skill.md](components/haptic-button/component-skill.md)
 
 ## Heading Anchor
 
@@ -1270,6 +1290,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Screenshots:** screenshots/{light,dark}/kbd.png
 **Skill:** [components/kbd/component-skill.md](components/kbd/component-skill.md)
 
+## Keyboard
+
+**Type:** ATM
+**Why:** A music keyboard that speaks no protocol - every key down or up is a keyboard-note event with its MIDI note number and velocity, struck with a pointer (held, slid across, velocity by where it hits) or the computer keys; a page lights keys of its own without a sound.
+**When:** Playing an instrument in the page - a synthesizer, a sampler, a lesson - and showing notes on keys (what an instrument plays back, a scale, a chord). Strings and frets are the Fretboard Neck.
+**Files:** dist/components/keyboard/keyboard.css + dist/components/keyboard/keyboard.js
+**Supported states:** default, playing, disabled
+**Screenshots:** screenshots/{light,dark}/keyboard.png, screenshots/{light,dark}/keyboard-playing.png, screenshots/{light,dark}/keyboard-disabled.png
+**Skill:** [components/keyboard/component-skill.md](components/keyboard/component-skill.md)
+
 ## Knob
 
 **Type:** MOL
@@ -1300,6 +1330,26 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Screenshots:** screenshots/{light,dark}/language-switcher.png, screenshots/{light,dark}/language-switcher-open.png
 **Skill:** [components/language-switcher/component-skill.md](components/language-switcher/component-skill.md)
 
+## LCD
+
+**Type:** ATM
+**Why:** The display's text stays an <output> of lines - read by assistive technology and tests, plain text without the runtime - while the runtime draws it dot by dot on a canvas in the display's colours, with eight glyphs a page defines itself.
+**When:** The character display of an instrument or a device - a patch name, a parameter and its value, a bar graph of custom glyphs. A terminal session is the Terminal, a code listing the Code mockup.
+**Files:** dist/components/lcd/lcd.css + dist/components/lcd/lcd.js
+**Supported states:** default, off
+**Screenshots:** screenshots/{light,dark}/lcd.png, screenshots/{light,dark}/lcd-off.png
+**Skill:** [components/lcd/component-skill.md](components/lcd/component-skill.md)
+
+## LED
+
+**Type:** ATM
+**Why:** A <span> the stylesheet lights from its attributes (data-lit, --led-level, data-blink) - authored markup shows without the runtime; the runtime adds the State API, so a page drives a lamp by level, flash or pulse without knowing how it is drawn.
+**When:** The lamps of an instrument or a device panel - a button's lamp, the LEDs beside a selector, a tempo light, a clip or signal indicator. A status word is the Badge, a status dot beside a name the Indicator.
+**Files:** dist/components/led/led.css + dist/components/led/led.js
+**Supported states:** default, flash, pulse
+**Screenshots:** screenshots/{light,dark}/led.png, screenshots/{light,dark}/led-flash.png, screenshots/{light,dark}/led-pulse.png
+**Skill:** [components/led/component-skill.md](components/led/component-skill.md)
+
 ## Letter
 
 **Type:** TPL
@@ -1309,6 +1359,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Supported states:** default
 **Screenshots:** screenshots/{light,dark}/letter.png
 **Skill:** [components/letter/component-skill.md](components/letter/component-skill.md)
+
+## Lever
+
+**Type:** ATM
+**Why:** Each axis is a native range input - the form value, the keys and the accessible slider stay the browser's; the runtime lays a handle over them that follows the pointer and springs back to rest when let go, as a synthesizer's bender does.
+**When:** Pitch bend and modulation - a value pushed away from rest and returning by itself, on one axis or two. A value that stays where it is set is the Knob or the Fader, a strip touched along its length the Ribbon.
+**Files:** dist/components/lever/lever.css + dist/components/lever/lever.js
+**Supported states:** default, moving, disabled
+**Screenshots:** screenshots/{light,dark}/lever.png, screenshots/{light,dark}/lever-moving.png, screenshots/{light,dark}/lever-disabled.png
+**Skill:** [components/lever/component-skill.md](components/lever/component-skill.md)
 
 ## Load More
 
@@ -2020,6 +2080,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Screenshots:** screenshots/{light,dark}/resume-header.png
 **Skill:** [components/resume-header/component-skill.md](components/resume-header/component-skill.md)
 
+## Ribbon
+
+**Type:** ATM
+**Why:** A touch strip over a native range input - the value, its keys and the accessible slider stay the browser's; the runtime follows a finger along the strip (absolute or relative), returns the value to rest on release unless the ribbon holds, and tells the page.
+**When:** A ribbon controller - pitch, a filter or an effect swept by sliding a finger along a strip, held or springing back. A value that stays where it is set is the Fader, a two-axis spring-back control the Lever.
+**Files:** dist/components/ribbon/ribbon.css + dist/components/ribbon/ribbon.js
+**Supported states:** default, touching, disabled
+**Screenshots:** screenshots/{light,dark}/ribbon.png, screenshots/{light,dark}/ribbon-touching.png, screenshots/{light,dark}/ribbon-disabled.png
+**Skill:** [components/ribbon/component-skill.md](components/ribbon/component-skill.md)
+
 ## Roadmap Item
 
 **Type:** BLK
@@ -2430,6 +2500,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Screenshots:** screenshots/{light,dark}/switch.png
 **Skill:** [components/switch/component-skill.md](components/switch/component-skill.md)
 
+## Synth Panel
+
+**Type:** ORG
+**Why:** Pure CSS - the surface, the titled sections and the printed lettering an instrument's controls sit on, and the look it hands down: one data-variant on the panel styles every Knob, Fader, Haptic Button, LED, LCD, Keyboard, Lever and Ribbon inside.
+**When:** Laying out an instrument or a device front panel - a synthesizer, a drum machine, an effect - in one of the synth looks or the theme's. A plain group of form controls is a Card or a Fieldset.
+**Files:** dist/components/synth-panel/synth-panel.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/synth-panel.png
+**Skill:** [components/synth-panel/component-skill.md](components/synth-panel/component-skill.md)
+
 ## Table
 
 **Type:** ATM
@@ -2719,6 +2799,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Supported states:** default
 **Screenshots:** screenshots/{light,dark}/use-case.png
 **Skill:** [components/use-case/component-skill.md](components/use-case/component-skill.md)
+
+## VAE Bookmark
+
+**Type:** BLK
+**Why:** One link styled as a satin ribbon - clip-path cuts the notch, gradients paint the seams and the sheen, a transition pulls it down on hover and focus; no script.
+**When:** A "Built with VAE" mark for a site made with Verified Agentic Engineering, fixed in the top-right corner. Credits in the page flow belong in the site-footer; news is announcement.
+**Files:** dist/components/vae-bookmark/vae-bookmark.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/vae-bookmark.png
+**Skill:** [components/vae-bookmark/component-skill.md](components/vae-bookmark/component-skill.md)
 
 ## Video
 

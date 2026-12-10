@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>lcd e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/lcd/lcd.css" />
+  </head>
+  <!-- mirrors the doc page: a 16 x 2 display in the theme's colours, the three synth looks (on the display and from an
+       element around it), a 20 x 4 display, one authored off, the sizes -->
+  <body style="padding: 2rem; display: grid; gap: 1.25rem; width: 700px; margin: 0">
+    <div class="lcd" id="lc-main" data-cols="16" role="group" aria-label="Display">
+      <output class="lcd-text"><span class="lcd-line">A12 Dual Saws</span><span class="lcd-line">Cutoff 64</span></output>
+    </div>
+    <div class="lcd" id="lc-jl" data-variant="jl8000" role="group" aria-label="JL-8000 display">
+      <output class="lcd-text"><span class="lcd-line">P:A11 Pad Sweep</span><span class="lcd-line">Key Mode  Dual</span></output>
+    </div>
+    <div class="lcd" id="lc-vb" data-variant="vaccine-b" role="group" aria-label="Vaccine B display">
+      <output class="lcd-text"><span class="lcd-line">Single A 014</span><span class="lcd-line">Soft Bells</span></output>
+    </div>
+    <div data-variant="ls101">
+      <div class="lcd" id="lc-ls" role="group" aria-label="LS-101 display">
+        <output class="lcd-text"><span class="lcd-line">Seq 12/100</span><span class="lcd-line">Transpose +3</span></output>
+      </div>
+    </div>
+    <div class="lcd" id="lc-wide" data-cols="20" data-size="lg" role="group" aria-label="Four rows">
+      <output class="lcd-text"><span class="lcd-line">Row one</span><span class="lcd-line">Row two</span><span class="lcd-line">Row three</span><span class="lcd-line">Row four</span></output>
+    </div>
+    <div class="lcd" id="lc-off" data-off data-size="sm" role="group" aria-label="A display that is off">
+      <output class="lcd-text" hidden><span class="lcd-line">Kept</span><span class="lcd-line"></span></output>
+    </div>
+    <script type="module" src="/dist/components/core.js"></script>
+    <script type="module" src="/dist/components/lcd/lcd.js"></script>
+  </body>
+</html>

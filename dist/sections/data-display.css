@@ -1632,6 +1632,11 @@
     object-fit: cover;
   }
   .teaser:has(> .teaser-media):not([data-played]) {
+    /* its own stacking context: the photo and the scrim lie below the text on negative layers, so no
+       rule lifts "every other child". A ":has() > :not(...)" rule there made every DOM insertion
+       anywhere on the page re-style the whole document (VERIFIED: tmp/perf/has4.ts - 40 ms per
+       insertion on a docs page, 0.1 ms without it) */
+    isolation: isolate;
     color: oklch(1 0 0);
 
     /* a scrim keeps the text readable on any photo */
@@ -1639,12 +1644,11 @@
       content: "";
       position: absolute;
       inset: 0;
-      z-index: 0;
+      z-index: -1;
       background: linear-gradient(to top, oklch(0 0 0 / 0.72), oklch(0 0 0 / 0.15) 70%);
     }
-    & > :not(.teaser-media) {
-      position: relative;
-      z-index: 1;
+    & > .teaser-media {
+      z-index: -2;
     }
     & .teaser-text {
       color: oklch(1 0 0 / 0.85);

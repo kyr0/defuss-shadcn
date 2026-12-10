@@ -1,0 +1,182 @@
+---
+title: "Ribbon"
+description: "Ribbon component - a touch strip over a native range input: the value where the finger rests (absolute) or moved by as far as it slides (relative), back to rest when let go unless it holds, upright or across, in the theme's look or the JL-8000, Vaccine B and LS-101 looks."
+slug: "ribbon"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection, ApiSection, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ribbon" title="Ribbon" component="ribbon">
+  A touch strip, as an instrument carries one for pitch or a filter sweep: one finger on a strip sets one value. A Ribbon is a native range input drawn as a strip with a marker: the value, its range, the keys and the form field stay the input's, and its authored value is the rest, marked on the strip. In absolute mode the value is where the finger is; in relative mode it moves by as far as the finger slides from where it landed, so a touch never makes it jump. Let go, the value goes back to rest - unless the ribbon holds (<code>data-hold</code>), and then it goes back when the hold is let go. Every move is a <code>ribbon-change</code> event (with whether a finger is on the strip, and committed when a move ends), and the input fires <code>input</code> and <code>change</code> as a slider does. The JL-8000, Vaccine B and LS-101 looks draw each instrument's strip.
+</PageHeader>
+
+<SkillPanel component="ribbon">
+  <SkillField label="Native basis">
+<SkillText><code>&lt;input type="range" class="ribbon-input"&gt;</code> - the value, the keys, the form field and the slider role stay native; the runtime hides it visually and draws the strip.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/range" title="the value"><code>&lt;input type="range"&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture" title="the finger is followed off the strip"><code>setPointerCapture()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver" title="a hold let go returns the value to rest"><code>MutationObserver</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action" title="the page does not scroll under the finger"><code>touch-action</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ribbon</code>
+    <code>.ribbon-input</code>
+    <code>.ribbon-track</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText dense>• <code>data-mode</code> - <code>absolute</code> (default), <code>relative</code>; <code>data-hold</code> - the value stays when let go</SkillText>
+  <SkillText dense>• <code>data-orientation="vertical"</code>; <code>data-size</code> - <code>sm</code>, <code>lg</code></SkillText>
+  <SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code> (on the strip or around it)</SkillText>
+  </SkillField>
+</SkillPanel>
+
+```html example label="Ribbon" hint="Touch and slide: the value is where your finger is, and it goes back to the middle when you let go. Use the State tab to set the value or show it being touched."
+<div class="flex flex-wrap items-center gap-6">
+  <div class="ribbon" id="rb-pitch" data-state-demo>
+    <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Pitch ribbon" />
+  </div>
+  <output class="text-sm text-muted-foreground" id="rb-pitch-out">0.00</output>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('#rb-pitch').on('ribbon-change', (e) => {
+      df$('#rb-pitch-out').text(`${e.detail.value.toFixed(2)}${e.detail.touching ? ' (touching)' : ''}`);
+    });
+  });
+</script>
+```
+
+```html example label="Modes" hint="Relative: land anywhere and slide - the value moves from where it was. Hold: the value stays when you let go; the switch lets the hold go and the value returns to rest. A rest at the low end: the value rises from zero."
+<div class="grid gap-4">
+  <div class="ribbon" data-mode="relative">
+    <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Relative ribbon" />
+  </div>
+  <div class="flex flex-wrap items-center gap-4">
+    <div class="ribbon" id="rb-hold" data-hold>
+      <input class="ribbon-input" type="range" min="0" max="127" step="1" value="64" aria-label="Holding ribbon" />
+    </div>
+    <label class="flex items-center gap-2 text-sm"
+      ><input class="switch" type="checkbox" role="switch" id="rb-hold-switch" checked /> Hold</label
+    >
+  </div>
+  <div class="ribbon">
+    <input class="ribbon-input" type="range" min="0" max="1" step="any" value="0" aria-label="From the low end" />
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('#rb-hold-switch').on('change', (e) => df$.shadcn.ribbon.hold('#rb-hold', e.target.checked));
+  });
+</script>
+```
+
+```html example label="Upright, sizes and states" hint="An upright strip with its minimum at the bottom, the small and large strips, and a disabled one."
+<div class="flex flex-wrap items-center gap-6">
+  <div class="ribbon" data-orientation="vertical">
+    <input class="ribbon-input" type="range" min="0" max="100" step="1" value="0" aria-label="Upright ribbon" />
+  </div>
+  <div class="grid gap-3">
+    <div class="ribbon" data-size="sm"
+      ><input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Small ribbon"
+    /></div>
+    <div class="ribbon" data-size="lg"
+      ><input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Large ribbon"
+    /></div>
+    <div class="ribbon"
+      ><input
+        class="ribbon-input"
+        type="range"
+        min="-1"
+        max="1"
+        step="any"
+        value="0"
+        disabled
+        aria-label="Disabled ribbon"
+    /></div>
+  </div>
+</div>
+```
+
+```html example label="Synth looks" hint="The JL-8000's ribbed blue strip with an orange marker, the Vaccine B's black rubber with a yellow one and the LS-101's slot in the aluminium with an amber one - each from the look on the element around it."
+<div class="grid gap-3">
+  <div class="p-3" data-variant="jl8000" style="background: #1d3250">
+    <div class="ribbon"
+      ><input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="JL-8000 ribbon"
+    /></div>
+  </div>
+  <div class="p-3" data-variant="vaccine-b" style="background: #141210">
+    <div class="ribbon"
+      ><input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Vaccine B ribbon"
+    /></div>
+  </div>
+  <div class="p-3" data-variant="ls101" style="background: #7d8082">
+    <div class="ribbon"
+      ><input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="LS-101 ribbon"
+    /></div>
+  </div>
+</div>
+```
+
+```html example label="In a form" hint="The input is the form field: a holding ribbon submits where it was left, and a reset puts the authored value back."
+<form class="flex flex-wrap items-center gap-4" id="rb-form">
+  <div class="ribbon" data-hold>
+    <input class="ribbon-input" type="range" name="sweep" min="0" max="10" step="1" value="5" aria-label="Sweep" />
+  </div>
+  <button class="btn" type="submit" data-size="sm">Submit</button>
+  <button class="btn" type="reset" data-variant="outline" data-size="sm">Reset</button>
+  <output class="text-sm text-muted-foreground" id="rb-form-data">sweep=5</output>
+</form>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    df$('#rb-form').on('submit', (e) => {
+      e.preventDefault();
+      df$('#rb-form-data').text(new URLSearchParams(new FormData(e.target)).toString());
+    });
+  });
+</script>
+```
+
+<StatesSection>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Named states via the shared State API, bound on each <code>.ribbon</code>:</p>
+  <ul class="text-sm text-muted-foreground m-0 mb-3 ps-5">
+    <li><code>default</code> - no finger on the strip</li>
+    <li><code>touching</code> - a finger or a key on it</li>
+    <li><code>disabled</code> - the input is disabled: no touch, no keys</li>
+  </ul>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Every state takes <code>\{ value \}</code> in the input's units, clamped to its range.</p>
+  <p class="text-sm text-muted-foreground">The first example carries <code>data-state-demo</code>; <code>bun run screenshots</code> drives it via <code>el.api.setState(name)</code> and captures <code>screenshots/\{mode\}/ribbon-\{state\}.png</code>.</p>
+
+Machine contract - verified against <a class="link" href="../schemas/ribbon.schema.json"><code>ribbon.schema.json</code></a> by <code>bun run verify</code>:
+
+```states
+| State | Type | Values | Default | Description |
+| --- | --- | --- | --- | --- |
+| `value` | `number` | | | The value in the input's units; observed from `getState().config.value`. |
+| `touching` | `boolean` | `true`, `false` | `false` | A finger on the strip (`setState('touching')`). |
+| `disabled` | `boolean` | `true`, `false` | `false` | The input is disabled (`setState('disabled')`). |
+```
+
+</StatesSection>
+
+<ApiSection component="ribbon" />
+
+<SourceFiles component="ribbon" section="css">
+  <SourceNote for="css">The strip, the rest mark and the marker placed by --ribbon-rest / --ribbon-p, upright, sizes and the three synth looks.</SourceNote>
+</SourceFiles>
+
+<SourceFiles component="ribbon" section="js">
+  <SourceNote for="js">Absolute and relative touches, the return to rest, the hold, the keys, the events and the State API.</SourceNote>
+</SourceFiles>
+
+</DocPage>

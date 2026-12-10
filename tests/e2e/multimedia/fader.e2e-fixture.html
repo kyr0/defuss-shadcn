@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>fader e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/fader/fader.css" />
+  </head>
+  <!-- mirrors the doc page: a fader with a printed scale and a default, a signed one with a unit, a percent one, a
+       three-way switch with its choices (reversed), a lying two-way switch, the sizes, the stripe colours, a hover
+       readout, no marks, an input authored disabled, the three synth looks (on the fader and from around it), and a
+       form -->
+  <body style="padding: 2rem; display: grid; gap: 2rem; width: 900px; margin: 0">
+    <div style="display: flex; gap: 2rem; align-items: start">
+      <div class="fader" id="fd-cutoff" data-default="64">
+        <label class="fader-label" for="fd-cutoff-input">Cutoff</label>
+        <span class="fader-scale" aria-hidden="true"><span>10</span><span>5</span><span>0</span></span>
+        <input class="fader-input" type="range" id="fd-cutoff-input" name="cutoff" min="0" max="127" step="1" value="64" />
+        <output class="fader-value" for="fd-cutoff-input">64</output>
+      </div>
+      <div class="fader" id="fd-gain" data-format="signed" data-unit="dB" data-decimals="1">
+        <label class="fader-label" for="fd-gain-input">Gain</label>
+        <input class="fader-input" type="range" id="fd-gain-input" min="-12" max="12" step="0.5" value="0" />
+        <output class="fader-value" for="fd-gain-input">0.0 dB</output>
+      </div>
+      <div class="fader" id="fd-mix" data-format="percent">
+        <label class="fader-label" for="fd-mix-input">Mix</label>
+        <input class="fader-input" type="range" id="fd-mix-input" min="0" max="127" step="1" value="127" />
+        <output class="fader-value" for="fd-mix-input">100%</output>
+      </div>
+      <div class="fader" id="fd-pwm" data-ticks="none" data-reverse>
+        <label class="fader-label" for="fd-pwm-input">PWM</label>
+        <input class="fader-input" type="range" id="fd-pwm-input" min="0" max="2" step="1" value="1" />
+        <span class="fader-choices" aria-hidden="true">
+          <button type="button" tabindex="-1" data-value="0">LFO</button>
+          <button type="button" tabindex="-1" data-value="1" aria-label="Manual">Man</button>
+          <button type="button" tabindex="-1" data-value="2">Env</button>
+        </span>
+        <output class="fader-value" for="fd-pwm-input">Manual</output>
+      </div>
+      <div class="fader" id="fd-oct" data-orientation="horizontal" data-ticks="none" data-size="sm">
+        <label class="fader-label" for="fd-oct-input">Octave</label>
+        <input class="fader-input" type="range" id="fd-oct-input" min="0" max="1" step="1" value="0" />
+        <span class="fader-choices" aria-hidden="true">
+          <button type="button" tabindex="-1" data-value="0">Low</button>
+          <button type="button" tabindex="-1" data-value="1">High</button>
+        </span>
+      </div>
+      <div class="fader" id="fd-off">
+        <label class="fader-label" for="fd-off-input">Off</label>
+        <input class="fader-input" type="range" id="fd-off-input" min="0" max="10" step="1" value="5" disabled />
+        <output class="fader-value" for="fd-off-input">5</output>
+      </div>
+    </div>
+    <div style="display: flex; gap: 2rem; align-items: start">
+      <div class="fader" id="fd-sm" data-size="sm" data-color="orange">
+        <label class="fader-label" for="fd-sm-input">Small</label>
+        <input class="fader-input" type="range" id="fd-sm-input" min="0" max="10" step="1" value="5" />
+      </div>
+      <div class="fader" id="fd-lg" data-size="lg" data-color="green" data-readout="hover">
+        <label class="fader-label" for="fd-lg-input">Large</label>
+        <input class="fader-input" type="range" id="fd-lg-input" min="0" max="10" step="1" value="5" />
+        <output class="fader-value" for="fd-lg-input">5</output>
+      </div>
+      <div class="fader" id="fd-yellow" data-color="yellow">
+        <label class="fader-label" for="fd-yellow-input">Yellow</label>
+        <input class="fader-input" type="range" id="fd-yellow-input" min="0" max="10" step="1" value="5" />
+      </div>
+      <div style="display: flex; gap: 1.5rem; padding: 1rem; background: #1d3250">
+        <div class="fader" id="fd-jl" data-variant="jl8000">
+          <label class="fader-label" for="fd-jl-input">A</label>
+          <input class="fader-input" type="range" id="fd-jl-input" min="0" max="127" step="1" value="30" />
+        </div>
+        <div class="fader" id="fd-vb" data-variant="vaccine-b">
+          <label class="fader-label" for="fd-vb-input">D</label>
+          <input class="fader-input" type="range" id="fd-vb-input" min="0" max="127" step="1" value="60" />
+        </div>
+        <div class="fader" id="fd-ls" data-variant="ls101" data-readout="hover">
+          <label class="fader-label" for="fd-ls-input">S</label>
+          <input class="fader-input" type="range" id="fd-ls-input" min="0" max="127" step="1" value="90" />
+          <output class="fader-value" for="fd-ls-input">90</output>
+        </div>
+        <div data-variant="ls101">
+          <div class="fader" id="fd-inherit" data-color="green">
+            <label class="fader-label" for="fd-inherit-input">R</label>
+            <input class="fader-input" type="range" id="fd-inherit-input" min="0" max="127" step="1" value="40" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <form id="fd-form" style="display: flex; gap: 1rem; align-items: end">
+      <div class="fader" id="fd-form-level" data-size="sm">
+        <label class="fader-label" for="fd-form-level-input">Level</label>
+        <input class="fader-input" type="range" id="fd-form-level-input" name="level" min="0" max="100" step="1" value="80" />
+        <output class="fader-value" for="fd-form-level-input">80</output>
+      </div>
+      <button type="reset" id="fd-form-reset">Reset</button>
+    </form>
+    <script type="module" src="/dist/components/core.js"></script>
+    <script type="module" src="/dist/components/fader/fader.js"></script>
+  </body>
+</html>
