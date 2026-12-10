@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "v0.10.3",
+      "date": "December 10, 2026",
+      "commits": [
+        "feat(multimedia): synth panel components and three synth looks"
+      ]
+    },
+    {
       "version": "v0.10.2",
       "date": "November 25, 2026",
       "commits": [
