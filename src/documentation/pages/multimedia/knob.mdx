@@ -9,7 +9,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
 <DocPage meta={meta}>
 
 <PageHeader slug="knob" title="Knobs" component="knob">
-  The rotary controls of an audio plugin - a synthesizer's cutoff, a compressor's attack, a mixer's gain - over a native range input that keeps the value, the keys and the accessible slider. A knob turns 270 degrees on any scale: linear, exponential (every decade of a frequency turns as far), logarithmic, a power curve, decibels on an audio taper, or a scale the page adds; the value snaps to the input's step - stepped knobs mark their steps - and its text follows a format - a metric prefix, a percentage, milliseconds and seconds, a sign, or your own. Around the value ring - the innermost, filled from the knob's origin to its value - each automation or modulation source has a ring of its own: its range, and while it runs, how far it moves the value now; the value ring then marks the effective value. Drag left or right to turn it: near the knob it turns fast, and the farther the pointer is from it, the finer the same move sets the value - the radius it turns at full speed shows while you drag. Double click the value to type it in. The knob never moves: a longer value text spills out on both sides.
+  The rotary controls of an audio plugin - a synthesizer's cutoff, a compressor's attack, a mixer's gain - over a native range input that keeps the value, the keys and the accessible slider. A knob turns 270 degrees on any scale: linear, exponential (every decade of a frequency turns as far), logarithmic, a power curve, decibels on an audio taper, or a scale the page adds; the value snaps to the input's step - stepped knobs mark their steps - and its text follows a format - a metric prefix, a percentage, milliseconds and seconds, a sign, or your own. Around the value ring - the innermost, filled from the knob's origin to its value - each automation or modulation source has a ring of its own: its range, and while it runs, how far it moves the value now; the value ring then marks the effective value. Drag left or right to turn it: near the knob it turns fast, and the farther the pointer is from it, the finer the same move sets the value - the radius it turns at full speed shows while you drag. Double click the value or the label to type it in. The knob never moves: a longer value text spills out on both sides.
 </PageHeader>
 
 <SkillPanel component="knob">
@@ -51,12 +51,12 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
   <SkillField label="Pointer and keys">
 <SkillText dense>• Drag left / right - turn it; the farther from the knob, the finer; <kbd>Shift</kbd> - ten times finer; <kbd>Escape</kbd> - back to where the drag started</SkillText>
   <SkillText dense>• Double click, <kbd>Ctrl</kbd> / <kbd>Cmd</kbd> + click, <kbd>Delete</kbd> - the default</SkillText>
-  <SkillText dense>• Double click the value, <kbd>Enter</kbd> - type it in (a Number Input, xs): <kbd>Enter</kbd> sets it, <kbd>Escape</kbd> keeps the old one</SkillText>
+  <SkillText dense>• Double click the value or the label, <kbd>Enter</kbd> - type it in (a Number Input, xs): <kbd>Enter</kbd> sets it, <kbd>Escape</kbd> keeps the old one</SkillText>
   <SkillText dense>• <kbd>Right</kbd> / <kbd>Up</kbd>, <kbd>Left</kbd> / <kbd>Down</kbd> - a step (the input's, else 1 % of the turn; <kbd>Shift</kbd>: 0.1 %); <kbd>Page Up</kbd> / <kbd>Page Down</kbd> - 10 %; <kbd>Home</kbd> / <kbd>End</kbd> - the ends</SkillText>
   </SkillField>
 </SkillPanel>
 
-```html example label="Knob" hint="A filter cutoff from 20 Hz to 20 kHz on an exponential scale: every decade turns as far, so 200 Hz, 2 kHz and 20 kHz sit at a third, two thirds and the end of the turn. Drag left or right to turn it - near the knob it follows the pointer fast; move away from it (the dashed circle is the radius it turns at full speed) and the same move turns it finer. Double click the knob to reset it to 1 kHz, double click the value to type one in (Enter sets it, Escape keeps the old one). Its two rings are the sources that modulate it: LFO 1 swings it both ways by 15 % of the turn, Envelope 2 opens it by 30 %."
+```html example label="Knob" hint="A filter cutoff from 20 Hz to 20 kHz on an exponential scale: every decade turns as far, so 200 Hz, 2 kHz and 20 kHz sit at a third, two thirds and the end of the turn. Drag left or right to turn it - near the knob it follows the pointer fast; move away from it (the dashed circle is the radius it turns at full speed) and the same move turns it finer. Double click the knob to reset it to 1 kHz, double click the value or the label to type one in (Enter sets it, Escape keeps the old one). Its two rings are the sources that modulate it: LFO 1 swings it both ways by 15 % of the turn, Envelope 2 opens it by 30 %."
 <div class="knob" data-size="lg" data-scale="exponential" data-format="si" data-unit="Hz" data-default="1000">
   <input class="knob-input" type="range" id="kn-cutoff" name="cutoff" min="20" max="20000" step="any" value="1000" />
   <label class="knob-label" for="kn-cutoff">Cutoff</label>
@@ -398,7 +398,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
 </script>
 ```
 
-```html example label="Synth looks" hint="The JL-8000's small black knobs with a white pointer and the label above, the Vaccine B's ribbed knobs and the LS-101's dark knobs with a pointer line. Each look shows the value only while the knob is turned, pointed at or focused - as the panel prints no numbers. One data-variant on each row hands the look to every knob in it, as a Synth Panel does."
+```html example label="Synth looks" hint="The JL-8000's small black knobs with a white pointer and the label above, the Vaccine B's ribbed knobs and the LS-101's dark knobs with a pointer line. Each look shows the value only while the knob is turned, pointed at or focused, as the panel prints no numbers: centred under the dial (on the Vaccine B, in the label's place). A double click on it or on the label types a value in. One data-variant on each row hands the look to every knob in it, as a Synth Panel does."
 <div class="grid gap-3">
   <div class="flex flex-wrap items-start gap-6 p-4" data-variant="jl8000" style="background: #1d3250">
     <div class="knob">

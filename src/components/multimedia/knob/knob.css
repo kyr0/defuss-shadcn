@@ -398,13 +398,8 @@
     }
 
     & .knob-value {
-      position: absolute;
-      top: calc(100% - 2px);
-      padding: 0 3px;
-      border-radius: 2px;
       background: #000;
       color: #e6e9ef;
-      font-size: 10px;
     }
   }
 
@@ -462,13 +457,12 @@
     }
 
     & .knob-value {
-      position: absolute;
-      top: calc(100% + 2px);
-      padding: 0 3px;
-      border-radius: 2px;
       background: #050404;
       color: #f4f1ec;
-      font-size: 10px;
+    }
+
+    &:is([data-state-name="adjusting"], :focus-within, :hover) .knob-label {
+      visibility: hidden;
     }
   }
 
@@ -515,18 +509,14 @@
     }
 
     & .knob-value {
-      position: absolute;
-      top: 100%;
-      z-index: 5;
-      padding: 1px 3px;
-      border-radius: 2px;
       background: #232629;
       color: #fff;
-      font-size: 10px;
     }
   }
 
-  /* the looks show the readout only while the knob is turned, focused or pointed at */
+  /* the looks show the readout only while the knob is turned, focused or pointed at: centred under the dial (the
+     label above it stays; one printed under it gives its place up), as wide as its text, over what lies below - a
+     double click on it, or on the label, types the value in */
   .knob:where(
       [data-variant="jl8000"],
       [data-variant="vaccine-b"],
@@ -534,6 +524,19 @@
       :is([data-variant="jl8000"], [data-variant="vaccine-b"], [data-variant="ls101"]) :not([data-variant])
     )
     .knob-value {
+    position: absolute;
+    inset-block-start: calc(100% + 2px);
+    z-index: 5;
+    justify-self: center;
+    inline-size: max-content;
+    padding: 1px 4px;
+    border-radius: 2px;
+    contain: none;
+    font:
+      600 10px/1.2 var(--font-mono),
+      monospace;
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
     opacity: 0;
     pointer-events: none;
     transition: opacity 120ms ease;
@@ -547,6 +550,34 @@
     ):is([data-state-name="adjusting"], :focus-within, :hover)
     .knob-value {
     opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Vaccine B prints the label under the dial: the readout lies on the label's row, centred on it */
+  .knob:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) .knob-value {
+    grid-row: 2;
+    inset-block-start: auto;
+    align-self: center;
+    padding-block: 0;
+    line-height: 1.1;
+  }
+
+  /* in a synth look the editor is narrow and dark, as the readout: the Number Input reads these colours */
+  .knob:where(
+      [data-variant="jl8000"],
+      [data-variant="vaccine-b"],
+      [data-variant="ls101"],
+      :is([data-variant="jl8000"], [data-variant="vaccine-b"], [data-variant="ls101"]) :not([data-variant])
+    )
+    .knob-editor {
+    --background: #0d0f13;
+    --foreground: #f2f3f5;
+    --input: #4a505c;
+    --ring: #8fa8d8;
+    --muted-foreground: #a6adba;
+
+    inline-size: 4.5rem;
+    font-family: var(--font-mono), monospace;
   }
 
   .knob-rings-text {
@@ -560,7 +591,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .knob-dial::before,
-    .knob-dial::after {
+    .knob-dial::after,
+    .knob-value {
       transition: none;
     }
   }

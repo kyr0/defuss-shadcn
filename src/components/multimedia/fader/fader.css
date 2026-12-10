@@ -1,9 +1,10 @@
 /* -- Fader component ---------------------------------------------- */
-/* A native range input standing upright in its slot: the track is   */
-/* the slot, the thumb the cap (a stripe across it), the marks of the */
-/* scale a gradient behind it (::before, in the slot's grid cell),    */
-/* printed values and choices beside it, the readout under it. The    */
-/* synth looks (data-variant on the fader or around it) set the parts.*/
+/* A native range input standing upright (or lying) in its slot: the  */
+/* track is the slot, the thumb the cap (a stripe across it), the     */
+/* marks of the scale a gradient behind it (::before, in the slot's   */
+/* grid cell), printed values and choices beside it, the readout      */
+/* under it. The synth looks (data-variant on the fader or around it) */
+/* set the parts.                                                     */
 
 @layer components {
   .fader {
@@ -13,8 +14,10 @@
     --fader-track-ring: 0 0 0 1px var(--border);
     --fader-cap-width: 1.25rem;
     --fader-cap-height: 0.75rem;
+    /* the direction of the cap's gradients: down an upright slot, across a lying one */
+    --fader-cap-angle: 180deg;
     --fader-cap: linear-gradient(
-      to bottom,
+      var(--fader-cap-angle),
       var(--card) 0 40%,
       var(--fader-stripe) 40% 60%,
       color-mix(in oklab, var(--secondary) 80%, var(--foreground)) 60%
@@ -193,18 +196,25 @@
     direction: ltr;
   }
 
-  /* lying down: a two- or three-way switch, the length across */
+  /* lying down: the length across, the minimum at the left (data-reverse: at the right) - a crossfader, a pan, a
+     two- or three-way switch; the printed scale under the slot, read left to right */
   .fader[data-orientation="horizontal"] {
+    --fader-cap-angle: 90deg;
+
     grid-template-columns: auto;
     grid-template-areas:
       "label"
       "slot"
+      "scale"
       "choices"
       "value";
 
+    /* the marks above and below the slot (a look's one side - right of an upright slot - below it), clear of the cap */
     &::before {
       inline-size: auto;
+      block-size: calc(var(--fader-cap-width) + 2 * var(--fader-tick-length) + 4px);
       justify-self: stretch;
+      align-self: center;
       margin-block: 0;
       margin-inline: calc(var(--fader-cap-height) / 2);
       background:
@@ -223,6 +233,7 @@
     }
 
     & .fader-input {
+      align-self: center;
       writing-mode: horizontal-tb;
       direction: ltr;
       width: var(--fader-length);
@@ -240,12 +251,6 @@
         height: var(--fader-cap-width);
         margin-left: 0;
         margin-top: calc((var(--fader-track) - var(--fader-cap-width)) / 2);
-        background: linear-gradient(
-          to right,
-          var(--card) 0 40%,
-          var(--fader-stripe) 40% 60%,
-          color-mix(in oklab, var(--secondary) 80%, var(--foreground)) 60%
-        );
       }
 
       &::-moz-range-track {
@@ -259,11 +264,37 @@
       }
     }
 
+    /* each printed value centred on its mark: a point the text overflows evenly */
+    & .fader-scale {
+      flex-direction: row;
+      align-items: flex-start;
+      box-sizing: border-box;
+      inline-size: var(--fader-length);
+      padding-block: 0;
+      padding-inline: calc(var(--fader-cap-height) / 2);
+
+      & > * {
+        display: flex;
+        justify-content: center;
+        inline-size: 0;
+        white-space: nowrap;
+      }
+    }
+
     & .fader-choices {
       flex-direction: row;
       justify-content: space-between;
       align-self: auto;
       inline-size: var(--fader-length);
+      padding-block: 0;
+    }
+
+    &[data-reverse] .fader-input {
+      direction: rtl;
+    }
+
+    &[data-reverse] .fader-choices {
+      flex-direction: row-reverse;
     }
   }
 
@@ -318,12 +349,27 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    cursor: text;
   }
 
-  /* the readout only while the fader is pointed at, focused or moved */
+  .fader:not(:has(.fader-input:disabled)) .fader-value:hover {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+
+  /* the editor: a Number Input (xs) laid over the label or the readout - the fader keeps its size while it is open */
+  .fader-editor {
+    position: absolute;
+    z-index: 3;
+    inline-size: 6.5rem;
+    translate: -50% -50%;
+  }
+
+  /* the readout only while the fader is pointed at, focused or moved - centred under the slot */
   .fader[data-readout="hover"] .fader-value {
     position: absolute;
     inset-block-start: 100%;
+    justify-self: center;
     z-index: 2;
     padding: 1px 4px;
     border-radius: 2px;
@@ -337,6 +383,7 @@
 
   .fader[data-readout="hover"]:is(:hover, :focus-within, [data-state-name="adjusting"]) .fader-value {
     opacity: 1;
+    pointer-events: auto;
   }
 
   /* -- the synth looks: on the fader, or on any element around it - the fader's own wins */
@@ -349,7 +396,7 @@
     --fader-track-ring: 0 0 0 2px #1a1f2b;
     --fader-cap-width: 18px;
     --fader-cap-height: 12px;
-    --fader-cap: linear-gradient(180deg, #2a2f3b 0 42%, var(--fader-stripe) 42% 58%, #0d1017 58%);
+    --fader-cap: linear-gradient(var(--fader-cap-angle), #2a2f3b 0 42%, var(--fader-stripe) 42% 58%, #0d1017 58%);
     --fader-cap-border: 0;
     --fader-cap-shadow: 0 2px 3px rgb(0 0 0 / 0.8);
     --fader-stripe: #f2f4f8;
@@ -377,8 +424,8 @@
     --fader-cap-width: 20px;
     --fader-cap-height: 14px;
     --fader-cap:
-      linear-gradient(180deg, transparent 44%, var(--fader-stripe) 44% 56%, transparent 56%),
-      repeating-linear-gradient(180deg, #0b0a09 0 2px, #24211e 2px 4px);
+      linear-gradient(var(--fader-cap-angle), transparent 44%, var(--fader-stripe) 44% 56%, transparent 56%),
+      repeating-linear-gradient(var(--fader-cap-angle), #0b0a09 0 2px, #24211e 2px 4px);
     --fader-cap-border: 1px solid #050404;
     --fader-cap-shadow: 0 3px 4px rgb(0 0 0 / 0.65);
     --fader-stripe: #f4f1ec;
@@ -405,7 +452,14 @@
     --fader-track-ring: 0 0 0 2px #555657, 0 0 0 3px #363839;
     --fader-cap-width: 18px;
     --fader-cap-height: 27px;
-    --fader-cap: linear-gradient(#3c3d3f 0%, #202125 39%, var(--fader-stripe) 44% 56%, #17181b 60%, #292a2c 100%);
+    --fader-cap: linear-gradient(
+      var(--fader-cap-angle),
+      #3c3d3f 0%,
+      #202125 39%,
+      var(--fader-stripe) 44% 56%,
+      #17181b 60%,
+      #292a2c 100%
+    );
     --fader-cap-border: 1px solid #242529;
     --fader-cap-shadow: inset 0 1px #505153, 1px 2px 2px #191919b3;
     --fader-stripe: #efb25f;
@@ -419,6 +473,24 @@
       Helvetica,
       sans-serif;
     text-transform: uppercase;
+  }
+
+  /* in a synth look the editor is narrow and dark, as the readout: the Number Input reads these colours */
+  .fader:where(
+      [data-variant="jl8000"],
+      [data-variant="vaccine-b"],
+      [data-variant="ls101"],
+      :is([data-variant="jl8000"], [data-variant="vaccine-b"], [data-variant="ls101"]) :not([data-variant])
+    )
+    .fader-editor {
+    --background: #0d0f13;
+    --foreground: #f2f3f5;
+    --input: #4a505c;
+    --ring: #8fa8d8;
+    --muted-foreground: #a6adba;
+
+    inline-size: 4.5rem;
+    font-family: var(--font-mono), monospace;
   }
 
   @media (prefers-reduced-motion: reduce) {

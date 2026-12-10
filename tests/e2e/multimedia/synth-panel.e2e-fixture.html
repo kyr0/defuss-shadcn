@@ -186,20 +186,27 @@
         </div>
       </section>
       <div class="synth-panel-group">
-        <span class="synth-panel-group-title">Ribbon controller</span>
+        <span class="synth-panel-group-title">Patch</span>
         <div class="synth-panel-row">
-          <div class="lever" id="vb-lever" role="group" aria-label="Bender">
-            <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
-            <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
-          </div>
-          <div class="ribbon" id="vb-ribbon">
-            <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
-          </div>
           <span class="synth-panel-legend" id="vb-legend">Compare</span>
           <span class="synth-panel-legend" id="vb-legend-inv" data-variant="inverted">Shift: Init</span>
         </div>
       </div>
-      <div class="keyboard" id="vb-keys" data-low="48" data-keys="25" role="group" aria-label="Keyboard, 25 keys"></div>
+      <div class="synth-panel-keybed" id="vb-keybed">
+        <div class="synth-panel-group">
+          <span class="synth-panel-group-title">Performance</span>
+          <div class="synth-panel-row">
+            <div class="lever" id="vb-lever" data-orientation="vertical" role="group" aria-label="Bender">
+              <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+              <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+            </div>
+            <div class="ribbon" id="vb-ribbon" data-orientation="vertical" data-size="sm">
+              <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+            </div>
+          </div>
+        </div>
+        <div class="keyboard" id="vb-keys" data-low="36" data-keys="37" role="group" aria-label="Keyboard, 37 keys"></div>
+      </div>
     </section>
     <section class="synth-panel" data-variant="ls101" id="ls-panel" aria-label="LS-101 front panel">
       <div class="synth-panel-brand"><span>defuss</span><span>LS-101</span></div>
@@ -247,20 +254,27 @@
         </div>
       </section>
       <div class="synth-panel-group">
-        <span class="synth-panel-group-title">Ribbon controller</span>
+        <span class="synth-panel-group-title">Patch</span>
         <div class="synth-panel-row">
-          <div class="lever" id="ls-lever" role="group" aria-label="Bender">
-            <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
-            <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
-          </div>
-          <div class="ribbon" id="ls-ribbon">
-            <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
-          </div>
           <span class="synth-panel-legend" id="ls-legend">Compare</span>
           <span class="synth-panel-legend" id="ls-legend-inv" data-variant="inverted">Shift: Init</span>
         </div>
       </div>
-      <div class="keyboard" id="ls-keys" data-low="48" data-keys="25" role="group" aria-label="Keyboard, 25 keys"></div>
+      <div class="synth-panel-keybed" id="ls-keybed">
+        <div class="synth-panel-group">
+          <span class="synth-panel-group-title">Performance</span>
+          <div class="synth-panel-row">
+            <div class="lever" id="ls-lever" data-orientation="vertical" role="group" aria-label="Bender">
+              <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+              <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+            </div>
+            <div class="ribbon" id="ls-ribbon" data-orientation="vertical" data-size="sm">
+              <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+            </div>
+          </div>
+        </div>
+        <div class="keyboard" id="ls-keys" data-low="41" data-keys="32" role="group" aria-label="Keyboard, 32 keys"></div>
+      </div>
     </section>
     <script type="module" src="/dist/components/core.js"></script>
     <script type="module" src="/dist/components/knob/knob.js"></script>

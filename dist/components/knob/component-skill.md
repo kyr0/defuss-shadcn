@@ -53,11 +53,12 @@ the input shows as the plain range.
 | `output.knob-value` | The value as the knob writes it - the runtime keeps it current |
 | `script.knob-rings` | The sources that move the value: a JSON array of rings |
 | `.knob-dial` | Drawn by the runtime before the input: the rings, the marks of the steps, the value ring, the face and its pointer |
-| `.knob-editor` | A [Number Input](../number-input/component-skill.md) (`data-size="xs"`) the runtime lays over the readout while the value is typed in - load `number-input.css` with the knob |
+| `.knob-editor` | A [Number Input](../number-input/component-skill.md) (`data-size="xs"`) the runtime lays over the readout or the label while the value is typed in - load `number-input.css` with the knob |
 
 ### Typing the value in
 
-A double click on the readout - or Enter on the knob - opens the editor over it:
+A double click on the readout or on the label opens the editor in its place; Enter on the knob opens it over the
+readout (without one, over the label):
 
 ```html
 <div class="number-input knob-editor" data-size="xs">
@@ -119,9 +120,9 @@ value moved by every running source.
 | Attribute | Does |
 |---|---|
 | `data-variant="flat"` | No face - the rings and the pointer only |
-| `data-variant="jl8000"` | JL-8000: a black knob with a polished silver cap and a white line, a ring of marks, its label above; the readout while it is turned, focused or pointed at |
-| `data-variant="vaccine-b"` | Vaccine B: a knurled black knob with a white line, a ring of white dots, its label below; the readout while it is turned, focused or pointed at |
-| `data-variant="ls101"` | LS-101: a round black knob with an amber line, its label above, no printed scale; the readout while it is turned, focused or pointed at |
+| `data-variant="jl8000"` | JL-8000: a black knob with a polished silver cap and a white line, a ring of marks, its label above; the readout centred under the dial while it is turned, focused or pointed at |
+| `data-variant="vaccine-b"` | Vaccine B: a knurled black knob with a white line, a ring of white dots, its label below; the readout in the label's place while it is turned, focused or pointed at |
+| `data-variant="ls101"` | LS-101: a round black knob with an amber line, its label above, no printed scale; the readout centred under the dial while it is turned, focused or pointed at |
 | `data-color="chart-1"` ... `"chart-5"` / `"destructive"` | The value arc's colour (default `--primary`) |
 | `data-origin="0"` | The value arc starts at this value - a bipolar knob (pan, detune) fills from its centre |
 | `data-ticks` | A mark at every step of a stepped knob (`step="1"`), between the value ring and the face - none for more than 49 steps |
@@ -132,7 +133,8 @@ value moved by every running source.
 
 A synth look set on any element around the knob - a [Synth Panel](../synth-panel/component-skill.md) - applies to
 every knob inside that has no `data-variant` of its own. The looks draw the instrument's knob instead of the value
-ring and its rings.
+ring and its rings. Their readout lies over what is below the knob, so the knob keeps its size; the editor is narrow
+and dark there, like the readout.
 
 ## Sizes
 
@@ -217,7 +219,7 @@ df$.shadcn.knob.modulate(knob, { lfo: Math.sin(t), env: 0.8 });
 |---|---|
 | <code>value(target: string \| HTMLElement, value?: number): number</code> | The knob's value, or set it (setState with { value }: settled on the range and step, the change told). <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>target</code></td><td><code>string \| HTMLElement</code></td><td>the .knob element, its input, or a selector of either</td></tr><tr><td><code>value?</code></td><td><code>number</code></td><td>the value to set; leave it out to read</td></tr></table> <b>Returns</b> <code>number</code> - the value now; NaN for an unknown element |
 | <code>position(target: string \| HTMLElement): number</code> | Where the value stands on the knob's turn. <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>target</code></td><td><code>string \| HTMLElement</code></td><td>the .knob element, its input, or a selector of either</td></tr></table> <b>Returns</b> <code>number</code> - the position, 0 (the start of the turn) to 1 (its end); NaN for an unknown element |
-| <code>reset(target: string \| HTMLElement): number</code> | Back to the default value (data-default, else the input's authored value) - what a double click does. <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>target</code></td><td><code>string \| HTMLElement</code></td><td>the .knob element, its input, or a selector of either</td></tr></table> <b>Returns</b> <code>number</code> - the value now; NaN for an unknown element |
+| <code>reset(target: string \| HTMLElement): number</code> | Back to the default value (data-default, else the input's authored value) - what a double click on the dial does. <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>target</code></td><td><code>string \| HTMLElement</code></td><td>the .knob element, its input, or a selector of either</td></tr></table> <b>Returns</b> <code>number</code> - the value now; NaN for an unknown element |
 | <code>rings(target: string \| HTMLElement, list?: KnobRing[]): KnobRing[]</code> | The rings around the knob, or replace them - the live values of the sources that stay are kept. <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>target</code></td><td><code>string \| HTMLElement</code></td><td>the .knob element, its input, or a selector of either</td></tr><tr><td><code>list?</code></td><td><code>KnobRing[]</code></td><td>the new rings; leave it out to read</td></tr></table> <b>Returns</b> <code>KnobRing[]</code> - a copy of the rings now |
 | <code>modulate(target: string \| HTMLElement, values: Record&lt;string, number \| null&gt; \| null): number</code> | The live outputs of the sources - each ring shows how far its source moves the knob now, the value ring the effective value. A unipolar source runs from 0 to 1, a bipolar one from -1 to 1. <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>target</code></td><td><code>string \| HTMLElement</code></td><td>the .knob element, its input, or a selector of either</td></tr><tr><td><code>values</code></td><td><code>Record&lt;string, number \| null&gt; \| null</code></td><td>the outputs by ring id (null for a ring: no live value); null: none at all</td></tr></table> <b>Returns</b> <code>number</code> - the effective value - the knob's value moved by every live source, inside its range |
 | <code>scale(name: string, scale: KnobScale): void</code> | Add a scale knobs name in data-scale - the knobs on it are drawn again. <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>name</code></td><td><code>string</code></td><td>the scale's name</td></tr><tr><td><code>scale</code></td><td><code>KnobScale</code></td><td>its value() and position(), each the inverse of the other</td></tr></table> |

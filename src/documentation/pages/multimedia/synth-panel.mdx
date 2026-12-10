@@ -9,7 +9,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, SkillField, S
 <DocPage meta={meta}>
 
 <PageHeader slug="synth-panel" title="Synth Panel" component="synth-panel">
-  The front panel of an instrument, laid out as the hardware groups it: titled sections (Filter, Envelope, Arpeggio), rows of controls, groups under a title between two rules, printed legends and the maker's and the model's name. A Synth Panel is CSS only; its look is the point: <code>data-variant</code> on the panel - JL-8000, Vaccine B or LS-101 - dresses the panel and every synth component inside it that names no look of its own: <a class="link" href="knob.html">Knobs</a>, <a class="link" href="fader.html">Faders</a>, <a class="link" href="haptic-button.html">Haptic Buttons</a>, <a class="link" href="led.html">LEDs</a>, the <a class="link" href="lcd.html">LCD</a>, the <a class="link" href="lever.html">Lever</a>, the <a class="link" href="ribbon.html">Ribbon</a> and the <a class="link" href="keyboard.html">Keyboard</a>. Each component keeps its own behaviour, events and State API; a component's own attributes - a fader's colour, a knob's size, its own look - win over the panel's. The looks are this system's own designs and names.
+  The front panel of an instrument, laid out as the hardware groups it: titled sections (Filter, Envelope, Arpeggio), rows of controls, groups under a title between two rules, printed legends and the maker's and the model's name. A Synth Panel is CSS only; its look is the point: <code>data-variant</code> on the panel - JL-8000, Vaccine B or LS-101 - dresses the panel and every synth component inside it that names no look of its own: <a class="link" href="knob.html">Knobs</a>, <a class="link" href="fader.html">Faders</a>, <a class="link" href="haptic-button.html">Haptic Buttons</a>, <a class="link" href="led.html">LEDs</a>, the <a class="link" href="lcd.html">LCD</a>, the <a class="link" href="lever.html">Lever</a>, the <a class="link" href="ribbon.html">Ribbon</a> and the <a class="link" href="keyboard.html">Keyboard</a>. Each component keeps its own behaviour, events and State API; a component's own attributes - a fader's colour, a knob's size, its own look - win over the panel's. The panel prints every control's label in one size, shares each row out between its sections so none ends in an empty stretch, centres the controls under a section's title and lays the keyboard in a bed across the panel. The looks are this system's own designs and names.
 </PageHeader>
 
 <SkillPanel component="synth-panel">
@@ -34,6 +34,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, SkillField, S
     <code>.synth-panel-row</code>
     <code>.synth-panel-group</code>
     <code>.synth-panel-group-title</code>
+    <code>.synth-panel-keybed</code>
     <code>.synth-panel-legend</code>
     <code>.synth-panel-brand</code>
   </SkillRow>
@@ -243,7 +244,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, SkillField, S
 </section>
 ```
 
-```html example label="Vaccine B" hint="Red sections with a title tab on a black panel, rounded white lettering: ribbed black knobs, ribbed fader caps between white dots, flat black keys edge to edge with yellow lamps, a positive LCD, a black rubber ribbon and a keyboard in a brown bed."
+```html example label="Vaccine B" hint="Red sections with a title tab on a black panel, rounded white lettering: ribbed black knobs, ribbed fader caps between white dots, flat black keys edge to edge with yellow lamps, a positive LCD, and in the keybed an upright lever and black rubber ribbon on the left of long, narrow keys in a brown bed."
 <section class="synth-panel" data-variant="vaccine-b" aria-label="Vaccine B front panel">
   <div class="synth-panel-brand"><span>defuss</span><span>Vaccine B</span></div>
   <section class="synth-panel-section" aria-labelledby="sp-vb-filter">
@@ -310,23 +311,32 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, SkillField, S
       >
     </div>
   </section>
-  <div class="synth-panel-group">
-    <span class="synth-panel-group-title">Performance</span>
-    <div class="synth-panel-row">
-      <div class="lever" role="group" aria-label="Bender">
-        <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
-        <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
-      </div>
-      <div class="ribbon" data-size="sm">
-        <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+  <div class="synth-panel-keybed">
+    <div class="synth-panel-group">
+      <span class="synth-panel-group-title">Performance</span>
+      <div class="synth-panel-row">
+        <div class="lever" data-orientation="vertical" role="group" aria-label="Bender">
+          <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+          <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+        </div>
+        <div class="ribbon" data-orientation="vertical" data-size="sm">
+          <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+        </div>
       </div>
     </div>
+    <div
+      class="keyboard"
+      data-low="36"
+      data-keys="37"
+      data-computer-keys="none"
+      role="group"
+      aria-label="Keyboard"
+    ></div>
   </div>
-  <div class="keyboard" data-low="48" data-keys="25" data-computer-keys="none" role="group" aria-label="Keyboard"></div>
 </section>
 ```
 
-```html example label="LS-101" hint="Brushed aluminium, sections parted by grooves, the titles centred: dark knobs with a pointer line, tall fader caps with an amber stripe, light caps with orange-red bar lamps, an amber LCD, a flat bender bar, a slot ribbon and flat keys in a sunken bed."
+```html example label="LS-101" hint="Brushed aluminium, sections parted by grooves, the titles centred: dark knobs with a pointer line, tall fader caps with an amber stripe, light caps with orange-red bar lamps, an amber LCD, and in the keybed an upright bender bar and slot ribbon on the left of long flat keys in a sunken bed."
 <section class="synth-panel" data-variant="ls101" aria-label="LS-101 front panel">
   <div class="synth-panel-brand"><span>defuss</span><span>LS-101</span></div>
   <section class="synth-panel-section" aria-labelledby="sp-ls-filter">
@@ -393,19 +403,28 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, SkillField, S
       >
     </div>
   </section>
-  <div class="synth-panel-group">
-    <span class="synth-panel-group-title">Performance</span>
-    <div class="synth-panel-row">
-      <div class="lever" role="group" aria-label="Bender">
-        <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
-        <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
-      </div>
-      <div class="ribbon" data-size="sm">
-        <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+  <div class="synth-panel-keybed">
+    <div class="synth-panel-group">
+      <span class="synth-panel-group-title">Performance</span>
+      <div class="synth-panel-row">
+        <div class="lever" data-orientation="vertical" role="group" aria-label="Bender">
+          <input class="lever-x" type="range" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
+          <input class="lever-y" type="range" min="0" max="127" step="1" value="0" aria-label="Modulation" />
+        </div>
+        <div class="ribbon" data-orientation="vertical" data-size="sm">
+          <input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Ribbon" />
+        </div>
       </div>
     </div>
+    <div
+      class="keyboard"
+      data-low="41"
+      data-keys="32"
+      data-computer-keys="none"
+      role="group"
+      aria-label="Keyboard"
+    ></div>
   </div>
-  <div class="keyboard" data-low="48" data-keys="25" data-computer-keys="none" role="group" aria-label="Keyboard"></div>
 </section>
 ```
 

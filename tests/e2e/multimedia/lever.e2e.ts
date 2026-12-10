@@ -193,6 +193,46 @@ try {
     assert.equal(new Set(await Promise.all(['lv-bender', 'lv-jl', 'lv-vb', 'lv-ls'].map(handleBg))).size, 4);
   });
 
+  await check('upright (data-orientation="vertical"): the well stands, up raises the sideways value, right the forward one; the look turns with it', async () => {
+    const size = (id: string) => page.$eval(`#${id}`, (e) => [Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)]);
+    assert.deepEqual(await size('lv-up'), [66, 110], 'the default 108 x 64 (+ border) standing');
+    assert.deepEqual(await size('lv-ls-up'), [40, 114], 'the LS-101 bar standing');
+    heard(page);
+    // the top edge and halfway to the right: the bend at its top, the modulation half way
+    const p = await at(page, 'lv-up', 0.5, 1);
+    const c = await at(page, 'lv-up', 0, 0);
+    await page.mouse.move(c.x, c.y);
+    await page.mouse.down();
+    await page.mouse.move(p.x, p.y, { steps: 3 });
+    const held = await state(page, 'lv-up');
+    assert.equal(held.name, 'moving');
+    assert.equal(held.x, 1);
+    assert.ok(Math.abs((held.y ?? NaN) - 0.5) < 0.05, `modulation ${held.y}`);
+    assert.deepEqual(await handle(page, 'lv-up'), ['1', String(held.y)]);
+    const [h, l] = await page.$eval('#lv-up', (e) => [e.querySelector('.lever-handle')!.getBoundingClientRect().toJSON(), e.getBoundingClientRect().toJSON()]);
+    assert.ok(h.y + h.height / 2 < l.y + l.height / 2 - 10, 'the handle is up');
+    assert.ok(h.x + h.width / 2 > l.x + l.width / 2 + 3, 'and to the right');
+    assert.ok(h.width > h.height, 'the handle lies across the standing well');
+    await page.mouse.up();
+    assert.deepEqual([(await state(page, 'lv-up')).x, (await state(page, 'lv-up')).y], [0, 0], 'let go, it springs back');
+    const bg = (id: string) => page.$eval(`#${id} .lever-handle`, (e) => getComputedStyle(e).backgroundImage);
+    assert.notEqual(await bg('lv-vb-up'), await bg('lv-vb'), "the Vaccine B handle's ribs turn with the lever");
+  });
+
+  await check('without scripting: the plain ranges, an upright lever as wide as its length', async () => {
+    const ctx = await browser.newContext({ javaScriptEnabled: false });
+    try {
+      const p = await ctx.newPage();
+      await p.goto(`${server.url}${FIXTURE}`);
+      const width = (id: string) => p.$eval(`#${id}`, (e) => Math.round(e.getBoundingClientRect().width));
+      assert.equal(await width('lv-up'), await width('lv-bender'), 'an upright lever takes its length across for the ranges');
+      const ranges = await p.$eval('#lv-up', (e) => [...e.querySelectorAll('input')].map((i) => Math.round(i.getBoundingClientRect().width)));
+      assert.ok(ranges.every((w) => w >= 80), `ranges ${ranges}`);
+    } finally {
+      await ctx.close();
+    }
+  });
+
   await check('no page error', async () => {
     assert.deepEqual(errors, []);
   });

@@ -181,6 +181,13 @@ try {
     assert.deepEqual(await size('rb-up'), [30, 226]);
     const marker = (id: string) => page.$eval(`#${id}`, (e) => getComputedStyle(e).getPropertyValue('--ribbon-marker').trim());
     assert.deepEqual(await Promise.all(['rb-jl', 'rb-vb', 'rb-ls'].map(marker)), ['#ff6a2a', '#ffd23f', '#efb25f']);
+    // upright, a look's gradients turn with the strip: the ribs and the shading run a quarter turn round
+    const strip = (id: string) => page.$eval(`#${id}`, (e) => getComputedStyle(e).backgroundImage);
+    for (const [lying, up] of [['rb-jl', 'rb-jl-up'], ['rb-vb', 'rb-vb-up']]) {
+      const [a, b] = [await strip(lying), await strip(up)];
+      assert.notEqual(a, b, `${up} turns its strip`);
+      assert.equal(a.replace(/(?:\d+deg|to \w+),\s*/g, ''), b.replace(/(?:\d+deg|to \w+),\s*/g, ''), 'the same colours');
+    }
   });
 
   await check('no page error', async () => {

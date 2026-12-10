@@ -40,6 +40,21 @@ component's stylesheet styles it in the look of the nearest element that names o
 </section>
 ```
 
+The keyboard with the performance controls on its left:
+
+```html
+<div class="synth-panel-keybed">
+  <div class="synth-panel-group">
+    <span class="synth-panel-group-title">Performance</span>
+    <div class="synth-panel-row">
+      <div class="lever" data-orientation="vertical" role="group" aria-label="Bender"><!-- lever-x, lever-y --></div>
+      <div class="ribbon" data-orientation="vertical" data-size="sm"><!-- ribbon-input --></div>
+    </div>
+  </div>
+  <div class="keyboard" data-low="36" data-keys="37" role="group" aria-label="Keyboard"></div>
+</div>
+```
+
 | Part | Does |
 |---|---|
 | `.synth-panel` | The panel: its surface, lettering and look - `data-variant` |
@@ -47,6 +62,7 @@ component's stylesheet styles it in the look of the nearest element that names o
 | `.synth-panel-title` | A section's title |
 | `.synth-panel-row` | Controls side by side, on their tops, wrapping |
 | `.synth-panel-group` + `.synth-panel-group-title` | Controls under a title set between two rules |
+| `.synth-panel-keybed` | The keyboard with controls on its left - a group of an upright Lever and Ribbon (`data-orientation="vertical"`): a row across the panel, the keys as long as the row is high |
 | `.synth-panel-legend` | A printed legend; `data-variant="inverted"` swaps the panel's colours (a shifted function) |
 | `.synth-panel-brand` | The maker's and the model's name - the last child large |
 
@@ -68,7 +84,8 @@ in their own skills: [Knob](knob.md), [Fader](fader.md),
 ## Sizes
 
 None: the panel is as large as its controls. `--synth-panel-gap` sets the room between its parts,
-`--synth-panel-label-size` its lettering.
+`--synth-panel-label-size` and `--synth-panel-label-weight` its lettering - one size for the labels of every
+control inside (knobs, faders, keys, lamp lists), as a panel prints them.
 
 ## ARIA
 
@@ -80,6 +97,10 @@ None: the panel is as large as its controls. `--synth-panel-gap` sets the room b
 
 ## Notes
 
+- The sections and groups of a row share its width out between them, so no row ends in an empty stretch, and the
+  controls sit centred in the room under a section's title. A Keyboard inside lies in its own bed across the whole
+  panel, as the last row - alone, or in a `.synth-panel-keybed` with the performance controls on its left (below
+  them on a narrow panel). The Vaccine B and LS-101 panels stand their lever and ribbon up there.
 - The looks are the components' own: a control works in a look without a panel (its own `data-variant`), and a panel
   without a look gives the theme's surface to the theme's controls.
 - The look comes from the nearest element that names one only when looks are not nested in each other; a control

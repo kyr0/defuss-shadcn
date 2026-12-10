@@ -20973,6 +20973,8 @@ var num6 = (v, fallback) => {
   const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
+var esc10 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+var tidy2 = (v) => Number(v.toPrecision(12));
 var runtimeOf3 = (el) => el._fader;
 var inputOf2 = (el) => dfDollar27(el).find("input.fader-input").get(0);
 var minOf2 = (input) => num6(input.getAttribute("min"), 0);
@@ -21048,6 +21050,54 @@ function show2(el, v) {
   rt.input.dispatchEvent(new Event("change", { bubbles: true }));
 }
 var defaultOf = (el) => num6(el.getAttribute("data-default"), num6(runtimeOf3(el).input.defaultValue, minOf2(runtimeOf3(el).input)));
+function openEditor(el, at) {
+  const rt = runtimeOf3(el);
+  if (!rt || rt.input.disabled || rt.editor || dfDollar27(el).find(".fader-choices").get(0))
+    return;
+  const input = rt.input;
+  const lo = minOf2(input);
+  const hi = maxOf(input);
+  const percent = el.getAttribute("data-format") === "percent";
+  const unit = percent ? "%" : el.getAttribute("data-unit") ?? "";
+  const step = Number(input.getAttribute("step"));
+  const shown = (v) => String(tidy2(percent ? positionOf(input, v) * 100 : v));
+  const id = `${input.id || "fader"}-edit`;
+  const name = dfDollar27(el).find(".fader-label").text().replace(/\s+/g, " ").trim() || input.getAttribute("aria-label") || "Value";
+  const bounds = percent ? `min="0" max="100" step="any"` : `min="${tidy2(Math.min(lo, hi))}" max="${tidy2(Math.max(lo, hi))}" step="${step > 0 ? tidy2(step) : "any"}"`;
+  const editor = dfDollar27(`<div class="number-input fader-editor" data-size="xs"><input type="number" id="${esc10(id)}" ${bounds} value="${shown(Number(input.value))}" aria-label="${esc10(name)}" enterkeyhint="done" />${unit ? `<label class="number-input-unit" for="${esc10(id)}">${esc10(unit)}</label>` : ""}</div>`).get(0);
+  const anchor = at ?? dfDollar27(el).find(".fader-value").get(0) ?? dfDollar27(el).find(".fader-label").get(0);
+  const box = anchor ?? input;
+  editor.style.setProperty("left", `${box.offsetLeft + box.offsetWidth / 2}px`);
+  editor.style.setProperty("top", `${box.offsetTop + box.offsetHeight / 2}px`);
+  if (anchor)
+    anchor.style.setProperty("visibility", "hidden");
+  dfDollar27(el).append(editor);
+  rt.editor = editor;
+  const field = dfDollar27(editor).find("input").get(0);
+  const close = (commit, back) => {
+    if (rt.editor !== editor)
+      return;
+    rt.editor = null;
+    const n = field.valueAsNumber;
+    editor.remove();
+    if (anchor)
+      anchor.style.removeProperty("visibility");
+    if (commit && Number.isFinite(n))
+      show2(el, percent ? lo + n / 100 * (hi - lo) : n);
+    if (back)
+      input.focus({ preventScroll: true });
+  };
+  dfDollar27(field).on("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== "Escape")
+      return;
+    e.preventDefault();
+    e.stopPropagation();
+    close(e.key === "Enter", true);
+  });
+  dfDollar27(field).on("blur", () => close(true, false));
+  field.focus({ preventScroll: true });
+  field.select();
+}
 function applyMarkup27(el, stateName) {
   const input = inputOf2(el);
   if (!input)
@@ -21094,7 +21144,7 @@ function init28() {
     const input = inputOf2(el);
     if (!input)
       return;
-    const rt = { input, pointer: null, committed: Number(input.value) };
+    const rt = { input, pointer: null, committed: Number(input.value), editor: null };
     el._fader = rt;
     paint2(el);
     bindComponent(el, faderApi, {
@@ -21131,10 +21181,20 @@ function init28() {
         show2(el, defaultOf(el));
     });
     dfDollar27(input).on("keydown", (e) => {
-      if (!input.disabled && (e.key === "Delete" || e.key === "Backspace")) {
+      if (input.disabled)
+        return;
+      if (e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
         show2(el, defaultOf(el));
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        openEditor(el);
       }
+    });
+    dfDollar27(el).on("dblclick", (e) => {
+      const hit = e.target.closest?.(".fader-label, .fader-value");
+      if (hit && hit.closest(".fader") === el)
+        openEditor(el, hit);
     });
     dfDollar27(el).find(".fader-choices [data-value]").each((_i, b) => {
       dfDollar27(b).on("click", () => {
@@ -21416,7 +21476,7 @@ var num7 = (v, fallback) => {
   const n = typeof v === "number" ? v : parseFloat(String(v));
   return Number.isFinite(n) ? n : fallback;
 };
-var esc10 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+var esc11 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 var clamp5 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 var zoomOf = (v) => Math.round(clamp5(num7(v, 1), MIN_ZOOM, MAX_ZOOM) * 1000) / 1000;
 var round = (v) => Math.round(v * 1e4) / 1e4;
@@ -21761,18 +21821,18 @@ function breakLines(widths, width) {
 function clefLane(s, l) {
   const n = s.tuning.length;
   if (l.kind === "tab")
-    return `<div class="fretboard-lane" data-kind="tab"${l.strums ? " data-strums" : ""} style="--fretboard-strings: ${n}">${s.tuning.map((name, k) => `<span class="fretboard-string-name" data-string="${n - k}" style="--fretboard-s: ${n - k}">${esc10(name)}</span>`).join("")}</div>`;
-  return `<div class="fretboard-lane" data-kind="${l.kind}"${l.label ? ` title="${esc10(l.label)}"` : ""}><span class="fretboard-lane-label">${esc10(l.label)}</span></div>`;
+    return `<div class="fretboard-lane" data-kind="tab"${l.strums ? " data-strums" : ""} style="--fretboard-strings: ${n}">${s.tuning.map((name, k) => `<span class="fretboard-string-name" data-string="${n - k}" style="--fretboard-s: ${n - k}">${esc11(name)}</span>`).join("")}</div>`;
+  return `<div class="fretboard-lane" data-kind="${l.kind}"${l.label ? ` title="${esc11(l.label)}"` : ""}><span class="fretboard-lane-label">${esc11(l.label)}</span></div>`;
 }
 function itemMarkup(l, p, at) {
-  const attrs = `data-item="${esc10(p.id)}" style="--fretboard-at: ${round(at)}"`;
+  const attrs = `data-item="${esc11(p.id)}" style="--fretboard-at: ${round(at)}"`;
   if (l.kind === "chords")
-    return `<span class="fretboard-chord" ${attrs}>${esc10(p.text)}</span>`;
+    return `<span class="fretboard-chord" ${attrs}>${esc11(p.text)}</span>`;
   if (l.kind === "lyrics")
-    return `<span class="fretboard-syllable" ${attrs}>${esc10(p.text)}</span>`;
+    return `<span class="fretboard-syllable" ${attrs}>${esc11(p.text)}</span>`;
   const frets = p.notes.map((x) => `<span class="fretboard-fret" data-string="${x.string}" style="--fretboard-s: ${x.string}">${x.fret === "x" ? "×" : x.fret}</span>`).join("");
   const strum = p.strum ? `<span class="fretboard-strum" data-dir="${p.strum}"></span>` : "";
-  return `<span class="fretboard-hit" ${attrs}${p.chord ? ` title="${esc10(p.chord)}"` : ""}>${frets}${strum}</span>`;
+  return `<span class="fretboard-hit" ${attrs}${p.chord ? ` title="${esc11(p.chord)}"` : ""}>${frets}${strum}</span>`;
 }
 function layout(el) {
   const rt = runtimeOf4(el);
@@ -21818,7 +21878,7 @@ function layout(el) {
       const lanes = s.lanes.map((l, k) => {
         const tab = l.kind === "tab";
         const items = (tab ? strings : "") + byMeasure[k][m].map((p) => itemMarkup(l, p, (p.start - m * s.beats) / s.beats)).join("");
-        return `<div class="fretboard-lane" data-kind="${l.kind}" data-track="${esc10(l.id)}"${l.lang ? ` lang="${esc10(l.lang)}"` : ""}${tab && l.strums ? " data-strums" : ""}${tab ? ` aria-hidden="true" style="--fretboard-strings: ${s.tuning.length}"` : ""}>${items}</div>`;
+        return `<div class="fretboard-lane" data-kind="${l.kind}" data-track="${esc11(l.id)}"${l.lang ? ` lang="${esc11(l.lang)}"` : ""}${tab && l.strums ? " data-strums" : ""}${tab ? ` aria-hidden="true" style="--fretboard-strings: ${s.tuning.length}"` : ""}>${items}</div>`;
       }).join("");
       return `<div class="fretboard-measure" data-measure="${m + 1}"${m === s.measures - 1 ? " data-last" : ""} style="flex: ${stretch ? widths[m] : 0} 1 ${widths[m]}px; min-inline-size: ${widths[m]}px"><span class="fretboard-number" aria-hidden="true">${m + 1}</span>${lanes}</div>`;
     }).join("");
@@ -21874,7 +21934,7 @@ function fillControls(el) {
       options = infos.map((i) => [i.id, i.label]);
       value = s?.id ?? "";
     }
-    const markup = options.map(([v, l]) => `<option value="${esc10(v)}">${esc10(l)}</option>`).join("");
+    const markup = options.map(([v, l]) => `<option value="${esc11(v)}">${esc11(l)}</option>`).join("");
     if (c._fretboardOptions !== markup) {
       dfDollar29(c).html(markup);
       c._fretboardOptions = markup;
@@ -21900,7 +21960,7 @@ function renderChords(outlet, s, look) {
   const chart = (name) => {
     const shape = s.chords.get(name);
     const barre = s.barres.get(name);
-    return `<figure class="chord-chart" data-chord="${esc10(name)}"${shape ? ` data-shape="${esc10(shapeText2(shape))}"` : ""}${barre ? ` data-barre="${barre.fret}"` : ""}${s.capo ? ` data-capo="${s.capo}"` : ""} data-orientation="${look.orientation}" data-hand="${look.hand}"${look.colors ? ` data-colors="${look.colors}"` : ""}><figcaption>${esc10(name)}</figcaption></figure>`;
+    return `<figure class="chord-chart" data-chord="${esc11(name)}"${shape ? ` data-shape="${esc11(shapeText2(shape))}"` : ""}${barre ? ` data-barre="${barre.fret}"` : ""}${s.capo ? ` data-capo="${s.capo}"` : ""} data-orientation="${look.orientation}" data-hand="${look.hand}"${look.colors ? ` data-colors="${look.colors}"` : ""}><figcaption>${esc11(name)}</figcaption></figure>`;
   };
   dfDollar29(outlet).html(names.map(chart).join(""));
 }
@@ -22455,7 +22515,7 @@ function init30() {
         data: rt.song
       }
     });
-    const sheet = dfDollar29(`<div class="fretboard-sheet" tabindex="0" role="group" aria-label="${esc10(rt.song.title || el.getAttribute("aria-label") || "Tablature")}"></div>`);
+    const sheet = dfDollar29(`<div class="fretboard-sheet" tabindex="0" role="group" aria-label="${esc11(rt.song.title || el.getAttribute("aria-label") || "Tablature")}"></div>`);
     const header = dfDollar29(el).children(".fretboard-header");
     if (header.length)
       header.after(sheet);
@@ -22615,7 +22675,7 @@ var INLAYS = [3, 5, 7, 10, 12, 15];
 var ROLES = ["muted", "chord", "next", "active"];
 var described3 = 0;
 var clamp6 = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-var esc11 = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+var esc12 = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 var numAttr2 = (el, name) => {
   const v = el.getAttribute(name);
   return v === null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v);
@@ -22675,7 +22735,7 @@ function neckMarkup(el) {
   const strings = Array.from({ length: n }, (_, k) => {
     const s = n - k;
     const name = tuning[k] ?? "";
-    return `${name ? `<span class="fretboard-neck-string-name" data-string="${s}" style="--fretboard-neck-s: ${s}">${esc11(name)}</span>` : ""}<span class="fretboard-neck-string" data-string="${s}" style="--fretboard-neck-s: ${s}"></span>`;
+    return `${name ? `<span class="fretboard-neck-string-name" data-string="${s}" style="--fretboard-neck-s: ${s}">${esc12(name)}</span>` : ""}<span class="fretboard-neck-string" data-string="${s}" style="--fretboard-neck-s: ${s}"></span>`;
   }).join("");
   const inlays = INLAYS.filter((f) => f <= frets).map((f) => `<span class="fretboard-neck-inlay" style="--fretboard-neck-f: ${f}"${f === 12 ? " data-double" : ""}></span>`).join("");
   const numbers = INLAYS.filter((f) => f <= frets).map((f) => `<span class="fretboard-neck-fret-number" style="--fretboard-neck-f: ${f}">${f}</span>`).join("");
@@ -23546,7 +23606,7 @@ function settingsOf(el, state) {
   };
 }
 var labelsFor = (locale) => LABELS2[locale.toLowerCase().split("-")[0]] ?? LABELS2.en;
-var esc12 = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+var esc13 = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 function applyMarkup34(el, state) {
   const { locale, currency } = settingsOf(el, state);
   const rows = rowsOf(el);
@@ -23577,7 +23637,7 @@ function applyMarkup34(el, state) {
     cell("amount", totals ? amount.format(Number(totals.lines[i])) : "");
   });
   const words = labelsFor(locale);
-  const row = (cls, label, value, rate) => `<tr class="${cls}"${rate ? ` data-rate="${esc12(rate)}"` : ""}><th scope="row">${esc12(label)}</th><td>${esc12(value)}</td></tr>`;
+  const row = (cls, label, value, rate) => `<tr class="${cls}"${rate ? ` data-rate="${esc13(rate)}"` : ""}><th scope="row">${esc13(label)}</th><td>${esc13(value)}</td></tr>`;
   const markup = totals ? row("invoice-net", words.net, amount.format(Number(totals.net))) + totals.taxes.map((t) => row("invoice-tax", words.tax.replace("{rate}", percent.format(Number(t.rate) / 100)).replace("{base}", amount.format(Number(t.base))), amount.format(Number(t.tax)), t.rate)).join("") + row("invoice-total", words.total, amount.format(Number(totals.total))) : row("invoice-error", error, "");
   const payment = paymentOf(el, totals, currency);
   dfDollar34(el).find(".invoice-payment > .qr-code").each((_i, code) => {
@@ -24025,8 +24085,8 @@ var num8 = (v, fallback) => {
   const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
-var esc13 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
-var tidy2 = (v) => Number(v.toPrecision(12));
+var esc14 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+var tidy3 = (v) => Number(v.toPrecision(12));
 var round4 = (v) => String(Math.round(v * 1e4) / 1e4);
 var sameSign = (r) => r.min !== 0 && r.max !== 0 && Math.sign(r.min) === Math.sign(r.max);
 var linear = {
@@ -24142,7 +24202,7 @@ function settle3(el, v) {
   const step = Number(input.getAttribute("step"));
   if (step > 0)
     out = clamp7(r.min + Math.round((out - r.min) / step) * step, lo, hi);
-  return tidy2(out);
+  return tidy3(out);
 }
 function textOf2(el, v) {
   const input = runtimeOf7(el).input;
@@ -24208,10 +24268,10 @@ function ticksOf(el) {
 function renderDial(el) {
   const rt = runtimeOf7(el);
   const n = rt.rings.length;
-  const markup = rt.rings.map((r, i) => `<span class="knob-ring" data-ring="${esc13(r.id)}"${r.bipolar ? " data-bipolar" : ""} title="${esc13(r.label ?? r.id)}" style="--knob-ring: ${i + 1}; --knob-ring-color: ${esc13(colorOf2(r, i))}"></span>`).join("");
+  const markup = rt.rings.map((r, i) => `<span class="knob-ring" data-ring="${esc14(r.id)}"${r.bipolar ? " data-bipolar" : ""} title="${esc14(r.label ?? r.id)}" style="--knob-ring: ${i + 1}; --knob-ring-color: ${esc14(colorOf2(r, i))}"></span>`).join("");
   const ticks = ticksOf(el).map((t) => `<span class="knob-tick" style="--knob-t: ${round4(t)}"></span>`).join("");
   const id = rt.dial.getAttribute("data-describes") ?? "";
-  dfDollar36(rt.dial).html(`${markup}${ticks}<span class="knob-track"></span><span class="knob-face"><span class="knob-pointer"></span></span><span class="knob-rings-text" id="${esc13(id)}">${esc13(ringsText(rt.rings))}</span>`);
+  dfDollar36(rt.dial).html(`${markup}${ticks}<span class="knob-track"></span><span class="knob-face"><span class="knob-pointer"></span></span><span class="knob-rings-text" id="${esc14(id)}">${esc14(ringsText(rt.rings))}</span>`);
   rt.dial.style.setProperty("--knob-rings", String(n));
   if (el.hasAttribute("data-radius"))
     rt.dial.style.setProperty("--knob-radius", `${Math.max(8, num8(el.getAttribute("data-radius"), 8))}px`);
@@ -24429,7 +24489,7 @@ function onKey3(el, e) {
     value = defaultOf2(el);
   else if (e.key === "Enter" && !rt.drag) {
     e.preventDefault();
-    openEditor(el);
+    openEditor2(el);
     return;
   }
   if (value === null)
@@ -24447,7 +24507,7 @@ function editScaleOf(el) {
     return { factor: 1, unit: "s" };
   return { factor: 1, unit: el.getAttribute("data-unit") ?? "" };
 }
-function openEditor(el) {
+function openEditor2(el, at) {
   const rt = runtimeOf7(el);
   if (!rt || rt.input.disabled || rt.editor)
     return;
@@ -24456,13 +24516,13 @@ function openEditor(el) {
   const step = Number(rt.input.getAttribute("step"));
   const id = `${rt.dial.getAttribute("data-describes") ?? "knob"}-edit`;
   const name = dfDollar36(el).find(".knob-label").text().trim() || rt.input.getAttribute("aria-label") || "Value";
-  const typed = (v) => String(tidy2(v * factor));
-  const editor = dfDollar36(`<div class="number-input knob-editor" data-size="xs"><input type="number" id="${esc13(id)}" min="${typed(Math.min(r.min, r.max))}" max="${typed(Math.max(r.min, r.max))}" step="${step > 0 ? typed(step) : "any"}" value="${typed(rt.value)}" aria-label="${esc13(name)}" enterkeyhint="done" />${unit ? `<label class="number-input-unit" for="${esc13(id)}">${esc13(unit)}</label>` : ""}</div>`).get(0);
-  const output = dfDollar36(el).find(".knob-value").get(0);
-  const middle = output ? output.offsetTop + output.offsetHeight / 2 : rt.dial.offsetTop + rt.dial.offsetHeight + 16;
+  const typed = (v) => String(tidy3(v * factor));
+  const editor = dfDollar36(`<div class="number-input knob-editor" data-size="xs"><input type="number" id="${esc14(id)}" min="${typed(Math.min(r.min, r.max))}" max="${typed(Math.max(r.min, r.max))}" step="${step > 0 ? typed(step) : "any"}" value="${typed(rt.value)}" aria-label="${esc14(name)}" enterkeyhint="done" />${unit ? `<label class="number-input-unit" for="${esc14(id)}">${esc14(unit)}</label>` : ""}</div>`).get(0);
+  const anchor = at ?? dfDollar36(el).find(".knob-value").get(0) ?? dfDollar36(el).find(".knob-label").get(0);
+  const middle = anchor ? anchor.offsetTop + anchor.offsetHeight / 2 : rt.dial.offsetTop + rt.dial.offsetHeight + 16;
   editor.style.setProperty("top", `${middle}px`);
-  if (output)
-    output.style.setProperty("visibility", "hidden");
+  if (anchor)
+    anchor.style.setProperty("visibility", "hidden");
   dfDollar36(el).append(editor);
   rt.editor = editor;
   const field = dfDollar36(editor).find("input").get(0);
@@ -24472,8 +24532,8 @@ function openEditor(el) {
     rt.editor = null;
     const n = field.valueAsNumber;
     editor.remove();
-    if (output)
-      output.style.removeProperty("visibility");
+    if (anchor)
+      anchor.style.removeProperty("visibility");
     if (commit && Number.isFinite(n))
       show3(el, n / factor, true);
     if (back)
@@ -24539,8 +24599,9 @@ function init37() {
     });
     dfDollar36(input).on("keydown", (e) => onKey3(el, e));
     dfDollar36(el).on("dblclick", (e) => {
-      if (e.target.closest?.(".knob-value"))
-        openEditor(el);
+      const hit = e.target.closest?.(".knob-value, .knob-label");
+      if (hit && hit.closest(".knob") === el)
+        openEditor2(el, hit);
     });
     dfDollar36(input).on("input", () => {
       if (!rt.writing && Number(input.value) !== rt.value)
@@ -24772,7 +24833,7 @@ var settings = {
   flags: "https://cdn.jsdelivr.net/npm/flag-icons@7.2.3/flags/{shape}/{region}.svg"
 };
 var resolve20 = (t) => typeof t === "string" ? dfDollar37("#" + CSS.escape(t)).get(0) ?? dfDollar37(t).get(0) : t;
-var esc14 = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+var esc15 = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 function partsOf(tag) {
   try {
     const l = new Intl.Locale(tag);
@@ -24876,8 +24937,8 @@ function flagHtml(el, tag) {
   const region = regionFor(el, tag);
   const shape = ["square", "circle", "squircle"].includes(el.dataset.flagShape || "") ? "1x1" : "4x3";
   const url = region ? settings.flags.replace("{shape}", shape).replace("{region}", region) : "";
-  const image = region ? ` data-region="${esc14(region)}" style="--language-switcher-flag: url('${esc14(url)}')"` : "";
-  return `<span class="language-switcher-flag" data-code="${esc14(partsOf(tag).language.toUpperCase())}"${image} aria-hidden="true"></span>`;
+  const image = region ? ` data-region="${esc15(region)}" style="--language-switcher-flag: url('${esc15(url)}')"` : "";
+  return `<span class="language-switcher-flag" data-code="${esc15(partsOf(tag).language.toUpperCase())}"${image} aria-hidden="true"></span>`;
 }
 var GLOBE = '<svg class="language-switcher-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>';
 var CHEVRON = '<svg class="combobox-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>';
@@ -24885,7 +24946,7 @@ function faceHtml(el, tag) {
   const display = el.dataset.display || "label";
   const flag = flagHtml(el, tag) || (display === "icon" ? GLOBE : "");
   const text = display === "icon" ? "" : display === "code" ? codeLabel(tag) : el.dataset.names === "ui" ? nameIn(tag, valueOf2(el)) : nameIn(tag, tag);
-  return `${flag}${text ? `<span class="language-switcher-label" lang="${esc14(tag)}" dir="${dirOf(tag)}">${esc14(text)}</span>` : ""}`;
+  return `${flag}${text ? `<span class="language-switcher-label" lang="${esc15(tag)}" dir="${dirOf(tag)}">${esc15(text)}</span>` : ""}`;
 }
 var labelOf4 = (el) => el.dataset.label || el.getAttribute("aria-label") || "Language";
 var ariaOf = (el, tag) => `${labelOf4(el)}: ${nameIn(tag, tag)}`;
@@ -24899,33 +24960,33 @@ function namesOf(el, tag, ui) {
 }
 var optionInner = (el, tag, ui) => {
   const n = namesOf(el, tag, ui);
-  return `${flagHtml(el, tag)}<span class="language-switcher-name" lang="${esc14(n.lang)}" dir="${dirOf(n.lang)}">${esc14(n.name)}</span><span class="language-switcher-alt" lang="${esc14(n.altLang)}" dir="${dirOf(n.altLang)}"${n.alt ? "" : " hidden"}>${esc14(n.alt)}</span>`;
+  return `${flagHtml(el, tag)}<span class="language-switcher-name" lang="${esc15(n.lang)}" dir="${dirOf(n.lang)}">${esc15(n.name)}</span><span class="language-switcher-alt" lang="${esc15(n.altLang)}" dir="${dirOf(n.altLang)}"${n.alt ? "" : " hidden"}>${esc15(n.alt)}</span>`;
 };
 function comboboxHtml(el, uid) {
   const languages = languagesOf2(el);
   const value = valueOf2(el, languages);
   const search = el.dataset.search || "Search languages...";
-  const options = languages.map((tag) => `<div role="option" id="${uid}-${idPart2(tag)}" class="combobox-item language-switcher-option" data-value="${esc14(tag)}" aria-selected="${tag === value}">${optionInner(el, tag, value)}</div>`).join("");
+  const options = languages.map((tag) => `<div role="option" id="${uid}-${idPart2(tag)}" class="combobox-item language-switcher-option" data-value="${esc15(tag)}" aria-selected="${tag === value}">${optionInner(el, tag, value)}</div>`).join("");
   const icon = (el.dataset.display || "label") === "icon";
-  return `<div class="combobox language-switcher-combobox" data-ce-chrome${el.dataset.size ? ` data-size="${esc14(el.dataset.size)}"` : ""}>
-<button type="button" class="btn combobox-trigger" data-variant="${esc14(el.dataset.buttonVariant || "ghost")}"${icon ? ' data-size="icon"' : ""} aria-haspopup="listbox" aria-expanded="false" aria-label="${esc14(ariaOf(el, value))}" aria-controls="${uid}-popover"><span class="combobox-value">${faceHtml(el, value)}</span>${icon ? "" : CHEVRON}</button>
+  return `<div class="combobox language-switcher-combobox" data-ce-chrome${el.dataset.size ? ` data-size="${esc15(el.dataset.size)}"` : ""}>
+<button type="button" class="btn combobox-trigger" data-variant="${esc15(el.dataset.buttonVariant || "ghost")}"${icon ? ' data-size="icon"' : ""} aria-haspopup="listbox" aria-expanded="false" aria-label="${esc15(ariaOf(el, value))}" aria-controls="${uid}-popover"><span class="combobox-value">${faceHtml(el, value)}</span>${icon ? "" : CHEVRON}</button>
 <div id="${uid}-popover" class="combobox-content language-switcher-content" popover>
-<div class="combobox-search"${languages.length > 7 ? "" : " data-quiet"}><input class="combobox-search-input" type="text" role="combobox" autocomplete="off" aria-expanded="true" aria-controls="${uid}-listbox" aria-activedescendant="" aria-autocomplete="list" placeholder="${esc14(search)}" aria-label="${esc14(search)}"></div>
-<div id="${uid}-listbox" role="listbox" class="combobox-listbox" aria-label="${esc14(labelOf4(el))}"><div class="combobox-empty" hidden>${esc14(el.dataset.empty || "No language found.")}</div>${options}</div>
+<div class="combobox-search"${languages.length > 7 ? "" : " data-quiet"}><input class="combobox-search-input" type="text" role="combobox" autocomplete="off" aria-expanded="true" aria-controls="${uid}-listbox" aria-activedescendant="" aria-autocomplete="list" placeholder="${esc15(search)}" aria-label="${esc15(search)}"></div>
+<div id="${uid}-listbox" role="listbox" class="combobox-listbox" aria-label="${esc15(labelOf4(el))}"><div class="combobox-empty" hidden>${esc15(el.dataset.empty || "No language found.")}</div>${options}</div>
 </div>
 </div>`;
 }
 function swapHtml(el) {
   const value = valueOf2(el);
-  return `<label class="swap language-switcher-swap"${el.dataset.swap === "fade" ? "" : ` data-variant="${esc14(el.dataset.swap || "flip")}"`} data-ce-chrome${el.dataset.size ? ` data-size="${esc14(el.dataset.size)}"` : ""}>
-<input type="checkbox" role="button" aria-label="${esc14(swapLabel(el, value))}">
+  return `<label class="swap language-switcher-swap"${el.dataset.swap === "fade" ? "" : ` data-variant="${esc15(el.dataset.swap || "flip")}"`} data-ce-chrome${el.dataset.size ? ` data-size="${esc15(el.dataset.size)}"` : ""}>
+<input type="checkbox" role="button" aria-label="${esc15(swapLabel(el, value))}">
 <span class="swap-off">${faceHtml(el, value)}</span>
 <span class="swap-on">${faceHtml(el, nextOf(el, value))}</span>
 </label>`;
 }
 function menuHtml(el) {
   const value = valueOf2(el);
-  return `<div class="language-switcher-menu" data-ce-chrome>${languagesOf2(el).map((tag) => `<button type="button" class="dropdown-item dropdown-radio language-switcher-item" role="menuitemradio" tabindex="-1" aria-checked="${tag === value}" data-value="${esc14(tag)}">${optionInner(el, tag, value)}</button>`).join("")}</div>`;
+  return `<div class="language-switcher-menu" data-ce-chrome>${languagesOf2(el).map((tag) => `<button type="button" class="dropdown-item dropdown-radio language-switcher-item" role="menuitemradio" tabindex="-1" aria-checked="${tag === value}" data-value="${esc15(tag)}">${optionInner(el, tag, value)}</button>`).join("")}</div>`;
 }
 var swapLabel = (el, value) => {
   const next = nextOf(el, value);
@@ -25648,8 +25709,9 @@ df$41.leverStates = leverStates;
 function follow4(el, e) {
   const rt = runtimeOf9(el);
   const r = el.getBoundingClientRect();
-  const sx = clamp9((e.clientX - r.left) / Math.max(1, r.width) * 2 - 1, -1, 1);
-  const sy = clamp9((r.bottom - e.clientY) / Math.max(1, r.height) * 2 - 1, -1, 1);
+  const across = clamp9((e.clientX - r.left) / Math.max(1, r.width) * 2 - 1, -1, 1);
+  const up = clamp9((r.bottom - e.clientY) / Math.max(1, r.height) * 2 - 1, -1, 1);
+  const [sx, sy] = el.getAttribute("data-orientation") === "vertical" ? [up, across] : [across, up];
   show4(el, rt.x ? valueAt3(rt.x, sx) : undefined, rt.y ? valueAt3(rt.y, sy) : undefined, false);
 }
 var ARROWS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
@@ -25787,7 +25849,7 @@ var num11 = (v, fallback) => {
   const n = typeof v === "number" ? v : parseFloat(String(v));
   return Number.isFinite(n) ? n : fallback;
 };
-var esc15 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+var esc16 = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 var pct = (t, d) => `${d > 0 ? Math.round(t / d * 1e6) / 1e4 : 0}%`;
 var runtimeOf10 = (el) => el._timeline;
 function colorOf3(value, fallback) {
@@ -25798,7 +25860,7 @@ function colorOf3(value, fallback) {
     return { name: "", css: v };
   return fallback;
 }
-var colorAttr = (c, variable = "--media-timeline-color") => c.name ? { attr: ` data-color="${c.name}"`, style: "" } : c.css ? { attr: "", style: ` ${variable}: ${esc15(c.css)};` } : { attr: "", style: "" };
+var colorAttr = (c, variable = "--media-timeline-color") => c.name ? { attr: ` data-color="${c.name}"`, style: "" } : c.css ? { attr: "", style: ` ${variable}: ${esc16(c.css)};` } : { attr: "", style: "" };
 var sameLoop2 = (a, b) => a === b || !!a && !!b && a.start === b.start && a.end === b.end;
 function loopOf2(raw, d) {
   if (!raw || typeof raw !== "object")
@@ -25978,19 +26040,19 @@ function render(el) {
   const ruler = scales.map((s) => {
     let ticks = "";
     for (let i = 0;i < 2000 && i * s.major < d - s.major / 4; i++)
-      ticks += `<span class="media-timeline-tick" style="left: ${pct(i * s.major, d)}">${esc15(s.text(i * s.major))}</span>`;
+      ticks += `<span class="media-timeline-tick" style="left: ${pct(i * s.major, d)}">${esc16(s.text(i * s.major))}</span>`;
     return `<div class="media-timeline-scale" style="--media-timeline-major: ${d / s.major}; --media-timeline-minor: ${d / s.minor}">${ticks}</div>`;
   }).join("");
   const rows = rt.rows.map((r) => {
     const items = r.items.filter((p) => p.start < d || p.marker && p.start === d).map((p) => {
       const span = `${mediaTime(p.start, d)}${p.marker ? "" : ` - ${mediaTime(p.end, d)}`}`;
-      const title = esc15(p.label ? `${p.label} · ${span}` : span);
+      const title = esc16(p.label ? `${p.label} · ${span}` : span);
       const c = colorAttr(p.color);
-      return p.marker ? `<div class="media-timeline-marker" data-item="${esc15(p.id)}"${c.attr} style="left: ${pct(p.start, d)};${c.style}" title="${title}"><span>${esc15(p.label)}</span></div>` : `<div class="media-timeline-item" data-item="${esc15(p.id)}"${c.attr} style="left: ${pct(p.start, d)}; width: ${pct(Math.min(p.end, d) - p.start, d)}; --lane: ${p.lane};${c.style}" title="${title}"><span>${esc15(p.label)}</span></div>`;
+      return p.marker ? `<div class="media-timeline-marker" data-item="${esc16(p.id)}"${c.attr} style="left: ${pct(p.start, d)};${c.style}" title="${title}"><span>${esc16(p.label)}</span></div>` : `<div class="media-timeline-item" data-item="${esc16(p.id)}"${c.attr} style="left: ${pct(p.start, d)}; width: ${pct(Math.min(p.end, d) - p.start, d)}; --lane: ${p.lane};${c.style}" title="${title}"><span>${esc16(p.label)}</span></div>`;
     }).join("");
-    return `<div class="media-timeline-track" data-track="${esc15(r.id)}" data-kind="${esc15(r.kind)}"${rowAttrs(r)}>${items}</div>`;
+    return `<div class="media-timeline-track" data-track="${esc16(r.id)}" data-kind="${esc16(r.kind)}"${rowAttrs(r)}>${items}</div>`;
   }).join("");
-  const labels = scales.map((s) => `<div class="media-timeline-label" data-ruler>${esc15(s.label)}</div>`).join("") + rt.rows.map((r) => `<div class="media-timeline-label" data-kind="${esc15(r.kind)}"${rowAttrs(r)}>${esc15(r.label)}</div>`).join("");
+  const labels = scales.map((s) => `<div class="media-timeline-label" data-ruler>${esc16(s.label)}</div>`).join("") + rt.rows.map((r) => `<div class="media-timeline-label" data-kind="${esc16(r.kind)}"${rowAttrs(r)}>${esc16(r.label)}</div>`).join("");
   dfDollar41(part2(el, "ruler")).html(ruler);
   dfDollar41(part2(el, "tracks")).html(rows);
   dfDollar41(part2(el, "labels")).html(labels);
@@ -26006,7 +26068,7 @@ function render(el) {
 }
 function rowAttrs(r) {
   const bg = r.background.name ? `var(--${r.background.name})` : r.background.css;
-  return `${r.for ? ` data-for="${esc15(r.for)}"` : ""}${bg ? " data-background" : ""} style="--lanes: ${r.lanes};${bg ? ` --media-timeline-row: ${esc15(bg)};` : ""}"`;
+  return `${r.for ? ` data-for="${esc16(r.for)}"` : ""}${bg ? " data-background" : ""} style="--lanes: ${r.lanes};${bg ? ` --media-timeline-row: ${esc16(bg)};` : ""}"`;
 }
 function syncCaptions(el) {
   const rt = runtimeOf10(el);
@@ -26155,7 +26217,7 @@ function eventsOf(rt) {
 function renderEvents(outlet, rt) {
   outlet._timelineEmpty ??= dfDollar41(outlet).html() ?? "";
   const d = rt.duration;
-  const items = eventsOf(rt).map((e, i) => `<li class="media-timeline-event" data-event="${i}"><button type="button" class="media-timeline-event-time" data-media-timeline-action="seek" data-value="${e.time}">${esc15(mediaTime(e.time, d))}</button><span>${esc15(e.text)}</span></li>`).join("");
+  const items = eventsOf(rt).map((e, i) => `<li class="media-timeline-event" data-event="${i}"><button type="button" class="media-timeline-event-time" data-media-timeline-action="seek" data-value="${e.time}">${esc16(mediaTime(e.time, d))}</button><span>${esc16(e.text)}</span></li>`).join("");
   dfDollar41(outlet).html(items ? `<ol class="media-timeline-events">${items}</ol>` : outlet._timelineEmpty);
 }
 function renderInfo(outlet, rt, active) {
@@ -26166,8 +26228,8 @@ function renderInfo(outlet, rt, active) {
     const p = row?.items.find((x) => x.id === a.item);
     if (!row || !p?.info)
       return "";
-    const fields = Object.entries(p.info.fields ?? {}).map(([k, v]) => `<div><dt>${esc15(k)}</dt><dd>${esc15(v)}</dd></div>`).join("");
-    return `<article class="card media-timeline-card" data-track="${esc15(a.track)}" data-item="${esc15(a.item)}" data-color="${p.color}"><div class="card-header"><p class="media-timeline-card-meta"><span>${esc15(row.label)}</span><span>${esc15(`${mediaTime(p.start, d)} - ${mediaTime(p.end, d)}`)}</span></p><h3 class="card-title">${esc15(p.info.title ?? p.label)}</h3>${p.info.text ? `<p class="card-description">${esc15(p.info.text)}</p>` : ""}</div>${fields ? `<div class="card-content"><dl class="media-timeline-fields">${fields}</dl></div>` : ""}</article>`;
+    const fields = Object.entries(p.info.fields ?? {}).map(([k, v]) => `<div><dt>${esc16(k)}</dt><dd>${esc16(v)}</dd></div>`).join("");
+    return `<article class="card media-timeline-card" data-track="${esc16(a.track)}" data-item="${esc16(a.item)}" data-color="${p.color}"><div class="card-header"><p class="media-timeline-card-meta"><span>${esc16(row.label)}</span><span>${esc16(`${mediaTime(p.start, d)} - ${mediaTime(p.end, d)}`)}</span></p><h3 class="card-title">${esc16(p.info.title ?? p.label)}</h3>${p.info.text ? `<p class="card-description">${esc16(p.info.text)}</p>` : ""}</div>${fields ? `<div class="card-content"><dl class="media-timeline-fields">${fields}</dl></div>` : ""}</article>`;
   }).join("");
   dfDollar41(outlet).html(cards || outlet._timelineEmpty);
 }
@@ -26435,7 +26497,7 @@ function init42() {
       name: "default",
       config: { time: 0, zoom: rt.zoom, data: rt.data, loop: null }
     });
-    dfDollar41(el).append(dfDollar41(`<div class="media-timeline-body" hidden><div class="media-timeline-labels" aria-hidden="true"></div><div class="media-timeline-scroll" role="slider" tabindex="0" aria-label="${esc15(el.getAttribute("data-label") ?? "Playback position")}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="media-timeline-content"><div class="media-timeline-ruler" aria-hidden="true"></div><div class="media-timeline-tracks" aria-hidden="true"></div><div class="media-timeline-loop" aria-hidden="true" hidden></div><div class="media-timeline-playhead" aria-hidden="true"></div></div></div></div>`));
+    dfDollar41(el).append(dfDollar41(`<div class="media-timeline-body" hidden><div class="media-timeline-labels" aria-hidden="true"></div><div class="media-timeline-scroll" role="slider" tabindex="0" aria-label="${esc16(el.getAttribute("data-label") ?? "Playback position")}" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div class="media-timeline-content"><div class="media-timeline-ruler" aria-hidden="true"></div><div class="media-timeline-tracks" aria-hidden="true"></div><div class="media-timeline-loop" aria-hidden="true" hidden></div><div class="media-timeline-playhead" aria-hidden="true"></div></div></div></div>`));
     const scroll = part2(el, "scroll");
     const timeAt = (e) => {
       const box = part2(el, "content")?.getBoundingClientRect();
@@ -28533,7 +28595,7 @@ function editorFor(root, row, value) {
     return null;
   return asEditor(custom) ?? defaultEditor(type, value, conf);
 }
-function openEditor2(root, path) {
+function openEditor3(root, path) {
   closeEditor(root);
   const row = dfDollar52(root).find(".property-grid-table > tbody > tr").toArray().find((tr) => tr.dataset.path === path);
   if (!row || row.hasAttribute("data-readonly"))
@@ -28652,7 +28714,7 @@ function triggerStateChange53(root, state, incoming) {
   }
   if (state.name === "editing" && state.config?.editing) {
     if (root._editor?.path !== state.config.editing) {
-      if (!openEditor2(root, state.config.editing))
+      if (!openEditor3(root, state.config.editing))
         queueMicrotask(() => root.api.setState("default", { editing: null }));
     }
   } else if (root._editor) {
@@ -29528,7 +29590,7 @@ function placeEditor2(el, ed) {
   cell.textContent = "";
   cell.append(ed.wrap);
 }
-function openEditor3(tree, pointer, key = false) {
+function openEditor4(tree, pointer, key = false) {
   if (tree.hasAttribute("data-readonly"))
     return false;
   if (tree._editor && !commit3(tree, false))
@@ -29761,16 +29823,16 @@ async function runAction(tree, pointer, action) {
     const added = ops.add(tree, path, row.kind === "map" ? "key" : "key", "");
     if (added) {
       const p = pointerOf(added);
-      openEditor3(tree, p, row.kind === "object" || row.kind === "map");
+      openEditor4(tree, p, row.kind === "object" || row.kind === "map");
     }
   } else if (action === "toggle")
     toggle(tree, pointer);
   else if (action === "follow")
     reveal(tree, toPath2(row.ref), true);
   else if (action === "edit")
-    openEditor3(tree, pointer);
+    openEditor4(tree, pointer);
   else if (action === "rename")
-    openEditor3(tree, pointer, true);
+    openEditor4(tree, pointer, true);
   else if (action === "duplicate") {
     const p = ops.duplicate(tree, path);
     if (p)
@@ -29882,7 +29944,7 @@ function triggerStateChange54(tree, state, incoming) {
     renderRows3(tree);
   if (state.name === "editing" && state.config?.editing != null) {
     if (tree._editor?.pointer !== state.config.editing || tree._editor?.key !== !!state.config.editingKey) {
-      if (!openEditor3(tree, state.config.editing, !!state.config.editingKey))
+      if (!openEditor4(tree, state.config.editing, !!state.config.editingKey))
         queueMicrotask(() => propertyTreeApi.setState(tree, "default", { editing: null, editingKey: false }));
     }
   } else if (tree._editor)
@@ -29954,7 +30016,7 @@ df$54.propertyTree = {
   setType: (target, path, kind) => ops.type(resolve26(target), toPath2(path), kind),
   undo: (target) => undoStep(resolve26(target), true),
   redo: (target) => undoStep(resolve26(target), false),
-  edit: (target, path, key = false) => openEditor3(resolve26(target), pointerOf(toPath2(path)), key),
+  edit: (target, path, key = false) => openEditor4(resolve26(target), pointerOf(toPath2(path)), key),
   commit: (target) => commit3(resolve26(target)),
   cancel: (target) => cancel(resolve26(target)),
   reveal: (target, path) => reveal(resolve26(target), toPath2(path), true),
@@ -30052,10 +30114,10 @@ function onKeydown4(tree, e) {
       else if (mod && row.container)
         runAction(tree, row.pointer, "add");
       else
-        openEditor3(tree, row.pointer, e.shiftKey);
+        openEditor4(tree, row.pointer, e.shiftKey);
       break;
     case "F2":
-      if (!openEditor3(tree, row.pointer, e.shiftKey))
+      if (!openEditor4(tree, row.pointer, e.shiftKey))
         return;
       break;
     case "Insert":
@@ -30164,7 +30226,7 @@ function init54() {
       if (!el || !pool.contains(el) || t.closest(".property-tree-toggle, .property-tree-actions"))
         return;
       const onKey = !!t.closest(".property-tree-key");
-      if (openEditor3(tree, el._row.pointer, onKey && el._row.key !== null))
+      if (openEditor4(tree, el._row.pointer, onKey && el._row.key !== null))
         e.preventDefault();
       else if (el._row.container)
         toggle(tree, el._row.pointer);
@@ -35047,7 +35109,7 @@ var num14 = (v, fallback) => {
   const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
-var esc16 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+var esc17 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 var r2 = (v) => String(Math.round(v * 100) / 100);
 var runtimeOf12 = (el) => el._tacho;
 var meterOf = (el) => dfDollar68(el).children("meter.tacho-meter").get(0) ?? undefined;
@@ -35206,7 +35268,7 @@ function dialMarkup(el, meter) {
       minors += d;
     if (t.major && labelled(el, r, t.value)) {
       const [x, y] = pointAt(a, R + LABEL);
-      labels += `<text class="tacho-tick-label" x="${r2(x)}" y="${r2(y)}">${esc16(formatted(el, meter, t.value, true))}</text>`;
+      labels += `<text class="tacho-tick-label" x="${r2(x)}" y="${r2(y)}">${esc17(formatted(el, meter, t.value, true))}</text>`;
     }
   }
   parts += `<path class="tacho-tick" d="${minors}"></path><path class="tacho-tick" data-major="" d="${majors}"></path>${labels}`;
@@ -37656,6 +37718,6 @@ df$81.win = windowActions;
 init81();
 new MutationObserver(init81).observe(document, { childList: true, subtree: true });
 
-//# debugId=32EA235F6CF0D6B864756E2164756E21
+//# debugId=41EFD3F5DF3D9FBE64756E2164756E21
 /* defuss-shadcn v0.10.3 runtime provenance: bundles defuss-morph@0.2.0 (MIT, sha256:6265fec10f843f2aa8bf9f2a44bbf584dbb0dcbfef8a37a53dd04848f7ab4599) + defuss-query@0.2.0 (MIT, sha256:6265fec10f843f2aa8bf9f2a44bbf584dbb0dcbfef8a37a53dd04848f7ab4599); full notice: NOTICE.txt */
 //# sourceMappingURL=all.js.map

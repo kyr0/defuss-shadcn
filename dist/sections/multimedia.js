@@ -3121,7 +3121,7 @@ function editScaleOf(el) {
     return { factor: 1, unit: "s" };
   return { factor: 1, unit: el.getAttribute("data-unit") ?? "" };
 }
-function openEditor(el) {
+function openEditor(el, at) {
   const rt = runtimeOf3(el);
   if (!rt || rt.input.disabled || rt.editor)
     return;
@@ -3132,11 +3132,11 @@ function openEditor(el) {
   const name = dfDollar7(el).find(".knob-label").text().trim() || rt.input.getAttribute("aria-label") || "Value";
   const typed = (v) => String(tidy(v * factor));
   const editor = dfDollar7(`<div class="number-input knob-editor" data-size="xs"><input type="number" id="${esc5(id)}" min="${typed(Math.min(r.min, r.max))}" max="${typed(Math.max(r.min, r.max))}" step="${step > 0 ? typed(step) : "any"}" value="${typed(rt.value)}" aria-label="${esc5(name)}" enterkeyhint="done" />${unit ? `<label class="number-input-unit" for="${esc5(id)}">${esc5(unit)}</label>` : ""}</div>`).get(0);
-  const output = dfDollar7(el).find(".knob-value").get(0);
-  const middle = output ? output.offsetTop + output.offsetHeight / 2 : rt.dial.offsetTop + rt.dial.offsetHeight + 16;
+  const anchor = at ?? dfDollar7(el).find(".knob-value").get(0) ?? dfDollar7(el).find(".knob-label").get(0);
+  const middle = anchor ? anchor.offsetTop + anchor.offsetHeight / 2 : rt.dial.offsetTop + rt.dial.offsetHeight + 16;
   editor.style.setProperty("top", `${middle}px`);
-  if (output)
-    output.style.setProperty("visibility", "hidden");
+  if (anchor)
+    anchor.style.setProperty("visibility", "hidden");
   dfDollar7(el).append(editor);
   rt.editor = editor;
   const field = dfDollar7(editor).find("input").get(0);
@@ -3146,8 +3146,8 @@ function openEditor(el) {
     rt.editor = null;
     const n = field.valueAsNumber;
     editor.remove();
-    if (output)
-      output.style.removeProperty("visibility");
+    if (anchor)
+      anchor.style.removeProperty("visibility");
     if (commit && Number.isFinite(n))
       show(el, n / factor, true);
     if (back)
@@ -3213,8 +3213,9 @@ function init7() {
     });
     dfDollar7(input).on("keydown", (e) => onKey2(el, e));
     dfDollar7(el).on("dblclick", (e) => {
-      if (e.target.closest?.(".knob-value"))
-        openEditor(el);
+      const hit = e.target.closest?.(".knob-value, .knob-label");
+      if (hit && hit.closest(".knob") === el)
+        openEditor(el, hit);
     });
     dfDollar7(input).on("input", () => {
       if (!rt.writing && Number(input.value) !== rt.value)
@@ -3336,6 +3337,8 @@ var num4 = (v, fallback) => {
   const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
+var esc6 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+var tidy2 = (v) => Number(v.toPrecision(12));
 var runtimeOf4 = (el) => el._fader;
 var inputOf2 = (el) => dfDollar8(el).find("input.fader-input").get(0);
 var minOf = (input) => num4(input.getAttribute("min"), 0);
@@ -3411,6 +3414,54 @@ function show2(el, v) {
   rt.input.dispatchEvent(new Event("change", { bubbles: true }));
 }
 var defaultOf2 = (el) => num4(el.getAttribute("data-default"), num4(runtimeOf4(el).input.defaultValue, minOf(runtimeOf4(el).input)));
+function openEditor2(el, at) {
+  const rt = runtimeOf4(el);
+  if (!rt || rt.input.disabled || rt.editor || dfDollar8(el).find(".fader-choices").get(0))
+    return;
+  const input = rt.input;
+  const lo = minOf(input);
+  const hi = maxOf(input);
+  const percent = el.getAttribute("data-format") === "percent";
+  const unit = percent ? "%" : el.getAttribute("data-unit") ?? "";
+  const step = Number(input.getAttribute("step"));
+  const shown = (v) => String(tidy2(percent ? positionOf2(input, v) * 100 : v));
+  const id = `${input.id || "fader"}-edit`;
+  const name = dfDollar8(el).find(".fader-label").text().replace(/\s+/g, " ").trim() || input.getAttribute("aria-label") || "Value";
+  const bounds = percent ? `min="0" max="100" step="any"` : `min="${tidy2(Math.min(lo, hi))}" max="${tidy2(Math.max(lo, hi))}" step="${step > 0 ? tidy2(step) : "any"}"`;
+  const editor = dfDollar8(`<div class="number-input fader-editor" data-size="xs"><input type="number" id="${esc6(id)}" ${bounds} value="${shown(Number(input.value))}" aria-label="${esc6(name)}" enterkeyhint="done" />${unit ? `<label class="number-input-unit" for="${esc6(id)}">${esc6(unit)}</label>` : ""}</div>`).get(0);
+  const anchor = at ?? dfDollar8(el).find(".fader-value").get(0) ?? dfDollar8(el).find(".fader-label").get(0);
+  const box = anchor ?? input;
+  editor.style.setProperty("left", `${box.offsetLeft + box.offsetWidth / 2}px`);
+  editor.style.setProperty("top", `${box.offsetTop + box.offsetHeight / 2}px`);
+  if (anchor)
+    anchor.style.setProperty("visibility", "hidden");
+  dfDollar8(el).append(editor);
+  rt.editor = editor;
+  const field = dfDollar8(editor).find("input").get(0);
+  const close = (commit, back) => {
+    if (rt.editor !== editor)
+      return;
+    rt.editor = null;
+    const n = field.valueAsNumber;
+    editor.remove();
+    if (anchor)
+      anchor.style.removeProperty("visibility");
+    if (commit && Number.isFinite(n))
+      show2(el, percent ? lo + n / 100 * (hi - lo) : n);
+    if (back)
+      input.focus({ preventScroll: true });
+  };
+  dfDollar8(field).on("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== "Escape")
+      return;
+    e.preventDefault();
+    e.stopPropagation();
+    close(e.key === "Enter", true);
+  });
+  dfDollar8(field).on("blur", () => close(true, false));
+  field.focus({ preventScroll: true });
+  field.select();
+}
 function applyMarkup8(el, stateName) {
   const input = inputOf2(el);
   if (!input)
@@ -3457,7 +3508,7 @@ function init8() {
     const input = inputOf2(el);
     if (!input)
       return;
-    const rt = { input, pointer: null, committed: Number(input.value) };
+    const rt = { input, pointer: null, committed: Number(input.value), editor: null };
     el._fader = rt;
     paint4(el);
     bindComponent8(el, faderApi, {
@@ -3494,10 +3545,20 @@ function init8() {
         show2(el, defaultOf2(el));
     });
     dfDollar8(input).on("keydown", (e) => {
-      if (!input.disabled && (e.key === "Delete" || e.key === "Backspace")) {
+      if (input.disabled)
+        return;
+      if (e.key === "Delete" || e.key === "Backspace") {
         e.preventDefault();
         show2(el, defaultOf2(el));
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        openEditor2(el);
       }
+    });
+    dfDollar8(el).on("dblclick", (e) => {
+      const hit = e.target.closest?.(".fader-label, .fader-value");
+      if (hit && hit.closest(".fader") === el)
+        openEditor2(el, hit);
     });
     dfDollar8(el).find(".fader-choices [data-value]").each((_i, b) => {
       dfDollar8(b).on("click", () => {
@@ -4598,8 +4659,9 @@ df$13.leverStates = leverStates;
 function follow2(el, e) {
   const rt = runtimeOf8(el);
   const r = el.getBoundingClientRect();
-  const sx = clamp7((e.clientX - r.left) / Math.max(1, r.width) * 2 - 1, -1, 1);
-  const sy = clamp7((r.bottom - e.clientY) / Math.max(1, r.height) * 2 - 1, -1, 1);
+  const across = clamp7((e.clientX - r.left) / Math.max(1, r.width) * 2 - 1, -1, 1);
+  const up = clamp7((r.bottom - e.clientY) / Math.max(1, r.height) * 2 - 1, -1, 1);
+  const [sx, sy] = el.getAttribute("data-orientation") === "vertical" ? [up, across] : [across, up];
   show3(el, rt.x ? valueAt2(rt.x, sx) : undefined, rt.y ? valueAt2(rt.y, sy) : undefined, false);
 }
 var ARROWS = new Set(["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"]);
@@ -4936,8 +4998,8 @@ var num8 = (v, fallback) => {
   const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
-var esc6 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
-var tidy2 = (v) => Number(v.toPrecision(6));
+var esc7 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+var tidy3 = (v) => Number(v.toPrecision(6));
 var r1 = (v) => String(Math.round(v * 10) / 10);
 var runtimeOf10 = (el) => el._envelope;
 var kindOf = (el) => {
@@ -5045,9 +5107,9 @@ function bandOf(raw) {
   const [qlo, qhi] = isCut(type) ? QS.cut : QS.q;
   const band = {
     type,
-    frequency: tidy2(clamp9(num8(r.frequency, 1000), F_MIN, F_MAX)),
-    Q: hasQ(type) ? tidy2(clamp9(num8(r.Q, isCut(type) ? 0 : 1), qlo, qhi)) : 1,
-    gain: hasGain(type) ? tidy2(clamp9(num8(r.gain, 0), -24, 24)) : 0,
+    frequency: tidy3(clamp9(num8(r.frequency, 1000), F_MIN, F_MAX)),
+    Q: hasQ(type) ? tidy3(clamp9(num8(r.Q, isCut(type) ? 0 : 1), qlo, qhi)) : 1,
+    gain: hasGain(type) ? tidy3(clamp9(num8(r.gain, 0), -24, 24)) : 0,
     slope: isCut(type) ? clamp9(Math.round(num8(r.slope, 12) / 12) * 12, 12, 48) : 12,
     on: r.on !== false
   };
@@ -5068,7 +5130,7 @@ function paramsOf(kind, raw, base) {
     return { bands: list.map(bandOf).filter((b) => !!b) };
   }
   const b = base ?? DEFAULTS[kind];
-  const pick = (key, lo, hi, fallback) => tidy2(clamp9(num8(r[key], num8(b[key], fallback)), lo, hi));
+  const pick = (key, lo, hi, fallback) => tidy3(clamp9(num8(r[key], num8(b[key], fallback)), lo, hi));
   if (kind === "dynamics")
     return {
       threshold: pick("threshold", -96, 0, -18),
@@ -5381,7 +5443,7 @@ function paths(el) {
     bands: [],
     labels: ""
   };
-  const label = (axis, at, text) => `<span class="envelope-tick" data-axis="${axis}" style="--envelope-${axis}: ${Math.round(at * 1e4) / 1e4}">${esc6(text)}</span>`;
+  const label = (axis, at, text) => `<span class="envelope-tick" data-axis="${axis}" style="--envelope-${axis}: ${Math.round(at * 1e4) / 1e4}">${esc7(text)}</span>`;
   if (rt.kind === "adsr") {
     const p = rt.params;
     const gate = gateAt(p, v);
@@ -5547,7 +5609,7 @@ function drawHandles(el) {
   for (const h of list) {
     let node = have.get(h.id);
     if (!node) {
-      node = dfDollar15(`<span class="envelope-handle" role="slider" data-handle="${esc6(h.id)}"></span>`).get(0);
+      node = dfDollar15(`<span class="envelope-handle" role="slider" data-handle="${esc7(h.id)}"></span>`).get(0);
       box.append(node);
     }
     const n = dfDollar15(node);
@@ -5556,7 +5618,7 @@ function drawHandles(el) {
       "aria-label": h.label,
       "aria-valuemin": String(h.min),
       "aria-valuemax": String(h.max),
-      "aria-valuenow": String(tidy2(h.now)),
+      "aria-valuenow": String(tidy3(h.now)),
       "aria-valuetext": h.text,
       "aria-disabled": disabled ? "true" : null,
       "data-bend": h.id.endsWith("Curve") ? "" : null,
@@ -6506,7 +6568,7 @@ var num9 = (v, fallback) => {
   const n = typeof v === "number" ? v : v === null || v === undefined || v === "" ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
-var esc7 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+var esc8 = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 var r2 = (v) => String(Math.round(v * 100) / 100);
 var runtimeOf11 = (el) => el._tacho;
 var meterOf = (el) => dfDollar16(el).children("meter.tacho-meter").get(0) ?? undefined;
@@ -6665,7 +6727,7 @@ function dialMarkup(el, meter) {
       minors += d;
     if (t.major && labelled(el, r, t.value)) {
       const [x, y] = pointAt(a, R + LABEL);
-      labels += `<text class="tacho-tick-label" x="${r2(x)}" y="${r2(y)}">${esc7(formatted(el, meter, t.value, true))}</text>`;
+      labels += `<text class="tacho-tick-label" x="${r2(x)}" y="${r2(y)}">${esc8(formatted(el, meter, t.value, true))}</text>`;
     }
   }
   parts += `<path class="tacho-tick" d="${minors}"></path><path class="tacho-tick" data-major="" d="${majors}"></path>${labels}`;
@@ -7073,5 +7135,5 @@ df$16.tacho = {
 init16();
 new MutationObserver(init16).observe(document, { childList: true, subtree: true });
 
-//# debugId=56D4F0D55F0802EE64756E2164756E21
+//# debugId=5BA16C120336941D64756E2164756E21
 //# sourceMappingURL=multimedia.js.map

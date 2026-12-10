@@ -59,8 +59,8 @@ it gets `tabindex="0"`), `global` (anywhere on the page, but not while a field i
 | Attribute | Does |
 |---|---|
 | `data-variant="jl8000"` | JL-8000: ivory keys with a lip, glossy black keys, a dark blue bed; lit keys glow orange |
-| `data-variant="vaccine-b"` | Vaccine B: the same keys in a dark brown bed; lit keys glow yellow |
-| `data-variant="ls101"` | LS-101: flat white keys, long black keys, a sunken charcoal bed; lit keys glow amber |
+| `data-variant="vaccine-b"` | Vaccine B: the same keys, long (10rem), in a dark brown bed; lit keys glow yellow |
+| `data-variant="ls101"` | LS-101: flat white keys, long black keys, 9.5rem long, a sunken charcoal bed; lit keys glow amber |
 | `data-labels="c"` / `"all"` | The note's name on each C / on every white key |
 | `data-velocity="100"` | Every strike at this velocity, wherever it hits the key |
 
@@ -75,7 +75,9 @@ the keyboard has no `data-variant` of its own.
 | default | 8rem high |
 | `data-size="lg"` | 12rem high |
 
-`--keyboard-height` sets it freely; the keys share the keyboard's width.
+`--keyboard-height` sets it freely (the Vaccine B and LS-101 looks set their own; `data-size` wins); the keys share
+the keyboard's width - more keys make them narrower. A key held down keeps its look: `--keyboard-white-down-edge` and
+`--keyboard-black-down-edge` draw its lip.
 
 ## ARIA
 

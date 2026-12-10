@@ -57,9 +57,10 @@ A three-way switch with its printed choices:
 | `.fader` | The fader: its size, ticks, format, colour and look as `data-*` |
 | `.fader-label` | Its name - a `<label for>` the input |
 | `input.fader-input` | The value: `min`, `max`, `step`, `value`, `name`, `disabled` |
-| `.fader-scale` | Printed values beside the slot, top to bottom - decoration |
+| `.fader-scale` | Printed values beside the slot, top to bottom - lying down under it, left to right; decoration |
 | `.fader-choices` | A switch's positions: a button per `data-value` - a click sets it, the one that is on gets `data-on` |
 | `output.fader-value` | The value as the fader writes it - a choice's name, else the number in its format and unit |
+| `.fader-editor` | A [Number Input](../number-input/component-skill.md) (`data-size="xs"`) the runtime lays over the label or the readout while a value is typed in - load `number-input.css` with the fader |
 
 ## Variants
 
@@ -69,8 +70,8 @@ A three-way switch with its printed choices:
 | `data-variant="vaccine-b"` | Vaccine B: a black slot, a ribbed black cap with a white line, white dots both sides |
 | `data-variant="ls101"` | LS-101: a dark slot in a grey ring, a tall cap with a coloured stripe, light marks both sides |
 | `data-color` | The cap's stripe: `orange`, `green`, `yellow`, `red`, `primary` |
-| `data-orientation="horizontal"` | Lying down: the length across - a two- or three-way switch |
-| `data-reverse` | The minimum at the top (a switch printed top to bottom) |
+| `data-orientation="horizontal"` | Lying down: the length across, the minimum at the left - a crossfader, a pan, a two- or three-way switch; the scale under the slot, a look's cap turned with it |
+| `data-reverse` | The minimum at the top (a switch printed top to bottom); lying down, at the right |
 | `data-ticks="none"` | No marks; `--fader-ticks` sets how many (default 11) |
 | `data-readout="hover"` | The readout only while the fader is pointed at, focused or moved |
 | `data-format` | `signed` (+3, -2) or `percent` of the range; `data-unit`, `data-decimals` |
@@ -156,7 +157,7 @@ cutoff.addEventListener('fader-change', (e) => console.log(e.detail.value, e.det
 | Member | Description |
 |---|---|
 | <code>value(target: string \| HTMLElement, value?: number): number</code> | The fader's value, or set it (settled on the range and step, the change told). <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>target</code></td><td><code>string \| HTMLElement</code></td><td>the .fader element, its input, or a selector of either</td></tr><tr><td><code>value?</code></td><td><code>number</code></td><td>the value to set; leave it out to read</td></tr></table> <b>Returns</b> <code>number</code> - the value now; NaN for an unknown element |
-| <code>reset(target: string \| HTMLElement): number</code> | Back to the default value (data-default, else the input's authored value) - what a double click does. <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>target</code></td><td><code>string \| HTMLElement</code></td><td>the .fader element, its input, or a selector of either</td></tr></table> <b>Returns</b> <code>number</code> - the value now; NaN for an unknown element |
+| <code>reset(target: string \| HTMLElement): number</code> | Back to the default value (data-default, else the input's authored value) - what a double click on the cap does. <table><tr><th>Argument</th><th>Type</th><th>Description</th></tr><tr><td><code>target</code></td><td><code>string \| HTMLElement</code></td><td>the .fader element, its input, or a selector of either</td></tr></table> <b>Returns</b> <code>number</code> - the value now; NaN for an unknown element |
 
 ### Events
 
@@ -176,4 +177,9 @@ cutoff.addEventListener('fader-change', (e) => console.log(e.detail.value, e.det
 - `fader-change` carries the same detail as the Knob's `knob-change` (`value`, `position`, `text`, `committed`), so
   a page handles both alike; the input's own `input` and `change` events fire too.
 - A drag moves the native thumb: grab the cap, or click the slot to jump there (the browser's range behaviour).
-- A double click or Delete resets the value to `data-default`.
+- A double click on the cap or Delete resets the value to `data-default`.
+- A double click on the label or the readout opens the editor in its place; Enter on the fader opens it over the
+  readout (without one, over the label). It carries the fader's range, step and `data-unit` - a percent fader is
+  typed in percent of its range. Enter or leaving the field sets the value, settled on the range and step; Escape
+  keeps the old one. A switch with printed choices has no editor: a click on a choice sets it. In a synth look the
+  editor is narrow and dark.

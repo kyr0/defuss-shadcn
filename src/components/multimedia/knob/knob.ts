@@ -616,10 +616,11 @@ function editScaleOf(el: HTMLElement): { factor: number; unit: string } {
   return { factor: 1, unit: el.getAttribute('data-unit') ?? '' };
 }
 
-/** Type the value in: a Number Input (xs) over the readout - the knob's range and step, its unit -, Enter or leaving
- *  it sets the value (settled on the range and step), Escape keeps the old one. It lies over the knob, so nothing
- *  moves while it is open. */
-function openEditor(el: HTMLElement): void {
+/** Type the value in: a Number Input (xs) in the place of the readout or the label (the one double clicked; Enter
+ *  takes the readout, else the label) - the knob's range and step, its unit -, Enter or leaving it sets the value
+ *  (settled on the range and step), Escape keeps the old one. It lies over the knob, so nothing moves while it is
+ *  open. */
+function openEditor(el: HTMLElement, at?: HTMLElement): void {
   const rt = runtimeOf(el);
   if (!rt || rt.input.disabled || rt.editor) return;
   const { factor, unit } = editScaleOf(el);
@@ -631,11 +632,12 @@ function openEditor(el: HTMLElement): void {
   const editor = dfDollar(
     `<div class="number-input knob-editor" data-size="xs"><input type="number" id="${esc(id)}" min="${typed(Math.min(r.min, r.max))}" max="${typed(Math.max(r.min, r.max))}" step="${step > 0 ? typed(step) : 'any'}" value="${typed(rt.value)}" aria-label="${esc(name)}" enterkeyhint="done" />${unit ? `<label class="number-input-unit" for="${esc(id)}">${esc(unit)}</label>` : ''}</div>`,
   ).get(0) as HTMLElement;
-  const output = dfDollar(el).find<HTMLElement>('.knob-value').get(0);
-  // centred on the readout (without one, just under the dial)
-  const middle = output ? output.offsetTop + output.offsetHeight / 2 : rt.dial.offsetTop + rt.dial.offsetHeight + 16;
+  const anchor =
+    at ?? dfDollar(el).find<HTMLElement>('.knob-value').get(0) ?? dfDollar(el).find<HTMLElement>('.knob-label').get(0);
+  // centred on what it replaces (without a readout or a label, just under the dial)
+  const middle = anchor ? anchor.offsetTop + anchor.offsetHeight / 2 : rt.dial.offsetTop + rt.dial.offsetHeight + 16;
   editor.style.setProperty('top', `${middle}px`);
-  if (output) output.style.setProperty('visibility', 'hidden');
+  if (anchor) anchor.style.setProperty('visibility', 'hidden');
   dfDollar(el).append(editor);
   rt.editor = editor;
   const field = dfDollar(editor).find<HTMLInputElement>('input').get(0)!;
@@ -644,7 +646,7 @@ function openEditor(el: HTMLElement): void {
     rt.editor = null;
     const n = field.valueAsNumber;
     editor.remove();
-    if (output) output.style.removeProperty('visibility');
+    if (anchor) anchor.style.removeProperty('visibility');
     if (commit && Number.isFinite(n)) show(el, n / factor, true);
     if (back) rt.input.focus({ preventScroll: true });
   };
@@ -712,9 +714,10 @@ function init() {
         if (!input.disabled) show(el, defaultOf(el), true);
       });
       dfDollar(input).on('keydown', (e: KeyboardEvent) => onKey(el, e));
-      // a double click on the readout types the value in
+      // a double click on the readout or the label types the value in, in its place
       dfDollar(el).on('dblclick', (e: MouseEvent) => {
-        if ((e.target as Element).closest?.('.knob-value')) openEditor(el);
+        const hit = (e.target as Element).closest?.<HTMLElement>('.knob-value, .knob-label');
+        if (hit && hit.closest('.knob') === el) openEditor(el, hit);
       });
       // a value written from outside (input.value = ... and an input event) is shown, not sent back
       dfDollar(input).on('input', () => {
@@ -773,7 +776,7 @@ df$.knob = {
     return el ? runtimeOf(el).p : NaN;
   },
   /**
-   * Back to the default value (data-default, else the input's authored value) - what a double click does.
+   * Back to the default value (data-default, else the input's authored value) - what a double click on the dial does.
    * @param target - the .knob element, its input, or a selector of either
    * @returns the value now; NaN for an unknown element
    */

@@ -9,7 +9,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
 <DocPage meta={meta}>
 
 <PageHeader slug="fader" title="Faders" component="fader">
-  The sliders of an instrument panel - an envelope's attack, a mixer's level, a filter's cutoff - and its two- and three-way switches. A fader is a native range input stood upright: it keeps the value, the keys, the form submission and the accessible slider; the stylesheet draws a slot with marks and an optional printed scale beside it, and a cap with a coloured stripe. The runtime writes the readout in the fader's format (signed, a percentage, a unit and decimals) into the output and the slider's text, tells the page of every move with <code>fader-change</code> (committed when the move ends), and resets the value to its default on a double click or <kbd>Delete</kbd>. A switch is the same fader with a few steps and its choices printed beside it: a click on a choice sets it, and its name is the value read out. The JL-8000, Vaccine B and LS-101 looks draw each instrument's slot, cap and marks.
+  The sliders of an instrument panel - an envelope's attack, a mixer's level, a filter's cutoff - and its two- and three-way switches. A fader is a native range input stood upright: it keeps the value, the keys, the form submission and the accessible slider; the stylesheet draws a slot with marks and an optional printed scale beside it, and a cap with a coloured stripe. The runtime writes the readout in the fader's format (signed, a percentage, a unit and decimals) into the output and the slider's text, tells the page of every move with <code>fader-change</code> (committed when the move ends), and resets the value to its default on a double click of the cap or <kbd>Delete</kbd>; a double click on the label or the value, or <kbd>Enter</kbd>, types a value in. A switch is the same fader with a few steps and its choices printed beside it: a click on a choice sets it, and its name is the value read out. The JL-8000, Vaccine B and LS-101 looks draw each instrument's slot, cap and marks.
 </PageHeader>
 
 <SkillPanel component="fader">
@@ -41,15 +41,15 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
   <SkillField label="Data attributes">
 <SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code> (on the fader or around it); <code>data-size</code> - <code>sm</code>, <code>lg</code>; <code>data-color</code> - <code>orange</code>, <code>green</code>, <code>yellow</code>, <code>red</code>, <code>primary</code></SkillText>
   <SkillText dense>• <code>data-format</code> - <code>signed</code>, <code>percent</code>; <code>data-unit</code>, <code>data-decimals</code>; <code>data-default</code> - the value a reset goes back to</SkillText>
-  <SkillText dense>• <code>data-orientation="horizontal"</code>, <code>data-reverse</code>, <code>data-ticks="none"</code>, <code>data-readout="hover"</code></SkillText>
+  <SkillText dense>• <code>data-orientation="horizontal"</code> (lying, the scale under the slot), <code>data-reverse</code>, <code>data-ticks="none"</code>, <code>data-readout="hover"</code></SkillText>
   </SkillField>
 
   <SkillField label="Keys">
-<SkillText dense>• <kbd>Up</kbd> / <kbd>Down</kbd>, <kbd>Page Up</kbd> / <kbd>Page Down</kbd>, <kbd>Home</kbd> / <kbd>End</kbd> - the native slider keys; <kbd>Delete</kbd> / <kbd>Backspace</kbd> - back to the default; double click - the same</SkillText>
+<SkillText dense>• <kbd>Up</kbd> / <kbd>Down</kbd>, <kbd>Page Up</kbd> / <kbd>Page Down</kbd>, <kbd>Home</kbd> / <kbd>End</kbd> - the native slider keys; <kbd>Delete</kbd> / <kbd>Backspace</kbd> - back to the default; double click the cap - the same; <kbd>Enter</kbd>, double click the label or the value - type it in (a Number Input, xs): <kbd>Enter</kbd> sets it, <kbd>Escape</kbd> keeps the old one</SkillText>
   </SkillField>
 </SkillPanel>
 
-```html example label="Fader" hint="An upright slider with its marks and a printed scale. Drag the cap, use the arrow keys, or double click it to go back to 64. Use the State tab to set the value or show it being moved."
+```html example label="Fader" hint="An upright slider with its marks and a printed scale. Drag the cap, use the arrow keys, or double click it to go back to 64; double click the label or the value to type one in. Use the State tab to set the value or show it being moved."
 <div class="fader" data-default="64" data-state-demo>
   <label class="fader-label" for="fd-cutoff">Cutoff</label>
   <span class="fader-scale" aria-hidden="true"><span>10</span><span>5</span><span>0</span></span>
@@ -97,6 +97,43 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
       <button type="button" tabindex="-1" data-value="0">Low</button>
       <button type="button" tabindex="-1" data-value="1">High</button>
     </span>
+  </div>
+</div>
+```
+
+```html example label="Lying down" hint="data-orientation='horizontal' lays the slot down, the minimum at the left (data-reverse: at the right): a crossfader with its scale under the slot, read left to right and each value on its mark, and a pan in each synth look - the cap and its stripe turn with the slot."
+<div class="flex flex-wrap items-start gap-6">
+  <div class="p-3">
+    <div class="fader" data-orientation="horizontal" data-size="lg">
+      <label class="fader-label" for="fd-xfade">Crossfade</label>
+      <span class="fader-scale" aria-hidden="true"><span>A</span><span>Mix</span><span>B</span></span>
+      <input class="fader-input" type="range" id="fd-xfade" min="0" max="127" step="1" value="64" />
+      <output class="fader-value" for="fd-xfade">64</output>
+    </div>
+  </div>
+  <div class="p-3" data-variant="jl8000" style="background: #1d3250">
+    <div class="fader" data-orientation="horizontal" data-format="signed">
+      <label class="fader-label" for="fd-pan-jl8000">JL-8000 pan</label>
+      <span class="fader-scale" aria-hidden="true"><span>L</span><span>C</span><span>R</span></span>
+      <input class="fader-input" type="range" id="fd-pan-jl8000" min="-64" max="64" step="1" value="0" />
+      <output class="fader-value" for="fd-pan-jl8000">0</output>
+    </div>
+  </div>
+  <div class="p-3" data-variant="vaccine-b" style="background: #141210">
+    <div class="fader" data-orientation="horizontal" data-format="signed">
+      <label class="fader-label" for="fd-pan-vaccine-b">Vaccine B pan</label>
+      <span class="fader-scale" aria-hidden="true"><span>L</span><span>C</span><span>R</span></span>
+      <input class="fader-input" type="range" id="fd-pan-vaccine-b" min="-64" max="64" step="1" value="0" />
+      <output class="fader-value" for="fd-pan-vaccine-b">0</output>
+    </div>
+  </div>
+  <div class="p-3" data-variant="ls101" style="background: #7d8082">
+    <div class="fader" data-orientation="horizontal" data-format="signed">
+      <label class="fader-label" for="fd-pan-ls101">LS-101 pan</label>
+      <span class="fader-scale" aria-hidden="true"><span>L</span><span>C</span><span>R</span></span>
+      <input class="fader-input" type="range" id="fd-pan-ls101" min="-64" max="64" step="1" value="0" />
+      <output class="fader-value" for="fd-pan-ls101">0</output>
+    </div>
   </div>
 </div>
 ```

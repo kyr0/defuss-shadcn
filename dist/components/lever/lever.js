@@ -2,7 +2,8 @@
 // The bender of a synthesizer: a handle moved sideways and forward - left / right one value (pitch bend), away from
 // the player another (modulation) - that springs back to rest when it is let go. Each axis is a native
 // <input type="range"> (its min, max, rest value and name), so a form submits it and the keys move it; the runtime
-// lays the handle over them, follows the pointer and tells the page. A lever with one input is a single-axis lever.
+// lays the handle over them, follows the pointer and tells the page. A lever with one input is a single-axis lever;
+// upright (data-orientation="vertical") the first axis moves up, the second to the right.
 //
 // Why two inputs and not one custom two-dimensional control: each axis stays a slider with its own name, range, keys
 // and form field - a page reads the bend and the modulation as two values, as an instrument sends them.
@@ -158,12 +159,15 @@ export const leverApi = componentState({
 });
 df$.leverApi = leverApi;
 df$.leverStates = leverStates;
-/** Move to a pointer: each axis from the lever's centre to its edge, rest to the end. */
+/** Move to a pointer: each axis from the lever's centre to its edge, rest to the end - the sideways axis left to
+ *  right and the forward one bottom to top, upright (data-orientation="vertical") the sideways one bottom to top and
+ *  the forward one left to right. */
 function follow(el, e) {
     const rt = runtimeOf(el);
     const r = el.getBoundingClientRect();
-    const sx = clamp(((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1, -1, 1);
-    const sy = clamp(((r.bottom - e.clientY) / Math.max(1, r.height)) * 2 - 1, -1, 1);
+    const across = clamp(((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1, -1, 1);
+    const up = clamp(((r.bottom - e.clientY) / Math.max(1, r.height)) * 2 - 1, -1, 1);
+    const [sx, sy] = el.getAttribute('data-orientation') === 'vertical' ? [up, across] : [across, up];
     show(el, rt.x ? valueAt(rt.x, sx) : undefined, rt.y ? valueAt(rt.y, sy) : undefined, false);
 }
 const ARROWS = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End']);

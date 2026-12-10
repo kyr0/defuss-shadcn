@@ -1,9 +1,10 @@
 // -- Fader -----------------------------------------------------
-// A slider in a slot, as on a mixer or a synthesizer panel: a native <input type="range"> standing upright (or lying,
-// for a two- or three-way switch), the marks of its scale beside the slot, a cap to grab, and its value written in a
-// readout. The input stays the form control, the keyboard target and the accessible slider; the runtime writes the
-// readout, turns printed choices beside a switch into buttons, resets it on a double click and tells the page about
-// every change - the same events as the Knob's.
+// A slider in a slot, as on a mixer or a synthesizer panel: a native <input type="range"> standing upright (or
+// lying: a crossfader, a pan, a two- or three-way switch), the marks of its scale beside the slot, a cap to grab, and its
+// value written in a readout. The input stays the form control, the keyboard target and the accessible slider; the runtime writes the
+// readout, turns printed choices beside a switch into buttons, resets it on a double click of the cap, types a value
+// in on a double click of the label or the readout (Enter too) and tells the page about every change - the same events
+// as the Knob's.
 //
 // Why a native range input and not a div with role="slider": the input already is the form field, the keyboard
 // target and the accessible slider in every browser; a div would re-implement all three and drift from them.
@@ -54,6 +55,8 @@ type Runtime = {
   pointer: number | null;
   /** the value of the last change event */
   committed: number;
+  /** the Number Input laid over the label or the readout while a value is typed in */
+  editor: HTMLElement | null;
 };
 
 const clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, v));
@@ -61,6 +64,10 @@ const num = (v: unknown, fallback: number): number => {
   const n = typeof v === 'number' ? v : v === null || v === undefined || v === '' ? NaN : Number(v);
   return Number.isFinite(n) ? n : fallback;
 };
+const esc = (s: string): string =>
+  s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c);
+/** no float noise in a value: 12 significant digits */
+const tidy = (v: number): number => Number(v.toPrecision(12));
 const runtimeOf = (el: HTMLElement): Runtime => el._fader;
 const inputOf = (el: Element): HTMLInputElement | undefined =>
   dfDollar(el).find<HTMLInputElement>('input.fader-input').get(0);
@@ -158,6 +165,61 @@ function show(el: HTMLElement, v: number): void {
 const defaultOf = (el: HTMLElement): number =>
   num(el.getAttribute('data-default'), num(runtimeOf(el).input.defaultValue, minOf(runtimeOf(el).input)));
 
+/** Type the value in: a Number Input (xs) in the place of the label or the readout (the one double clicked; Enter
+ *  takes the readout, else the label) - the fader's range and step, its unit, a percent fader in percent of its range -,
+ *  Enter or leaving it sets the value (settled on the range and step), Escape keeps the old one. A switch picks its
+ *  printed choices instead. */
+function openEditor(el: HTMLElement, at?: HTMLElement): void {
+  const rt = runtimeOf(el);
+  if (!rt || rt.input.disabled || rt.editor || dfDollar(el).find('.fader-choices').get(0)) return;
+  const input = rt.input;
+  const lo = minOf(input);
+  const hi = maxOf(input);
+  const percent = el.getAttribute('data-format') === 'percent';
+  const unit = percent ? '%' : (el.getAttribute('data-unit') ?? '');
+  const step = Number(input.getAttribute('step'));
+  const shown = (v: number) => String(tidy(percent ? positionOf(input, v) * 100 : v));
+  const id = `${input.id || 'fader'}-edit`;
+  const name =
+    dfDollar(el).find('.fader-label').text().replace(/\s+/g, ' ').trim() || input.getAttribute('aria-label') || 'Value';
+  const bounds = percent
+    ? `min="0" max="100" step="any"`
+    : `min="${tidy(Math.min(lo, hi))}" max="${tidy(Math.max(lo, hi))}" step="${step > 0 ? tidy(step) : 'any'}"`;
+  const editor = dfDollar(
+    `<div class="number-input fader-editor" data-size="xs"><input type="number" id="${esc(id)}" ${bounds} value="${shown(Number(input.value))}" aria-label="${esc(name)}" enterkeyhint="done" />${unit ? `<label class="number-input-unit" for="${esc(id)}">${esc(unit)}</label>` : ''}</div>`,
+  ).get(0) as HTMLElement;
+  const anchor =
+    at ??
+    dfDollar(el).find<HTMLElement>('.fader-value').get(0) ??
+    dfDollar(el).find<HTMLElement>('.fader-label').get(0);
+  // centred on what it replaces (without a readout or a label, on the slot)
+  const box = anchor ?? input;
+  editor.style.setProperty('left', `${box.offsetLeft + box.offsetWidth / 2}px`);
+  editor.style.setProperty('top', `${box.offsetTop + box.offsetHeight / 2}px`);
+  if (anchor) anchor.style.setProperty('visibility', 'hidden');
+  dfDollar(el).append(editor);
+  rt.editor = editor;
+  const field = dfDollar(editor).find<HTMLInputElement>('input').get(0)!;
+  const close = (commit: boolean, back: boolean) => {
+    if (rt.editor !== editor) return;
+    rt.editor = null;
+    const n = field.valueAsNumber;
+    editor.remove();
+    if (anchor) anchor.style.removeProperty('visibility');
+    if (commit && Number.isFinite(n)) show(el, percent ? lo + (n / 100) * (hi - lo) : n);
+    if (back) input.focus({ preventScroll: true });
+  };
+  dfDollar(field).on('keydown', (e: KeyboardEvent) => {
+    if (e.key !== 'Enter' && e.key !== 'Escape') return;
+    e.preventDefault();
+    e.stopPropagation();
+    close(e.key === 'Enter', true);
+  });
+  dfDollar(field).on('blur', () => close(true, false));
+  field.focus({ preventScroll: true });
+  field.select();
+}
+
 /** the markup of a state: disabled disables the input; the other states write none */
 function applyMarkup(el: Element, stateName: string): void {
   const input = inputOf(el);
@@ -206,7 +268,7 @@ function init() {
       el.dataset.init = '';
       const input = inputOf(el);
       if (!input) return;
-      const rt: Runtime = { input, pointer: null, committed: Number(input.value) };
+      const rt: Runtime = { input, pointer: null, committed: Number(input.value), editor: null };
       el._fader = rt;
       paint(el);
       // el.store + el.api (AGENTS.md "State through stores"): $('#cutoff-fader').api.setState('default', { value: 80 })
@@ -241,10 +303,19 @@ function init() {
         if (!input.disabled) show(el, defaultOf(el));
       });
       dfDollar(input).on('keydown', (e: KeyboardEvent) => {
-        if (!input.disabled && (e.key === 'Delete' || e.key === 'Backspace')) {
+        if (input.disabled) return;
+        if (e.key === 'Delete' || e.key === 'Backspace') {
           e.preventDefault();
           show(el, defaultOf(el));
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          openEditor(el);
         }
+      });
+      // a double click on the label or the readout types the value in, in its place
+      dfDollar(el).on('dblclick', (e: MouseEvent) => {
+        const hit = (e.target as Element).closest?.<HTMLElement>('.fader-label, .fader-value');
+        if (hit && hit.closest('.fader') === el) openEditor(el, hit);
       });
       // the printed choices of a switch: a click on one sets its value
       dfDollar(el)
@@ -287,7 +358,7 @@ df$.fader = {
     return Number(runtimeOf(el).input.value);
   },
   /**
-   * Back to the default value (data-default, else the input's authored value) - what a double click does.
+   * Back to the default value (data-default, else the input's authored value) - what a double click on the cap does.
    * @param target - the .fader element, its input, or a selector of either
    * @returns the value now; NaN for an unknown element
    */

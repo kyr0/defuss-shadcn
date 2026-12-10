@@ -18,23 +18,23 @@
     "Website": 36
   },
   "tokens": 52,
-  "examples": 2123,
+  "examples": 2125,
   "unitTestFiles": 60,
   "withJs": 99,
   "withoutJs": 182,
-  "totalSize": 5233724,
-  "totalSizeMinified": 2626691,
-  "totalSizeGz": 1472294,
-  "totalSizeGzMinified": 851847,
+  "totalSize": 5247324,
+  "totalSizeMinified": 2633486,
+  "totalSizeGz": 1475762,
+  "totalSizeGzMinified": 853555,
   "bundle": {
-    "jsSize": 1401258,
-    "jsSizeMinified": 818352,
-    "cssSize": 1732990,
-    "cssSizeMinified": 1006493,
-    "totalSizeGz": 682069,
-    "totalSizeGzMinified": 438452,
-    "jsSizeGzMinified": 258595,
-    "cssSizeGzMinified": 179857
+    "jsSize": 1404355,
+    "jsSizeMinified": 820300,
+    "cssSize": 1742122,
+    "cssSizeMinified": 1011359,
+    "totalSizeGz": 684851,
+    "totalSizeGzMinified": 439962,
+    "jsSizeGzMinified": 259193,
+    "cssSizeGzMinified": 180769
   },
   "core": {
     "jsSize": 196607,
@@ -393,14 +393,14 @@
         "sections/multimedia.css",
         "sections/multimedia.js"
       ],
-      "jsSize": 263817,
-      "jsSizeMinified": 157815,
-      "cssSize": 148593,
-      "cssSizeMinified": 95043,
-      "totalSizeGz": 92955,
-      "totalSizeGzMinified": 66216,
-      "jsSizeGzMinified": 49128,
-      "cssSizeGzMinified": 17088
+      "jsSize": 266898,
+      "jsSizeMinified": 159765,
+      "cssSize": 157725,
+      "cssSizeMinified": 99909,
+      "totalSizeGz": 95238,
+      "totalSizeGzMinified": 67406,
+      "jsSizeGzMinified": 49560,
+      "cssSizeGzMinified": 17846
     },
     "big-data": {
       "heading": "Big Data",
@@ -1069,8 +1069,8 @@
   "sectionBundles": {
     "count": 28,
     "minGzMinified": 4999,
-    "maxGzMinified": 67175,
-    "meanGzMinified": 24412
+    "maxGzMinified": 67406,
+    "meanGzMinified": 24454
   },
   "components": {
     "about-intro": {
@@ -2247,14 +2247,14 @@
       "name": "fader",
       "type": "ATM",
       "withJs": true,
-      "jsSize": 12175,
-      "jsSizeMinified": 4541,
-      "cssSize": 13177,
-      "cssSizeMinified": 8779,
-      "totalSizeGz": 7168,
-      "totalSizeGzMinified": 4156,
-      "totalSize": 25352,
-      "totalSizeMinified": 13320
+      "jsSize": 15979,
+      "jsSizeMinified": 6319,
+      "cssSize": 15372,
+      "cssSizeMinified": 9836,
+      "totalSizeGz": 8915,
+      "totalSizeGzMinified": 5156,
+      "totalSize": 31351,
+      "totalSizeMinified": 16155
     },
     "faq": {
       "name": "faq",
@@ -2639,25 +2639,25 @@
       "withJs": true,
       "jsSize": 19938,
       "jsSizeMinified": 7581,
-      "cssSize": 7782,
-      "cssSizeMinified": 5370,
-      "totalSizeGz": 8412,
-      "totalSizeGzMinified": 4645,
-      "totalSize": 27720,
-      "totalSizeMinified": 12951
+      "cssSize": 8563,
+      "cssSizeMinified": 5949,
+      "totalSizeGz": 8545,
+      "totalSizeGzMinified": 4722,
+      "totalSize": 28501,
+      "totalSizeMinified": 13530
     },
     "knob": {
       "name": "knob",
       "type": "MOL",
       "withJs": true,
-      "jsSize": 34253,
-      "jsSizeMinified": 14423,
-      "cssSize": 16325,
-      "cssSizeMinified": 9981,
-      "totalSizeGz": 14403,
-      "totalSizeGzMinified": 8005,
-      "totalSize": 50578,
-      "totalSizeMinified": 24404
+      "jsSize": 34539,
+      "jsSizeMinified": 14508,
+      "cssSize": 17513,
+      "cssSizeMinified": 10621,
+      "totalSizeGz": 14815,
+      "totalSizeGzMinified": 8169,
+      "totalSize": 52052,
+      "totalSizeMinified": 25129
     },
     "label": {
       "name": "label",
@@ -2728,14 +2728,14 @@
       "name": "lever",
       "type": "ATM",
       "withJs": true,
-      "jsSize": 12502,
-      "jsSizeMinified": 4524,
-      "cssSize": 5566,
-      "cssSizeMinified": 3738,
-      "totalSizeGz": 5904,
-      "totalSizeGzMinified": 3193,
-      "totalSize": 18068,
-      "totalSizeMinified": 8262
+      "jsSize": 12880,
+      "jsSizeMinified": 4590,
+      "cssSize": 6854,
+      "cssSizeMinified": 4439,
+      "totalSizeGz": 6307,
+      "totalSizeGzMinified": 3331,
+      "totalSize": 19734,
+      "totalSizeMinified": 9029
     },
     "load-more": {
       "name": "load-more",
@@ -3666,12 +3666,12 @@
       "withJs": true,
       "jsSize": 11500,
       "jsSizeMinified": 4359,
-      "cssSize": 5316,
-      "cssSizeMinified": 3339,
-      "totalSizeGz": 5567,
-      "totalSizeGzMinified": 3033,
-      "totalSize": 16816,
-      "totalSizeMinified": 7698
+      "cssSize": 5576,
+      "cssSizeMinified": 3495,
+      "totalSizeGz": 5630,
+      "totalSizeGzMinified": 3055,
+      "totalSize": 17076,
+      "totalSizeMinified": 7854
     },
     "roadmap-item": {
       "name": "roadmap-item",
@@ -4212,12 +4212,12 @@
       "withJs": false,
       "jsSize": 0,
       "jsSizeMinified": 0,
-      "cssSize": 8593,
-      "cssSizeMinified": 5540,
-      "totalSizeGz": 2388,
-      "totalSizeGzMinified": 1626,
-      "totalSize": 8593,
-      "totalSizeMinified": 5540
+      "cssSize": 12013,
+      "cssSizeMinified": 7273,
+      "totalSizeGz": 3098,
+      "totalSizeGzMinified": 1933,
+      "totalSize": 12013,
+      "totalSizeMinified": 7273
     },
     "table": {
       "name": "table",

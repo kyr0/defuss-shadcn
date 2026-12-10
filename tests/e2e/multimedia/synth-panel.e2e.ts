@@ -92,6 +92,85 @@ await cssSmoke('synth-panel', [
     },
   },
   {
+    label: 'the panel prints one label size, shares every row out, centres the controls and lays the keyboard across it',
+    run: async (page) => {
+      const sizes = { plain: '11px', jl: '9px', vb: '9px', ls: '10px' };
+      for (const [p, size] of Object.entries(sizes)) {
+        const got = await page.$eval(`#${p}-panel`, (panel) => {
+          const labels = [...panel.querySelectorAll('.knob-label, .fader-label, .haptic-button-label, .led-list')];
+          const cs = getComputedStyle(panel);
+          const box = panel.getBoundingClientRect();
+          const inner = {
+            left: box.left + parseFloat(cs.borderLeftWidth) + parseFloat(cs.paddingLeft),
+            right: box.right - parseFloat(cs.borderRightWidth) - parseFloat(cs.paddingRight),
+          };
+          // the flex lines: items whose boxes share a vertical stretch
+          const items = [...panel.children].map((e) => e.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+          const lines: DOMRect[][] = [];
+          for (const r of items) {
+            const line = lines.at(-1);
+            if (line && r.top < Math.max(...line.map((x) => x.bottom)) - 1) line.push(r);
+            else lines.push([r]);
+          }
+          const section = panel.querySelector('.synth-panel-section')!;
+          const row = section.querySelector('.synth-panel-row')!.getBoundingClientRect();
+          // the content box: a look may border one side only
+          const sb = section.getBoundingClientRect();
+          const scs = getComputedStyle(section);
+          const s = { x: sb.x + parseFloat(scs.borderLeftWidth) + parseFloat(scs.paddingLeft), width: sb.width - parseFloat(scs.borderLeftWidth) - parseFloat(scs.paddingLeft) - parseFloat(scs.borderRightWidth) - parseFloat(scs.paddingRight) };
+          // the keyboard lies across the panel - alone, or in a keybed with the controls on its left
+          const keys = panel.querySelector(':scope > :is(.keyboard, .synth-panel-keybed)')!.getBoundingClientRect();
+          const brand = panel.querySelector('.synth-panel-brand > :first-child')!.getBoundingClientRect();
+          return {
+            sizes: [...new Set(labels.map((e) => getComputedStyle(e).fontSize))],
+            filled: lines.map((line) => Math.round(inner.right - Math.max(...line.map((x) => x.right))) || 0),
+            centred: Math.round(row.x + row.width / 2 - (s.x + s.width / 2)) || 0,
+            keys: [Math.round(keys.left - inner.left) || 0, Math.round(inner.right - keys.right) || 0],
+            brandClear: brand.left - box.left >= 12 && brand.top - box.top >= 12,
+          };
+        });
+        assert.deepEqual(got.sizes, [size], `${p}: one label size`);
+        assert.ok(got.filled.every((gap) => gap === 0), `${p}: every row reaches the panel's edge ${got.filled}`);
+        assert.equal(got.centred, 0, `${p}: the controls centred in their section`);
+        assert.deepEqual(got.keys, [0, 0], `${p}: the keyboard across the panel`);
+        assert.ok(got.brandClear, `${p}: the brand clear of the panel's edge`);
+      }
+    },
+  },
+  {
+    label: 'a keybed: the upright lever and ribbon on the left of the keyboard, the keys as long as the row (Vaccine B, LS-101)',
+    run: async (page) => {
+      for (const p of ['vb', 'ls']) {
+        const got = await page.$eval(`#${p}-keybed`, (bed) => {
+          const r = (s: string) => bed.querySelector(s)!.getBoundingClientRect();
+          const [lever, ribbon, keyboard, keys] = [r('.lever'), r('.ribbon'), r('.keyboard'), r('.keyboard-keys')];
+          const group = r('.synth-panel-group');
+          const cs = getComputedStyle(bed.querySelector('.keyboard')!);
+          return {
+            upright: lever.height > lever.width && ribbon.height > ribbon.width,
+            left: Math.max(lever.right, ribbon.right) <= keyboard.left,
+            oneRow: Math.round(group.top) === Math.round(keyboard.top),
+            keysFill: Math.round(keyboard.bottom - parseFloat(cs.paddingBottom) - keys.bottom) || 0,
+            keysLong: keys.height >= parseFloat(cs.getPropertyValue('--keyboard-height')) * 16 - 1,
+          };
+        });
+        assert.ok(got.upright, `${p}: the lever and the ribbon stand`);
+        assert.ok(got.left, `${p}: on the left of the keyboard`);
+        assert.ok(got.oneRow, `${p}: in one row with it`);
+        assert.equal(got.keysFill, 0, `${p}: the keys reach the bed's foot`);
+        assert.ok(got.keysLong, `${p}: at least the look's key length`);
+      }
+      // the upright lever plays as one: up raises the bend
+      await page.locator('#vb-lever').scrollIntoViewIfNeeded();
+      const b = (await page.locator('#vb-lever').boundingBox())!;
+      await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(b.x + b.width / 2, b.y - 10, { steps: 3 });
+      assert.equal(await page.$eval('#vb-lever', (el: any) => el.api.getState().config.x), 8191);
+      await page.mouse.up();
+    },
+  },
+  {
     label: 'the components still work inside a panel: a latching key lights its lamp, the keyboard plays, the LCD draws',
     run: async (page) => {
       await page.click('#ls-arp');

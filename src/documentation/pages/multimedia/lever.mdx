@@ -38,6 +38,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
   <SkillField label="Data attributes">
 <SkillText dense>• <code>data-spring</code> - <code>both</code> (default), <code>x</code>, <code>y</code>, <code>none</code>: which axes go back to rest when let go</SkillText>
   <SkillText dense>• <code>data-variant</code> - <code>jl8000</code>, <code>vaccine-b</code>, <code>ls101</code> (on the lever or around it); <code>data-size</code> - <code>sm</code>, <code>lg</code></SkillText>
+  <SkillText dense>• <code>data-orientation="vertical"</code> - upright: up raises the sideways value, right the forward one</SkillText>
   </SkillField>
 
   <SkillField label="Keys">
@@ -91,6 +92,34 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
   <div class="lever" role="group" aria-label="Disabled"
     ><input class="lever-x" type="range" min="-1" max="1" step="any" value="0" disabled aria-label="Disabled"
   /></div>
+</div>
+```
+
+```html example label="Upright" hint="data-orientation='vertical' stands the lever up beside a keyboard: push it up for the pitch bend, to the right for the modulation. The well, the handle and each look's shading turn with it - the Vaccine B and LS-101 panels put it there."
+<div class="flex flex-wrap items-center gap-6">
+  <div class="p-3">
+    <div class="lever" data-orientation="vertical" role="group" aria-label="Upright bender">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+      <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+    </div>
+  </div>
+  <div class="p-3" data-variant="jl8000" style="background: #1d3250">
+    <div class="lever" data-orientation="vertical" role="group" aria-label="JL-8000 upright lever">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+      <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+    </div>
+  </div>
+  <div class="p-3" data-variant="vaccine-b" style="background: #141210">
+    <div class="lever" data-orientation="vertical" role="group" aria-label="Vaccine B upright lever">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+      <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+    </div>
+  </div>
+  <div class="p-3" data-variant="ls101" style="background: #7d8082">
+    <div class="lever" data-orientation="vertical" role="group" aria-label="LS-101 upright bender">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+    </div>
+  </div>
 </div>
 ```
 

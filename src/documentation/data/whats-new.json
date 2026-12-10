@@ -2,6 +2,53 @@
   "version": 1,
   "releases": [
     {
+      "version": "unreleased",
+      "created": [],
+      "updated": [
+        "fader",
+        "index",
+        "keyboard",
+        "knob",
+        "lever",
+        "ribbon",
+        "synth-panel",
+        "system-in-numbers"
+      ],
+      "examples": {
+        "fader": {
+          "created": [
+            "Lying down"
+          ],
+          "updated": []
+        },
+        "lever": {
+          "created": [
+            "Upright"
+          ],
+          "updated": []
+        },
+        "ribbon": {
+          "created": [],
+          "updated": [
+            "Synth looks"
+          ]
+        },
+        "synth-panel": {
+          "created": [],
+          "updated": [
+            "Vaccine B",
+            "LS-101"
+          ]
+        },
+        "system-in-numbers": {
+          "created": [],
+          "updated": [
+            "Design System Report"
+          ]
+        }
+      }
+    },
+    {
       "version": "0.10.3",
       "created": [
         "fader",

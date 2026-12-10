@@ -2434,13 +2434,8 @@
     }
 
     & .knob-value {
-      position: absolute;
-      top: calc(100% - 2px);
-      padding: 0 3px;
-      border-radius: 2px;
       background: #000;
       color: #e6e9ef;
-      font-size: 10px;
     }
   }
 
@@ -2498,13 +2493,12 @@
     }
 
     & .knob-value {
-      position: absolute;
-      top: calc(100% + 2px);
-      padding: 0 3px;
-      border-radius: 2px;
       background: #050404;
       color: #f4f1ec;
-      font-size: 10px;
+    }
+
+    &:is([data-state-name="adjusting"], :focus-within, :hover) .knob-label {
+      visibility: hidden;
     }
   }
 
@@ -2551,18 +2545,14 @@
     }
 
     & .knob-value {
-      position: absolute;
-      top: 100%;
-      z-index: 5;
-      padding: 1px 3px;
-      border-radius: 2px;
       background: #232629;
       color: #fff;
-      font-size: 10px;
     }
   }
 
-  /* the looks show the readout only while the knob is turned, focused or pointed at */
+  /* the looks show the readout only while the knob is turned, focused or pointed at: centred under the dial (the
+     label above it stays; one printed under it gives its place up), as wide as its text, over what lies below - a
+     double click on it, or on the label, types the value in */
   .knob:where(
       [data-variant="jl8000"],
       [data-variant="vaccine-b"],
@@ -2570,6 +2560,19 @@
       :is([data-variant="jl8000"], [data-variant="vaccine-b"], [data-variant="ls101"]) :not([data-variant])
     )
     .knob-value {
+    position: absolute;
+    inset-block-start: calc(100% + 2px);
+    z-index: 5;
+    justify-self: center;
+    inline-size: max-content;
+    padding: 1px 4px;
+    border-radius: 2px;
+    contain: none;
+    font:
+      600 10px/1.2 var(--font-mono),
+      monospace;
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
     opacity: 0;
     pointer-events: none;
     transition: opacity 120ms ease;
@@ -2583,6 +2586,34 @@
     ):is([data-state-name="adjusting"], :focus-within, :hover)
     .knob-value {
     opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Vaccine B prints the label under the dial: the readout lies on the label's row, centred on it */
+  .knob:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) .knob-value {
+    grid-row: 2;
+    inset-block-start: auto;
+    align-self: center;
+    padding-block: 0;
+    line-height: 1.1;
+  }
+
+  /* in a synth look the editor is narrow and dark, as the readout: the Number Input reads these colours */
+  .knob:where(
+      [data-variant="jl8000"],
+      [data-variant="vaccine-b"],
+      [data-variant="ls101"],
+      :is([data-variant="jl8000"], [data-variant="vaccine-b"], [data-variant="ls101"]) :not([data-variant])
+    )
+    .knob-editor {
+    --background: #0d0f13;
+    --foreground: #f2f3f5;
+    --input: #4a505c;
+    --ring: #8fa8d8;
+    --muted-foreground: #a6adba;
+
+    inline-size: 4.5rem;
+    font-family: var(--font-mono), monospace;
   }
 
   .knob-rings-text {
@@ -2596,7 +2627,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .knob-dial::before,
-    .knob-dial::after {
+    .knob-dial::after,
+    .knob-value {
       transition: none;
     }
   }
@@ -2636,11 +2668,12 @@
 
 /* ── components/fader/fader.css ── */
 /* -- Fader component ---------------------------------------------- */
-/* A native range input standing upright in its slot: the track is   */
-/* the slot, the thumb the cap (a stripe across it), the marks of the */
-/* scale a gradient behind it (::before, in the slot's grid cell),    */
-/* printed values and choices beside it, the readout under it. The    */
-/* synth looks (data-variant on the fader or around it) set the parts.*/
+/* A native range input standing upright (or lying) in its slot: the  */
+/* track is the slot, the thumb the cap (a stripe across it), the     */
+/* marks of the scale a gradient behind it (::before, in the slot's   */
+/* grid cell), printed values and choices beside it, the readout      */
+/* under it. The synth looks (data-variant on the fader or around it) */
+/* set the parts.                                                     */
 
 @layer components {
   .fader {
@@ -2650,8 +2683,10 @@
     --fader-track-ring: 0 0 0 1px var(--border);
     --fader-cap-width: 1.25rem;
     --fader-cap-height: 0.75rem;
+    /* the direction of the cap's gradients: down an upright slot, across a lying one */
+    --fader-cap-angle: 180deg;
     --fader-cap: linear-gradient(
-      to bottom,
+      var(--fader-cap-angle),
       var(--card) 0 40%,
       var(--fader-stripe) 40% 60%,
       color-mix(in oklab, var(--secondary) 80%, var(--foreground)) 60%
@@ -2830,18 +2865,25 @@
     direction: ltr;
   }
 
-  /* lying down: a two- or three-way switch, the length across */
+  /* lying down: the length across, the minimum at the left (data-reverse: at the right) - a crossfader, a pan, a
+     two- or three-way switch; the printed scale under the slot, read left to right */
   .fader[data-orientation="horizontal"] {
+    --fader-cap-angle: 90deg;
+
     grid-template-columns: auto;
     grid-template-areas:
       "label"
       "slot"
+      "scale"
       "choices"
       "value";
 
+    /* the marks above and below the slot (a look's one side - right of an upright slot - below it), clear of the cap */
     &::before {
       inline-size: auto;
+      block-size: calc(var(--fader-cap-width) + 2 * var(--fader-tick-length) + 4px);
       justify-self: stretch;
+      align-self: center;
       margin-block: 0;
       margin-inline: calc(var(--fader-cap-height) / 2);
       background:
@@ -2860,6 +2902,7 @@
     }
 
     & .fader-input {
+      align-self: center;
       writing-mode: horizontal-tb;
       direction: ltr;
       width: var(--fader-length);
@@ -2877,12 +2920,6 @@
         height: var(--fader-cap-width);
         margin-left: 0;
         margin-top: calc((var(--fader-track) - var(--fader-cap-width)) / 2);
-        background: linear-gradient(
-          to right,
-          var(--card) 0 40%,
-          var(--fader-stripe) 40% 60%,
-          color-mix(in oklab, var(--secondary) 80%, var(--foreground)) 60%
-        );
       }
 
       &::-moz-range-track {
@@ -2896,11 +2933,37 @@
       }
     }
 
+    /* each printed value centred on its mark: a point the text overflows evenly */
+    & .fader-scale {
+      flex-direction: row;
+      align-items: flex-start;
+      box-sizing: border-box;
+      inline-size: var(--fader-length);
+      padding-block: 0;
+      padding-inline: calc(var(--fader-cap-height) / 2);
+
+      & > * {
+        display: flex;
+        justify-content: center;
+        inline-size: 0;
+        white-space: nowrap;
+      }
+    }
+
     & .fader-choices {
       flex-direction: row;
       justify-content: space-between;
       align-self: auto;
       inline-size: var(--fader-length);
+      padding-block: 0;
+    }
+
+    &[data-reverse] .fader-input {
+      direction: rtl;
+    }
+
+    &[data-reverse] .fader-choices {
+      flex-direction: row-reverse;
     }
   }
 
@@ -2955,12 +3018,27 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    cursor: text;
   }
 
-  /* the readout only while the fader is pointed at, focused or moved */
+  .fader:not(:has(.fader-input:disabled)) .fader-value:hover {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+
+  /* the editor: a Number Input (xs) laid over the label or the readout - the fader keeps its size while it is open */
+  .fader-editor {
+    position: absolute;
+    z-index: 3;
+    inline-size: 6.5rem;
+    translate: -50% -50%;
+  }
+
+  /* the readout only while the fader is pointed at, focused or moved - centred under the slot */
   .fader[data-readout="hover"] .fader-value {
     position: absolute;
     inset-block-start: 100%;
+    justify-self: center;
     z-index: 2;
     padding: 1px 4px;
     border-radius: 2px;
@@ -2974,6 +3052,7 @@
 
   .fader[data-readout="hover"]:is(:hover, :focus-within, [data-state-name="adjusting"]) .fader-value {
     opacity: 1;
+    pointer-events: auto;
   }
 
   /* -- the synth looks: on the fader, or on any element around it - the fader's own wins */
@@ -2986,7 +3065,7 @@
     --fader-track-ring: 0 0 0 2px #1a1f2b;
     --fader-cap-width: 18px;
     --fader-cap-height: 12px;
-    --fader-cap: linear-gradient(180deg, #2a2f3b 0 42%, var(--fader-stripe) 42% 58%, #0d1017 58%);
+    --fader-cap: linear-gradient(var(--fader-cap-angle), #2a2f3b 0 42%, var(--fader-stripe) 42% 58%, #0d1017 58%);
     --fader-cap-border: 0;
     --fader-cap-shadow: 0 2px 3px rgb(0 0 0 / 0.8);
     --fader-stripe: #f2f4f8;
@@ -3014,8 +3093,8 @@
     --fader-cap-width: 20px;
     --fader-cap-height: 14px;
     --fader-cap:
-      linear-gradient(180deg, transparent 44%, var(--fader-stripe) 44% 56%, transparent 56%),
-      repeating-linear-gradient(180deg, #0b0a09 0 2px, #24211e 2px 4px);
+      linear-gradient(var(--fader-cap-angle), transparent 44%, var(--fader-stripe) 44% 56%, transparent 56%),
+      repeating-linear-gradient(var(--fader-cap-angle), #0b0a09 0 2px, #24211e 2px 4px);
     --fader-cap-border: 1px solid #050404;
     --fader-cap-shadow: 0 3px 4px rgb(0 0 0 / 0.65);
     --fader-stripe: #f4f1ec;
@@ -3042,7 +3121,14 @@
     --fader-track-ring: 0 0 0 2px #555657, 0 0 0 3px #363839;
     --fader-cap-width: 18px;
     --fader-cap-height: 27px;
-    --fader-cap: linear-gradient(#3c3d3f 0%, #202125 39%, var(--fader-stripe) 44% 56%, #17181b 60%, #292a2c 100%);
+    --fader-cap: linear-gradient(
+      var(--fader-cap-angle),
+      #3c3d3f 0%,
+      #202125 39%,
+      var(--fader-stripe) 44% 56%,
+      #17181b 60%,
+      #292a2c 100%
+    );
     --fader-cap-border: 1px solid #242529;
     --fader-cap-shadow: inset 0 1px #505153, 1px 2px 2px #191919b3;
     --fader-stripe: #efb25f;
@@ -3056,6 +3142,24 @@
       Helvetica,
       sans-serif;
     text-transform: uppercase;
+  }
+
+  /* in a synth look the editor is narrow and dark, as the readout: the Number Input reads these colours */
+  .fader:where(
+      [data-variant="jl8000"],
+      [data-variant="vaccine-b"],
+      [data-variant="ls101"],
+      :is([data-variant="jl8000"], [data-variant="vaccine-b"], [data-variant="ls101"]) :not([data-variant])
+    )
+    .fader-editor {
+    --background: #0d0f13;
+    --foreground: #f2f3f5;
+    --input: #4a505c;
+    --ring: #8fa8d8;
+    --muted-foreground: #a6adba;
+
+    inline-size: 4.5rem;
+    font-family: var(--font-mono), monospace;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -3705,6 +3809,9 @@
     --keyboard-white: linear-gradient(to bottom, color-mix(in oklab, var(--card) 85%, var(--muted)), var(--card) 15%);
     --keyboard-white-down: linear-gradient(to bottom, var(--muted), color-mix(in oklab, var(--card) 70%, var(--muted)));
     --keyboard-white-edge: inset 0 -4px 0 color-mix(in oklab, var(--border) 70%, var(--muted)), 0 0 0 1px var(--border);
+    /* a key held down: a shorter lip - a look sets its own, so no theme colour shows on its bed */
+    --keyboard-white-down-edge:
+      inset 0 -2px 0 color-mix(in oklab, var(--border) 70%, var(--muted)), 0 0 0 1px var(--border);
     --keyboard-black: linear-gradient(
       to bottom,
       var(--foreground),
@@ -3712,6 +3819,7 @@
     );
     --keyboard-black-down: var(--foreground);
     --keyboard-black-edge: inset 0 -4px 0 color-mix(in oklab, var(--foreground) 85%, #000);
+    --keyboard-black-down-edge: inset 0 -2px 0 #000;
     --keyboard-highlight: var(--primary);
     --keyboard-label: var(--muted-foreground);
 
@@ -3782,9 +3890,7 @@
 
       &[data-down] {
         background: var(--keyboard-white-down);
-        box-shadow:
-          inset 0 -2px 0 color-mix(in oklab, var(--border) 70%, var(--muted)),
-          0 0 0 1px var(--border);
+        box-shadow: var(--keyboard-white-down-edge);
       }
     }
 
@@ -3802,7 +3908,7 @@
 
       &[data-down] {
         background: var(--keyboard-black-down);
-        box-shadow: inset 0 -2px 0 #000;
+        box-shadow: var(--keyboard-black-down-edge);
       }
     }
 
@@ -3830,9 +3936,11 @@
     --keyboard-white: linear-gradient(180deg, #d8d8d2, #f7f6f1 12%, #fff 85%, #e6e4dc);
     --keyboard-white-down: linear-gradient(180deg, #c9c8c1, #ecebe5 20%, #f2f1ec);
     --keyboard-white-edge: inset 0 -6px 0 #d8d6cd, 0 2px 2px rgb(0 0 0 / 0.5);
+    --keyboard-white-down-edge: inset 0 -3px 0 #c9c7be, 0 1px 1px rgb(0 0 0 / 0.5);
     --keyboard-black: linear-gradient(180deg, #000, #22252d 80%, #0b0c10);
     --keyboard-black-down: linear-gradient(180deg, #000, #15171c);
     --keyboard-black-edge: inset 0 -5px 0 #050608, 0 3px 4px rgb(0 0 0 / 0.6);
+    --keyboard-black-down-edge: inset 0 -2px 0 #050608, 0 1px 2px rgb(0 0 0 / 0.6);
     --keyboard-highlight: rgb(255 106 42 / 0.75);
     --keyboard-label: #6b6f78;
 
@@ -3842,13 +3950,16 @@
   /* Vaccine B: the same keys in a dark wooden-brown bed; the keys it plays glow yellow */
   .keyboard:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
     --keyboard-bed: linear-gradient(180deg, #0a0807, #1c1714 14px);
+    --keyboard-height: 10rem;
     --keyboard-padding: 10px 10px 14px;
     --keyboard-white: linear-gradient(180deg, #d8d8d2, #f7f6f1 12%, #fff 85%, #e6e4dc);
     --keyboard-white-down: linear-gradient(180deg, #c9c8c1, #ecebe5 20%, #f2f1ec);
     --keyboard-white-edge: inset 0 -6px 0 #d8d6cd, 0 2px 2px rgb(0 0 0 / 0.5);
+    --keyboard-white-down-edge: inset 0 -3px 0 #c9c7be, 0 1px 1px rgb(0 0 0 / 0.5);
     --keyboard-black: linear-gradient(180deg, #000, #22252d 80%, #0b0c10);
     --keyboard-black-down: linear-gradient(180deg, #000, #15171c);
     --keyboard-black-edge: inset 0 -5px 0 #050608, 0 3px 4px rgb(0 0 0 / 0.6);
+    --keyboard-black-down-edge: inset 0 -2px 0 #050608, 0 1px 2px rgb(0 0 0 / 0.6);
     --keyboard-highlight: rgb(255 210 63 / 0.8);
     --keyboard-label: #6b6f78;
 
@@ -3858,14 +3969,17 @@
   /* LS-101: flat white keys and long black keys in a sunken charcoal bed; the keys it plays glow amber */
   .keyboard:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
     --keyboard-bed: #242526;
+    --keyboard-height: 9.5rem;
     --keyboard-padding: 0 4px 4px;
     --keyboard-black-height: 64%;
     --keyboard-white: linear-gradient(180deg, #e2e2dc, #fbfbf8 8%, #fff 88%, #d9d9d2);
     --keyboard-white-down: linear-gradient(180deg, #d0d0ca, #efefe9 14%, #f4f4ef);
     --keyboard-white-edge: inset 0 -5px 0 #d4d4cc, 0 1px 1px rgb(0 0 0 / 0.6);
+    --keyboard-white-down-edge: inset 0 -2px 0 #c6c6be, 0 1px 1px rgb(0 0 0 / 0.6);
     --keyboard-black: linear-gradient(90deg, #111 0 8%, #2a2a2c 30% 70%, #111 92%), #1b1b1d;
     --keyboard-black-down: linear-gradient(90deg, #0b0b0b 0 8%, #1f1f21 30% 70%, #0b0b0b 92%);
     --keyboard-black-edge: inset 0 -6px 0 #0d0d0e, 0 2px 3px rgb(0 0 0 / 0.6);
+    --keyboard-black-down-edge: inset 0 -3px 0 #0d0d0e, 0 1px 1px rgb(0 0 0 / 0.6);
     --keyboard-highlight: rgb(239 178 95 / 0.85);
     --keyboard-label: #6a6c6d;
 
@@ -3911,23 +4025,33 @@
 /* -- Lever component ---------------------------------------------- */
 /* A bender: a well the handle moves in - sideways one value, forward */
 /* another - drawn from the share of the way from rest to each end   */
-/* the runtime writes (--lever-x, --lever-y: -1 to 1). The inputs     */
-/* stay the keyboard targets, out of sight once the runtime runs.     */
+/* the runtime writes (--lever-x, --lever-y: -1 to 1). Upright        */
+/* (data-orientation="vertical") the well stands, the first value    */
+/* moves up, the second to the right. The inputs stay the keyboard   */
+/* targets, out of sight once the runtime runs.                       */
 
 @layer components {
   .lever {
     --lever-width: 6.75rem;
     --lever-height: 4rem;
     --lever-radius: 999px;
+    /* the drawing turned with the lever: the gradients' angle and the well's highlight */
+    --lever-turn: 0deg;
+    --lever-light: 50% 40%;
     --lever-well: radial-gradient(
-      ellipse at 50% 40%,
+      ellipse at var(--lever-light),
       var(--muted),
       color-mix(in oklab, var(--muted) 70%, var(--foreground)) 75%
     );
     --lever-border: 1px solid var(--border);
     --lever-handle-width: 1.125rem;
     --lever-handle-height: 1.75rem;
-    --lever-handle: linear-gradient(90deg, var(--secondary), var(--card) 50%, var(--secondary));
+    --lever-handle: linear-gradient(
+      calc(90deg + var(--lever-turn)),
+      var(--secondary),
+      var(--card) 50%,
+      var(--secondary)
+    );
     --lever-handle-border: 1px solid var(--border);
     --lever-handle-shadow: var(--shadow-md);
     --lever-travel-x: calc((var(--lever-width) - var(--lever-handle-width)) / 2 - 0.5rem);
@@ -4014,17 +4138,39 @@
     pointer-events: none;
   }
 
+  /* upright: the well stands, the sideways value moves up (the top raises it), the forward value to the right */
+  .lever[data-orientation="vertical"] {
+    --lever-turn: -90deg;
+    --lever-light: 40% 50%;
+
+    inline-size: var(--lever-height);
+    block-size: var(--lever-width);
+
+    /* without scripting the plain ranges lie: the lever takes its length across */
+    @media (scripting: none) {
+      inline-size: var(--lever-width);
+      block-size: auto;
+    }
+
+    & .lever-handle {
+      left: calc(50% - var(--lever-handle-height) / 2 + var(--lever-y, 0) * var(--lever-travel-y));
+      top: calc(50% - var(--lever-handle-width) / 2 - var(--lever-x, 0) * var(--lever-travel-x));
+      inline-size: var(--lever-handle-height);
+      block-size: var(--lever-handle-width);
+    }
+  }
+
   /* -- the synth looks: on the lever, or on any element around it - the lever's own wins */
 
   /* JL-8000: a dark blue oval well, a ribbed metal handle */
   .lever:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
     --lever-width: 108px;
     --lever-height: 64px;
-    --lever-well: radial-gradient(ellipse at 50% 40%, #222a3e, #070a12 70%);
+    --lever-well: radial-gradient(ellipse at var(--lever-light), #222a3e, #070a12 70%);
     --lever-border: 2px solid #03050a;
     --lever-handle-width: 18px;
     --lever-handle-height: 28px;
-    --lever-handle: linear-gradient(90deg, #11151f, #3a4255 50%, #11151f);
+    --lever-handle: linear-gradient(calc(90deg + var(--lever-turn)), #11151f, #3a4255 50%, #11151f);
     --lever-handle-border: 0;
     --lever-handle-shadow: 0 3px 4px rgb(0 0 0 / 0.6);
     --lever-travel-x: 38px;
@@ -4035,11 +4181,11 @@
   .lever:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
     --lever-width: 108px;
     --lever-height: 64px;
-    --lever-well: radial-gradient(ellipse at 50% 40%, #2b2522, #0a0807 70%);
+    --lever-well: radial-gradient(ellipse at var(--lever-light), #2b2522, #0a0807 70%);
     --lever-border: 2px solid #050404;
     --lever-handle-width: 18px;
     --lever-handle-height: 28px;
-    --lever-handle: linear-gradient(90deg, #141110, #45403c 50%, #141110);
+    --lever-handle: linear-gradient(calc(90deg + var(--lever-turn)), #141110, #45403c 50%, #141110);
     --lever-handle-border: 0;
     --lever-handle-shadow: 0 3px 4px rgb(0 0 0 / 0.6);
     --lever-travel-x: 38px;
@@ -4051,11 +4197,11 @@
     --lever-width: 112px;
     --lever-height: 38px;
     --lever-radius: 4px;
-    --lever-well: linear-gradient(#101113, #373739, #171819);
+    --lever-well: linear-gradient(calc(180deg + var(--lever-turn)), #101113, #373739, #171819);
     --lever-border: 1px solid #0b0c0d;
     --lever-handle-width: 36px;
     --lever-handle-height: 22px;
-    --lever-handle: linear-gradient(#343436, #18181a, #39393c);
+    --lever-handle: linear-gradient(calc(180deg + var(--lever-turn)), #343436, #18181a, #39393c);
     --lever-handle-border: 1px solid #0b0c0d;
     --lever-handle-shadow: 0 1px 2px #000;
     --lever-travel-x: 29px;
@@ -4094,9 +4240,11 @@
   .ribbon {
     --ribbon-length: 14rem;
     --ribbon-thickness: 1.75rem;
+    /* the strip's gradients turn with it: along a lying strip, across an upright one */
+    --ribbon-turn: 0deg;
     --ribbon-strip:
       repeating-linear-gradient(
-        90deg,
+        calc(90deg + var(--ribbon-turn)),
         transparent 0 3px,
         color-mix(in oklab, var(--foreground) 6%, transparent) 3px 4px
       ),
@@ -4141,6 +4289,8 @@
     }
 
     &[data-orientation="vertical"] {
+      --ribbon-turn: -90deg;
+
       inline-size: var(--ribbon-thickness);
       block-size: var(--ribbon-length);
     }
@@ -4222,7 +4372,7 @@
 
   /* JL-8000: a ribbed dark blue strip, an orange marker */
   .ribbon:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
-    --ribbon-strip: repeating-linear-gradient(90deg, #0d111a 0 2px, #161c29 2px 4px);
+    --ribbon-strip: repeating-linear-gradient(calc(90deg + var(--ribbon-turn)), #0d111a 0 2px, #161c29 2px 4px);
     --ribbon-border: 2px solid #03050a;
     --ribbon-radius: 3px;
     --ribbon-marker: #ff6a2a;
@@ -4231,7 +4381,7 @@
 
   /* Vaccine B: a black rubber strip, a yellow marker */
   .ribbon:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
-    --ribbon-strip: linear-gradient(180deg, #0d0c0b, #24211e 45%, #0d0c0b);
+    --ribbon-strip: linear-gradient(calc(180deg + var(--ribbon-turn)), #0d0c0b, #24211e 45%, #0d0c0b);
     --ribbon-border: 2px solid #050404;
     --ribbon-radius: 6px;
     --ribbon-marker: #ffd23f;
@@ -4240,7 +4390,7 @@
 
   /* LS-101: a dark slot in the aluminium, an amber marker */
   .ribbon:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
-    --ribbon-strip: linear-gradient(#101113, #2a2b2d 50%, #171819);
+    --ribbon-strip: linear-gradient(calc(180deg + var(--ribbon-turn)), #101113, #2a2b2d 50%, #171819);
     --ribbon-border: 2px solid #252627;
     --ribbon-radius: 2px;
     --ribbon-marker: #efb25f;
@@ -4930,6 +5080,7 @@
     --synth-panel-gap: 0.75rem;
     --synth-panel-font: var(--font-sans);
     --synth-panel-label-size: 0.6875rem;
+    --synth-panel-label-weight: 600;
 
     display: flex;
     flex-wrap: wrap;
@@ -4946,24 +5097,75 @@
     -webkit-user-select: none;
     user-select: none;
 
-    /* the printed labels of the controls inside take the panel's lettering */
-    & :is(.knob-label, .fader-label, .haptic-button-label) {
+    /* the printed labels of the controls inside take the panel's lettering - one size for every control, as the
+       panel prints them (a lamp list's names as large as a knob's); through the control, so it wins over a look's
+       own lettering whichever sheet loads first */
+    & :is(.knob, .fader, .haptic-button-cell) :is(.knob-label, .fader-label, .haptic-button-label),
+    & .led-list {
       color: inherit;
       font-family: inherit;
+      font-size: var(--synth-panel-label-size);
+      font-weight: var(--synth-panel-label-weight);
+      line-height: 1.15;
+    }
+
+    /* the sections and groups of a row share it out between them, so no row ends in a hole; the keyboard lies in a
+       bed of its own across the panel */
+    & > :is(.synth-panel-section, .synth-panel-group) {
+      flex: 1 1 auto;
+    }
+
+    & > :is(.keyboard, .synth-panel-keybed) {
+      flex: 1 1 100%;
     }
   }
 
-  /* a section: a titled box of controls (LFO 1, FILTER, ENV) */
+  /* the keyboard with the performance controls on its left - an upright lever and ribbon -, across the panel: the
+     keyboard takes the room the controls leave (under them on a narrow panel) */
+  .synth-panel-keybed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: max(var(--synth-panel-gap), 0.75rem);
+    min-inline-size: 0;
+
+    & > :not(.keyboard) {
+      flex: none;
+    }
+
+    /* the keys as long as the controls beside them are high, at least the keyboard's own height */
+    & > .keyboard {
+      display: flex;
+      flex: 1 1 16rem;
+      flex-direction: column;
+    }
+
+    & > .keyboard > .keyboard-keys {
+      flex: 1 0 auto;
+    }
+  }
+
+  /* a section: a titled box of controls (LFO 1, FILTER, ENV) - the title on top, the controls centred in the room
+     below it */
   .synth-panel-section {
     position: relative;
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 0.5rem;
     min-inline-size: 0;
     padding: 0.5rem 0.75rem 0.75rem;
     border: var(--synth-panel-section-border);
     border-radius: var(--radius-md);
     background: var(--synth-panel-section);
+
+    & > :not(.synth-panel-title) {
+      margin-block: auto;
+    }
+
+    & > .synth-panel-title {
+      align-self: stretch;
+    }
   }
 
   .synth-panel-title {
@@ -4983,11 +5185,26 @@
     gap: 0.5rem 0.875rem;
   }
 
-  /* controls under a title set between two rules (PANEL SELECT, RIBBON CONTROLLER) */
+  /* controls under a title set between two rules (PANEL SELECT, RIBBON CONTROLLER) - centred on one line in the room
+     below it: a lever and a ribbon side by side */
   .synth-panel-group {
-    display: grid;
-    justify-items: stretch;
-    gap: 0.375rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-inline-size: 0;
+
+    & > .synth-panel-group-title {
+      align-self: stretch;
+    }
+
+    & > :not(.synth-panel-group-title) {
+      align-self: center;
+      margin-block: auto;
+    }
+
+    & > .synth-panel-row {
+      align-items: center;
+    }
   }
 
   .synth-panel-group-title {
@@ -5023,13 +5240,17 @@
     }
   }
 
-  /* the maker's and the model's name */
+  /* the maker's and the model's name - the maker as written */
   .synth-panel-brand {
     display: grid;
     align-content: start;
     gap: 0.125rem;
     font-weight: 800;
     letter-spacing: 0.02em;
+
+    & > :first-child {
+      text-transform: none;
+    }
 
     & > :last-child {
       font-size: 2rem;
@@ -5047,12 +5268,14 @@
     --synth-panel-border: 6px solid #2b3e58;
     --synth-panel-text: #e6e9ef;
     --synth-panel-title: #ff6a2a;
-    --synth-panel-section: #1d3250;
+    /* the sections show the panel through, so its inner frame line runs unbroken along the edge */
+    --synth-panel-section: transparent;
     --synth-panel-section-border: 0;
     --synth-panel-rule: #e6e9ef;
     --synth-panel-gap: 0;
     --synth-panel-font: "Helvetica Neue", "Arial Narrow", Arial, sans-serif;
     --synth-panel-label-size: 9px;
+    --synth-panel-label-weight: 700;
 
     border-radius: 10px 10px 4px 4px;
     font-weight: 700;
@@ -5060,9 +5283,14 @@
     box-shadow: inset 0 0 0 1px #121722;
 
     & .synth-panel-section {
-      padding: 1.5rem 0.75rem 0.75rem;
+      padding: 1.75rem 1rem 1rem;
       border-radius: 0;
       border-inline-end: 2px solid #121722;
+      border-block-end: 2px solid #121722;
+    }
+
+    & .synth-panel-group {
+      padding: 1rem 1.25rem;
       border-block-end: 2px solid #121722;
     }
 
@@ -5070,19 +5298,29 @@
       position: absolute;
       inset-block-start: 0;
       inset-inline-start: 50%;
-      padding: 1px 1rem 2px;
+      padding: 2px 1.125rem 3px;
       background: #121722;
       clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 8px 100%);
       font-size: 11px;
+      line-height: 1.1;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
       translate: -50% 0;
     }
 
+    & .synth-panel-brand {
+      align-content: center;
+      gap: 0.25rem;
+      padding: 1rem 1.5rem 1.25rem;
+    }
+
     & .synth-panel-brand > :first-child {
-      font-size: 1.25rem;
+      font-size: 1.125rem;
+      letter-spacing: 0.01em;
     }
 
     & .synth-panel-brand > :last-child {
-      font-size: 2.75rem;
+      font-size: 2.5rem;
       font-weight: 200;
       letter-spacing: 0.06em;
     }
@@ -5102,7 +5340,8 @@
     --synth-panel-rule: #f4f1ec;
     --synth-panel-gap: 1rem;
     --synth-panel-font: "Arial Rounded MT Bold", "Helvetica Rounded", "Varela Round", "Nunito", Arial, sans-serif;
-    --synth-panel-label-size: 8.5px;
+    --synth-panel-label-size: 9px;
+    --synth-panel-label-weight: 700;
 
     border-radius: 6px;
     box-shadow:
@@ -5115,9 +5354,13 @@
 
     & .synth-panel-section {
       margin-block-start: 0.875rem;
-      padding: 0.625rem 0.875rem;
+      padding: 0.875rem 1rem;
       border-radius: 0 12px 12px 12px;
       box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.25);
+    }
+
+    & .synth-panel-group {
+      padding-block-start: 0.875rem;
     }
 
     & .synth-panel-title {
@@ -5129,6 +5372,15 @@
       background: #dc2a20;
       font-size: 11.5px;
       line-height: 11px;
+    }
+
+    & .synth-panel-brand {
+      padding: 0.25rem 0.5rem 0 0;
+    }
+
+    & .synth-panel-brand > :first-child {
+      font-size: 11px;
+      letter-spacing: 0.08em;
     }
 
     & .synth-panel-brand > :last-child {
@@ -5153,6 +5405,7 @@
     --synth-panel-gap: 0;
     --synth-panel-font: Arial, Helvetica, sans-serif;
     --synth-panel-label-size: 10px;
+    --synth-panel-label-weight: 700;
 
     border-radius: 5px 5px 8px 8px;
     box-shadow:
@@ -5162,28 +5415,56 @@
     text-transform: uppercase;
 
     & .synth-panel-section {
-      padding: 0 0.5rem 0.75rem;
+      padding: 0 1rem 1rem;
       border-radius: 0;
       border-inline-end: 2px groove #6a6c6d;
+      border-block-end: 2px groove #6a6c6d;
+    }
+
+    & .synth-panel-group {
+      padding: 1rem 1.25rem;
+      border-block-end: 2px groove #6a6c6d;
     }
 
     & .synth-panel-section:last-child {
       border-inline-end: 0;
     }
 
+    & .synth-panel-keybed {
+      gap: 0;
+
+      & > .synth-panel-group {
+        border-block-end: 0;
+      }
+    }
+
     & .synth-panel-title {
-      margin-inline: -0.5rem;
+      margin-inline: -1rem;
       border-block-end: 2px groove #737577;
-      font-size: 14px;
-      line-height: 1.65;
+      background: rgb(0 0 0 / 0.06);
+      font-size: 13px;
+      line-height: 2;
+      letter-spacing: 0.04em;
       text-align: center;
+    }
+
+    & .synth-panel-brand {
+      align-content: center;
+      gap: 0;
+      padding: 0.75rem 1.25rem 1rem;
+    }
+
+    & .synth-panel-brand > :first-child {
+      font-size: 1.125rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
 
     & .synth-panel-brand > :last-child {
       color: #fff;
-      font-size: 3rem;
+      font-size: 2.75rem;
       font-weight: 900;
-      letter-spacing: -0.06em;
+      letter-spacing: -0.05em;
     }
   }
 

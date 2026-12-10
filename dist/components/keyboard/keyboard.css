@@ -17,6 +17,9 @@
     --keyboard-white: linear-gradient(to bottom, color-mix(in oklab, var(--card) 85%, var(--muted)), var(--card) 15%);
     --keyboard-white-down: linear-gradient(to bottom, var(--muted), color-mix(in oklab, var(--card) 70%, var(--muted)));
     --keyboard-white-edge: inset 0 -4px 0 color-mix(in oklab, var(--border) 70%, var(--muted)), 0 0 0 1px var(--border);
+    /* a key held down: a shorter lip - a look sets its own, so no theme colour shows on its bed */
+    --keyboard-white-down-edge:
+      inset 0 -2px 0 color-mix(in oklab, var(--border) 70%, var(--muted)), 0 0 0 1px var(--border);
     --keyboard-black: linear-gradient(
       to bottom,
       var(--foreground),
@@ -24,6 +27,7 @@
     );
     --keyboard-black-down: var(--foreground);
     --keyboard-black-edge: inset 0 -4px 0 color-mix(in oklab, var(--foreground) 85%, #000);
+    --keyboard-black-down-edge: inset 0 -2px 0 #000;
     --keyboard-highlight: var(--primary);
     --keyboard-label: var(--muted-foreground);
 
@@ -94,9 +98,7 @@
 
       &[data-down] {
         background: var(--keyboard-white-down);
-        box-shadow:
-          inset 0 -2px 0 color-mix(in oklab, var(--border) 70%, var(--muted)),
-          0 0 0 1px var(--border);
+        box-shadow: var(--keyboard-white-down-edge);
       }
     }
 
@@ -114,7 +116,7 @@
 
       &[data-down] {
         background: var(--keyboard-black-down);
-        box-shadow: inset 0 -2px 0 #000;
+        box-shadow: var(--keyboard-black-down-edge);
       }
     }
 
@@ -142,9 +144,11 @@
     --keyboard-white: linear-gradient(180deg, #d8d8d2, #f7f6f1 12%, #fff 85%, #e6e4dc);
     --keyboard-white-down: linear-gradient(180deg, #c9c8c1, #ecebe5 20%, #f2f1ec);
     --keyboard-white-edge: inset 0 -6px 0 #d8d6cd, 0 2px 2px rgb(0 0 0 / 0.5);
+    --keyboard-white-down-edge: inset 0 -3px 0 #c9c7be, 0 1px 1px rgb(0 0 0 / 0.5);
     --keyboard-black: linear-gradient(180deg, #000, #22252d 80%, #0b0c10);
     --keyboard-black-down: linear-gradient(180deg, #000, #15171c);
     --keyboard-black-edge: inset 0 -5px 0 #050608, 0 3px 4px rgb(0 0 0 / 0.6);
+    --keyboard-black-down-edge: inset 0 -2px 0 #050608, 0 1px 2px rgb(0 0 0 / 0.6);
     --keyboard-highlight: rgb(255 106 42 / 0.75);
     --keyboard-label: #6b6f78;
 
@@ -154,13 +158,16 @@
   /* Vaccine B: the same keys in a dark wooden-brown bed; the keys it plays glow yellow */
   .keyboard:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
     --keyboard-bed: linear-gradient(180deg, #0a0807, #1c1714 14px);
+    --keyboard-height: 10rem;
     --keyboard-padding: 10px 10px 14px;
     --keyboard-white: linear-gradient(180deg, #d8d8d2, #f7f6f1 12%, #fff 85%, #e6e4dc);
     --keyboard-white-down: linear-gradient(180deg, #c9c8c1, #ecebe5 20%, #f2f1ec);
     --keyboard-white-edge: inset 0 -6px 0 #d8d6cd, 0 2px 2px rgb(0 0 0 / 0.5);
+    --keyboard-white-down-edge: inset 0 -3px 0 #c9c7be, 0 1px 1px rgb(0 0 0 / 0.5);
     --keyboard-black: linear-gradient(180deg, #000, #22252d 80%, #0b0c10);
     --keyboard-black-down: linear-gradient(180deg, #000, #15171c);
     --keyboard-black-edge: inset 0 -5px 0 #050608, 0 3px 4px rgb(0 0 0 / 0.6);
+    --keyboard-black-down-edge: inset 0 -2px 0 #050608, 0 1px 2px rgb(0 0 0 / 0.6);
     --keyboard-highlight: rgb(255 210 63 / 0.8);
     --keyboard-label: #6b6f78;
 
@@ -170,14 +177,17 @@
   /* LS-101: flat white keys and long black keys in a sunken charcoal bed; the keys it plays glow amber */
   .keyboard:where([data-variant="ls101"], [data-variant="ls101"] :not([data-variant])) {
     --keyboard-bed: #242526;
+    --keyboard-height: 9.5rem;
     --keyboard-padding: 0 4px 4px;
     --keyboard-black-height: 64%;
     --keyboard-white: linear-gradient(180deg, #e2e2dc, #fbfbf8 8%, #fff 88%, #d9d9d2);
     --keyboard-white-down: linear-gradient(180deg, #d0d0ca, #efefe9 14%, #f4f4ef);
     --keyboard-white-edge: inset 0 -5px 0 #d4d4cc, 0 1px 1px rgb(0 0 0 / 0.6);
+    --keyboard-white-down-edge: inset 0 -2px 0 #c6c6be, 0 1px 1px rgb(0 0 0 / 0.6);
     --keyboard-black: linear-gradient(90deg, #111 0 8%, #2a2a2c 30% 70%, #111 92%), #1b1b1d;
     --keyboard-black-down: linear-gradient(90deg, #0b0b0b 0 8%, #1f1f21 30% 70%, #0b0b0b 92%);
     --keyboard-black-edge: inset 0 -6px 0 #0d0d0e, 0 2px 3px rgb(0 0 0 / 0.6);
+    --keyboard-black-down-edge: inset 0 -3px 0 #0d0d0e, 0 1px 1px rgb(0 0 0 / 0.6);
     --keyboard-highlight: rgb(239 178 95 / 0.85);
     --keyboard-label: #6a6c6d;
 

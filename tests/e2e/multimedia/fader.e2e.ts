@@ -84,6 +84,36 @@ try {
     assert.equal(await page.$eval('#fd-pwm', (e) => getComputedStyle(e, '::before').content), 'none', 'no marks');
   });
 
+  await check('lying down: the scale under the slot on its end marks, the marks clear of the cap, reversed from the right, a look\'s cap turned', async () => {
+    const dims = (id: string) => page.$eval(`#${id} .fader-input`, (e) => [Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height), getComputedStyle(e).writingMode, getComputedStyle(e).direction]);
+    assert.deepEqual(await dims('fd-xfade'), [128, 20, 'horizontal-tb', 'ltr']);
+    assert.deepEqual(await dims('fd-hrev'), [128, 20, 'horizontal-tb', 'rtl']);
+    const scale = await page.$eval('#fd-xfade', (el) => {
+      const input = el.querySelector('.fader-input')!.getBoundingClientRect();
+      const labels = [...el.querySelectorAll('.fader-scale > span')].map((s) => {
+        const r = s.getBoundingClientRect();
+        return Math.round(r.x + r.width / 2 - input.x);
+      });
+      const before = getComputedStyle(el, '::before');
+      return { below: el.querySelector('.fader-scale')!.getBoundingClientRect().top >= input.bottom, labels, marks: [before.inlineSize, before.blockSize] };
+    });
+    assert.ok(scale.below, 'the scale under the slot');
+    // the cap is 12px along the slot: its centre - and the first and last marks - 6px from each end
+    assert.deepEqual(scale.labels, [6, 64, 122], 'each printed value centred on its mark');
+    assert.deepEqual(scale.marks, ['116px', '32px'], 'the marks above and below the 20px cap, 2px clear');
+    const box = (await page.locator('#fd-xfade-input').boundingBox())!;
+    await page.mouse.click(box.x + box.width - 3, box.y + box.height / 2);
+    assert.equal((await state(page, 'fd-xfade')).value, 127, 'the right end is the maximum');
+    const rev = (await page.locator('#fd-hrev-input').boundingBox())!;
+    await page.mouse.click(rev.x + rev.width - 3, rev.y + rev.height / 2);
+    assert.equal((await state(page, 'fd-hrev')).value, 0, 'reversed, the right end is the minimum');
+    const cap = (id: string) => page.$eval(`#${id}`, (e) => getComputedStyle(e).getPropertyValue('--fader-cap'));
+    assert.match(await cap('fd-h-jl'), /\b90deg/, "the JL-8000 cap's stripe runs across the lying slot");
+    assert.match(await cap('fd-jl'), /\b180deg/);
+    assert.match(await cap('fd-h-vb'), /repeating-linear-gradient\(90deg/, 'the Vaccine B ribs turn too');
+    await heard(page);
+  });
+
   await check('a drag of the cap: adjusting while it moves, fader-change as it goes, committed once at the end', async () => {
     const c = await thumb(page, 'fd-cutoff');
     await page.mouse.move(c.x, c.y);
@@ -118,6 +148,70 @@ try {
     assert.equal(await text(page, '#fd-gain .fader-value'), '+6.0 dB');
     await page.dblclick('#fd-gain-input');
     assert.equal((await state(page, 'fd-gain')).value, 0);
+    await heard(page);
+  });
+
+  await check('a double click on the label or the readout types the value in (Enter too): Enter sets it, Escape keeps it', async () => {
+    await set(page, 'fd-cutoff', 'default', { value: 64 });
+    await heard(page);
+    await page.dblclick('#fd-cutoff .fader-label');
+    const editor = await page.$eval('#fd-cutoff', (el) => {
+      const e = el.querySelector('.fader-editor')!;
+      const input = e.querySelector('input')!;
+      const label = el.querySelector('.fader-label')!;
+      const l = label.getBoundingClientRect();
+      const r = e.getBoundingClientRect();
+      return {
+        kind: [e.classList.contains('number-input'), e.getAttribute('data-size')],
+        field: [input.type, input.value, input.min, input.max, input.step, input.getAttribute('aria-label')],
+        focused: document.activeElement === input,
+        hidden: getComputedStyle(label).visibility,
+        centred: [Math.round(r.x + r.width / 2 - (l.x + l.width / 2)) || 0, Math.round(r.y + r.height / 2 - (l.y + l.height / 2)) || 0],
+      };
+    });
+    assert.deepEqual(editor, { kind: [true, 'xs'], field: ['number', '64', '0', '127', '1', 'Cutoff'], focused: true, hidden: 'hidden', centred: [0, 0] });
+    await page.fill('#fd-cutoff .fader-editor input', '100');
+    await page.keyboard.press('Enter');
+    assert.equal((await state(page, 'fd-cutoff')).value, 100);
+    assert.deepEqual((await heard(page)).at(-1), 'fd-cutoff:100:100:true');
+    assert.equal(await page.$$eval('#fd-cutoff .fader-editor', (els) => els.length), 0);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'fd-cutoff-input', 'the keys go back to the fader');
+    assert.equal(await page.$eval('#fd-cutoff .fader-label', (e) => getComputedStyle(e).visibility), 'visible');
+    // the readout: its unit and step, settled on the step
+    await page.dblclick('#fd-gain .fader-value');
+    assert.deepEqual(await page.$eval('#fd-gain .fader-editor', (e) => [e.querySelector('input')!.step, e.querySelector('.number-input-unit')?.textContent]), ['0.5', 'dB']);
+    await page.fill('#fd-gain .fader-editor input', '-3.3');
+    await page.keyboard.press('Enter');
+    assert.equal((await state(page, 'fd-gain')).value, -3.5);
+    // Enter on the fader; a percent fader is typed in percent of its range; Escape keeps the value
+    await set(page, 'fd-mix', 'default', { value: 127 });
+    await page.focus('#fd-mix-input');
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await page.$eval('#fd-mix .fader-editor', (e) => [e.querySelector('input')!.value, e.querySelector('input')!.max, e.querySelector('.number-input-unit')?.textContent]), ['100', '100', '%']);
+    await page.fill('#fd-mix .fader-editor input', '50');
+    await page.keyboard.press('Enter');
+    assert.equal((await state(page, 'fd-mix')).value, 64, 'half the range, on the step');
+    await page.keyboard.press('Enter');
+    await page.fill('#fd-mix .fader-editor input', '10');
+    await page.keyboard.press('Escape');
+    assert.equal((await state(page, 'fd-mix')).value, 64, 'Escape: the old value');
+    // leaving the field sets the value
+    await page.dblclick('#fd-cutoff .fader-value');
+    await page.fill('#fd-cutoff .fader-editor input', '20');
+    await page.mouse.click(5, 5);
+    assert.equal((await state(page, 'fd-cutoff')).value, 20);
+    // a switch picks its choices; a disabled fader takes nothing
+    await page.dblclick('#fd-pwm .fader-label');
+    assert.equal(await page.$$eval('#fd-pwm .fader-editor', (els) => els.length), 0);
+    await page.dblclick('#fd-off .fader-label', { force: true });
+    assert.equal(await page.$$eval('#fd-off .fader-editor', (els) => els.length), 0);
+    // in a synth look: narrow and dark
+    await page.dblclick('#fd-jl .fader-label');
+    assert.deepEqual(await page.$eval('#fd-jl .fader-editor', (e) => [Math.round(e.getBoundingClientRect().width), getComputedStyle(e).getPropertyValue('--background').trim()]), [72, '#0d0f13']);
+    await page.keyboard.press('Escape');
+    await set(page, 'fd-cutoff', 'default', { value: 64 });
+    await set(page, 'fd-gain', 'default', { value: 0 });
+    await set(page, 'fd-mix', 'default', { value: 127 });
     await heard(page);
   });
 
@@ -161,6 +255,16 @@ try {
     await page.hover('#fd-lg-input');
     await page.waitForFunction(() => getComputedStyle(document.querySelector('#fd-lg .fader-value')!).opacity === '1');
     assert.equal(await shown(), '1');
+    // centred under the slot, and a double click away from the editor
+    assert.deepEqual(
+      await page.$eval('#fd-lg', (el) => {
+        const v = el.querySelector('.fader-value')!;
+        const r = v.getBoundingClientRect();
+        const s = el.querySelector('.fader-input')!.getBoundingClientRect();
+        return [Math.round(r.x + r.width / 2 - (s.x + s.width / 2)) || 0, getComputedStyle(v).pointerEvents];
+      }),
+      [0, 'auto'],
+    );
   });
 
   await check('sizes, stripes and the synth looks (on the fader and from around it)', async () => {

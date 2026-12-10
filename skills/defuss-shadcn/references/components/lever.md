@@ -37,7 +37,7 @@ go or a lost focus springs the input it moved.
 
 | Part | Does |
 |---|---|
-| `.lever` | The lever - `data-spring`, its size and look |
+| `.lever` | The lever - `data-spring`, `data-orientation`, its size and look |
 | `input.lever-x` | The sideways value - its authored `value` is its rest |
 | `input.lever-y` | The forward value - its authored `value` is its rest |
 | `.lever-handle` | Drawn by the runtime: the handle, placed by `--lever-x` / `--lever-y` (-1 to 1 of the way from rest to an end) |
@@ -50,6 +50,7 @@ go or a lost focus springs the input it moved.
 | `data-variant="vaccine-b"` | Vaccine B: a near-black oval well, a dark handle |
 | `data-variant="ls101"` | LS-101: a flat black bar, a wide rubber grip |
 | `data-spring="both"` | Both axes spring back (default); `"x"`, `"y"` only that one, `"none"` neither |
+| `data-orientation="vertical"` | Upright, turned a quarter: the well stands, the sideways value moves up (the top raises it), the forward value to the right; a look's shading turns with it |
 
 A lever with one input is a single-axis lever (the runtime writes `data-axis`). A look set on any element around the
 lever - a [Synth Panel](synth-panel.md) - applies when the lever has no `data-variant` of its own.
@@ -63,7 +64,7 @@ lever - a [Synth Panel](synth-panel.md) - applies when the lever has no `data-va
 | `data-size="lg"` | 9rem x 5.25rem |
 
 `--lever-width`, `--lever-height`, `--lever-handle-width`, `--lever-handle-height` and the travel
-(`--lever-travel-x`, `--lever-travel-y`) set them freely.
+(`--lever-travel-x`, `--lever-travel-y`) set them freely. Upright the width runs up and the height across.
 
 ## ARIA
 

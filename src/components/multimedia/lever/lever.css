@@ -1,23 +1,33 @@
 /* -- Lever component ---------------------------------------------- */
 /* A bender: a well the handle moves in - sideways one value, forward */
 /* another - drawn from the share of the way from rest to each end   */
-/* the runtime writes (--lever-x, --lever-y: -1 to 1). The inputs     */
-/* stay the keyboard targets, out of sight once the runtime runs.     */
+/* the runtime writes (--lever-x, --lever-y: -1 to 1). Upright        */
+/* (data-orientation="vertical") the well stands, the first value    */
+/* moves up, the second to the right. The inputs stay the keyboard   */
+/* targets, out of sight once the runtime runs.                       */
 
 @layer components {
   .lever {
     --lever-width: 6.75rem;
     --lever-height: 4rem;
     --lever-radius: 999px;
+    /* the drawing turned with the lever: the gradients' angle and the well's highlight */
+    --lever-turn: 0deg;
+    --lever-light: 50% 40%;
     --lever-well: radial-gradient(
-      ellipse at 50% 40%,
+      ellipse at var(--lever-light),
       var(--muted),
       color-mix(in oklab, var(--muted) 70%, var(--foreground)) 75%
     );
     --lever-border: 1px solid var(--border);
     --lever-handle-width: 1.125rem;
     --lever-handle-height: 1.75rem;
-    --lever-handle: linear-gradient(90deg, var(--secondary), var(--card) 50%, var(--secondary));
+    --lever-handle: linear-gradient(
+      calc(90deg + var(--lever-turn)),
+      var(--secondary),
+      var(--card) 50%,
+      var(--secondary)
+    );
     --lever-handle-border: 1px solid var(--border);
     --lever-handle-shadow: var(--shadow-md);
     --lever-travel-x: calc((var(--lever-width) - var(--lever-handle-width)) / 2 - 0.5rem);
@@ -104,17 +114,39 @@
     pointer-events: none;
   }
 
+  /* upright: the well stands, the sideways value moves up (the top raises it), the forward value to the right */
+  .lever[data-orientation="vertical"] {
+    --lever-turn: -90deg;
+    --lever-light: 40% 50%;
+
+    inline-size: var(--lever-height);
+    block-size: var(--lever-width);
+
+    /* without scripting the plain ranges lie: the lever takes its length across */
+    @media (scripting: none) {
+      inline-size: var(--lever-width);
+      block-size: auto;
+    }
+
+    & .lever-handle {
+      left: calc(50% - var(--lever-handle-height) / 2 + var(--lever-y, 0) * var(--lever-travel-y));
+      top: calc(50% - var(--lever-handle-width) / 2 - var(--lever-x, 0) * var(--lever-travel-x));
+      inline-size: var(--lever-handle-height);
+      block-size: var(--lever-handle-width);
+    }
+  }
+
   /* -- the synth looks: on the lever, or on any element around it - the lever's own wins */
 
   /* JL-8000: a dark blue oval well, a ribbed metal handle */
   .lever:where([data-variant="jl8000"], [data-variant="jl8000"] :not([data-variant])) {
     --lever-width: 108px;
     --lever-height: 64px;
-    --lever-well: radial-gradient(ellipse at 50% 40%, #222a3e, #070a12 70%);
+    --lever-well: radial-gradient(ellipse at var(--lever-light), #222a3e, #070a12 70%);
     --lever-border: 2px solid #03050a;
     --lever-handle-width: 18px;
     --lever-handle-height: 28px;
-    --lever-handle: linear-gradient(90deg, #11151f, #3a4255 50%, #11151f);
+    --lever-handle: linear-gradient(calc(90deg + var(--lever-turn)), #11151f, #3a4255 50%, #11151f);
     --lever-handle-border: 0;
     --lever-handle-shadow: 0 3px 4px rgb(0 0 0 / 0.6);
     --lever-travel-x: 38px;
@@ -125,11 +157,11 @@
   .lever:where([data-variant="vaccine-b"], [data-variant="vaccine-b"] :not([data-variant])) {
     --lever-width: 108px;
     --lever-height: 64px;
-    --lever-well: radial-gradient(ellipse at 50% 40%, #2b2522, #0a0807 70%);
+    --lever-well: radial-gradient(ellipse at var(--lever-light), #2b2522, #0a0807 70%);
     --lever-border: 2px solid #050404;
     --lever-handle-width: 18px;
     --lever-handle-height: 28px;
-    --lever-handle: linear-gradient(90deg, #141110, #45403c 50%, #141110);
+    --lever-handle: linear-gradient(calc(90deg + var(--lever-turn)), #141110, #45403c 50%, #141110);
     --lever-handle-border: 0;
     --lever-handle-shadow: 0 3px 4px rgb(0 0 0 / 0.6);
     --lever-travel-x: 38px;
@@ -141,11 +173,11 @@
     --lever-width: 112px;
     --lever-height: 38px;
     --lever-radius: 4px;
-    --lever-well: linear-gradient(#101113, #373739, #171819);
+    --lever-well: linear-gradient(calc(180deg + var(--lever-turn)), #101113, #373739, #171819);
     --lever-border: 1px solid #0b0c0d;
     --lever-handle-width: 36px;
     --lever-handle-height: 22px;
-    --lever-handle: linear-gradient(#343436, #18181a, #39393c);
+    --lever-handle: linear-gradient(calc(180deg + var(--lever-turn)), #343436, #18181a, #39393c);
     --lever-handle-border: 1px solid #0b0c0d;
     --lever-handle-shadow: 0 1px 2px #000;
     --lever-travel-x: 29px;

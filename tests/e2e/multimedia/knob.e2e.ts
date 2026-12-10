@@ -309,7 +309,20 @@ try {
     await page.dblclick('#kb-delay .knob-value');
     assert.deepEqual(await page.$eval('#kb-delay .knob-editor', (e) => [e.querySelector('input')!.value, e.querySelector('.number-input-unit')?.textContent]), ['0.01', 's']);
     await page.keyboard.press('Escape');
+    // the label opens it too, in the label's place
+    await page.dblclick('#kb-gain .knob-label');
+    const overLabel = await page.$eval('#kb-gain', (k) => {
+      const label = k.querySelector('.knob-label')!;
+      const l = label.getBoundingClientRect();
+      const e = k.querySelector('.knob-editor')!.getBoundingClientRect();
+      return { hidden: getComputedStyle(label).visibility, dy: Math.round(e.top + e.height / 2 - (l.top + l.height / 2)) || 0, focused: document.activeElement === k.querySelector('.knob-editor input') };
+    });
+    assert.deepEqual(overLabel, { hidden: 'hidden', dy: 0, focused: true });
+    await page.keyboard.press('Escape');
+    assert.equal(await page.$eval('#kb-gain .knob-label', (e) => getComputedStyle(e).visibility), 'visible');
     // disabled: nothing to type in
+    await page.dblclick('#kb-off .knob-label', { force: true });
+    assert.equal(await page.$$eval('#kb-off .knob-editor', (els) => els.length), 0);
     await page.dblclick('#kb-off .knob-value', { force: true });
     assert.equal(await page.$$eval('#kb-off .knob-editor', (els) => els.length), 0);
     await set(page, 'kb-gain', 'default', { value: 0 });
@@ -456,6 +469,38 @@ try {
     await set(page, 'kb-jl', 'adjusting');
     await page.waitForFunction(() => getComputedStyle(document.querySelector('#kb-jl .knob-value')!).opacity === '1');
     await set(page, 'kb-jl', 'default');
+    // pointed at: the readout centred under the dial (JL-8000, LS-101: below it; Vaccine B: on the label's row, the
+    // label gives its place up), as wide as its text, clickable
+    const readout = (id: string) =>
+      page.$eval(`#${id}`, (el) => {
+        const r = (s: string) => el.querySelector(s)!.getBoundingClientRect();
+        const [dial, value, label] = [r('.knob-dial'), r('.knob-value'), r('.knob-label')];
+        const cs = getComputedStyle(el.querySelector('.knob-value')!);
+        return {
+          dx: Math.round(value.x + value.width / 2 - (dial.x + dial.width / 2)) || 0,
+          below: value.top >= dial.bottom,
+          onLabel: Math.round(value.top + value.height / 2 - (label.top + label.height / 2)) === 0,
+          wide: value.width > 12,
+          clickable: cs.pointerEvents,
+          label: getComputedStyle(el.querySelector('.knob-label')!).visibility,
+        };
+      });
+    for (const [id, onLabel] of [['kb-jl', false], ['kb-vb', true], ['kb-ls', false]] as const) {
+      await page.hover(`#${id} .knob-dial`);
+      await page.waitForFunction((i) => getComputedStyle(document.querySelector(`#${i} .knob-value`)!).opacity === '1', id);
+      assert.deepEqual(await readout(id), { dx: 0, below: true, onLabel, wide: true, clickable: 'auto', label: onLabel ? 'hidden' : 'visible' }, id);
+    }
+    // a double click on it types the value in: a narrow, dark editor in its place
+    await page.hover('#kb-jl .knob-dial');
+    await page.dblclick('#kb-jl .knob-value');
+    const editor = await page.$eval('#kb-jl .knob-editor', (e) => ({
+      width: Math.round(e.getBoundingClientRect().width),
+      ground: getComputedStyle(e).getPropertyValue('--background').trim(),
+      value: (e.querySelector('input') as HTMLInputElement).value,
+    }));
+    assert.deepEqual(editor, { width: 72, ground: '#0d0f13', value: '64' });
+    await page.keyboard.press('Escape');
+    await page.mouse.move(1, 1);
   });
 
   await check('the form: the input submits its value under its name; a reset puts the authored value back', async () => {

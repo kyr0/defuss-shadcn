@@ -5,6 +5,7 @@
     <title>fader e2e fixture</title>
     <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
     <link rel="stylesheet" href="/dist/components/fader/fader.css" />
+    <link rel="stylesheet" href="/dist/components/number-input/number-input.css" />
   </head>
   <!-- mirrors the doc page: a fader with a printed scale and a default, a signed one with a unit, a percent one, a
        three-way switch with its choices (reversed), a lying two-way switch, the sizes, the stripe colours, a hover
@@ -85,6 +86,32 @@
             <label class="fader-label" for="fd-inherit-input">R</label>
             <input class="fader-input" type="range" id="fd-inherit-input" min="0" max="127" step="1" value="40" />
           </div>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; gap: 2rem; align-items: start; margin-block: 1rem">
+        <div class="fader" id="fd-xfade" data-orientation="horizontal">
+          <label class="fader-label" for="fd-xfade-input">Crossfade</label>
+          <span class="fader-scale" aria-hidden="true"><span>A</span><span>Mix</span><span>B</span></span>
+          <input class="fader-input" type="range" id="fd-xfade-input" min="0" max="127" step="1" value="64" />
+          <output class="fader-value" for="fd-xfade-input">64</output>
+        </div>
+        <div class="fader" id="fd-hrev" data-orientation="horizontal" data-reverse>
+          <label class="fader-label" for="fd-hrev-input">Reversed</label>
+          <input class="fader-input" type="range" id="fd-hrev-input" min="0" max="127" step="1" value="64" />
+          <output class="fader-value" for="fd-hrev-input">64</output>
+        </div>
+      <div style="display: flex; gap: 1.5rem; padding: 1rem; background: #1d3250">
+        <div class="fader" id="fd-h-jl" data-orientation="horizontal" data-variant="jl8000">
+          <label class="fader-label" for="fd-h-jl-input">Pan</label>
+          <span class="fader-scale" aria-hidden="true"><span>A</span><span>Mix</span><span>B</span></span>
+          <input class="fader-input" type="range" id="fd-h-jl-input" min="0" max="127" step="1" value="64" />
+          <output class="fader-value" for="fd-h-jl-input">64</output>
+        </div>
+        <div class="fader" id="fd-h-vb" data-orientation="horizontal" data-variant="vaccine-b">
+          <label class="fader-label" for="fd-h-vb-input">Pan</label>
+          <input class="fader-input" type="range" id="fd-h-vb-input" min="0" max="127" step="1" value="64" />
+          <output class="fader-value" for="fd-h-vb-input">64</output>
         </div>
       </div>
     </div>

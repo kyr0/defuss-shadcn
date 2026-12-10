@@ -8,7 +8,7 @@
   </head>
   <!-- mirrors the doc page: a two-axis bender (pitch bend, modulation), a single-axis lever, one whose forward axis
        stays where it is let go (data-spring="x"), one with a rest off centre, a disabled one, the sizes and the three
-       synth looks (on the lever and from around it), and a form -->
+       synth looks (on the lever and from around it), upright levers (plain, Vaccine B, LS-101) and a form -->
   <body style="padding: 2rem; display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; width: 900px; margin: 0">
     <div class="lever" id="lv-bender" role="group" aria-label="Bender">
       <input class="lever-x" type="range" id="lv-bend" name="bend" min="-8192" max="8191" step="1" value="0" aria-label="Pitch bend" />
@@ -30,6 +30,10 @@
     <div class="lever" id="lv-lg" data-size="lg" role="group" aria-label="Large">
       <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Large" />
     </div>
+    <div class="lever" id="lv-up" data-orientation="vertical" role="group" aria-label="Upright">
+      <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+      <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+    </div>
     <div style="display: flex; gap: 1.5rem; padding: 1rem; background: #1d3250">
       <div class="lever" id="lv-jl" data-variant="jl8000" role="group" aria-label="JL-8000 lever">
         <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
@@ -41,6 +45,15 @@
       </div>
       <div data-variant="ls101">
         <div class="lever" id="lv-ls" role="group" aria-label="LS-101 bender">
+          <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bender" />
+        </div>
+      </div>
+      <div class="lever" id="lv-vb-up" data-variant="vaccine-b" data-orientation="vertical" role="group" aria-label="Vaccine B upright">
+        <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bend" />
+        <input class="lever-y" type="range" min="0" max="1" step="any" value="0" aria-label="Modulation" />
+      </div>
+      <div data-variant="ls101">
+        <div class="lever" id="lv-ls-up" data-orientation="vertical" role="group" aria-label="LS-101 upright bender">
           <input class="lever-x" type="range" min="-1" max="1" step="any" value="0" aria-label="Bender" />
         </div>
       </div>

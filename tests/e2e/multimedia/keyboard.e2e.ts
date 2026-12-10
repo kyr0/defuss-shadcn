@@ -255,6 +255,26 @@ try {
     const hl = (id: string) => page.$eval(`#${id}`, (e) => getComputedStyle(e).getPropertyValue('--keyboard-highlight').trim());
     assert.deepEqual(await Promise.all(['kb-jl', 'kb-vb', 'kb-ls'].map(hl)), ['rgb(255 106 42 / 0.75)', 'rgb(255 210 63 / 0.8)', 'rgb(239 178 95 / 0.85)']);
     assert.equal(await page.$$eval('#kb-ls .keyboard-key', (ks) => ks.length), 32);
+    assert.equal(await h('kb-vb'), 160, 'the Vaccine B keys are long (10rem)');
+  });
+
+  // VERIFIED defect (the maintainer, 2026-12-10): a key held down in a synth look showed a white ring - the theme's
+  // border colour - over the dark bed; the look's own lip now draws it
+  await check('a key held down in a synth look keeps the look: no ring in the theme colour', async () => {
+    for (const id of ['kb-jl', 'kb-vb', 'kb-ls']) {
+      for (const sel of ['.keyboard-key:not([data-black])', '.keyboard-key[data-black]']) {
+        const key = page.locator(`#${id} ${sel}`).nth(1);
+        const b = (await key.boundingBox())!;
+        await page.mouse.move(b.x + b.width / 2, b.y + b.height - 6);
+        await page.mouse.down();
+        const [down, shadow] = await key.evaluate((k) => [k.hasAttribute('data-down'), getComputedStyle(k).boxShadow]);
+        await page.mouse.up();
+        assert.ok(down, `${id} ${sel} held`);
+        assert.ok(!/okl(ch|ab)\(/.test(shadow as string), `${id} ${sel}: ${shadow}`);
+        assert.ok(!/0px 0px 0px 1px/.test(shadow as string), `${id} ${sel}: no 1px ring - ${shadow}`);
+      }
+    }
+    await heard(page);
   });
 
   await check('setState(name, getState().config) changes nothing', async () => {

@@ -108,21 +108,51 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection
 </div>
 ```
 
-```html example label="Synth looks" hint="The JL-8000's ribbed blue strip with an orange marker, the Vaccine B's black rubber with a yellow one and the LS-101's slot in the aluminium with an amber one - each from the look on the element around it."
+```html example label="Synth looks" hint="The JL-8000's ribbed blue strip with an orange marker, the Vaccine B's black rubber with a yellow one and the LS-101's slot in the aluminium with an amber one - each from the look on the element around it, lying and upright: an upright strip's ribs and shading turn with it."
 <div class="grid gap-3">
-  <div class="p-3" data-variant="jl8000" style="background: #1d3250">
+  <div class="flex items-center gap-4 p-3" data-variant="jl8000" style="background: #1d3250">
     <div class="ribbon"
       ><input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="JL-8000 ribbon"
     /></div>
+    <div class="ribbon" data-orientation="vertical" data-size="sm"
+      ><input
+        class="ribbon-input"
+        type="range"
+        min="-1"
+        max="1"
+        step="any"
+        value="0"
+        aria-label="JL-8000 upright ribbon"
+    /></div>
   </div>
-  <div class="p-3" data-variant="vaccine-b" style="background: #141210">
+  <div class="flex items-center gap-4 p-3" data-variant="vaccine-b" style="background: #141210">
     <div class="ribbon"
       ><input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="Vaccine B ribbon"
     /></div>
+    <div class="ribbon" data-orientation="vertical" data-size="sm"
+      ><input
+        class="ribbon-input"
+        type="range"
+        min="-1"
+        max="1"
+        step="any"
+        value="0"
+        aria-label="Vaccine B upright ribbon"
+    /></div>
   </div>
-  <div class="p-3" data-variant="ls101" style="background: #7d8082">
+  <div class="flex items-center gap-4 p-3" data-variant="ls101" style="background: #7d8082">
     <div class="ribbon"
       ><input class="ribbon-input" type="range" min="-1" max="1" step="any" value="0" aria-label="LS-101 ribbon"
+    /></div>
+    <div class="ribbon" data-orientation="vertical" data-size="sm"
+      ><input
+        class="ribbon-input"
+        type="range"
+        min="-1"
+        max="1"
+        step="any"
+        value="0"
+        aria-label="LS-101 upright ribbon"
     /></div>
   </div>
 </div>

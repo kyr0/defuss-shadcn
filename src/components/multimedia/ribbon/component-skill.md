@@ -50,7 +50,7 @@ unless the ribbon holds (`data-hold`): then it stays until the hold is let go.
 | `data-mode="absolute"` | The value where the finger is (default) |
 | `data-mode="relative"` | The value moves by as far as the finger slides from where it landed - no jump on touch |
 | `data-hold` | The value stays when the finger lets go; removing it returns the value to rest |
-| `data-orientation="vertical"` | Upright, the minimum at the bottom |
+| `data-orientation="vertical"` | Upright, the minimum at the bottom - a look's ribs and shading turn with the strip |
 
 A look set on any element around the strip - a [Synth Panel](../synth-panel/component-skill.md) - applies when the
 ribbon has no `data-variant` of its own.
