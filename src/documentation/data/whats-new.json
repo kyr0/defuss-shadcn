@@ -2,11 +2,12 @@
   "version": 1,
   "releases": [
     {
-      "version": "unreleased",
+      "version": "0.10.4",
       "created": [],
       "updated": [
         "fader",
         "index",
+        "installation",
         "keyboard",
         "knob",
         "lever",

@@ -5,7 +5,8 @@
       "date": "December 10, 2026",
       "commits": [
         "feat(multimedia): lying faders, upright lever and ribbon, synth keybeds"
-      ]
+      ],
+      "hash": "2f2ebfedd"
     },
     {
       "version": "v0.10.3",

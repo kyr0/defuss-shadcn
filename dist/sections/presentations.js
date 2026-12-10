@@ -1,7 +1,7 @@
 // dist/components/presentation/presentation.js
 var __df$core = globalThis.df$;
 var __df$shared = __df$core && __df$core.shadcn && __df$core.shadcn.shared;
-if (!__df$shared || __df$shared.abi !== "0.10.3") {
+if (!__df$shared || __df$shared.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals, animateCount, bindGlobalKeys, clampIndex, coerceIndex, draw, entrance, anim, defussQuery, componentState, bindComponent } = __df$shared;
@@ -430,5 +430,5 @@ function init() {
 init();
 new MutationObserver(init).observe(document, { childList: true, subtree: true });
 
-//# debugId=CAF3B48DFD5578D564756E2164756E21
+//# debugId=2D85EE7F568A5CDF64756E2164756E21
 //# sourceMappingURL=presentations.js.map

@@ -1,7 +1,7 @@
 // dist/components/video/video.js
 var __df$core = globalThis.df$;
 var __df$shared = __df$core && __df$core.shadcn && __df$core.shadcn.shared;
-if (!__df$shared || __df$shared.abi !== "0.10.3") {
+if (!__df$shared || __df$shared.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals, defussQuery, componentState, bindComponent, bindMedia, mediaApply, mediaMarkup, mediaRead, mediaTracks } = __df$shared;
@@ -108,7 +108,7 @@ new MutationObserver(init).observe(document, { childList: true, subtree: true })
 // dist/components/audio/audio.js
 var __df$core2 = globalThis.df$;
 var __df$shared2 = __df$core2 && __df$core2.shadcn && __df$core2.shadcn.shared;
-if (!__df$shared2 || __df$shared2.abi !== "0.10.3") {
+if (!__df$shared2 || __df$shared2.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals2, defussQuery: defussQuery2, componentState: componentState2, bindComponent: bindComponent2, bindMedia: bindMedia2, mediaApply: mediaApply2, mediaMarkup: mediaMarkup2, mediaRead: mediaRead2, mediaTracks: mediaTracks2 } = __df$shared2;
@@ -202,7 +202,7 @@ new MutationObserver(init2).observe(document, { childList: true, subtree: true }
 // dist/components/media-timeline/media-timeline.js
 var __df$core3 = globalThis.df$;
 var __df$shared3 = __df$core3 && __df$core3.shadcn && __df$core3.shadcn.shared;
-if (!__df$shared3 || __df$shared3.abi !== "0.10.3") {
+if (!__df$shared3 || __df$shared3.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals3, defussQuery: defussQuery3, componentState: componentState3, bindComponent: bindComponent3, bindGlobalKeys, mediaOf, mediaTextTracks, mediaTime, textLocale } = __df$shared3;
@@ -1056,7 +1056,7 @@ new MutationObserver(init3).observe(document, { childList: true, subtree: true }
 // dist/components/fretboard/fretboard.js
 var __df$core4 = globalThis.df$;
 var __df$shared4 = __df$core4 && __df$core4.shadcn && __df$core4.shadcn.shared;
-if (!__df$shared4 || __df$shared4.abi !== "0.10.3") {
+if (!__df$shared4 || __df$shared4.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals4, defussQuery: defussQuery4, componentState: componentState4, bindComponent: bindComponent4, bindGlobalKeys: bindGlobalKeys2, mediaTime: mediaTime2 } = __df$shared4;
@@ -2272,7 +2272,7 @@ new MutationObserver(init4).observe(document, { childList: true, subtree: true }
 // dist/components/fretboard-neck/fretboard-neck.js
 var __df$core5 = globalThis.df$;
 var __df$shared5 = __df$core5 && __df$core5.shadcn && __df$core5.shadcn.shared;
-if (!__df$shared5 || __df$shared5.abi !== "0.10.3") {
+if (!__df$shared5 || __df$shared5.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals5, defussQuery: defussQuery5, componentState: componentState5, bindComponent: bindComponent5 } = __df$shared5;
@@ -2505,7 +2505,7 @@ new MutationObserver(init5).observe(document, { childList: true, subtree: true }
 // dist/components/chord-chart/chord-chart.js
 var __df$core6 = globalThis.df$;
 var __df$shared6 = __df$core6 && __df$core6.shadcn && __df$core6.shadcn.shared;
-if (!__df$shared6 || __df$shared6.abi !== "0.10.3") {
+if (!__df$shared6 || __df$shared6.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals6, defussQuery: defussQuery6, componentState: componentState6, bindComponent: bindComponent6 } = __df$shared6;
@@ -2680,7 +2680,7 @@ new MutationObserver(init6).observe(document, { childList: true, subtree: true }
 // dist/components/knob/knob.js
 var __df$core7 = globalThis.df$;
 var __df$shared7 = __df$core7 && __df$core7.shadcn && __df$core7.shadcn.shared;
-if (!__df$shared7 || __df$shared7.abi !== "0.10.3") {
+if (!__df$shared7 || __df$shared7.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals7, defussQuery: defussQuery7, componentState: componentState7, bindComponent: bindComponent7, textLocale: textLocale2 } = __df$shared7;
@@ -3325,7 +3325,7 @@ new MutationObserver(init7).observe(document, { childList: true, subtree: true }
 // dist/components/fader/fader.js
 var __df$core8 = globalThis.df$;
 var __df$shared8 = __df$core8 && __df$core8.shadcn && __df$core8.shadcn.shared;
-if (!__df$shared8 || __df$shared8.abi !== "0.10.3") {
+if (!__df$shared8 || __df$shared8.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals8, defussQuery: defussQuery8, componentState: componentState8, bindComponent: bindComponent8, textLocale: textLocale3 } = __df$shared8;
@@ -3603,7 +3603,7 @@ new MutationObserver(init8).observe(document, { childList: true, subtree: true }
 // dist/components/haptic-button/haptic-button.js
 var __df$core9 = globalThis.df$;
 var __df$shared9 = __df$core9 && __df$core9.shadcn && __df$core9.shadcn.shared;
-if (!__df$shared9 || __df$shared9.abi !== "0.10.3") {
+if (!__df$shared9 || __df$shared9.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals9, defussQuery: defussQuery9, componentState: componentState9, bindComponent: bindComponent9 } = __df$shared9;
@@ -3776,7 +3776,7 @@ new MutationObserver(init9).observe(document, { childList: true, subtree: true }
 // dist/components/led/led.js
 var __df$core10 = globalThis.df$;
 var __df$shared10 = __df$core10 && __df$core10.shadcn && __df$core10.shadcn.shared;
-if (!__df$shared10 || __df$shared10.abi !== "0.10.3") {
+if (!__df$shared10 || __df$shared10.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals10, defussQuery: defussQuery10, componentState: componentState10, bindComponent: bindComponent10 } = __df$shared10;
@@ -3885,7 +3885,7 @@ new MutationObserver(init10).observe(document, { childList: true, subtree: true 
 // dist/components/lcd/lcd.js
 var __df$core11 = globalThis.df$;
 var __df$shared11 = __df$core11 && __df$core11.shadcn && __df$core11.shadcn.shared;
-if (!__df$shared11 || __df$shared11.abi !== "0.10.3") {
+if (!__df$shared11 || __df$shared11.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals11, defussQuery: defussQuery11, componentState: componentState11, bindComponent: bindComponent11 } = __df$shared11;
@@ -4173,7 +4173,7 @@ new MutationObserver(init11).observe(document, { childList: true, subtree: true 
 // dist/components/keyboard/keyboard.js
 var __df$core12 = globalThis.df$;
 var __df$shared12 = __df$core12 && __df$core12.shadcn && __df$core12.shadcn.shared;
-if (!__df$shared12 || __df$shared12.abi !== "0.10.3") {
+if (!__df$shared12 || __df$shared12.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals12, defussQuery: defussQuery12, componentState: componentState12, bindComponent: bindComponent12 } = __df$shared12;
@@ -4533,7 +4533,7 @@ new MutationObserver(init12).observe(document, { childList: true, subtree: true 
 // dist/components/lever/lever.js
 var __df$core13 = globalThis.df$;
 var __df$shared13 = __df$core13 && __df$core13.shadcn && __df$core13.shadcn.shared;
-if (!__df$shared13 || __df$shared13.abi !== "0.10.3") {
+if (!__df$shared13 || __df$shared13.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals13, defussQuery: defussQuery13, componentState: componentState13, bindComponent: bindComponent13 } = __df$shared13;
@@ -4758,7 +4758,7 @@ new MutationObserver(init13).observe(document, { childList: true, subtree: true 
 // dist/components/ribbon/ribbon.js
 var __df$core14 = globalThis.df$;
 var __df$shared14 = __df$core14 && __df$core14.shadcn && __df$core14.shadcn.shared;
-if (!__df$shared14 || __df$shared14.abi !== "0.10.3") {
+if (!__df$shared14 || __df$shared14.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals14, defussQuery: defussQuery14, componentState: componentState14, bindComponent: bindComponent14 } = __df$shared14;
@@ -4948,7 +4948,7 @@ new MutationObserver(init14).observe(document, { childList: true, subtree: true 
 // dist/components/envelope/envelope.js
 var __df$core15 = globalThis.df$;
 var __df$shared15 = __df$core15 && __df$core15.shadcn && __df$core15.shadcn.shared;
-if (!__df$shared15 || __df$shared15.abi !== "0.10.3") {
+if (!__df$shared15 || __df$shared15.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals15, defussQuery: defussQuery15, componentState: componentState15, bindComponent: bindComponent15, textLocale: textLocale4 } = __df$shared15;
@@ -6545,7 +6545,7 @@ new MutationObserver(init15).observe(document, { childList: true, subtree: true 
 // dist/components/tacho/tacho.js
 var __df$core16 = globalThis.df$;
 var __df$shared16 = __df$core16 && __df$core16.shadcn && __df$core16.shadcn.shared;
-if (!__df$shared16 || __df$shared16.abi !== "0.10.3") {
+if (!__df$shared16 || __df$shared16.abi !== "0.10.4") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals: defussGlobals16, defussQuery: defussQuery16, componentState: componentState16, bindComponent: bindComponent16, textLocale: textLocale5 } = __df$shared16;
@@ -7135,5 +7135,5 @@ df$16.tacho = {
 init16();
 new MutationObserver(init16).observe(document, { childList: true, subtree: true });
 
-//# debugId=5BA16C120336941D64756E2164756E21
+//# debugId=DE048EDFFA3D92AA64756E2164756E21
 //# sourceMappingURL=multimedia.js.map
