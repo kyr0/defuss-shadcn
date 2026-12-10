@@ -24,16 +24,16 @@
   "withoutJs": 182,
   "totalSize": 5233724,
   "totalSizeMinified": 2626691,
-  "totalSizeGz": 1472262,
-  "totalSizeGzMinified": 851832,
+  "totalSizeGz": 1472294,
+  "totalSizeGzMinified": 851847,
   "bundle": {
     "jsSize": 1401258,
     "jsSizeMinified": 818352,
     "cssSize": 1732990,
     "cssSizeMinified": 1006493,
-    "totalSizeGz": 682068,
-    "totalSizeGzMinified": 438451,
-    "jsSizeGzMinified": 258594,
+    "totalSizeGz": 682069,
+    "totalSizeGzMinified": 438452,
+    "jsSizeGzMinified": 258595,
     "cssSizeGzMinified": 179857
   },
   "core": {
@@ -41,7 +41,7 @@
     "jsSizeMinified": 104365,
     "cssSize": 134461,
     "cssSizeMinified": 109277,
-    "totalSizeGz": 62023,
+    "totalSizeGz": 62022,
     "totalSizeGzMinified": 45575,
     "jsSizeGzMinified": 35659,
     "cssSizeGzMinified": 9916
@@ -52,7 +52,7 @@
       "jsSizeMinified": 47341,
       "cssSize": 25048,
       "cssSizeMinified": 16078,
-      "totalSizeGz": 26227,
+      "totalSizeGz": 26224,
       "totalSizeGzMinified": 20015,
       "jsSizeGzMinified": 16380,
       "cssSizeGzMinified": 3635
@@ -92,9 +92,9 @@
       "jsSizeMinified": 53856,
       "cssSize": 13798,
       "cssSizeMinified": 9960,
-      "totalSizeGz": 29797,
-      "totalSizeGzMinified": 22502,
-      "jsSizeGzMinified": 20137,
+      "totalSizeGz": 29798,
+      "totalSizeGzMinified": 22503,
+      "jsSizeGzMinified": 20138,
       "cssSizeGzMinified": 2365
     },
     "shaders": {
@@ -112,7 +112,7 @@
       "jsSizeMinified": 161244,
       "cssSize": 78190,
       "cssSizeMinified": 61889,
-      "totalSizeGz": 80294,
+      "totalSizeGz": 80293,
       "totalSizeGzMinified": 63591,
       "jsSizeGzMinified": 53648,
       "cssSizeGzMinified": 9943
@@ -132,7 +132,7 @@
       "jsSizeMinified": 17378,
       "cssSize": 9165,
       "cssSizeMinified": 5595,
-      "totalSizeGz": 10883,
+      "totalSizeGz": 10880,
       "totalSizeGzMinified": 8175,
       "jsSizeGzMinified": 6663,
       "cssSizeGzMinified": 1512
@@ -168,9 +168,9 @@
       "jsSizeMinified": 9832,
       "cssSize": 18872,
       "cssSizeMinified": 8975,
-      "totalSizeGz": 10151,
-      "totalSizeGzMinified": 5987,
-      "jsSizeGzMinified": 3832,
+      "totalSizeGz": 10150,
+      "totalSizeGzMinified": 5986,
+      "jsSizeGzMinified": 3831,
       "cssSizeGzMinified": 2155
     },
     "primitives": {
@@ -197,7 +197,7 @@
       "jsSizeMinified": 3976,
       "cssSize": 56184,
       "cssSizeMinified": 25810,
-      "totalSizeGz": 16275,
+      "totalSizeGz": 16274,
       "totalSizeGzMinified": 7459,
       "jsSizeGzMinified": 1649,
       "cssSizeGzMinified": 5810
@@ -226,9 +226,9 @@
       "jsSizeMinified": 4896,
       "cssSize": 46376,
       "cssSizeMinified": 23733,
-      "totalSizeGz": 12122,
-      "totalSizeGzMinified": 6570,
-      "jsSizeGzMinified": 1666,
+      "totalSizeGz": 12123,
+      "totalSizeGzMinified": 6571,
+      "jsSizeGzMinified": 1667,
       "cssSizeGzMinified": 4904
     },
     "forms-inputs": {
@@ -291,7 +291,7 @@
       "jsSizeMinified": 60031,
       "cssSize": 28708,
       "cssSizeMinified": 18244,
-      "totalSizeGz": 32284,
+      "totalSizeGz": 32281,
       "totalSizeGzMinified": 24491,
       "jsSizeGzMinified": 20446,
       "cssSizeGzMinified": 4045
@@ -315,8 +315,8 @@
       "cssSize": 11170,
       "cssSizeMinified": 7126,
       "totalSizeGz": 15038,
-      "totalSizeGzMinified": 11485,
-      "jsSizeGzMinified": 9564,
+      "totalSizeGzMinified": 11486,
+      "jsSizeGzMinified": 9565,
       "cssSizeGzMinified": 1921
     },
     "data-display": {
@@ -397,7 +397,7 @@
       "jsSizeMinified": 157815,
       "cssSize": 148593,
       "cssSizeMinified": 95043,
-      "totalSizeGz": 92954,
+      "totalSizeGz": 92955,
       "totalSizeGzMinified": 66216,
       "jsSizeGzMinified": 49128,
       "cssSizeGzMinified": 17088
@@ -422,7 +422,7 @@
       "jsSizeMinified": 90189,
       "cssSize": 48130,
       "cssSizeMinified": 29691,
-      "totalSizeGz": 46826,
+      "totalSizeGz": 46827,
       "totalSizeGzMinified": 33611,
       "jsSizeGzMinified": 28220,
       "cssSizeGzMinified": 5391
@@ -468,7 +468,7 @@
       "jsSizeMinified": 56270,
       "cssSize": 63205,
       "cssSizeMinified": 42715,
-      "totalSizeGz": 38098,
+      "totalSizeGz": 38099,
       "totalSizeGzMinified": 28062,
       "jsSizeGzMinified": 19801,
       "cssSizeGzMinified": 8261
@@ -496,7 +496,7 @@
       "jsSizeMinified": 161244,
       "cssSize": 78190,
       "cssSizeMinified": 61889,
-      "totalSizeGz": 80294,
+      "totalSizeGz": 80293,
       "totalSizeGzMinified": 63591,
       "jsSizeGzMinified": 53648,
       "cssSizeGzMinified": 9943
@@ -571,9 +571,9 @@
       "jsSizeMinified": 53856,
       "cssSize": 13798,
       "cssSizeMinified": 9960,
-      "totalSizeGz": 29797,
-      "totalSizeGzMinified": 22502,
-      "jsSizeGzMinified": 20137,
+      "totalSizeGz": 29798,
+      "totalSizeGzMinified": 22503,
+      "jsSizeGzMinified": 20138,
       "cssSizeGzMinified": 2365
     },
     "shaders": {
@@ -674,7 +674,7 @@
       "jsSizeMinified": 12137,
       "cssSize": 38156,
       "cssSizeMinified": 20591,
-      "totalSizeGz": 11584,
+      "totalSizeGz": 11580,
       "totalSizeGzMinified": 7443,
       "jsSizeGzMinified": 3467,
       "cssSizeGzMinified": 3976
@@ -710,9 +710,9 @@
       "jsSizeMinified": 42564,
       "cssSize": 107282,
       "cssSizeMinified": 60438,
-      "totalSizeGz": 37956,
-      "totalSizeGzMinified": 24373,
-      "jsSizeGzMinified": 14005,
+      "totalSizeGz": 37955,
+      "totalSizeGzMinified": 24374,
+      "jsSizeGzMinified": 14006,
       "cssSizeGzMinified": 10368
     },
     "application": {
@@ -742,7 +742,7 @@
       "jsSizeMinified": 90001,
       "cssSize": 90478,
       "cssSizeMinified": 51157,
-      "totalSizeGz": 52889,
+      "totalSizeGz": 52892,
       "totalSizeGzMinified": 36539,
       "jsSizeGzMinified": 26899,
       "cssSizeGzMinified": 9640
@@ -805,7 +805,7 @@
       "jsSizeMinified": 41682,
       "cssSize": 37263,
       "cssSizeMinified": 22095,
-      "totalSizeGz": 25350,
+      "totalSizeGz": 25351,
       "totalSizeGzMinified": 18724,
       "jsSizeGzMinified": 13816,
       "cssSizeGzMinified": 4908
@@ -850,9 +850,9 @@
       "jsSizeMinified": 8260,
       "cssSize": 13660,
       "cssSizeMinified": 6708,
-      "totalSizeGz": 8428,
-      "totalSizeGzMinified": 5000,
-      "jsSizeGzMinified": 3305,
+      "totalSizeGz": 8429,
+      "totalSizeGzMinified": 4999,
+      "jsSizeGzMinified": 3304,
       "cssSizeGzMinified": 1695
     },
     "papers": {
@@ -874,7 +874,7 @@
       "jsSizeMinified": 15048,
       "cssSize": 36241,
       "cssSizeMinified": 18981,
-      "totalSizeGz": 16040,
+      "totalSizeGz": 16041,
       "totalSizeGzMinified": 10206,
       "jsSizeGzMinified": 5850,
       "cssSizeGzMinified": 4356
@@ -1060,16 +1060,16 @@
       "jsSizeMinified": 27174,
       "cssSize": 630675,
       "cssSizeMinified": 380683,
-      "totalSizeGz": 105158,
-      "totalSizeGzMinified": 67176,
-      "jsSizeGzMinified": 8572,
+      "totalSizeGz": 105159,
+      "totalSizeGzMinified": 67175,
+      "jsSizeGzMinified": 8571,
       "cssSizeGzMinified": 58604
     }
   },
   "sectionBundles": {
     "count": 28,
-    "minGzMinified": 5000,
-    "maxGzMinified": 67176,
+    "minGzMinified": 4999,
+    "maxGzMinified": 67175,
     "meanGzMinified": 24412
   },
   "components": {
@@ -1094,8 +1094,8 @@
       "jsSizeMinified": 1490,
       "cssSize": 8750,
       "cssSizeMinified": 4702,
-      "totalSizeGz": 4801,
-      "totalSizeGzMinified": 2101,
+      "totalSizeGz": 4802,
+      "totalSizeGzMinified": 2102,
       "totalSize": 15093,
       "totalSizeMinified": 6192
     },
@@ -1146,7 +1146,7 @@
       "jsSizeMinified": 1403,
       "cssSize": 4433,
       "cssSizeMinified": 2775,
-      "totalSizeGz": 3197,
+      "totalSizeGz": 3198,
       "totalSizeGzMinified": 1518,
       "totalSize": 9219,
       "totalSizeMinified": 4178
@@ -1160,7 +1160,7 @@
       "cssSize": 3809,
       "cssSizeMinified": 1680,
       "totalSizeGz": 10491,
-      "totalSizeGzMinified": 4468,
+      "totalSizeGzMinified": 4469,
       "totalSize": 32143,
       "totalSizeMinified": 11562
     },
@@ -1328,7 +1328,7 @@
       "jsSizeMinified": 1384,
       "cssSize": 6956,
       "cssSizeMinified": 3370,
-      "totalSizeGz": 3960,
+      "totalSizeGz": 3961,
       "totalSizeGzMinified": 1665,
       "totalSize": 11189,
       "totalSizeMinified": 4754
@@ -1758,7 +1758,7 @@
       "cssSize": 12312,
       "cssSizeMinified": 6871,
       "totalSizeGz": 11450,
-      "totalSizeGzMinified": 5369,
+      "totalSizeGzMinified": 5370,
       "totalSize": 43204,
       "totalSizeMinified": 17863
     },
@@ -1888,7 +1888,7 @@
       "cssSize": 5456,
       "cssSizeMinified": 3203,
       "totalSizeGz": 5163,
-      "totalSizeGzMinified": 2852,
+      "totalSizeGzMinified": 2851,
       "totalSize": 15291,
       "totalSizeMinified": 7222
     },
@@ -1991,7 +1991,7 @@
       "jsSizeMinified": 8149,
       "cssSize": 4107,
       "cssSizeMinified": 2706,
-      "totalSizeGz": 6923,
+      "totalSizeGz": 6924,
       "totalSizeGzMinified": 3971,
       "totalSize": 22768,
       "totalSizeMinified": 10855
@@ -2017,7 +2017,7 @@
       "jsSizeMinified": 1429,
       "cssSize": 3632,
       "cssSizeMinified": 1776,
-      "totalSizeGz": 3203,
+      "totalSizeGz": 3204,
       "totalSizeGzMinified": 1441,
       "totalSize": 8515,
       "totalSizeMinified": 3205
@@ -2030,7 +2030,7 @@
       "jsSizeMinified": 2853,
       "cssSize": 8334,
       "cssSizeMinified": 4742,
-      "totalSizeGz": 5192,
+      "totalSizeGz": 5193,
       "totalSizeGzMinified": 2778,
       "totalSize": 15849,
       "totalSizeMinified": 7595
@@ -2057,7 +2057,7 @@
       "cssSize": 8502,
       "cssSizeMinified": 5571,
       "totalSizeGz": 11056,
-      "totalSizeGzMinified": 6432,
+      "totalSizeGzMinified": 6433,
       "totalSize": 40181,
       "totalSizeMinified": 19898
     },
@@ -2121,8 +2121,8 @@
       "jsSizeMinified": 6892,
       "cssSize": 10155,
       "cssSizeMinified": 5305,
-      "totalSizeGz": 7899,
-      "totalSizeGzMinified": 3870,
+      "totalSizeGz": 7900,
+      "totalSizeGzMinified": 3871,
       "totalSize": 27414,
       "totalSizeMinified": 12197
     },
@@ -2160,7 +2160,7 @@
       "jsSizeMinified": 33241,
       "cssSize": 10119,
       "cssSizeMinified": 6888,
-      "totalSizeGz": 22210,
+      "totalSizeGz": 22211,
       "totalSizeGzMinified": 13709,
       "totalSize": 84892,
       "totalSizeMinified": 40129
@@ -2251,8 +2251,8 @@
       "jsSizeMinified": 4541,
       "cssSize": 13177,
       "cssSizeMinified": 8779,
-      "totalSizeGz": 7167,
-      "totalSizeGzMinified": 4155,
+      "totalSizeGz": 7168,
+      "totalSizeGzMinified": 4156,
       "totalSize": 25352,
       "totalSizeMinified": 13320
     },
@@ -2304,7 +2304,7 @@
       "cssSize": 9577,
       "cssSizeMinified": 5222,
       "totalSizeGz": 6927,
-      "totalSizeGzMinified": 3744,
+      "totalSizeGzMinified": 3745,
       "totalSize": 21556,
       "totalSizeMinified": 10349
     },
@@ -2369,7 +2369,7 @@
       "cssSize": 14772,
       "cssSizeMinified": 9708,
       "totalSizeGz": 21958,
-      "totalSizeGzMinified": 12190,
+      "totalSizeGzMinified": 12191,
       "totalSize": 79450,
       "totalSizeMinified": 37640
     },
@@ -2433,7 +2433,7 @@
       "jsSizeMinified": 161396,
       "cssSize": 78125,
       "cssSizeMinified": 61847,
-      "totalSizeGz": 100787,
+      "totalSizeGz": 100788,
       "totalSizeGzMinified": 63564,
       "totalSize": 426637,
       "totalSizeMinified": 223243
@@ -2446,8 +2446,8 @@
       "jsSizeMinified": 3555,
       "cssSize": 6276,
       "cssSizeMinified": 4066,
-      "totalSizeGz": 5176,
-      "totalSizeGzMinified": 2688,
+      "totalSizeGz": 5177,
+      "totalSizeGzMinified": 2689,
       "totalSize": 16399,
       "totalSizeMinified": 7621
     },
@@ -2680,7 +2680,7 @@
       "jsSizeMinified": 14102,
       "cssSize": 7294,
       "cssSizeMinified": 4353,
-      "totalSizeGz": 12652,
+      "totalSizeGz": 12653,
       "totalSizeGzMinified": 7782,
       "totalSize": 37175,
       "totalSizeMinified": 18455
@@ -2733,7 +2733,7 @@
       "cssSize": 5566,
       "cssSizeMinified": 3738,
       "totalSizeGz": 5904,
-      "totalSizeGzMinified": 3192,
+      "totalSizeGzMinified": 3193,
       "totalSize": 18068,
       "totalSizeMinified": 8262
     },
@@ -2810,7 +2810,7 @@
       "jsSizeMinified": 3602,
       "cssSize": 2474,
       "cssSizeMinified": 1441,
-      "totalSizeGz": 3695,
+      "totalSizeGz": 3696,
       "totalSizeGzMinified": 2085,
       "totalSize": 10961,
       "totalSizeMinified": 5043
@@ -2849,8 +2849,8 @@
       "jsSizeMinified": 20640,
       "cssSize": 6366,
       "cssSizeMinified": 4014,
-      "totalSizeGz": 14304,
-      "totalSizeGzMinified": 8747,
+      "totalSizeGz": 14305,
+      "totalSizeGzMinified": 8748,
       "totalSize": 50713,
       "totalSizeMinified": 24654
     },
@@ -2927,7 +2927,7 @@
       "jsSizeMinified": 6735,
       "cssSize": 4081,
       "cssSizeMinified": 1892,
-      "totalSizeGz": 7960,
+      "totalSizeGz": 7961,
       "totalSizeGzMinified": 3646,
       "totalSize": 22670,
       "totalSizeMinified": 8627
@@ -3135,7 +3135,7 @@
       "jsSizeMinified": 3334,
       "cssSize": 4419,
       "cssSizeMinified": 2317,
-      "totalSizeGz": 4686,
+      "totalSizeGz": 4687,
       "totalSizeGzMinified": 2226,
       "totalSize": 13695,
       "totalSizeMinified": 5651
@@ -3161,7 +3161,7 @@
       "jsSizeMinified": 4168,
       "cssSize": 7384,
       "cssSizeMinified": 4347,
-      "totalSizeGz": 6059,
+      "totalSizeGz": 6060,
       "totalSizeGzMinified": 2693,
       "totalSize": 19836,
       "totalSizeMinified": 8515
@@ -3266,7 +3266,7 @@
       "cssSize": 3324,
       "cssSizeMinified": 1981,
       "totalSizeGz": 2576,
-      "totalSizeGzMinified": 1226,
+      "totalSizeGzMinified": 1227,
       "totalSize": 7314,
       "totalSizeMinified": 3028
     },
@@ -3291,7 +3291,7 @@
       "jsSizeMinified": 8314,
       "cssSize": 13599,
       "cssSizeMinified": 6659,
-      "totalSizeGz": 12275,
+      "totalSizeGz": 12276,
       "totalSizeGzMinified": 4967,
       "totalSize": 39975,
       "totalSizeMinified": 14973
@@ -3356,7 +3356,7 @@
       "jsSizeMinified": 1405,
       "cssSize": 6725,
       "cssSizeMinified": 3734,
-      "totalSizeGz": 3926,
+      "totalSizeGz": 3927,
       "totalSizeGzMinified": 1971,
       "totalSize": 11382,
       "totalSizeMinified": 5139
@@ -3447,7 +3447,7 @@
       "jsSizeMinified": 27197,
       "cssSize": 9913,
       "cssSizeMinified": 6862,
-      "totalSizeGz": 18661,
+      "totalSizeGz": 18662,
       "totalSizeGzMinified": 11486,
       "totalSize": 74949,
       "totalSizeMinified": 34059
@@ -3474,7 +3474,7 @@
       "cssSize": 11107,
       "cssSizeMinified": 7077,
       "totalSizeGz": 20639,
-      "totalSizeGzMinified": 11452,
+      "totalSizeGzMinified": 11453,
       "totalSize": 79411,
       "totalSizeMinified": 35257
     },
@@ -3720,7 +3720,7 @@
       "jsSizeMinified": 2080,
       "cssSize": 12070,
       "cssSizeMinified": 6468,
-      "totalSizeGz": 5715,
+      "totalSizeGz": 5716,
       "totalSizeGzMinified": 2981,
       "totalSize": 18355,
       "totalSizeMinified": 8548
@@ -3838,7 +3838,7 @@
       "cssSize": 6407,
       "cssSizeMinified": 3335,
       "totalSizeGz": 9291,
-      "totalSizeGzMinified": 4396,
+      "totalSizeGzMinified": 4395,
       "totalSize": 30503,
       "totalSizeMinified": 12378
     },
@@ -3889,7 +3889,7 @@
       "jsSizeMinified": 1336,
       "cssSize": 7868,
       "cssSizeMinified": 4168,
-      "totalSizeGz": 3742,
+      "totalSizeGz": 3743,
       "totalSizeGzMinified": 1817,
       "totalSize": 12296,
       "totalSizeMinified": 5504
@@ -4033,7 +4033,7 @@
       "cssSize": 6584,
       "cssSizeMinified": 3669,
       "totalSizeGz": 8221,
-      "totalSizeGzMinified": 3639,
+      "totalSizeGzMinified": 3640,
       "totalSize": 28422,
       "totalSizeMinified": 10238
     },
@@ -4084,8 +4084,8 @@
       "jsSizeMinified": 5850,
       "cssSize": 5397,
       "cssSizeMinified": 3438,
-      "totalSizeGz": 5535,
-      "totalSizeGzMinified": 3157,
+      "totalSizeGz": 5536,
+      "totalSizeGzMinified": 3158,
       "totalSize": 18798,
       "totalSizeMinified": 9288
     },
@@ -4123,8 +4123,8 @@
       "jsSizeMinified": 3005,
       "cssSize": 11647,
       "cssSizeMinified": 6892,
-      "totalSizeGz": 5537,
-      "totalSizeGzMinified": 2609,
+      "totalSizeGz": 5538,
+      "totalSizeGzMinified": 2610,
       "totalSize": 20582,
       "totalSizeMinified": 9897
     },
@@ -4240,8 +4240,8 @@
       "jsSizeMinified": 6467,
       "cssSize": 17217,
       "cssSizeMinified": 8849,
-      "totalSizeGz": 9402,
-      "totalSizeGzMinified": 4144,
+      "totalSizeGz": 9403,
+      "totalSizeGzMinified": 4145,
       "totalSize": 36073,
       "totalSizeMinified": 15316
     },
@@ -4253,7 +4253,7 @@
       "jsSizeMinified": 12455,
       "cssSize": 5298,
       "cssSizeMinified": 3157,
-      "totalSizeGz": 11553,
+      "totalSizeGz": 11554,
       "totalSizeGzMinified": 6328,
       "totalSize": 36525,
       "totalSizeMinified": 15612
@@ -4292,7 +4292,7 @@
       "jsSizeMinified": 3100,
       "cssSize": 3712,
       "cssSizeMinified": 2306,
-      "totalSizeGz": 3992,
+      "totalSizeGz": 3993,
       "totalSizeGzMinified": 2305,
       "totalSize": 11065,
       "totalSizeMinified": 5406
@@ -4331,7 +4331,7 @@
       "jsSizeMinified": 17497,
       "cssSize": 9112,
       "cssSizeMinified": 5551,
-      "totalSizeGz": 15587,
+      "totalSizeGz": 15588,
       "totalSizeGzMinified": 8163,
       "totalSize": 54156,
       "totalSizeMinified": 23048
@@ -4487,7 +4487,7 @@
       "jsSizeMinified": 1739,
       "cssSize": 2170,
       "cssSizeMinified": 1045,
-      "totalSizeGz": 2738,
+      "totalSizeGz": 2740,
       "totalSizeGzMinified": 1326,
       "totalSize": 7571,
       "totalSizeMinified": 2784
@@ -4526,7 +4526,7 @@
       "jsSizeMinified": 2579,
       "cssSize": 2324,
       "cssSizeMinified": 1489,
-      "totalSizeGz": 3511,
+      "totalSizeGz": 3512,
       "totalSizeGzMinified": 1934,
       "totalSize": 9158,
       "totalSizeMinified": 4068
@@ -4539,7 +4539,7 @@
       "jsSizeMinified": 7001,
       "cssSize": 9987,
       "cssSizeMinified": 4564,
-      "totalSizeGz": 8565,
+      "totalSizeGz": 8566,
       "totalSizeGzMinified": 3786,
       "totalSize": 29425,
       "totalSizeMinified": 11565
@@ -4771,7 +4771,7 @@
       "jsSizeMinified": 244543,
       "cssSize": 407872,
       "cssSizeMinified": 249754,
-      "totalSizeGz": 177208,
+      "totalSizeGz": 177209,
       "totalSizeGzMinified": 113788,
       "jsSizeGzMinified": 79112,
       "cssSizeGzMinified": 34676
@@ -4890,7 +4890,7 @@
       "jsSizeMinified": 174359,
       "cssSize": 361642,
       "cssSizeMinified": 222750,
-      "totalSizeGz": 136918,
+      "totalSizeGz": 136919,
       "totalSizeGzMinified": 86317,
       "jsSizeGzMinified": 56122,
       "cssSizeGzMinified": 30195
@@ -4986,7 +4986,7 @@
       "jsSizeMinified": 239153,
       "cssSize": 586506,
       "cssSizeMinified": 382641,
-      "totalSizeGz": 211973,
+      "totalSizeGz": 211972,
       "totalSizeGzMinified": 144203,
       "jsSizeGzMinified": 75985,
       "cssSizeGzMinified": 68218
@@ -5241,7 +5241,7 @@
       "jsSizeMinified": 239902,
       "cssSize": 441034,
       "cssSizeMinified": 266448,
-      "totalSizeGz": 181750,
+      "totalSizeGz": 181751,
       "totalSizeGzMinified": 116592,
       "jsSizeGzMinified": 77864,
       "cssSizeGzMinified": 38728
@@ -5294,7 +5294,7 @@
       "jsSizeMinified": 299184,
       "cssSize": 455705,
       "cssSizeMinified": 276917,
-      "totalSizeGz": 209735,
+      "totalSizeGz": 209733,
       "totalSizeGzMinified": 134527,
       "jsSizeGzMinified": 95117,
       "cssSizeGzMinified": 39410

@@ -5,7 +5,8 @@
       "date": "December 10, 2026",
       "commits": [
         "feat(multimedia): synth panel components and three synth looks"
-      ]
+      ],
+      "hash": "efb2480f3"
     },
     {
       "version": "v0.10.2",

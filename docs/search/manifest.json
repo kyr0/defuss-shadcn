@@ -1,6 +1,6 @@
 {
   "schema": "defuss-shadcn-search.v1",
-  "fingerprint": "578c585d9e664a9bdb8b9ba3bd022d0e0f7a3dd5785c0f511dcb73a1a9c14361",
+  "fingerprint": "f2b5166bbca76b94c429911e9f0525996c2288e89d0572fa2132be330109abe6",
   "model": {
     "id": "kyr0/winzling-embed-SauerkrautLM-MoEdernColBERT-1.5M-weight-space-programming",
     "revision": "bd312dffe70801e6aa4a53b287f35018aa5dd88e",
@@ -21,15 +21,15 @@
   },
   "documents": {
     "file": "documents.json.br",
-    "bytes": 265740,
-    "rawBytes": 1194812,
-    "count": 3483
+    "bytes": 271766,
+    "rawBytes": 1222395,
+    "count": 3558
   },
   "tokens": {
     "file": "tokens.bin.br",
-    "bytes": 1920566,
-    "rawBytes": 2786924,
-    "size": 43328,
+    "bytes": 1955195,
+    "rawBytes": 2840536,
+    "size": 44161,
     "dims": 128,
     "rotatedDims": 128,
     "codeBytes": 64,
