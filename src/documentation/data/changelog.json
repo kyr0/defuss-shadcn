@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "version": "v0.10.4",
+      "date": "December 10, 2026",
+      "commits": [
+        "feat(multimedia): lying faders, upright lever and ribbon, synth keybeds"
+      ]
+    },
+    {
       "version": "v0.10.3",
       "date": "December 10, 2026",
       "commits": [
