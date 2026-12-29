@@ -1,6 +1,14 @@
 {
   "entries": [
     {
+      "version": "v0.10.5",
+      "date": "December 29, 2026",
+      "commits": [
+        "chore(agents): updated agent memory after self-reflection",
+        "feat(worksheets): exercise sheets and textbook pages - 38 CSS-only components"
+      ]
+    },
+    {
       "version": "v0.10.4",
       "date": "December 10, 2026",
       "commits": [
