@@ -2,7 +2,7 @@
   "version": 1,
   "releases": [
     {
-      "version": "unreleased",
+      "version": "0.10.5",
       "created": [
         "workbook",
         "worksheet",
@@ -48,6 +48,7 @@
       ],
       "updated": [
         "index",
+        "installation",
         "system-in-numbers"
       ],
       "examples": {

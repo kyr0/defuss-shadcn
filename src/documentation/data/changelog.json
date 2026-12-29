@@ -6,7 +6,8 @@
       "commits": [
         "chore(agents): updated agent memory after self-reflection",
         "feat(worksheets): exercise sheets and textbook pages - 38 CSS-only components"
-      ]
+      ],
+      "hash": "c8d668706"
     },
     {
       "version": "v0.10.4",

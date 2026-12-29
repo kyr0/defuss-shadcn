@@ -1,7 +1,7 @@
 // dist/components/questionnaire/questionnaire.js
 var __df$core = globalThis.df$;
 var __df$shared = __df$core && __df$core.shadcn && __df$core.shadcn.shared;
-if (!__df$shared || __df$shared.abi !== "0.10.4") {
+if (!__df$shared || __df$shared.abi !== "0.10.5") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals, defussQuery, componentState, bindComponent, persisted, viewPersistence } = __df$shared;
@@ -1298,5 +1298,5 @@ function init() {
 init();
 new MutationObserver(init).observe(document, { childList: true, subtree: true });
 
-//# debugId=0614E9254F5C271564756E2164756E21
+//# debugId=0FA1FE380B7401F364756E2164756E21
 //# sourceMappingURL=questionnaire.js.map
