@@ -1,0 +1,80 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-gap-text),
+  :where(.ws-gap-text) *,
+  :where(.ws-gap-text) *::before,
+  :where(.ws-gap-text) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Gap text: a whole fill-in exercise - task head, an optional word bank, then the text with gaps. Variants:
+     prose (default: running text), sentences (numbered sentences), hint (each line starts with the gap and gives
+     the base form in brackets: "____ (Mann) schreibt einen Brief.") and dialogue (speaker | line rows). An
+     optional example line (.ws-gap-text-example) shows the solved model: "Beispiel: ____ / Der Mann ...". The
+     generous line height leaves room for handwriting. -- */
+  .ws-gap-text {
+    break-inside: avoid;
+
+    & .ws-gap-text-body {
+      margin: 0;
+      line-height: 2.05;
+      text-wrap: pretty;
+    }
+    & .ws-gap-text-body + .ws-gap-text-body {
+      margin-block-start: 0.4em;
+    }
+    & .ws-gap-text-items {
+      display: grid;
+      gap: 0.35em;
+      margin: 0;
+      padding-inline-start: 1.7em;
+      line-height: 1.95;
+
+      & > li {
+        padding-inline-start: 0.2em;
+      }
+      & > li::marker {
+        font-weight: 600;
+      }
+    }
+    & .ws-gap-text-example {
+      margin: 0 0 0.6em;
+      line-height: 1.95;
+    }
+    & .ws-gap-text-example-label {
+      margin-inline-end: 0.4em;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    & .ws-gap-text-dialogue {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 0.3em 1em;
+      margin: 0;
+      line-height: 1.95;
+
+      & dt {
+        font-weight: 700;
+      }
+      & dd {
+        margin: 0;
+      }
+    }
+
+    /* "____ (Frau) spielt mit den Kindern." - the gap leads, no numbers */
+    &[data-variant="hint"] .ws-gap-text-items {
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        padding: 0;
+      }
+    }
+    & .ws-gap-text-hint {
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+    &[data-variant="hint"] .ws-gap-text-hint {
+      color: inherit;
+    }
+  }
+}

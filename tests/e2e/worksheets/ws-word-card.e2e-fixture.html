@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>ws-word-card e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/ws-word-card/ws-word-card.css" />
+    <style>body { padding: 2rem; margin: 0; font-family: sans-serif; } body > section.fx { margin-block-end: 2.5rem; }</style>
+  </head>
+  <body>
+    <!-- generated from pages/worksheets/ws-word-card.mdx's example fences -->
+    <section class="fx" id="fx-card-default">
+<p style="display: flex; flex-wrap: wrap; gap: 1em"
+  ><span class="ws-word-card">Mama</span> <span class="ws-word-card">Oma</span> <span class="ws-word-card">Mia</span></p
+>
+    </section>
+    <section class="fx" id="fx-outline">
+<p style="display: flex; flex-wrap: wrap; gap: 1em"
+  ><span class="ws-word-card" data-variant="outline">Ma<span data-tone="muted">ma</span></span>
+  <span class="ws-word-card" data-variant="outline">Mi<span data-tone="muted">mi</span></span></p
+>
+    </section>
+    <section class="fx" id="fx-chip">
+<p
+  >Hören Sie: <span class="ws-word-card" data-variant="chip"><b>Bun</b>destag</span>
+  <span class="ws-word-card" data-variant="chip"><b>Land</b>tag</span></p
+>
+    </section>
+    <section class="fx" id="fx-sizes">
+<p style="display: flex; flex-wrap: wrap; gap: 1em; align-items: center"
+  ><span class="ws-word-card" data-size="sm">Mond</span> <span class="ws-word-card" data-size="lg">Mond</span></p
+>
+    </section>
+  </body>
+</html>

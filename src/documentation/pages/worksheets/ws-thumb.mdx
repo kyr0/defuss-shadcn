@@ -1,0 +1,145 @@
+---
+title: "Thumb Index"
+description: "The coloured tab at the outer edge of a book page that finds a unit in the closed book: the number and the name of the unit, one step lower per unit."
+slug: "ws-thumb"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-thumb" title="Thumb Index" component="ws-thumb">
+  The thumb index of a textbook: a tab at the outer edge of every page with the number and the name of the unit, set sideways. Each unit sits one step lower, so the tabs of a closed book form a ladder. On a book page (<code>data-page</code> on a <DocLink href="worksheet.html">Worksheet</DocLink>) it moves to the paper edge, right or left.
+</PageHeader>
+
+<SkillPanel component="ws-thumb">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;p class="ws-thumb"&gt;</code> with a <code>.ws-thumb-number</code> and a <code>.ws-thumb-name</code>, set vertically. <code>--ws-thumb-index</code> and <code>--ws-thumb-count</code> place it on the page (tab 4 of 8).</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/writing-mode" title="the unit name runs down the edge"><code>writing-mode</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-combine-upright" title="the number stands upright in the vertical text"><code>text-combine-upright</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark" title="the unit colours in light and dark"><code>light-dark()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust" title="the coloured art survives printing"><code>print-color-adjust</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="system colours, the art dropped"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-thumb</code>
+    <code>.ws-thumb-number</code>
+    <code>.ws-thumb-name</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>solid</code> (default), <code>outline</code>, <code>cut</code>; <code>data-tone</code>: <code>teal</code>, <code>blue</code>, <code>violet</code>, <code>rose</code>, <code>red</code>, <code>orange</code>, <code>green</code>; <code>data-side</code>: <code>left</code>, <code>right</code>; <code>--ws-thumb-index</code>, <code>--ws-thumb-count</code>: integers.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Solid (default)" schema="none" hint="A filled tab, the number upright, the name running down."
+<p class="ws-thumb" data-tone="teal"
+  ><span class="ws-thumb-number">4</span> <span class="ws-thumb-name">Wohnen</span></p
+>
+```
+
+```html example label="Outline" schema="none" hint="A framed tab, open at the paper edge."
+<p class="ws-thumb" data-variant="outline" data-tone="rose"
+  ><span class="ws-thumb-number">4</span> <span class="ws-thumb-name">Wohnen</span></p
+>
+```
+
+```html example label="Cut" schema="none" hint="A half-round notch with the number only."
+<p class="ws-thumb" data-variant="cut" data-tone="green"
+  ><span class="ws-thumb-number">4</span> <span class="ws-thumb-name">Wohnen</span></p
+>
+```
+
+```html example label="Left edge" schema="none" hint="data-side=left turns the round corners to the other side."
+<p class="ws-thumb" data-tone="violet" data-side="left"
+  ><span class="ws-thumb-number">4</span> <span class="ws-thumb-name">Wohnen</span></p
+>
+```
+
+## On the page
+
+```html example label="Four units" schema="none" hint="--ws-thumb-index 1 to 4 of 4: the tabs step down the edge, each unit in its colour."
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem">
+  <article
+    class="worksheet"
+    data-page="right"
+    data-size="a5"
+    data-tone="teal"
+    lang="de"
+    aria-label="Seite mit Griffregister 1"
+  >
+    <p class="ws-thumb" style="--ws-thumb-index: 1; --ws-thumb-count: 4"
+      ><span class="ws-thumb-number">1</span> <span class="ws-thumb-name">Ich</span></p
+    >
+    <div class="worksheet-body"></div>
+    <footer class="ws-page-footer">
+      <p class="ws-page-footer-topic">Ich</p>
+      <p class="ws-page-number">13</p>
+    </footer>
+  </article>
+  <article
+    class="worksheet"
+    data-page="right"
+    data-size="a5"
+    data-tone="green"
+    lang="de"
+    aria-label="Seite mit Griffregister 2"
+  >
+    <p class="ws-thumb" style="--ws-thumb-index: 2; --ws-thumb-count: 4"
+      ><span class="ws-thumb-number">2</span> <span class="ws-thumb-name">Essen</span></p
+    >
+    <div class="worksheet-body"></div>
+    <footer class="ws-page-footer">
+      <p class="ws-page-footer-topic">Essen</p>
+      <p class="ws-page-number">25</p>
+    </footer>
+  </article>
+  <article
+    class="worksheet"
+    data-page="right"
+    data-size="a5"
+    data-tone="orange"
+    lang="de"
+    aria-label="Seite mit Griffregister 3"
+  >
+    <p class="ws-thumb" style="--ws-thumb-index: 3; --ws-thumb-count: 4"
+      ><span class="ws-thumb-number">3</span> <span class="ws-thumb-name">Arbeit</span></p
+    >
+    <div class="worksheet-body"></div>
+    <footer class="ws-page-footer">
+      <p class="ws-page-footer-topic">Arbeit</p>
+      <p class="ws-page-number">37</p>
+    </footer>
+  </article>
+  <article
+    class="worksheet"
+    data-page="right"
+    data-size="a5"
+    data-tone="violet"
+    lang="de"
+    aria-label="Seite mit Griffregister 4"
+  >
+    <p class="ws-thumb" style="--ws-thumb-index: 4; --ws-thumb-count: 4"
+      ><span class="ws-thumb-number">4</span> <span class="ws-thumb-name">Wohnen</span></p
+    >
+    <div class="worksheet-body"></div>
+    <footer class="ws-page-footer">
+      <p class="ws-page-footer-topic">Wohnen</p>
+      <p class="ws-page-number">49</p>
+    </footer>
+  </article>
+</div>
+```
+
+<SourceFiles component="ws-thumb" />
+</DocPage>

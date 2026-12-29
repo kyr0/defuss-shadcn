@@ -1,0 +1,57 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-self-check),
+  :where(.ws-self-check) *,
+  :where(.ws-self-check) *::before,
+  :where(.ws-self-check) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Self-check: "Jetzt kann ich ..." - can-do statements, each with a ws-face-scale. Variants: list (default:
+     arrow bullets, the faces at the end of the line) and table (ruled rows under a legend row). -- */
+  .ws-self-check {
+    break-inside: avoid;
+
+    & .ws-self-check-items {
+      display: grid;
+      gap: 0.35em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        grid-template-columns: 1.3em minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.5em;
+
+        &::before {
+          content: "→";
+          font-weight: 700;
+        }
+      }
+    }
+    & .ws-self-check-legend {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.8em;
+      margin: 0 0 0.3em;
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-size: 0.8em;
+    }
+
+    &[data-variant="table"] .ws-self-check-items {
+      gap: 0;
+
+      & > li {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding-block: 0.35em;
+        border-block-end: 1px solid var(--border);
+
+        &::before {
+          content: none;
+        }
+      }
+    }
+  }
+}

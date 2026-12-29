@@ -1,0 +1,125 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-choice),
+  :where(.ws-choice) *,
+  :where(.ws-choice) *::before,
+  :where(.ws-choice) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Choice: one option to tick - a native checkbox or radio in a <label>, drawn as the box or circle a
+     printed sheet has. A ticked box shows a cross (a learner on screen, a print shows it empty); data-example
+     crosses it for the solved first item; data-correct marks the key, which an ancestor with
+     data-answers="shown" crosses in the solution colour. Variants: box (default), circle, pill (an option
+     inside a sentence, in a shaded box) and syllable (a first reader's large circle with large text). -- */
+  .ws-choice {
+    --_ws-cross:
+      linear-gradient(
+        45deg,
+        transparent calc(50% - 0.075em),
+        currentColor calc(50% - 0.075em) calc(50% + 0.075em),
+        transparent calc(50% + 0.075em)
+      ),
+      linear-gradient(
+        -45deg,
+        transparent calc(50% - 0.075em),
+        currentColor calc(50% - 0.075em) calc(50% + 0.075em),
+        transparent calc(50% + 0.075em)
+      );
+
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    line-height: 1.35;
+    cursor: pointer;
+
+    & > input {
+      appearance: none;
+      flex: none;
+      inline-size: 1em;
+      block-size: 1em;
+      margin: 0;
+      border: 1.2px solid var(--_ws-ink, var(--card-foreground));
+      border-radius: 2px;
+      background: var(--card) no-repeat center / 100% 100%;
+      color: var(--_ws-ink, var(--card-foreground));
+      cursor: pointer;
+      translate: 0 0.14em;
+
+      &:checked {
+        background-image: var(--_ws-cross);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+      &:disabled {
+        cursor: default;
+      }
+    }
+    &[data-example] > input {
+      background-image: var(--_ws-cross);
+      color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+    }
+
+    &[data-variant="circle"] > input {
+      border-radius: 50%;
+    }
+    &[data-variant="pill"] {
+      padding: 0.05em 0.5em 0.1em 0.4em;
+      border-radius: 3px;
+      background: var(--_ws-chip, var(--muted));
+    }
+    /* a first reader: a large grey circle, large text, the example crossed in red */
+    &[data-variant="syllable"] {
+      align-items: center;
+      gap: 0.5em;
+      font-size: 1.7em;
+      line-height: 1.15;
+
+      & > input {
+        inline-size: 1.05em;
+        block-size: 1.05em;
+        border: 1.5px solid var(--_ws-muted, var(--muted-foreground));
+        border-radius: 50%;
+        translate: none;
+      }
+      &[data-example] > input {
+        color: var(--_ws-mark, var(--destructive));
+        background-size: 125% 125%;
+      }
+    }
+
+    &[data-size="sm"] {
+      font-size: 0.9em;
+    }
+    &[data-size="lg"] {
+      font-size: 1.2em;
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-choice[data-correct]:not([data-example]) > input {
+    background-image: var(--_ws-cross);
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    border-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-choice > input {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-choice[data-variant="syllable"] > input {
+      border-color: var(--card-foreground);
+    }
+  }
+}

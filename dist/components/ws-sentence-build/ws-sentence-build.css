@@ -1,0 +1,42 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-sentence-build),
+  :where(.ws-sentence-build) *,
+  :where(.ws-sentence-build) *::before,
+  :where(.ws-sentence-build) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Sentence building: put words in order or transform a sentence, and write the result on a line. Each item is
+     ws-tiles (the scrambled words) or a prompt sentence, then ws-write-lines - its line carries the solved
+     sentence (data-solution). Variants: tiles (default) and transform (a sentence to rewrite: Aktiv → Passiv,
+     present → perfect). -- */
+  .ws-sentence-build {
+    break-inside: avoid;
+
+    & .ws-sentence-build-items {
+      display: grid;
+      gap: 0.5em;
+      margin: 0;
+      padding-inline-start: 1.7em;
+
+      & > li {
+        padding-inline-start: 0.2em;
+        break-inside: avoid;
+      }
+      & > li::marker {
+        font-weight: 600;
+      }
+    }
+    & .ws-sentence-build-prompt {
+      margin: 0;
+    }
+    & .ws-write-lines {
+      margin-block: 0.1em 0;
+    }
+    &[data-variant="transform"] .ws-sentence-build-prompt::after {
+      content: " →";
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+  }
+}

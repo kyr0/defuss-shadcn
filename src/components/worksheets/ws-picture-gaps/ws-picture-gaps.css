@@ -1,0 +1,68 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-picture-gaps),
+  :where(.ws-picture-gaps) *,
+  :where(.ws-picture-gaps) *::before,
+  :where(.ws-picture-gaps) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Picture gaps: complete sentences with the help of pictures - one picture and one numbered sentence with a
+     gap per item ("Markus ist ____, Stefan ist klein."). Variants: rows (default: the picture - 20 to 26mm - on the
+     left, the sentence beside it) and grid (two columns, the sentence under its picture, at most 42mm). -- */
+  .ws-picture-gaps {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-picture-gaps-items {
+      display: grid;
+      gap: 0.55em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: ws-picture-gaps;
+
+      & > li {
+        display: grid;
+        grid-template-columns: minmax(20mm, 26mm) minmax(0, 1fr);
+        align-items: center;
+        gap: 1.2em;
+        counter-increment: ws-picture-gaps;
+        break-inside: avoid;
+      }
+    }
+    & .ws-picture-gaps-text {
+      margin: 0;
+      line-height: 2.1;
+      text-wrap: pretty;
+
+      &::before {
+        content: counter(ws-picture-gaps) ".";
+        display: inline-block;
+        min-inline-size: 1.6em;
+      }
+    }
+
+    &[data-variant="grid"] .ws-picture-gaps-items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1em 1.6em;
+
+      & > li {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        align-content: start;
+        gap: 0.4em;
+      }
+      & .ws-picture {
+        max-inline-size: 42mm;
+      }
+    }
+  }
+  @container (max-width: 110mm) {
+    .ws-picture-gaps[data-variant="grid"] .ws-picture-gaps-items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

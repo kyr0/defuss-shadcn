@@ -1,0 +1,75 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-draw-grid),
+  :where(.ws-draw-grid) *,
+  :where(.ws-draw-grid) *::before,
+  :where(.ws-draw-grid) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Draw grid: draw what a sentence asks for ("Male ein Ei.") - a grid of empty cells, the prompt at the top of
+     each. data-columns 2 (default) or 3; data-size the cell height (sm 35mm, md 55mm default, lg 80mm).
+     Variants: grid (default: one ruled table of cells), cards (separate rounded cards) and label (each cell ends
+     in a writing line - draw, then write the word). -- */
+  .ws-draw-grid {
+    --_ws-cell: 55mm;
+
+    break-inside: avoid;
+
+    & .ws-draw-grid-cells {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      margin: 0;
+      padding: 1px;
+      list-style: none;
+      background: var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 40%, transparent));
+
+      & > li {
+        display: flex;
+        flex-direction: column;
+        min-block-size: var(--_ws-cell);
+        padding: 0.5em 0.8em;
+        background: var(--card);
+        break-inside: avoid;
+      }
+    }
+    & .ws-draw-grid-prompt {
+      margin: 0;
+      font-size: 1.3em;
+      text-align: center;
+    }
+    & .ws-write-lines {
+      margin-block: auto 0;
+    }
+
+    &[data-columns="3"] .ws-draw-grid-cells {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    &[data-variant="cards"] .ws-draw-grid-cells {
+      gap: 0.8em;
+      padding: 0;
+      background: none;
+
+      & > li {
+        border: 1.5px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 45%, transparent));
+        border-radius: var(--_ws-radius, var(--radius-lg));
+      }
+    }
+
+    &[data-size="sm"] {
+      --_ws-cell: 35mm;
+    }
+    &[data-size="lg"] {
+      --_ws-cell: 80mm;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-draw-grid .ws-draw-grid-cells {
+      background: CanvasText;
+    }
+  }
+}

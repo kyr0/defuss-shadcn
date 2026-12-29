@@ -1,0 +1,132 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-note),
+  :where(.ws-note) *,
+  :where(.ws-note) *::before,
+  :where(.ws-note) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Note: one supporting box - the fact a task needs (info: a folded corner and an "Info" pill), a learning
+     strategy (tip: a tilted note with a red tag), a rule to remember (rule: a bar and a heading) or a learner's
+     handwritten notes (hand). The label is markup (.ws-note-label), so it follows the sheet's language. -- */
+  .ws-note {
+    position: relative;
+    margin: 0 0 0.8em;
+    padding: 0.75em 1em;
+    background: linear-gradient(225deg, transparent 0.9em, var(--_ws-info, var(--muted)) 0.9em);
+    color: var(--_ws-ink, var(--card-foreground));
+    font-size: 0.93em;
+    break-inside: avoid;
+
+    & > :is(p, ul, ol) {
+      margin: 0;
+    }
+    & > :is(p, ul, ol) + :is(p, ul, ol) {
+      margin-block-start: 0.4em;
+    }
+    & .ws-note-label {
+      float: inline-end;
+      margin: -0.15em 1.2em 0.3em 0.8em;
+      padding: 0 0.5em;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--_ws-accent, var(--primary)) 14%, transparent);
+      color: var(--_ws-accent, var(--primary));
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+
+    /* a tilted note with a red tag */
+    &[data-variant="tip"] {
+      margin-inline: 0.4em;
+      padding: 1em 1.1em 0.8em;
+      background: var(--card);
+      box-shadow: var(--shadow-md);
+      rotate: -0.8deg;
+
+      & .ws-note-label {
+        position: absolute;
+        inset-block-start: -0.75em;
+        inset-inline-end: 1em;
+        float: none;
+        margin: 0;
+        border-radius: 0;
+        background: var(--_ws-mark, var(--destructive));
+        color: var(--card);
+        rotate: 4deg;
+      }
+    }
+    /* a rule to remember: a bar, the label as its heading */
+    &[data-variant="rule"] {
+      border-inline-start: 4px solid var(--_ws-ink, var(--card-foreground));
+      border-radius: 0 var(--_ws-radius, var(--radius-sm)) var(--_ws-radius, var(--radius-sm)) 0;
+      background: var(--_ws-info, var(--muted));
+
+      & .ws-note-label {
+        display: block;
+        float: none;
+        margin: 0 0 0.3em;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font-size: 1em;
+      }
+    }
+    /* a learner's notes in group work: handwriting on paper */
+    &[data-variant="hand"] {
+      margin-inline: 0.4em;
+      background: var(--_ws-paper, var(--muted));
+      color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+      font-size: 1em;
+      box-shadow: var(--shadow-sm);
+      rotate: 0.6deg;
+
+      & .ws-note-label {
+        color: inherit;
+        background: none;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @layer components {
+    .ws-note:is([data-variant="tip"], [data-variant="hand"]) {
+      rotate: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-note {
+      border: 1px solid CanvasText;
+    }
+    .ws-note .ws-note-label {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-note .ws-note-label {
+      color: var(--card-foreground);
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    /* a shadow prints as a grey box in some viewers: paper gets an edge instead */
+    .ws-note[data-variant] {
+      box-shadow: none;
+    }
+    .ws-note[data-variant="tip"] {
+      border: 1px solid var(--border);
+    }
+  }
+}

@@ -1,0 +1,310 @@
+---
+title: "Picture"
+description: "An image as an exercise needs it - photo, drawing on a pastel blob or framed print - with a letter label, a caption and marks for the example and the key."
+slug: "ws-picture"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-picture" title="Picture" component="ws-picture">
+  An image as an exercise needs it: a photo, a drawing on a pastel blob, a framed print or a grey photo for a black-and-white copy, with an optional letter label (A, B ...) and a caption. Marks (<code>.ws-picture-mark</code>, placed by <code>--ws-picture-x</code> / <code>--ws-picture-y</code>) cross things in the picture - the example always, the others in the key.
+</PageHeader>
+
+<SkillPanel component="ws-picture">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;figure class="ws-picture"&gt;</code> with an <code>&lt;img&gt;</code> (or <code>&lt;picture&gt;</code>, or an inline <code>&lt;svg role="img"&gt;</code>), an optional <code>.ws-picture-label</code>, marks and a <code>&lt;figcaption&gt;</code>. The image fills a 4:3 frame (<code>object-fit: cover</code>); an illustration is square and contained.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure" title="a picture with its caption"><code>&lt;figure&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img" title="a photo with its alt text"><code>&lt;img&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg" title="a drawing inline - prints sharp at every size"><code>&lt;svg&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit" title="a photo fills its frame"><code>object-fit</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/filter-function/grayscale" title="a photo in grey for a black-and-white copy"><code>filter: grayscale()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*" title="the sheet's private --_ws-&#42; palette, read with theme-token fallbacks"><code>Custom properties</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:where" title="the answer view is a zero-specificity ancestor match - data-answers on any ancestor"><code>:where()</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-picture-mark</code>
+    <code>.ws-picture</code>
+    <code>.ws-picture-label</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>photo</code> (default), <code>illustration</code>, <code>framed</code>; <code>data-tone</code>: <code>mono</code> · <code>green</code> (default), <code>yellow</code>, <code>blue</code>, <code>rose</code>, <code>none</code>; <code>data-ratio</code>: <code>wide</code>; <code>data-size</code>: <code>sm</code>, <code>md</code>, <code>lg</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Photo (default)" schema="none" hint="A hosted photo in a 4:3 frame with a letter label and a caption."
+<figure class="ws-picture" data-size="lg">
+  <img src="images/photos/1025-800x600.webp" alt="Ein Hund sitzt in einer Decke im Wald." width="800" height="600" />
+  <span class="ws-picture-label">A</span>
+  <figcaption>der Hund</figcaption>
+</figure>
+```
+
+```html example label="Photo in grey" schema="none" hint="data-tone=mono for a black-and-white copy."
+<figure class="ws-picture" data-variant="photo" data-tone="mono" data-size="lg">
+  <img src="images/photos/1084-800x600.webp" alt="Walrosse liegen am Strand." width="800" height="600" />
+  <span class="ws-picture-label">B</span>
+</figure>
+```
+
+```html example label="Framed" schema="none" hint="A print with a white frame and a shadow."
+<figure class="ws-picture" data-variant="framed" data-size="lg"
+  ><svg viewBox="0 0 100 100" role="img" aria-label="Altes Haus">
+    <path
+      d="M18 48 50 18l32 30v42H18z"
+      fill="#e3d2b8"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M28 56h14v14H28zM58 56h14v14H58z"
+      fill="#fff"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M28 56l14 14M72 56 58 70" stroke="currentColor" stroke-width="2" />
+    <path
+      d="M44 90V76h12v14"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M30 34l6 4M64 30l-4 6" stroke="currentColor" stroke-width="2" /></svg
+  ><figcaption>Das Haus ist alt.</figcaption></figure
+>
+```
+
+```html example label="Wide" schema="none" hint="data-ratio=wide: 16:9 for a scene, a diagram or a map."
+<figure class="ws-picture" data-ratio="wide">
+  <img src="images/photos/1084-800x600.webp" alt="Walrosse liegen am Strand." width="800" height="600" />
+  <figcaption>Walrosse am Strand</figcaption>
+</figure>
+```
+
+```html example label="Illustration" schema="none" hint="A drawing on a pastel blob; data-tone picks the blob colour."
+<div style="display: flex; gap: 1rem; flex-wrap: wrap">
+  <figure class="ws-picture" data-variant="illustration" data-size="md"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+      <path
+        d="M64 14a36 36 0 1 0 22 62A31 31 0 0 1 64 14z"
+        fill="#f6d55c"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <circle cx="60" cy="44" r="2.6" fill="currentColor" />
+      <path
+        d="M52 60q6 5 13 1"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      /></svg
+  ></figure>
+  <figure class="ws-picture" data-variant="illustration" data-tone="yellow" data-size="md"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Milch">
+      <path
+        d="M40 10h20v12l9 13v51a5 5 0 0 1-5 5H36a5 5 0 0 1-5-5V35l9-13z"
+        fill="#fff"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M31 50h38v22H31z"
+        fill="#9cc9e8"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path d="M40 22h20" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg
+  ></figure>
+  <figure class="ws-picture" data-variant="illustration" data-tone="blue" data-size="md"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Maus">
+      <rect
+        x="30"
+        y="30"
+        width="40"
+        height="58"
+        rx="20"
+        fill="#e8e8ee"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M50 30v20M30 50h40"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M50 30C50 18 60 16 66 10"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      /></svg
+  ></figure>
+  <figure class="ws-picture" data-variant="illustration" data-tone="rose" data-size="md"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Muschel">
+      <path
+        d="M50 86 14 46a40 40 0 0 1 72 0z"
+        fill="#f3d9b1"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path
+        d="M50 86 30 32M50 86 50 26M50 86 70 32M50 86 22 40M50 86 78 40"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      />
+      <path d="M42 86h16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg
+  ></figure>
+</div>
+```
+
+```html example label="Sizes" schema="none" hint="sm, md and lg are printed widths in millimetres."
+<div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: end">
+  <figure class="ws-picture" data-variant="illustration" data-size="sm"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+      <ellipse
+        cx="50"
+        cy="54"
+        rx="26"
+        ry="34"
+        fill="#fff6e0"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      /></svg
+  ></figure>
+  <figure class="ws-picture" data-variant="illustration" data-size="md"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+      <ellipse
+        cx="50"
+        cy="54"
+        rx="26"
+        ry="34"
+        fill="#fff6e0"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      /></svg
+  ></figure>
+  <figure class="ws-picture" data-variant="illustration" data-size="lg"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+      <ellipse
+        cx="50"
+        cy="54"
+        rx="26"
+        ry="34"
+        fill="#fff6e0"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      /></svg
+  ></figure>
+</div>
+```
+
+## Marks
+
+```html example label="Example and key marks" schema="none" hint="The example's mark (red) is always shown; the others only in the key (right)."
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem">
+  <figure class="ws-picture" data-variant="framed"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Baum und Busch">
+      <path d="M30 92V60" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <circle
+        cx="30"
+        cy="38"
+        r="24"
+        fill="#8fcf8f"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <ellipse
+        cx="74"
+        cy="80"
+        rx="16"
+        ry="12"
+        fill="#a8d8a8"
+        stroke="currentColor"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <path d="M6 92h88" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <span class="ws-picture-mark" data-example style="--ws-picture-x: 35%; --ws-picture-y: 38%"></span>
+    <span class="ws-picture-mark" style="--ws-picture-x: 68%; --ws-picture-y: 79%"></span>
+  </figure>
+  <div data-answers="shown">
+    <figure class="ws-picture" data-variant="framed"
+      ><svg viewBox="0 0 100 100" role="img" aria-label="Baum und Busch">
+        <path d="M30 92V60" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <circle
+          cx="30"
+          cy="38"
+          r="24"
+          fill="#8fcf8f"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <ellipse
+          cx="74"
+          cy="80"
+          rx="16"
+          ry="12"
+          fill="#a8d8a8"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path d="M6 92h88" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="ws-picture-mark" data-example style="--ws-picture-x: 35%; --ws-picture-y: 38%"></span>
+      <span class="ws-picture-mark" style="--ws-picture-x: 68%; --ws-picture-y: 79%"></span>
+    </figure>
+  </div>
+</div>
+```
+
+<SourceFiles component="ws-picture" />
+</DocPage>

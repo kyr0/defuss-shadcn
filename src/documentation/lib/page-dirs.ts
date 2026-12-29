@@ -129,6 +129,8 @@ export const STANDALONE_DOCS = [
   'paper',
   'letter',
   'invoice',
+  'worksheet',
+  'workbook',
   'studio',
   ...WEBSITE_TEMPLATES,
   ...PORTFOLIO_STYLES,

@@ -1,0 +1,104 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-word-bank),
+  :where(.ws-word-bank) *,
+  :where(.ws-word-bank) *::before,
+  :where(.ws-word-bank) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Word bank: the words an exercise offers - a word box (Wortkasten), word chips, the word cards of a first
+     reader or a plain list. The used example is crossed out (data-state="used"); a distractor carries
+     data-distractor (no visual difference - it is for checkers). Inside an item, <span data-tone="muted">
+     greys a part of the word (a first reader shows the known letters dark, the rest grey). -- */
+  .ws-word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 0.55em;
+    margin: 0 0 0.8em;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      padding: 0.1em 0.6em;
+      border-radius: 3px;
+      background: var(--_ws-chip, var(--muted));
+    }
+    & > li[data-state="used"] {
+      text-decoration: line-through 1.5px;
+      text-decoration-color: currentColor;
+    }
+    & [data-tone="muted"] {
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+
+    /* the word box: a dashed frame, white pills */
+    &[data-variant="box"] {
+      justify-content: center;
+      padding: 0.65em 0.9em;
+      border: 1.5px dashed var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      border-radius: var(--radius-md);
+      background: color-mix(in oklch, var(--_ws-chip, var(--muted)) 45%, transparent);
+
+      & > li {
+        padding: 0.15em 0.85em;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--card);
+        font-weight: 600;
+      }
+    }
+
+    /* a first reader's word cards: a grid of framed cards, the example struck through diagonally */
+    &[data-variant="cards"] {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(6.5em, 1fr));
+      gap: 0.7em;
+
+      & > li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: 2.2em;
+        padding: 0.2em 0.6em;
+        border: 1.5px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 45%, transparent));
+        border-radius: var(--_ws-radius, var(--radius-lg));
+        background: var(--card);
+        font-size: 1.3em;
+      }
+      & > li[data-state="used"] {
+        text-decoration: none;
+        background: linear-gradient(
+            to bottom right,
+            transparent calc(50% - 1.5px),
+            var(--_ws-mark, var(--destructive)) calc(50% - 1.5px) calc(50% + 1.5px),
+            transparent calc(50% + 1.5px)
+          )
+          var(--card);
+      }
+    }
+
+    /* a plain list: "Haus · Kind · Frau" */
+    &[data-variant="plain"] {
+      gap: 0.2em 0;
+
+      & > li {
+        padding: 0;
+        background: none;
+      }
+      & > li + li::before {
+        content: "·";
+        padding-inline: 0.5em;
+        color: var(--_ws-muted, var(--muted-foreground));
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-word-bank > li {
+      border: 1px solid CanvasText;
+    }
+  }
+}

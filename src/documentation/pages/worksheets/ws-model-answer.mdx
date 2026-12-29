@@ -1,0 +1,76 @@
+---
+title: "Model Answer"
+description: "The solution of an open task: hidden on the learner's sheet, printed in the key - a solution bar, a boxed Lösung or an always-visible key."
+slug: "ws-model-answer"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-model-answer" title="Model Answer" component="ws-model-answer">
+  The solution of an open task - a model text, an explanation. Hidden on the learner's sheet; an ancestor with <code>data-answers="shown"</code> prints it. <code>bar</code> is a solution-colour bar, <code>boxed</code> puts a Lösung pill above it, <code>key</code> is always visible - the answer key printed at the end of a photocopied grammar sheet.
+</PageHeader>
+
+<SkillPanel component="ws-model-answer">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;div class="ws-model-answer"&gt;</code> with an optional <code>.ws-model-answer-title</code> and paragraphs.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:where" title="the answer view is a zero-specificity ancestor match - data-answers on any ancestor"><code>:where()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/break-inside" title="an exercise never splits across pages"><code>break-inside</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-model-answer</code>
+    <code>.ws-model-answer-title</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>bar</code> (default), <code>boxed</code>, <code>key</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Bar (default)" schema="none" hint="Shown in the key (this example sits in data-answers=shown)."
+<div data-answers="shown">
+  <div class="ws-model-answer">
+    <p class="ws-model-answer-title">Lösungsvorschlag</p>
+    <p
+      >Hallo Mariam, im Bundestag sitzen die Abgeordneten. Sie werden alle vier Jahre vom Volk gewählt. Im Bundesrat
+      sitzen dagegen Vertreterinnen und Vertreter der 16 Landesregierungen.</p
+    >
+  </div>
+</div>
+```
+
+```html example label="Boxed" schema="none" hint="A Lösung pill above the text, in the key."
+<div data-answers="shown">
+  <div class="ws-model-answer" data-variant="boxed">
+    <p class="ws-model-answer-title">Lösung:</p>
+    <p>Der Bundesrat gehört zum Bund, aber seine Mitglieder kommen aus den Landesregierungen.</p>
+  </div>
+</div>
+```
+
+```html example label="Key (always visible)" schema="none" hint="A printed key at the end of a sheet, visible without data-answers."
+<div class="ws-model-answer" data-variant="key">
+  <p class="ws-model-answer-title">Lösung:</p>
+  <p>1. der Mann, 2. die Frau, 3. das Kind, 4. der Tisch, 5. die Lampe, 6. das Buch</p>
+</div>
+```
+
+```html example label="Hidden on the learner sheet" schema="none" hint="The same model answer without data-answers: nothing is shown (the line below is the next element)."
+<div class="ws-model-answer"><p>Diese Lösung sieht nur die Lehrkraft.</p></div>
+<p>(Der Lösungsvorschlag ist ausgeblendet.)</p>
+```
+
+<SourceFiles component="ws-model-answer" />
+</DocPage>

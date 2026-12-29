@@ -1,0 +1,69 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-tiles),
+  :where(.ws-tiles) *,
+  :where(.ws-tiles) *::before,
+  :where(.ws-tiles) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Tiles: the word tiles of a sentence-building task, in scrambled order. Variants: tile (default, shaded),
+     outline (dashed - to cut out), card (raised) and slash ("gewählt / wird / vom Landtag", no boxes). -- */
+  .ws-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin: 0 0 0.3em;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      padding: 0.2em 0.7em;
+      border: 1px solid var(--border);
+      border-radius: var(--_ws-radius, var(--radius-sm));
+      background: var(--_ws-chip, var(--muted));
+      font-weight: 600;
+    }
+
+    &[data-variant="outline"] > li {
+      border: 1.5px dashed var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      background: var(--card);
+    }
+    &[data-variant="card"] > li {
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+    &[data-variant="slash"] {
+      gap: 0;
+
+      & > li {
+        padding: 0;
+        border: 0;
+        background: none;
+        font-weight: 400;
+      }
+      & > li + li::before {
+        content: "/";
+        padding-inline: 0.45em;
+        color: var(--_ws-muted, var(--muted-foreground));
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-tiles > li {
+      border-color: CanvasText;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    /* a shadow prints as a grey box in some viewers */
+    .ws-tiles > * {
+      box-shadow: none !important;
+    }
+  }
+}

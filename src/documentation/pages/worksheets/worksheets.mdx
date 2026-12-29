@@ -1,0 +1,181 @@
+---
+title: "Worksheets"
+description: "Worksheets, textbook pages and practice books as plain HTML: numbered pages with running heads and feet, 16 exercises, 17 parts, and the answer key in the same markup."
+slug: "worksheets"
+---
+
+import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="worksheets" title="Worksheets" introStyle="max-width:42rem;">
+  Worksheets, textbook pages and practice books as plain HTML. A <DocLink href="worksheet.html">Worksheet</DocLink> holds exercises and prints on A4 or A5; a <DocLink href="workbook.html">Workbook</DocLink> binds designed pages with a <DocLink href="ws-page-header.html">Page Header</DocLink>, a <DocLink href="ws-page-footer.html">Page Footer</DocLink> and page numbers. No script: the answer key is the same markup with one attribute.
+</PageHeader>
+
+```html example label="One markup: the sheet and its key" schema="none" hint="The same exercises twice. data-answers=shown on the second sheet prints every answer in green; the first gap is solved by hand on both." previewStyle="align-items:stretch;padding:1.5rem;"
+<div
+  style="display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); align-items: start; gap: 1.5rem"
+>
+  <article class="worksheet" data-size="fit" data-tone="blue" lang="de" aria-label="Arbeitsblatt: Im Café">
+    <header class="worksheet-head">
+      <div>
+        <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Essen und Trinken</p>
+        <h2 class="worksheet-title">Im Café <span class="worksheet-answers-label">Lösungen</span></h2>
+      </div>
+    </header>
+    <div class="worksheet-body">
+      <section class="ws-gap-text" data-variant="dialogue">
+        <header class="ws-task-head">
+          <span class="ws-task-number">1</span>
+          <p class="ws-task-instruction">Ergänzen Sie das Gespräch.</p>
+        </header>
+        <ul class="ws-word-bank" aria-label="Wörter">
+          <li data-state="used">bekommen</li
+          ><li>möchte</li
+          ><li>kostet</li
+          ><li>zahlen</li>
+        </ul>
+        <dl class="ws-gap-text-dialogue">
+          <dt>Kellnerin</dt><dd>Was <span class="ws-gap" data-solution="bekommen" data-example></span> Sie?</dd>
+          <dt>Omid</dt><dd>Ich <span class="ws-gap" data-solution="möchte"></span> einen Tee, bitte.</dd> <dt>Omid</dt
+          ><dd>Was <span class="ws-gap" data-solution="kostet"></span> der Kuchen?</dd> <dt>Omid</dt
+          ><dd>Ich möchte <span class="ws-gap" data-solution="zahlen"></span>, bitte.</dd>
+        </dl>
+      </section>
+      <section class="ws-choice-list" data-variant="row">
+        <header class="ws-task-head">
+          <span class="ws-task-number">2</span>
+          <p class="ws-task-instruction">Was ist richtig? Kreuzen Sie an.</p>
+        </header>
+        <ol class="ws-choice-list-items">
+          <li>
+            <p class="ws-choice-list-question">Omid trinkt ...</p>
+            <fieldset class="ws-choice-list-options" aria-label="Omid trinkt ...">
+              <label class="ws-choice"><input type="radio" name="sheet-1" /> Kaffee.</label>
+              <label class="ws-choice" data-correct><input type="radio" name="sheet-1" /> Tee.</label>
+              <label class="ws-choice"><input type="radio" name="sheet-1" /> Wasser.</label>
+            </fieldset>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </article>
+  <article
+    class="worksheet"
+    data-size="fit"
+    data-tone="blue"
+    data-answers="shown"
+    lang="de"
+    aria-label="Lösungen: Im Café"
+  >
+    <header class="worksheet-head">
+      <div>
+        <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Essen und Trinken</p>
+        <h2 class="worksheet-title">Im Café <span class="worksheet-answers-label">Lösungen</span></h2>
+      </div>
+    </header>
+    <div class="worksheet-body">
+      <section class="ws-gap-text" data-variant="dialogue">
+        <header class="ws-task-head">
+          <span class="ws-task-number">1</span>
+          <p class="ws-task-instruction">Ergänzen Sie das Gespräch.</p>
+        </header>
+        <ul class="ws-word-bank" aria-label="Wörter">
+          <li data-state="used">bekommen</li
+          ><li>möchte</li
+          ><li>kostet</li
+          ><li>zahlen</li>
+        </ul>
+        <dl class="ws-gap-text-dialogue">
+          <dt>Kellnerin</dt><dd>Was <span class="ws-gap" data-solution="bekommen" data-example></span> Sie?</dd>
+          <dt>Omid</dt><dd>Ich <span class="ws-gap" data-solution="möchte"></span> einen Tee, bitte.</dd> <dt>Omid</dt
+          ><dd>Was <span class="ws-gap" data-solution="kostet"></span> der Kuchen?</dd> <dt>Omid</dt
+          ><dd>Ich möchte <span class="ws-gap" data-solution="zahlen"></span>, bitte.</dd>
+        </dl>
+      </section>
+      <section class="ws-choice-list" data-variant="row">
+        <header class="ws-task-head">
+          <span class="ws-task-number">2</span>
+          <p class="ws-task-instruction">Was ist richtig? Kreuzen Sie an.</p>
+        </header>
+        <ol class="ws-choice-list-items">
+          <li>
+            <p class="ws-choice-list-question">Omid trinkt ...</p>
+            <fieldset class="ws-choice-list-options" aria-label="Omid trinkt ...">
+              <label class="ws-choice"><input type="radio" name="key-1" /> Kaffee.</label>
+              <label class="ws-choice" data-correct><input type="radio" name="key-1" /> Tee.</label>
+              <label class="ws-choice"><input type="radio" name="key-1" /> Wasser.</label>
+            </fieldset>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </article>
+</div>
+```
+
+## From a page to a part
+
+<DocText>The section is built in layers, and every layer works alone: a whole book, one sheet, one exercise on a course page, or a single part in running text.</DocText>
+
+<div class="table-container mb-6">
+<table class="table">
+<thead><tr class="table-row"><th class="table-head" scope="col">Layer</th><th class="table-head" scope="col">Components</th><th class="table-head" scope="col">Use it for</th></tr></thead>
+<tbody>
+<tr class="table-row"><td class="table-cell">Book</td><td class="table-cell"><DocLink href="workbook.html">Workbook</DocLink>, <DocLink href="ws-page-header.html">Page Header</DocLink>, <DocLink href="ws-page-footer.html">Page Footer</DocLink>, <DocLink href="ws-thumb.html">Thumb Index</DocLink></td><td class="table-cell">designed pages with a running head, page numbers and facing pages: a unit of a textbook, a practice book</td></tr>
+<tr class="table-row"><td class="table-cell">Sheet</td><td class="table-cell"><DocLink href="worksheet.html">Worksheet</DocLink></td><td class="table-cell">one exercise sheet with a title and Name / Datum fields; it flows over as many printed pages as it needs</td></tr>
+<tr class="table-row"><td class="table-cell">Exercise</td><td class="table-cell"><DocLink href="ws-exercises.html">16 exercises</DocLink></td><td class="table-cell">gap text, multiple choice, matching, ordering, drawing, writing ... each one a section with its own head</td></tr>
+<tr class="table-row"><td class="table-cell">Part</td><td class="table-cell"><DocLink href="ws-parts.html">17 parts</DocLink></td><td class="table-cell">a gap, a box to tick, lines to write on, a word bank, a picture, a note: the atoms the exercises are made of</td></tr>
+</tbody>
+</table>
+</div>
+
+## The answer key
+
+<DocText>A learner's sheet and its key are the same markup. The answer is an attribute of the element that asks for it; <code>data-answers="shown"</code> on the sheet, or on any element around it, prints all of them. <code>data-example</code> marks the item that is solved for the learner.</DocText>
+
+<div class="table-container mb-6">
+<table class="table">
+<thead><tr class="table-row"><th class="table-head" scope="col">Element</th><th class="table-head" scope="col">The answer</th><th class="table-head" scope="col">The solved example</th></tr></thead>
+<tbody>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-gap.html">Gap</DocLink></td><td class="table-cell"><code>data-solution=&quot;beschließt&quot;</code></td><td class="table-cell"><code>data-example</code></td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-answer-box.html">Answer Box</DocLink></td><td class="table-cell"><code>data-key=&quot;e&quot;</code></td><td class="table-cell"><code>data-example</code></td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-choice.html">Choice</DocLink></td><td class="table-cell"><code>data-correct</code> on every right option</td><td class="table-cell"><code>data-example</code> (crossed)</td></tr>
+<tr class="table-row"><td class="table-cell">a line of <DocLink href="ws-write-lines.html">Write Lines</DocLink></td><td class="table-cell"><code>data-solution=&quot;the solved sentence&quot;</code></td><td class="table-cell"><code>data-example</code></td></tr>
+<tr class="table-row"><td class="table-cell">a mark on a <DocLink href="ws-picture.html">Picture</DocLink></td><td class="table-cell">shown in the key</td><td class="table-cell"><code>data-example</code> (always shown, red)</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-model-answer.html">Model Answer</DocLink></td><td class="table-cell">hidden until the key is shown</td><td class="table-cell"><code>data-variant=&quot;key&quot;</code>: always shown</td></tr>
+<tr class="table-row"><td class="table-cell">a word of the <DocLink href="ws-word-bank.html">Word Bank</DocLink></td><td class="table-cell"><code>data-distractor</code> when it fits nowhere</td><td class="table-cell"><code>data-state=&quot;used&quot;</code> (the word of the example)</td></tr>
+</tbody>
+</table>
+</div>
+
+## Styles
+
+<DocText><code>data-variant</code> on the sheet sets the palette and the type every part reads; <code>data-tone</code> sets the colour of the unit. Pair the style with the part variants that belong to it.</DocText>
+
+<div class="table-container mb-6">
+<table class="table">
+<thead><tr class="table-row"><th class="table-head" scope="col">Sheet</th><th class="table-head" scope="col">Looks like</th><th class="table-head" scope="col">Task heads</th><th class="table-head" scope="col">Words</th><th class="table-head" scope="col">Gaps and lines</th></tr></thead>
+<tbody>
+<tr class="table-row"><td class="table-cell"><code>textbook</code></td><td class="table-cell">a coursebook page: black number squares, instructions in the unit's colour</td><td class="table-cell"><code>square</code>, <code>circle</code></td><td class="table-cell"><code>chips</code>, <code>box</code></td><td class="table-cell"><code>line</code>, <code>ruled</code></td></tr>
+<tr class="table-row"><td class="table-cell"><code>classic</code></td><td class="table-cell">a black-and-white photocopy: ink only, bold numbered instructions</td><td class="table-cell"><code>plain</code></td><td class="table-cell"><code>plain</code></td><td class="table-cell"><code>line</code>, <code>box</code>, <code>dotted</code></td></tr>
+<tr class="table-row"><td class="table-cell"><code>primer</code></td><td class="table-cell">a first reader: large rounded type, dotted rules, pastel cards</td><td class="table-cell"><code>rule</code> with a pencil, no numbers</td><td class="table-cell"><code>cards</code></td><td class="table-cell"><code>dotted</code>, <code>school</code></td></tr>
+<tr class="table-row"><td class="table-cell"><code>modern</code></td><td class="table-cell">display numbers and banners in green</td><td class="table-cell"><code>large</code> with a <DocLink href="ws-banner.html">Banner</DocLink></td><td class="table-cell"><code>chips</code></td><td class="table-cell"><code>line</code>, <code>box</code></td></tr>
+</tbody>
+</table>
+</div>
+
+## Writing a good sheet
+
+<ul class="list">
+  <li>An instruction says what to do and what comes out of it: Lesen Sie den Text und kreuzen Sie an.</li>
+  <li>Solve the first item as the example and strike its word in the word bank.</li>
+  <li>Say how many words do not fit, and mark them with <code>data-distractor</code>.</li>
+  <li>One answer per gap: the words of the bank are exactly the solutions plus the distractors.</li>
+  <li>Keep an exercise to one page; a long one may split with <code>data-break="allow"</code>.</li>
+  <li>The answer never stands on the learner's sheet as text - it is an attribute.</li>
+</ul>
+
+<DocText>Choices, boxes to tick and face scales are native radios and checkboxes, so a learner can also fill them in on a tablet and a form can send them. Gaps and lines are for handwriting. A test that branches, checks and stores answers is a <DocLink href="questionnaire.html">Questionnaire</DocLink>.</DocText>
+
+</DocPage>

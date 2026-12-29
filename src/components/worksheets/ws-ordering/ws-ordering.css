@@ -1,0 +1,55 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-ordering),
+  :where(.ws-ordering) *,
+  :where(.ws-ordering) *::before,
+  :where(.ws-ordering) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Ordering: put events or steps in order - lettered sentences (A-F) in scrambled order. Variants: boxes
+     (default: an answer row "1. [B] 2. [ ] ..." below - write the letters) and numbered (a box before every
+     sentence - write its position). The key is ws-answer-box data-key. -- */
+  .ws-ordering {
+    break-inside: avoid;
+
+    & .ws-ordering-items {
+      display: grid;
+      gap: 0.35em;
+      margin: 0 0 0.7em;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        grid-template-columns: 1.7em minmax(0, 1fr);
+        align-items: baseline;
+        text-wrap: pretty;
+      }
+    }
+    & .ws-ordering-label {
+      color: var(--_ws-accent, var(--primary));
+      font-weight: 700;
+    }
+    & .ws-ordering-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45em 1.4em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+        font-weight: 600;
+      }
+    }
+
+    &[data-variant="numbered"] .ws-ordering-items > li {
+      grid-template-columns: 2.4em 1.7em minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+}

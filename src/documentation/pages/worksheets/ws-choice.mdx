@@ -1,0 +1,104 @@
+---
+title: "Choice"
+description: "One option to tick: a native checkbox or radio drawn as a printed box or circle, crossed when ticked, the key crossed in the solution colour."
+slug: "ws-choice"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-choice" title="Choice" component="ws-choice">
+  One option to tick: a native <code>&lt;input type="checkbox"&gt;</code> or <code>radio</code> in a <code>&lt;label&gt;</code>, drawn as the box or circle a printed sheet has. Ticked on screen it shows a cross; a print shows it empty. <code>data-correct</code> marks the key, <code>data-example</code> crosses the solved first item. Four looks - box, circle, a pill inside a sentence and a first reader's large syllable circle.
+</PageHeader>
+
+<SkillPanel component="ws-choice">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;label class="ws-choice"&gt;</code> around an <code>&lt;input&gt;</code> (<code>appearance: none</code>) and the option text. The cross is two <code>linear-gradient()</code>s on the input in <code>currentColor</code> - no image, no font.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox" title="several right answers; ticked on screen, empty in print"><code>&lt;input type="checkbox"&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio" title="one right answer per group (same name)"><code>&lt;input type="radio"&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label" title="the whole option is the hit area"><code>&lt;label&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/appearance" title="the native control drawn as a printed box"><code>appearance</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient" title="a cross or a rule drawn without an image"><code>linear-gradient()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:where" title="the answer view is a zero-specificity ancestor match - data-answers on any ancestor"><code>:where()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-choice</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>box</code> (default), <code>circle</code>, <code>pill</code>, <code>syllable</code>; <code>data-correct</code>: (boolean); <code>data-example</code>: (boolean); <code>data-size</code>: <code>sm</code>, <code>lg</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Box (default)" schema="none" hint="Checkboxes - several right answers possible."
+<div style="display: grid; gap: 0.3em">
+  <label class="ws-choice"><input type="checkbox" /> der Bundestag</label>
+  <label class="ws-choice"><input type="checkbox" /> der Bundesrat</label>
+  <label class="ws-choice"><input type="checkbox" /> das Bundesverfassungsgericht</label>
+</div>
+```
+
+```html example label="Circle" schema="none" hint="Radios: one answer per item."
+<div style="display: grid; gap: 0.3em">
+  <label class="ws-choice" data-variant="circle"><input type="radio" name="c1" /> alle vier Jahre</label>
+  <label class="ws-choice" data-variant="circle"><input type="radio" name="c1" /> alle fünf Jahre</label>
+</div>
+```
+
+```html example label="Pill (inside a sentence)" schema="none" hint="Two options inside the sentence - the inline multiple choice."
+<p style="line-height: 2"
+  >Die Bundesversammlung trifft sich normalerweise
+  <label class="ws-choice" data-variant="pill"><input type="radio" name="c2" /> jedes Jahr</label>
+  <label class="ws-choice" data-variant="pill" data-correct><input type="radio" name="c2" /> alle fünf Jahre</label>.</p
+>
+```
+
+```html example label="Syllable (first reader)" schema="none" hint="Large grey circles with large text; the example crossed in red."
+<div style="display: grid; gap: 0.2em">
+  <label class="ws-choice" data-variant="syllable" data-example
+    ><input type="radio" name="c3" tabindex="-1" /> Ma</label
+  >
+  <label class="ws-choice" data-variant="syllable"><input type="radio" name="c3" /> Mo</label>
+  <label class="ws-choice" data-variant="syllable"><input type="radio" name="c3" /> Mi</label>
+</div>
+```
+
+## States
+
+```html example label="Ticked and disabled" schema="none" hint="A ticked option shows a cross; a disabled one is greyed by the browser."
+<div style="display: grid; gap: 0.3em">
+  <label class="ws-choice"><input type="checkbox" checked /> angekreuzt</label>
+  <label class="ws-choice"><input type="checkbox" disabled /> nicht verfügbar</label>
+</div>
+```
+
+```html example label="Sizes" schema="none" hint="sm and lg."
+<div style="display: grid; gap: 0.3em">
+  <label class="ws-choice" data-size="sm"><input type="checkbox" /> klein</label>
+  <label class="ws-choice" data-size="lg"><input type="checkbox" /> groß</label>
+</div>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown crosses every data-correct option in the solution colour."
+<div data-answers="shown" style="display: grid; gap: 0.3em">
+  <label class="ws-choice" data-correct><input type="radio" name="c4" /> von der Bundesversammlung gewählt</label>
+  <label class="ws-choice"><input type="radio" name="c4" /> direkt vom Volk gewählt</label>
+</div>
+```
+
+<SourceFiles component="ws-choice" />
+</DocPage>

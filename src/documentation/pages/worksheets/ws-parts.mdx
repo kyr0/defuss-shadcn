@@ -1,0 +1,56 @@
+---
+title: "Parts"
+description: "The 17 parts worksheets are made of - gaps, boxes, lines, word banks, pictures, notes - each usable alone in any page."
+slug: "ws-parts"
+---
+
+import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-parts" title="Parts" introStyle="max-width:42rem;">
+  The seventeen parts the exercises are made of. Each is one element with its variants, works alone in any page and takes the palette of the sheet it lies on.
+</PageHeader>
+
+<div class="table-container mb-6">
+<table class="table">
+<thead><tr class="table-row"><th class="table-head" scope="col">Part</th><th class="table-head" scope="col">Use it for</th></tr></thead>
+<tbody>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-banner.html">Banner</DocLink></td><td class="table-cell">the head of a group of exercises: 4 zum Üben, Wiederholung</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-task-head.html">Task Head</DocLink></td><td class="table-cell">the number, title and instruction of one exercise</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-ref.html">Exercise Reference</DocLink></td><td class="table-cell">the number of another exercise in running text</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-gap.html">Gap</DocLink></td><td class="table-cell">one blank, as wide as its answer</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-answer-box.html">Answer Box</DocLink></td><td class="table-cell">a box for one letter or number</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-choice.html">Choice</DocLink></td><td class="table-cell">one option to tick</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-write-lines.html">Write Lines</DocLink></td><td class="table-cell">lines to write on, also in the school ruling</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-word-bank.html">Word Bank</DocLink></td><td class="table-cell">the words to pick from</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-word-card.html">Word Card</DocLink></td><td class="table-cell">one word on a card</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-tiles.html">Tiles</DocLink></td><td class="table-cell">the scrambled words of a sentence</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-phrases.html">Phrases</DocLink></td><td class="table-cell">useful phrases in columns</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-picture.html">Picture</DocLink></td><td class="table-cell">a photo or drawing with a letter, a caption and marks</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-text-card.html">Text Card</DocLink></td><td class="table-cell">a short text as a chat, mail, news item, forum post or notice</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-track.html">Track</DocLink></td><td class="table-cell">headphones and the track number of a recording</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-note.html">Note</DocLink></td><td class="table-cell">a fact, a tip, a rule, handwritten notes</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-model-answer.html">Model Answer</DocLink></td><td class="table-cell">the solution of an open task</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-face-scale.html">Face Scale</DocLink></td><td class="table-cell">three faces to judge oneself</td></tr>
+</tbody>
+</table>
+</div>
+
+## Alone in a text
+
+```html example label="Parts in running text" schema="none" hint="A Gap, a Choice and an Answer Box in an ordinary paragraph and list - no sheet, no exercise around them."
+<div style="display: grid; gap: 1rem; line-height: 2">
+  <p style="margin: 0"
+    >Water boils at <span class="ws-gap" data-size="sm" data-solution="100"></span> degrees and freezes at
+    <span class="ws-gap" data-size="sm" data-solution="0"></span>.</p
+  >
+  <p style="margin: 0"
+    >Ice is <label class="ws-choice" data-variant="pill"><input type="radio" name="parts-ice" /> lighter</label>
+    <label class="ws-choice" data-variant="pill"><input type="radio" name="parts-ice" /> heavier</label> than water.</p
+  >
+  <p style="margin: 0">Which picture shows steam? <span class="ws-answer-box"></span></p>
+</div>
+```
+
+</DocPage>

@@ -1,0 +1,241 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-matching),
+  :where(.ws-matching) *,
+  :where(.ws-matching) *::before,
+  :where(.ws-matching) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Matching: connect the items of two lists - terms and explanations, pictures and words, the same word
+     twice. Both lists stay lists in the DOM (left first, then right) and lay out as one grid: the lists are
+     display: contents, so their items share rows and a long item never pushes its row out of line
+     (grid-auto-flow: dense fills the left and the right column from the first row).
+
+     Variants: list (default: framed items, dots at the inner edges, an answer row of boxes below), cards (a first
+     reader: pictures and word cards, no frames, a wide gutter to draw the line in; an optional
+     .ws-matching-example SVG draws the solved first line) and across (the lists as two rows, top and bottom).
+     The answer row (.ws-matching-answers) holds ws-answer-box per left item; in the cards variant the key sits on
+     the left items (data-key) and an ancestor with data-answers="shown" prints it beside them. -- */
+  .ws-matching {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-matching-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 16mm minmax(0, 1fr);
+      grid-auto-flow: row dense;
+      row-gap: 0.55em;
+      margin: 0 0 0.7em;
+    }
+    & > .ws-picture {
+      margin-block-end: 0.9em;
+    }
+    & .ws-matching-left,
+    & .ws-matching-right {
+      display: contents;
+    }
+    & .ws-matching-left > li {
+      grid-column: 1;
+    }
+    & .ws-matching-right > li {
+      grid-column: 3;
+    }
+    & :is(.ws-matching-left, .ws-matching-right) > li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      min-block-size: 2.3em;
+      padding: 0.3em 0.8em;
+      border: 1px solid var(--border);
+      border-radius: var(--_ws-radius, var(--radius-md));
+      background: var(--card);
+      text-wrap: pretty;
+    }
+    & .ws-matching-key {
+      flex: none;
+      color: var(--_ws-accent, var(--primary));
+      font-weight: 700;
+    }
+    & .ws-matching-left .ws-matching-key::after {
+      content: ".";
+    }
+    & .ws-matching-right .ws-matching-key::after {
+      content: ")";
+    }
+    /* the dots to draw the line between */
+    & .ws-matching-left > li::after,
+    & .ws-matching-right > li::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inline-size: 0.6em;
+      block-size: 0.6em;
+      border-radius: 50%;
+      background: var(--_ws-ink, var(--card-foreground));
+      translate: 0 -50%;
+    }
+    & .ws-matching-left > li::after {
+      inset-inline-end: -0.3em;
+    }
+    & .ws-matching-right > li::before {
+      inset-inline-start: -0.3em;
+    }
+    & .ws-matching-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45em 1.4em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+        font-weight: 600;
+      }
+    }
+
+    /* a first reader: pictures and word cards, a wide gutter, the example line */
+    &[data-variant="cards"] {
+      & .ws-matching-columns {
+        grid-template-columns: minmax(0, 1fr) minmax(14mm, 30mm) minmax(0, 1fr);
+        row-gap: 0.9em;
+      }
+      & :is(.ws-matching-left, .ws-matching-right) > li {
+        gap: 1em;
+        padding: 0;
+        border: 0;
+        background: none;
+      }
+      & .ws-matching-left > li {
+        justify-content: flex-end;
+      }
+      & .ws-matching-left > li::after,
+      & .ws-matching-right > li::before {
+        content: none;
+      }
+      & .ws-matching-left .ws-picture {
+        inline-size: 4.2em;
+        margin-inline-end: auto;
+      }
+    }
+    & .ws-matching-example {
+      grid-column: 2;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+      pointer-events: none;
+
+      & path {
+        fill: none;
+        stroke: var(--_ws-mark, var(--destructive));
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+      }
+    }
+
+    /* the lists as two rows: terms on top, explanations below */
+    &[data-variant="across"] {
+      & .ws-matching-columns {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 12mm auto;
+      }
+      & .ws-matching-left,
+      & .ws-matching-right {
+        display: grid;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        gap: 0.6em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      & .ws-matching-left {
+        grid-row: 1;
+      }
+      & .ws-matching-right {
+        grid-row: 3;
+      }
+      & :is(.ws-matching-left, .ws-matching-right) > li {
+        grid-column: auto;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+      & .ws-matching-left > li::after {
+        inset-block: auto -0.3em;
+        inset-inline: 50% auto;
+        translate: -50% 0;
+      }
+      & .ws-matching-right > li::before {
+        inset-block-start: -0.3em;
+        inset-inline-start: 50%;
+        translate: -50% 0;
+      }
+    }
+  }
+
+  /* the key in cards: the partner's word in the gutter, beside the item - it never takes room from the picture */
+  :where([data-answers="shown"]) .ws-matching[data-variant="cards"] .ws-matching-left > li[data-key]::after {
+    content: "→ " attr(data-key);
+    inset-block-start: auto;
+    inset-block-end: -0.2em;
+    inset-inline-start: 100%;
+    inline-size: auto;
+    block-size: auto;
+    margin-inline-start: 0.4em;
+    border-radius: 0;
+    background: none;
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    font-size: 0.6em;
+    font-weight: 700;
+    white-space: nowrap;
+    translate: none;
+  }
+  @container (max-width: 110mm) {
+    .ws-matching:not([data-variant="cards"], [data-variant="across"]) .ws-matching-columns {
+      grid-template-columns: minmax(0, 5fr) 9mm minmax(0, 6fr);
+    }
+    .ws-matching :is(.ws-matching-left, .ws-matching-right) > li {
+      gap: 0.4em;
+      padding-inline: 0.6em;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+    .ws-matching[data-variant="cards"] .ws-matching-columns {
+      grid-template-columns: minmax(0, 1fr) 12mm minmax(0, 1fr);
+    }
+    .ws-matching[data-variant="cards"] .ws-word-card {
+      min-inline-size: 0;
+      padding-inline: 0.5em;
+      font-size: 1.1em;
+      overflow-wrap: normal;
+      hyphens: manual;
+    }
+    .ws-matching[data-variant="cards"] .ws-matching-left .ws-picture {
+      inline-size: 2.6em;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-matching :is(.ws-matching-left, .ws-matching-right) > li {
+      border-color: CanvasText;
+    }
+    .ws-matching .ws-matching-left > li::after,
+    .ws-matching .ws-matching-right > li::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    .ws-matching .ws-matching-example path {
+      stroke: CanvasText;
+    }
+  }
+}

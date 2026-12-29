@@ -1,0 +1,85 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-writing),
+  :where(.ws-writing) *,
+  :where(.ws-writing) *::before,
+  :where(.ws-writing) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Writing task: a situation, the points to write about, phrases, lines and a model answer for the key. The
+     situation is a paragraph or a ws-text-card; .ws-writing-points lists what the text must cover; .ws-writing-meta
+     gives time and length as chips. Variants: plain (default), message (the situation as an incoming message
+     bubble) and exam (the meta chips and the points in the exam look: "20 Minuten · circa 80 Wörter"). -- */
+  .ws-writing {
+    & .ws-writing-situation {
+      margin: 0 0 0.5em;
+      text-wrap: pretty;
+    }
+    & .ws-writing-points {
+      margin: 0.2em 0 0.6em;
+      padding-inline-start: 1.3em;
+
+      & > li::marker {
+        color: var(--_ws-accent, var(--primary));
+      }
+    }
+    & .ws-writing-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4em;
+      margin: 0 0 0.5em;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        padding: 0.05em 0.7em;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--_ws-muted, var(--muted-foreground));
+        font-size: 0.82em;
+        font-weight: 600;
+      }
+    }
+
+    /* the situation as a message that came in */
+    &[data-variant="message"] .ws-writing-situation {
+      position: relative;
+      max-inline-size: 85%;
+      margin-block-end: 0.9em;
+      padding: 0.6em 0.9em;
+      border-radius: 0.9em 0.9em 0.9em 0.2em;
+      background: var(--_ws-info, var(--muted));
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-end: -0.45em;
+        inset-inline-start: 0;
+        border-block-start: 0.5em solid var(--_ws-info, var(--muted));
+        border-inline-end: 0.7em solid transparent;
+      }
+    }
+    &[data-variant="exam"] {
+      & .ws-writing-meta > li {
+        border-color: transparent;
+        background: var(--_ws-ink, var(--card-foreground));
+        color: var(--card);
+      }
+      & .ws-writing-points > li::marker {
+        content: "■ ";
+        font-size: 0.8em;
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-writing[data-variant="exam"] .ws-writing-meta > li {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}

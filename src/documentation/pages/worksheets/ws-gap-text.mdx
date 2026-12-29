@@ -1,0 +1,225 @@
+---
+title: "Gap Text"
+description: "A whole fill-in exercise: task head, word bank and a text with gaps - prose, numbered sentences, base-form hints or a dialogue."
+slug: "ws-gap-text"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-gap-text" title="Gap Text" component="ws-gap-text">
+  A whole fill-in exercise: a <DocLink href="ws-task-head.html">Task Head</DocLink>, an optional <DocLink href="ws-word-bank.html">Word Bank</DocLink>, then the text with <DocLink href="ws-gap.html">Gaps</DocLink> - as running text, as numbered sentences, as lines that start with the gap and give the base form in brackets (Nominativ: ____ (Mann) schreibt einen Brief.) or as a dialogue. An example line shows the solved model; the line height leaves room for handwriting.
+</PageHeader>
+
+<SkillPanel component="ws-gap-text">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-gap-text"&gt;</code>: the head, the bank, then <code>&lt;p class="ws-gap-text-body"&gt;</code> (prose), <code>&lt;ol class="ws-gap-text-items"&gt;</code> (sentences, hints) or <code>&lt;dl class="ws-gap-text-dialogue"&gt;</code> (dialogue). <code>.ws-gap-text-example</code> holds the solved model, <code>.ws-gap-text-hint</code> the base form.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ol" title="numbered items"><code>&lt;ol&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl" title="speaker / line and label / value pairs"><code>&lt;dl&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/::marker" title="the numbers of an ordered list in the accent style"><code>::marker</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/break-inside" title="an exercise never splits across pages"><code>break-inside</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap" title="balanced titles, no orphans in instructions"><code>text-wrap</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-gap-text-example</code>
+    <code>.ws-gap-text</code>
+    <code>.ws-gap-text-body</code>
+    <code>.ws-gap-text-items</code>
+    <code>.ws-gap-text-example-label</code>
+    <code>.ws-gap-text-dialogue</code>
+    <code>.ws-gap-text-hint</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>prose</code> (default), <code>sentences</code>, <code>hint</code>, <code>dialogue</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-task-head.html">Task Head</DocLink>, <DocLink href="ws-word-bank.html">Word Bank</DocLink>, <DocLink href="ws-gap.html">Gap</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Prose (default)" schema="none" hint="The textbook look: a word bank with one distractor, the first gap solved by hand."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-gap-text">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Der Bundestag</h2>
+        <p class="ws-task-instruction">Lesen Sie den Text und ergänzen Sie die Wörter. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">Abgeordnete</li
+        ><li>vier</li
+        ><li>Fraktion</li
+        ><li>beschließt</li
+        ><li>wählt</li
+        ><li>kontrolliert</li
+        ><li>Berlin</li
+        ><li data-distractor>fünf</li>
+      </ul>
+      <p class="ws-gap-text-body"
+        >Der Bundestag ist das Parlament für ganz Deutschland. Seine Mitglieder heißen
+        <span class="ws-gap" data-solution="Abgeordnete" data-example></span>. Die Bürgerinnen und Bürger wählen sie
+        alle <span class="ws-gap" data-solution="vier" data-size="sm"></span> Jahre. Die Abgeordneten einer Partei
+        bilden zusammen eine <span class="ws-gap" data-solution="Fraktion"></span>. Der Bundestag
+        <span class="ws-gap" data-solution="beschließt"></span> die Gesetze für ganz Deutschland. Er
+        <span class="ws-gap" data-solution="wählt"></span> den Bundeskanzler oder die Bundeskanzlerin und er
+        <span class="ws-gap" data-solution="kontrolliert"></span> die Bundesregierung. Der Bundestag hat seinen Sitz in
+        <span class="ws-gap" data-solution="Berlin"></span>.</p
+      >
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Sentences" schema="none" hint="Numbered sentences under a word box."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-gap-text" data-variant="sentences">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Wer wählt wen? Wer macht was?</h2>
+        <p class="ws-task-instruction"
+          >Ergänzen Sie die Verben in der richtigen Form. Manche Verben brauchen Sie mehrmals.</p
+        >
+      </header>
+      <ul class="ws-word-bank" data-variant="box" aria-label="Verben">
+        <li>wählen</li
+        ><li>ernennen</li
+        ><li>schicken</li
+        ><li>beschließen</li
+        ><li>kontrollieren</li>
+      </ul>
+      <ol class="ws-gap-text-items">
+        <li
+          >Das Volk <span class="ws-gap" data-solution="wählt" data-example></span> den Bundestag und die Landtage.</li
+        >
+        <li
+          >Der Bundespräsident oder die Bundespräsidentin <span class="ws-gap" data-solution="ernennt"></span> die
+          Bundesministerinnen und Bundesminister.</li
+        >
+        <li
+          >Die Landesregierungen <span class="ws-gap" data-solution="schicken"></span> Vertreterinnen und Vertreter in
+          den Bundesrat.</li
+        >
+        <li>Der Bundestag <span class="ws-gap" data-solution="beschließt"></span> die Gesetze für ganz Deutschland.</li>
+        <li
+          >Das Bundesverfassungsgericht <span class="ws-gap" data-solution="kontrolliert"></span>, ob die Gesetze zum
+          Grundgesetz passen.</li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Hint (Nominativ)" schema="none" hint="The photocopy style: each line starts with the gap, the base form in brackets; a Beispiel line shows the model."
+<article class="worksheet" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-gap-text" data-variant="hint">
+      <header class="ws-task-head" data-variant="plain">
+        <h2 class="ws-task-title">Nominativ</h2>
+        <span class="ws-task-number">3</span>
+        <p class="ws-task-instruction">Ergänze das Nomen mit dem richtigen Artikel.</p>
+      </header>
+      <p class="ws-gap-text-example"
+        ><span class="ws-gap-text-example-label">Beispiel:</span>
+        <span class="ws-gap" data-solution="Das Kind" data-example data-size="lg"></span>
+        <span class="ws-gap-text-hint">(Kind)</span> spielt im Garten.</p
+      >
+      <ol class="ws-gap-text-items">
+        <li
+          ><span class="ws-gap" data-solution="Der Mann" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Mann)</span> schreibt einen Brief.</li
+        >
+        <li
+          ><span class="ws-gap" data-solution="Die Frau" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Frau)</span> kauft Brot.</li
+        >
+        <li
+          ><span class="ws-gap" data-solution="Der Lehrer" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Lehrer)</span> erklärt die Aufgabe.</li
+        >
+        <li
+          ><span class="ws-gap" data-solution="Die Lampe" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Lampe)</span> ist neu.</li
+        >
+        <li
+          ><span class="ws-gap" data-solution="Das Auto" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Auto)</span> ist rot.</li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Dialogue" schema="none" hint="Speaker and line rows in the modern sheet style."
+<article class="worksheet" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-gap-text" data-variant="dialogue">
+      <header class="ws-task-head">
+        <span class="ws-task-number">5</span>
+        <p class="ws-task-instruction">Ergänzen Sie das Gespräch.</p>
+      </header>
+      <dl class="ws-gap-text-dialogue">
+        <dt>Ana</dt><dd>Woher <span class="ws-gap" data-solution="kommst" data-example></span> du?</dd> <dt>Tarek</dt
+        ><dd>Ich <span class="ws-gap" data-solution="komme"></span> aus Syrien. Und du?</dd> <dt>Ana</dt
+        ><dd>Aus Brasilien. Wo <span class="ws-gap" data-solution="wohnst"></span> du jetzt?</dd> <dt>Tarek</dt
+        ><dd>Ich <span class="ws-gap" data-solution="wohne"></span> in Leipzig.</dd>
+      </dl>
+    </section>
+  </div>
+</article>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="The same exercise with data-answers=shown on the sheet: every gap prints its answer."
+<article class="worksheet" data-size="fit" data-answers="shown" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-gap-text">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Der Bundestag</h2>
+        <p class="ws-task-instruction">Lesen Sie den Text und ergänzen Sie die Wörter. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">Abgeordnete</li
+        ><li>vier</li
+        ><li>Fraktion</li
+        ><li>beschließt</li
+        ><li>wählt</li
+        ><li>kontrolliert</li
+        ><li>Berlin</li
+        ><li data-distractor>fünf</li>
+      </ul>
+      <p class="ws-gap-text-body"
+        >Der Bundestag ist das Parlament für ganz Deutschland. Seine Mitglieder heißen
+        <span class="ws-gap" data-solution="Abgeordnete" data-example></span>. Die Bürgerinnen und Bürger wählen sie
+        alle <span class="ws-gap" data-solution="vier" data-size="sm"></span> Jahre. Die Abgeordneten einer Partei
+        bilden zusammen eine <span class="ws-gap" data-solution="Fraktion"></span>. Der Bundestag
+        <span class="ws-gap" data-solution="beschließt"></span> die Gesetze für ganz Deutschland. Er
+        <span class="ws-gap" data-solution="wählt"></span> den Bundeskanzler oder die Bundeskanzlerin und er
+        <span class="ws-gap" data-solution="kontrolliert"></span> die Bundesregierung. Der Bundestag hat seinen Sitz in
+        <span class="ws-gap" data-solution="Berlin"></span>.</p
+      >
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-gap-text" />
+</DocPage>

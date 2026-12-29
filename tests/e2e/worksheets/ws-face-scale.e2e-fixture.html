@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>ws-face-scale e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/ws-face-scale/ws-face-scale.css" />
+    <style>body { padding: 2rem; margin: 0; font-family: sans-serif; } body > section.fx { margin-block-end: 2.5rem; }</style>
+  </head>
+  <body>
+    <!-- generated from pages/worksheets/ws-face-scale.mdx's example fences -->
+    <section class="fx" id="fx-faces-default">
+<fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+  <label><input type="radio" name="f1" aria-label="gut" /><span class="ws-face" data-face="good"></span></label>
+  <label
+    ><input type="radio" name="f1" aria-label="es geht" checked /><span class="ws-face" data-face="ok"></span
+  ></label>
+  <label><input type="radio" name="f1" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span></label>
+</fieldset>
+    </section>
+    <section class="fx" id="fx-traffic">
+<fieldset class="ws-face-scale" data-variant="traffic" aria-label="Wie gut kann ich das?">
+  <label><input type="radio" name="f2" aria-label="gut" /><span class="ws-face" data-face="good"></span></label>
+  <label><input type="radio" name="f2" aria-label="es geht" /><span class="ws-face" data-face="ok"></span></label>
+  <label><input type="radio" name="f2" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span></label>
+</fieldset>
+    </section>
+    <section class="fx" id="fx-sizes">
+<fieldset class="ws-face-scale" data-size="sm" aria-label="klein">
+  <label><input type="radio" name="f3" aria-label="gut" /><span class="ws-face" data-face="good"></span></label>
+  <label><input type="radio" name="f3" aria-label="es geht" /><span class="ws-face" data-face="ok"></span></label>
+  <label><input type="radio" name="f3" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span></label>
+</fieldset>
+<fieldset class="ws-face-scale" data-size="lg" aria-label="groß">
+  <label><input type="radio" name="f4" aria-label="gut" /><span class="ws-face" data-face="good"></span></label>
+  <label><input type="radio" name="f4" aria-label="es geht" /><span class="ws-face" data-face="ok"></span></label>
+  <label><input type="radio" name="f4" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span></label>
+</fieldset>
+    </section>
+  </body>
+</html>

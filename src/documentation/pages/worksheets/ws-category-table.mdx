@@ -1,0 +1,215 @@
+---
+title: "Category Table"
+description: "Sort or complete by category: headed columns with gaps in the cells, tinted, ruled or boxed."
+slug: "ws-category-table"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-category-table" title="Category Table" component="ws-category-table">
+  Sort or complete by category: headed columns (im Bund | im Bundesland, der | die | das) with <DocLink href="ws-gap.html">Gaps</DocLink> in the cells, often under a <DocLink href="ws-word-bank.html">Word Bank</DocLink>. A <code>&lt;col data-tone&gt;</code> tints its whole column.
+</PageHeader>
+
+<SkillPanel component="ws-category-table">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-category-table"&gt;</code>: head, optional bank, then <code>&lt;table class="ws-category-table-table"&gt;</code> with an optional <code>&lt;caption&gt;</code> (a dark bar), <code>&lt;colgroup&gt;</code> of <code>&lt;col data-tone="1-5"&gt;</code>, row heads and gap cells.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table" title="statements, columns and categories as a real table"><code>&lt;table&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/col" title="a whole column tinted by one element"><code>&lt;col&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust" title="tints and coloured labels survive printing"><code>print-color-adjust</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark" title="the hue literals of the palette in light and dark"><code>light-dark()</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-category-table</code>
+    <code>.ws-category-table-table</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>tinted</code> (default), <code>lined</code>, <code>boxed</code>; <code>col data-tone</code>: <code>1</code>-<code>5</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-task-head.html">Task Head</DocLink>, <DocLink href="ws-word-bank.html">Word Bank</DocLink>, <DocLink href="ws-gap.html">Gap</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Tinted (default)" schema="none" hint="Bund and Land with tinted columns; one word does not fit."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-category-table">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Bund und Land im Vergleich</h2>
+        <p class="ws-task-instruction">Ergänzen Sie die Tabelle. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">der Bundestag</li
+        ><li>der Landtag</li
+        ><li>die Bundesregierung</li
+        ><li>die Landesregierung</li
+        ><li>der/die Bundeskanzler/in</li
+        ><li>der/die Ministerpräsident/in</li
+        ><li data-distractor>der Bundesrat</li>
+      </ul>
+      <table class="ws-category-table-table">
+        <colgroup><col /><col data-tone="1" /><col data-tone="2" /></colgroup>
+        <thead
+          ><tr
+            ><th scope="col"><span class="sr-only">Organ</span></th
+            ><th scope="col">im Bund</th><th scope="col">im Bundesland</th></tr
+          ></thead
+        >
+        <tbody>
+          <tr
+            ><th scope="row">das Parlament</th
+            ><td><span class="ws-gap" data-solution="der Bundestag" data-example></span></td
+            ><td><span class="ws-gap" data-solution="der Landtag"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">die Regierung</th><td><span class="ws-gap" data-solution="die Bundesregierung"></span></td
+            ><td><span class="ws-gap" data-solution="die Landesregierung"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">Chef/in der Regierung</th
+            ><td><span class="ws-gap" data-solution="der/die Bundeskanzler/in"></span></td
+            ><td><span class="ws-gap" data-solution="der/die Ministerpräsident/in"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Lined" schema="none" hint="Sort the nouns by article; rules only."
+<article class="worksheet" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-category-table" data-variant="lined">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">3</span>
+        <p class="ws-task-instruction">Ordne die Nomen: der, die oder das?</p>
+      </header>
+      <ul class="ws-word-bank" data-variant="plain" aria-label="Nomen">
+        <li>Tisch</li
+        ><li>Lampe</li
+        ><li>Buch</li
+        ><li>Stuhl</li
+        ><li>Tasche</li
+        ><li>Fenster</li>
+      </ul>
+      <table class="ws-category-table-table">
+        <thead
+          ><tr><th scope="col">der</th><th scope="col">die</th><th scope="col">das</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td><span class="ws-gap" data-solution="Tisch"></span></td
+            ><td><span class="ws-gap" data-solution="Lampe"></span></td
+            ><td><span class="ws-gap" data-solution="Buch"></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="Stuhl"></span></td
+            ><td><span class="ws-gap" data-solution="Tasche"></span></td
+            ><td><span class="ws-gap" data-solution="Fenster"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Boxed" schema="none" hint="A verb paradigm in framed cells with a caption bar."
+<article class="worksheet" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-category-table" data-variant="boxed">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">9</span>
+        <p class="ws-task-instruction">Ergänzen Sie die Formen von „sein“.</p>
+      </header>
+      <table class="ws-category-table-table">
+        <caption>sein</caption>
+        <tbody>
+          <tr
+            ><th scope="row">ich</th
+            ><td><span class="ws-gap" data-solution="bin" data-example data-size="sm"></span></td
+            ><th scope="row">wir</th><td><span class="ws-gap" data-solution="sind" data-size="sm"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">du</th><td><span class="ws-gap" data-solution="bist" data-size="sm"></span></td
+            ><th scope="row">ihr</th><td><span class="ws-gap" data-solution="seid" data-size="sm"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">er / sie / es</th><td><span class="ws-gap" data-solution="ist" data-size="sm"></span></td
+            ><th scope="row">sie / Sie</th><td><span class="ws-gap" data-solution="sind" data-size="sm"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown on the sheet."
+<article class="worksheet" data-size="fit" data-answers="shown" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-category-table">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Bund und Land im Vergleich</h2>
+        <p class="ws-task-instruction">Ergänzen Sie die Tabelle. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">der Bundestag</li
+        ><li>der Landtag</li
+        ><li>die Bundesregierung</li
+        ><li>die Landesregierung</li
+        ><li>der/die Bundeskanzler/in</li
+        ><li>der/die Ministerpräsident/in</li
+        ><li data-distractor>der Bundesrat</li>
+      </ul>
+      <table class="ws-category-table-table">
+        <colgroup><col /><col data-tone="1" /><col data-tone="2" /></colgroup>
+        <thead
+          ><tr
+            ><th scope="col"><span class="sr-only">Organ</span></th
+            ><th scope="col">im Bund</th><th scope="col">im Bundesland</th></tr
+          ></thead
+        >
+        <tbody>
+          <tr
+            ><th scope="row">das Parlament</th
+            ><td><span class="ws-gap" data-solution="der Bundestag" data-example></span></td
+            ><td><span class="ws-gap" data-solution="der Landtag"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">die Regierung</th><td><span class="ws-gap" data-solution="die Bundesregierung"></span></td
+            ><td><span class="ws-gap" data-solution="die Landesregierung"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">Chef/in der Regierung</th
+            ><td><span class="ws-gap" data-solution="der/die Bundeskanzler/in"></span></td
+            ><td><span class="ws-gap" data-solution="der/die Ministerpräsident/in"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-category-table" />
+</DocPage>

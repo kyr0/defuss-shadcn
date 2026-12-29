@@ -1,0 +1,85 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-true-false),
+  :where(.ws-true-false) *,
+  :where(.ws-true-false) *::before,
+  :where(.ws-true-false) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- True / false: numbered statements in a table with a "richtig" and a "falsch" column - two radios per row
+     (ws-choice), the right one carries data-correct. Variants: table (default: rules between the rows) and zebra
+     (shaded rows, no rules). -- */
+  .ws-true-false {
+    break-inside: avoid;
+
+    & .ws-true-false-table {
+      inline-size: 100%;
+      margin: 0;
+      border-collapse: collapse;
+
+      & th {
+        inline-size: 4.6em;
+        padding: 0 0 0.3em;
+        color: var(--_ws-muted, var(--muted-foreground));
+        font-size: 0.85em;
+        font-weight: 500;
+        text-align: center;
+      }
+      & th:first-child {
+        inline-size: auto;
+        text-align: start;
+      }
+      & td {
+        padding: 0.35em 0;
+        border-block-start: 1px solid var(--border);
+        vertical-align: top;
+      }
+      & td:not(:first-child) {
+        text-align: center;
+      }
+      & tbody {
+        counter-reset: ws-true-false;
+      }
+      & tbody > tr {
+        counter-increment: ws-true-false;
+        break-inside: avoid;
+      }
+      & td:first-child {
+        padding-inline-start: 1.7em;
+        text-indent: -1.7em;
+        text-wrap: pretty;
+
+        &::before {
+          content: counter(ws-true-false) ".";
+          display: inline-block;
+          min-inline-size: 1.7em;
+          text-indent: 0;
+        }
+      }
+      & .ws-choice {
+        text-indent: 0;
+      }
+    }
+
+    &[data-variant="zebra"] .ws-true-false-table {
+      & td {
+        border: 0;
+      }
+      & td:first-child {
+        padding-inline-start: 2.1em;
+      }
+      & tbody > tr:nth-child(odd) {
+        background: color-mix(in oklch, var(--_ws-chip, var(--muted)) 60%, transparent);
+      }
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-true-false[data-variant="zebra"] {
+      print-color-adjust: exact;
+    }
+  }
+}

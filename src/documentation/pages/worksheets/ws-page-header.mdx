@@ -1,0 +1,198 @@
+---
+title: "Page Header"
+description: "The running head of a textbook or practice-book page - unit number, topic, section and steps - in nine looks from a plain rule to a chalkboard, mirrored for left and right pages."
+slug: "ws-page-header"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-page-header" title="Page Header" component="ws-page-header">
+  The running head of a textbook page: the unit, the topic and the section of the book, optionally the steps of the unit with the current one marked. Nine looks in the colour of the unit. On a book page (<code>data-page</code> on a <DocLink href="worksheet.html">Worksheet</DocLink>) the art reaches the paper edge and the unit sits at the outer edge - left on a left page, right on a right page.
+</PageHeader>
+
+<SkillPanel component="ws-page-header">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;header class="ws-page-header"&gt;</code> with a <code>.ws-page-header-unit</code> (the number, an optional <code>&lt;small&gt;</code> word before it), the <code>.ws-page-header-topic</code> and optionally a <code>.ws-page-header-label</code> (the section of the book), an <code>&lt;ol class="ws-page-header-steps"&gt;</code>, and in the opener a <code>.ws-page-header-goals</code> list and a <code>.ws-page-header-art</code> picture. All art is drawn by CSS.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/header" title="the head of the page it belongs to"><code>&lt;header&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current" title="the current step of the unit, the current page of the trail"><code>aria-current</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/mask" title="waves, spiral binding and the ruler scale are masks filled with the unit&#x27;s colour"><code>mask</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path" title="the notch of the ribbon, the tip of the pencil"><code>clip-path</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has" title="a picture in the opener opens a column of its own"><code>:has()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark" title="the unit colours in light and dark"><code>light-dark()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust" title="the coloured art survives printing"><code>print-color-adjust</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="system colours, the art dropped"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-page-header</code>
+    <code>.ws-page-header-unit</code>
+    <code>.ws-page-header-topic</code>
+    <code>.ws-page-header-label</code>
+    <code>.ws-page-header-steps</code>
+    <code>.ws-page-header-art</code>
+    <code>.ws-page-header-goals</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>line</code> (default), <code>band</code>, <code>tab</code>, <code>corner</code>, <code>wave</code>, <code>ribbon</code>, <code>notebook</code>, <code>board</code>, <code>opener</code>; <code>data-tone</code>: <code>teal</code>, <code>blue</code>, <code>violet</code>, <code>rose</code>, <code>red</code>, <code>orange</code>, <code>green</code>; <code>data-side</code>: <code>left</code>, <code>right</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Line (default)" schema="none" hint="The unit in a number square, the topic, the section at the other end, a rule with a heavy start."
+<header class="ws-page-header" data-tone="teal">
+  <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+  <p class="ws-page-header-topic">Wohnen</p>
+  <p class="ws-page-header-label">Kursbuch</p>
+</header>
+```
+
+```html example label="Band" schema="none" hint="A full bar; the number hangs out of it."
+<header class="ws-page-header" data-variant="band" data-tone="blue">
+  <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+  <p class="ws-page-header-topic">Wohnen</p>
+  <p class="ws-page-header-label">Kursbuch</p>
+</header>
+```
+
+```html example label="Tab" schema="none" hint="A bookmark from the top edge of the page."
+<header class="ws-page-header" data-variant="tab" data-tone="violet">
+  <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+  <p class="ws-page-header-topic">Wohnen</p>
+  <p class="ws-page-header-label">Übungen</p>
+</header>
+```
+
+```html example label="Corner" schema="none" hint="A quarter disc with a pale ring in the outer corner."
+<header class="ws-page-header" data-variant="corner" data-tone="rose">
+  <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+  <p class="ws-page-header-topic">Wohnen</p>
+  <p class="ws-page-header-label">Übungen</p>
+</header>
+```
+
+```html example label="Wave" schema="none" hint="A bar that ends in two waves."
+<header class="ws-page-header" data-variant="wave" data-tone="blue">
+  <span class="ws-page-header-unit"><small>Unit</small> 3</span>
+  <p class="ws-page-header-topic">The water cycle</p>
+  <p class="ws-page-header-label">Science</p>
+</header>
+```
+
+```html example label="Ribbon" schema="none" hint="A ribbon from the outer edge, its end notched."
+<header class="ws-page-header" data-variant="ribbon" data-tone="orange">
+  <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+  <p class="ws-page-header-topic">Wohnen</p>
+  <p class="ws-page-header-label">Kursbuch</p>
+</header>
+```
+
+```html example label="Notebook" schema="none" hint="A spiral binding and a handwritten topic - the look of a practice pad."
+<header class="ws-page-header" data-variant="notebook" data-tone="green">
+  <span class="ws-page-header-unit">7</span>
+  <p class="ws-page-header-topic">Measuring lengths</p>
+  <p class="ws-page-header-label">Maths practice</p>
+</header>
+```
+
+```html example label="Board" schema="none" hint="A chalkboard with its ledge, for the first years at school."
+<header class="ws-page-header" data-variant="board">
+  <span class="ws-page-header-unit">M</span>
+  <p class="ws-page-header-topic">Wörter mit M</p>
+  <p class="ws-page-header-label">Deutsch · Klasse 1</p>
+</header>
+```
+
+## Unit opener
+
+```html example label="Opener" schema="none" hint="The first page of a unit: a display number, the title, what the learner will be able to do, a picture."
+<header class="ws-page-header" data-variant="opener" data-tone="teal">
+  <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+  <h2 class="ws-page-header-topic">Meine neue Wohnung</h2>
+  <p class="ws-page-header-label">Wohnen</p>
+  <svg
+    class="ws-page-header-art"
+    viewBox="0 0 240 170"
+    role="img"
+    aria-label="Drei Häuser an einer Straße"
+    preserveAspectRatio="xMidYMid slice"
+  >
+    <rect width="240" height="170" fill="#cfe6f2" />
+    <circle cx="200" cy="34" r="15" fill="#f7d774" />
+    <path d="M0 132h240v38H0z" fill="#a9b8a0" />
+    <path d="M0 146h240v24H0z" fill="#8a8f98" />
+    <path d="M8 158h26M60 158h26M112 158h26M164 158h26M216 158h24" stroke="#fff" stroke-width="3" />
+    <path d="M18 64h54v76H18z" fill="#e8a87c" />
+    <path d="M12 66 45 38l33 28z" fill="#9b4a3c" />
+    <path d="M28 76h12v14H28zM50 76h12v14H50zM28 100h12v14H28z" fill="#fff4d6" />
+    <path d="M48 104h16v36H48z" fill="#5d4037" />
+    <path d="M86 36h62v104H86z" fill="#7fa7c4" />
+    <path d="M82 30h70v8H82z" fill="#3f5f78" />
+    <path d="M95 48h12v14H95zM127 48h12v14h-12zM95 74h12v14H95zM127 74h12v14h-12zM95 100h12v14H95z" fill="#fff4d6" />
+    <path d="M122 106h20v34h-20z" fill="#2f4558" />
+    <path
+      d="M122 88h22v5h-22zM124 80v8M130 80v8M136 80v8M142 80v8"
+      stroke="#2f4558"
+      stroke-width="1.6"
+      fill="#2f4558"
+    />
+    <path d="M162 78h60v62h-60z" fill="#f2d7a0" />
+    <path d="M156 80h72l-12-26h-48z" fill="#7a5c46" />
+    <path d="M172 92h14v14h-14zM198 92h14v14h-14z" fill="#fff" />
+    <path d="M184 112h16v28h-16z" fill="#4e7a51" />
+    <circle cx="232" cy="106" r="15" fill="#6d9a5f" />
+    <path d="M231 118h3v22h-3z" fill="#5d4037" />
+  </svg>
+  <ul class="ws-page-header-goals" aria-label="Das lernen Sie">
+    <li>Zimmer und Möbel nennen</li>
+    <li>sagen, wo etwas steht</li>
+    <li>Wohnungsanzeigen verstehen</li>
+    <li>eine Wohnung beschreiben</li>
+  </ul>
+</header>
+```
+
+## Steps of a unit
+
+```html example label="With steps" schema="none" hint="An ordered list of the steps of the unit; aria-current=step fills the current one."
+<header class="ws-page-header" data-variant="line" data-tone="green">
+  <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+  <p class="ws-page-header-topic">Wohnen</p>
+  <ol class="ws-page-header-steps" aria-label="Schritte der Lektion"
+    ><li>A</li
+    ><li aria-current="step">B</li
+    ><li>C</li
+    ><li>D</li></ol
+  >
+</header>
+```
+
+## Left and right pages
+
+```html example label="Facing pages" schema="none" hint="data-side=left and right: the unit always sits at the outer edge. In a book the sheet sets the side with data-page."
+<div style="display: grid; gap: 1.5rem">
+  <header class="ws-page-header" data-variant="ribbon" data-tone="violet" data-side="left">
+    <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+    <p class="ws-page-header-topic">Wohnen</p>
+    <p class="ws-page-header-label">Übungen</p>
+  </header>
+  <header class="ws-page-header" data-variant="ribbon" data-tone="violet" data-side="right">
+    <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+    <p class="ws-page-header-topic">Wohnen</p>
+    <p class="ws-page-header-label">Übungen</p>
+  </header>
+</div>
+```
+
+<SourceFiles component="ws-page-header" />
+</DocPage>

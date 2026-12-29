@@ -1,0 +1,76 @@
+---
+title: "Note"
+description: "One supporting box: an info with a folded corner, a tilted tip, a rule to remember or handwritten notes."
+slug: "ws-note"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-note" title="Note" component="ws-note">
+  One supporting box beside a task: the fact it needs (<code>info</code> - a folded corner and an Info pill), a learning strategy (<code>tip</code> - a tilted note with a red tag), a rule to remember (<code>rule</code> - a bar and a heading) or a learner's handwritten notes (<code>hand</code>). The label is markup, so it follows the sheet's language.
+</PageHeader>
+
+<SkillPanel component="ws-note">
+  <SkillField label="Native basis">
+<SkillText>An <code>&lt;aside class="ws-note"&gt;</code> with a <code>.ws-note-label</code> and paragraphs or a list.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/aside" title="supporting content beside the task"><code>&lt;aside&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient" title="a cross or a rule drawn without an image"><code>linear-gradient()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/rotate" title="a note pinned slightly askew"><code>rotate</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" title="no tilted notes"><code>prefers-reduced-motion</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-note-label</code>
+    <code>.ws-note</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>info</code> (default), <code>tip</code>, <code>rule</code>, <code>hand</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Info (default)" schema="none" hint="A tinted box with a folded corner and an Info pill."
+<aside class="ws-note">
+  <span class="ws-note-label">Info</span>
+  <p>Im Bundesrat sitzen keine gewählten Abgeordneten. Jede Landesregierung schickt Mitglieder aus ihrer Regierung.</p>
+</aside>
+```
+
+```html example label="Tip" schema="none" hint="A tilted white note with a red tag."
+<aside class="ws-note" data-variant="tip">
+  <span class="ws-note-label">Tipp</span>
+  <p>Bei zusammengesetzten Nomen bestimmt das letzte Wort den Artikel: das Gericht → das Bundesverfassungsgericht.</p>
+</aside>
+```
+
+```html example label="Rule" schema="none" hint="A bar and the label as heading."
+<aside class="ws-note" data-variant="rule">
+  <span class="ws-note-label">Merke</span>
+  <p>Passiv: werden + Partizip II. Wer etwas macht, steht mit von + Dativ.</p>
+</aside>
+```
+
+```html example label="Hand" schema="none" hint="Handwritten notes, e.g. a group's results."
+<aside class="ws-note" data-variant="hand">
+  <span class="ws-note-label">Unsere Notizen</span>
+  <ul
+    ><li>Bundestag: Abgeordnete, alle 4 Jahre gewählt</li
+    ><li>Bundesrat: Vertreter der Länder</li></ul
+  >
+</aside>
+```
+
+<SourceFiles component="ws-note" />
+</DocPage>

@@ -1,0 +1,141 @@
+---
+title: "Draw Grid"
+description: "Draw what a sentence asks for: a grid of empty cells with the prompt on top, as one ruled table or separate cards."
+slug: "ws-draw-grid"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-draw-grid" title="Draw Grid" component="ws-draw-grid">
+  Draw what a sentence asks for (Lies und male.): a grid of empty cells, the prompt at the top of each. One ruled table or separate rounded cards; a <DocLink href="ws-write-lines.html">Write Lines</DocLink> block at the end of a cell asks for the word too.
+</PageHeader>
+
+<SkillPanel component="ws-draw-grid">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-draw-grid"&gt;</code>: head, then <code>&lt;ul class="ws-draw-grid-cells"&gt;</code> - each <code>&lt;li&gt;</code> a <code>&lt;p class="ws-draw-grid-prompt"&gt;</code> and optionally <code>.ws-write-lines</code> (pushed to the bottom).</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" title="number | text columns that keep their alignment"><code>CSS Grid</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*" title="the sheet's private --_ws-&#42; palette, read with theme-token fallbacks"><code>Custom properties</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/break-inside" title="an exercise never splits across pages"><code>break-inside</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-draw-grid</code>
+    <code>.ws-draw-grid-cells</code>
+    <code>.ws-draw-grid-prompt</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>grid</code> (default), <code>cards</code>; <code>data-columns</code>: <code>2</code> (default), <code>3</code>; <code>data-size</code>: <code>sm</code>, <code>md</code> (default), <code>lg</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-task-head.html">Task Head</DocLink>, <DocLink href="ws-write-lines.html">Write Lines</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Grid (default)" schema="none" hint="The primer sheet: four cells in one ruled table."
+<article class="worksheet" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-draw-grid">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Lies und male.</p>
+        <svg
+          class="ws-task-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+          <path d="M14 5l5 5" />
+        </svg>
+      </header>
+      <ul class="ws-draw-grid-cells">
+        <li><p class="ws-draw-grid-prompt">Male ein Ei.</p></li>
+        <li><p class="ws-draw-grid-prompt">Male einen Mond.</p></li>
+        <li><p class="ws-draw-grid-prompt">Male eine Maus.</p></li>
+        <li><p class="ws-draw-grid-prompt">Male eine Melone.</p></li>
+      </ul>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Cards with a line" schema="none" hint="Separate cards, three per row, small cells, the school ruling to write the word."
+<article class="worksheet" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-draw-grid" data-variant="cards" data-columns="3" data-size="sm">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Male und schreibe.</p>
+        <svg
+          class="ws-task-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+          <path d="M14 5l5 5" />
+        </svg>
+      </header>
+      <ul class="ws-draw-grid-cells">
+        <li
+          ><p class="ws-draw-grid-prompt">Male ein Ei.</p
+          ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male einen Mond.</p
+          ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Maus.</p
+          ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Melone.</p
+          ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
+        ></li>
+      </ul>
+    </section>
+  </div>
+</article>
+```
+
+## Sizes
+
+```html example label="Large cells" schema="none" hint="data-size=lg: 80mm cells - room for a scene."
+<article class="worksheet" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-draw-grid" data-size="lg">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Male dein Zimmer.</p>
+      </header>
+      <ul class="ws-draw-grid-cells">
+        <li><p class="ws-draw-grid-prompt">So ist mein Zimmer.</p></li>
+        <li><p class="ws-draw-grid-prompt">So soll es sein.</p></li>
+      </ul>
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-draw-grid" />
+</DocPage>

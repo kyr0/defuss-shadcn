@@ -1,0 +1,166 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-text-card),
+  :where(.ws-text-card) *,
+  :where(.ws-text-card) *::before,
+  :where(.ws-text-card) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Text card: a short text to read, set as the text type it is - a chat, an e-mail, a news item, a forum post,
+     a notice or a plain card - with an optional letter label (A, B ...) so statements can point at it. -- */
+  .ws-text-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6em;
+    margin: 0 0 0.8em;
+    break-inside: avoid;
+
+    &:has(> .ws-text-card-label) {
+      grid-template-columns: 1.6em minmax(0, 1fr);
+    }
+    & .ws-text-card-label {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 1.5em;
+      block-size: 1.5em;
+      border: 1.5px solid var(--_ws-mark, var(--destructive));
+      border-radius: 2px;
+      color: var(--_ws-mark, var(--destructive));
+      font-weight: 750;
+      line-height: 1;
+    }
+    & .ws-text-card-body {
+      padding: 0.7em 1em;
+      background: var(--_ws-paper, var(--muted));
+      box-shadow: var(--shadow-xs);
+
+      & > * {
+        margin: 0;
+      }
+      & > * + * {
+        margin-block-start: 0.45em;
+      }
+      & h3 {
+        font-size: 1.05em;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+    }
+
+    /* a chat: speaker | message rows */
+    &[data-variant="chat"] .ws-text-card-body {
+      padding: 0;
+      background: var(--card);
+
+      & > dl {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        margin: 0;
+      }
+      & dt {
+        padding: 0.4em 0.8em;
+        background: var(--_ws-chip, var(--muted));
+        color: var(--_ws-accent, var(--primary));
+        font-variant: small-caps;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+      & dd {
+        margin: 0;
+        padding: 0.4em 0.8em;
+        border-block-end: 1px solid var(--border);
+        background: var(--_ws-info, var(--muted));
+      }
+      & dd + dt {
+        margin-block-start: 0;
+      }
+    }
+    /* an e-mail: a head with sender and recipient */
+    &[data-variant="mail"] .ws-text-card-body {
+      background: var(--card);
+      border: 1px solid var(--border);
+
+      & .ws-text-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2em 1.2em;
+        margin: -0.7em -1em 0.6em;
+        padding: 0.4em 1em;
+        border-block-end: 1px solid var(--border);
+        background: var(--_ws-chip, var(--muted));
+        color: var(--_ws-muted, var(--muted-foreground));
+        font-size: 0.85em;
+      }
+    }
+    /* a news item: a heavy rule, the headline in bold */
+    &[data-variant="news"] .ws-text-card-body {
+      border-block-start: 3px solid var(--_ws-ink, var(--card-foreground));
+      background: var(--card);
+      box-shadow: none;
+      font-family: var(--font-serif);
+    }
+    /* a forum post: a browser bar, a user name */
+    &[data-variant="forum"] .ws-text-card-body {
+      padding-block-start: 0;
+      border: 1px solid var(--border);
+      background: var(--card);
+
+      & .ws-text-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        margin: 0 -1em 0.5em;
+        padding: 0.3em 1em;
+        border-block-end: 1px solid var(--border);
+        background: var(--_ws-chip, var(--muted));
+        font-size: 0.85em;
+        font-weight: 700;
+
+        &::before {
+          content: "";
+          inline-size: 2.4em;
+          block-size: 0.55em;
+          background: radial-gradient(circle, var(--_ws-muted, var(--muted-foreground)) 0 0.22em, transparent 0.24em) 0
+            50% / 0.8em 0.55em repeat-x;
+        }
+      }
+    }
+    /* a notice on a board: a pin, a dashed edge */
+    &[data-variant="notice"] .ws-text-card-body {
+      position: relative;
+      padding-block-start: 1.1em;
+      border: 1.5px dashed var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      background: var(--card);
+      box-shadow: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.35em;
+        inset-inline-start: 50%;
+        inline-size: 0.7em;
+        block-size: 0.7em;
+        border-radius: 50%;
+        background: var(--_ws-mark, var(--destructive));
+        translate: -50% 0;
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-text-card .ws-text-card-body {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-text-card .ws-text-card-body {
+      box-shadow: none;
+    }
+  }
+}

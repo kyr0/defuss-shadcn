@@ -1,0 +1,203 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-task-head),
+  :where(.ws-task-head) *,
+  :where(.ws-task-head) *::before,
+  :where(.ws-task-head) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Task head: the head of one exercise - its number, an optional title and the instruction (imperative +
+     product: "Lesen Sie und kreuzen Sie an."). Five looks: square (a black number square, the textbook default),
+     circle, plain ("3." bold, the instruction bold - the photocopy style; a title becomes the small section
+     label above), large (a display number in the accent colour) and rule (a first reader: the instruction
+     right-aligned on an orange dotted rule, an optional pencil icon). data-level="sub" turns the number into
+     the second level, a), b). Outside a .worksheet the colours fall back to theme tokens. -- */
+  .ws-task-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.3em 0.6em;
+    margin: 0 0 0.7em;
+    color: var(--_ws-ink, var(--card-foreground));
+    break-after: avoid;
+
+    & .ws-task-number {
+      grid-column: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 1.65em;
+      block-size: 1.65em;
+      padding-inline: 0.3em;
+      border-radius: 3px;
+      background: var(--_ws-number-bg, var(--card-foreground));
+      color: var(--_ws-number-fg, var(--card));
+      font-size: 0.9em;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    & .ws-task-title {
+      grid-column: 2;
+      margin: 0;
+      font-size: 1.15em;
+      font-weight: 650;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    & .ws-task-instruction {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--_ws-accent, var(--primary));
+      font-weight: 600;
+      text-wrap: pretty;
+    }
+    /* no title: the instruction takes its place beside the number */
+    &:not(:has(> .ws-task-title)) > .ws-task-instruction {
+      grid-column: 2;
+    }
+    & .ws-task-icon {
+      inline-size: 1.6em;
+      block-size: 1.6em;
+      flex: none;
+    }
+
+    &[data-variant="circle"] .ws-task-number {
+      padding-inline: 0.1em;
+      border-radius: 50%;
+      background: var(--_ws-accent, var(--primary));
+      color: var(--card);
+    }
+
+    /* the photocopy style: "3. Setze das Nomen ..." in bold, a title is the section label above */
+    &[data-variant="plain"] {
+      align-items: baseline;
+      column-gap: 0.35em;
+
+      & .ws-task-number {
+        min-inline-size: 0;
+        block-size: auto;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font-size: 1.1em;
+
+        &::after {
+          content: ".";
+        }
+      }
+      & .ws-task-instruction {
+        grid-column: 2;
+        color: inherit;
+        font-size: 1.1em;
+        font-weight: 700;
+      }
+      & .ws-task-title {
+        grid-row: 1;
+        grid-column: 1 / -1;
+        color: var(--_ws-muted, var(--muted-foreground));
+        font-size: 0.95em;
+        font-weight: 650;
+      }
+    }
+    &[data-variant="plain"]:has(> .ws-task-title) > .ws-task-number,
+    &[data-variant="plain"]:has(> .ws-task-title) > .ws-task-instruction {
+      grid-row: 2;
+    }
+
+    /* a display number ("12") in the accent colour, the instruction in plain text below it */
+    &[data-variant="large"] {
+      align-items: end;
+
+      & .ws-task-number {
+        min-inline-size: 0;
+        block-size: auto;
+        padding: 0;
+        background: none;
+        color: var(--_ws-accent, var(--primary));
+        font-size: 2.6em;
+        font-weight: 700;
+        line-height: 0.9;
+      }
+      & .ws-task-instruction {
+        grid-column: 1 / -1;
+        color: inherit;
+        font-weight: 400;
+      }
+    }
+
+    /* a first reader: the instruction right-aligned on a dotted rule, the icon on the rule */
+    &[data-variant="rule"] {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 0.4em;
+      padding-block-end: 0.55em;
+      background: radial-gradient(circle, var(--_ws-dots, var(--_ws-accent, var(--primary))) 0 1.6px, transparent 2.1px)
+        0 100% / 10px 6px repeat-x;
+
+      & .ws-task-number {
+        margin-inline-end: auto;
+      }
+      & .ws-task-title {
+        margin-inline-end: auto;
+        font-size: 1em;
+      }
+      & .ws-task-instruction {
+        color: inherit;
+        font-weight: 400;
+      }
+      & .ws-task-icon {
+        margin-block-end: -0.45em;
+        color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      }
+    }
+
+    /* the second level: a), b) */
+    &[data-level="sub"] {
+      & .ws-task-number {
+        min-inline-size: 0;
+        block-size: auto;
+        padding: 0;
+        background: none;
+        color: var(--_ws-accent, var(--primary));
+        font-size: 1em;
+
+        &::after {
+          content: ")";
+        }
+      }
+    }
+
+    &[data-size="sm"] {
+      font-size: 0.9em;
+    }
+    &[data-size="lg"] {
+      font-size: 1.15em;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-task-head .ws-task-number {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+    .ws-task-head:is([data-variant="plain"], [data-variant="large"], [data-level="sub"]) .ws-task-number {
+      background: none;
+      color: CanvasText;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-task-head .ws-task-instruction {
+      color: var(--card-foreground);
+    }
+  }
+}

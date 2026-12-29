@@ -1,0 +1,130 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-face-scale),
+  :where(.ws-face-scale) *,
+  :where(.ws-face-scale) *::before,
+  :where(.ws-face-scale) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Face scale: a learner's self-assessment of one can-do statement - three radios drawn as faces (good,
+     so-so, not yet) or as traffic lights. Native radios in labels: on screen the learner picks one, the print
+     shows three empty faces. The faces are CSS (border, two radial-gradient eyes, a border-arc mouth). -- */
+  .ws-face-scale {
+    display: inline-flex;
+    gap: 0.3em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    vertical-align: middle;
+
+    & > label {
+      position: relative;
+      display: inline-grid;
+      cursor: pointer;
+    }
+    & input {
+      appearance: none;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    & .ws-face {
+      position: relative;
+      display: block;
+      inline-size: 1.3em;
+      block-size: 1.3em;
+      border: 1.3px solid var(--_ws-ink, var(--card-foreground));
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 38%, var(--_ws-ink, var(--card-foreground)) 0 0.075em, transparent 0.085em),
+        radial-gradient(circle at 66% 38%, var(--_ws-ink, var(--card-foreground)) 0 0.075em, transparent 0.085em);
+      pointer-events: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 28%;
+        inset-block-start: 52%;
+        block-size: 20%;
+        border: 0 solid var(--_ws-ink, var(--card-foreground));
+      }
+      &[data-face="good"]::after {
+        border-block-end-width: 1.3px;
+        border-radius: 0 0 50% 50% / 0 0 100% 100%;
+      }
+      &[data-face="ok"]::after {
+        inset-block-start: 62%;
+        block-size: 0;
+        border-block-start-width: 1.3px;
+      }
+      &[data-face="bad"]::after {
+        inset-block-start: 60%;
+        border-block-start-width: 1.3px;
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      }
+    }
+    & input:checked + .ws-face {
+      background-color: color-mix(in oklch, var(--_ws-accent, var(--primary)) 22%, transparent);
+    }
+    & label:has(> input:focus-visible) .ws-face {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    /* traffic lights: three coloured dots */
+    &[data-variant="traffic"] .ws-face {
+      border-color: transparent;
+      background: light-dark(oklch(0.72 0.17 145), oklch(0.7 0.15 145));
+
+      &::after {
+        content: none;
+      }
+      &[data-face="ok"] {
+        background: light-dark(oklch(0.85 0.16 90), oklch(0.78 0.14 90));
+      }
+      &[data-face="bad"] {
+        background: light-dark(oklch(0.64 0.2 27), oklch(0.66 0.17 27));
+      }
+    }
+    &[data-variant="traffic"] input:checked + .ws-face {
+      border-color: var(--_ws-ink, var(--card-foreground));
+      box-shadow: 0 0 0 2px var(--card) inset;
+    }
+
+    &[data-size="sm"] {
+      font-size: 0.85em;
+    }
+    &[data-size="lg"] {
+      font-size: 1.3em;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-face-scale[data-variant="traffic"] {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-face-scale .ws-face {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background:
+        radial-gradient(circle at 34% 38%, CanvasText 0 0.075em, transparent 0.085em),
+        radial-gradient(circle at 66% 38%, CanvasText 0 0.075em, transparent 0.085em), Canvas;
+    }
+    .ws-face-scale .ws-face::after {
+      border-color: CanvasText;
+    }
+    .ws-face-scale input:checked + .ws-face {
+      outline: 2px solid Highlight;
+    }
+  }
+}

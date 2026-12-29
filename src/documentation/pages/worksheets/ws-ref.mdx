@@ -1,0 +1,53 @@
+---
+title: "Exercise Reference"
+description: "The number of another exercise inside running text, in the look of the task head's number."
+slug: "ws-ref"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-ref" title="Exercise Reference" component="ws-ref">
+  The number of another exercise inside running text - Korrigieren Sie die falschen Aussagen aus 3 a). - in the same look as the <DocLink href="ws-task-head.html">Task Head</DocLink>'s number, so the learner finds it on the page.
+</PageHeader>
+
+<SkillPanel component="ws-ref">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;span class="ws-ref"&gt;</code> with the number; the sub-level letter follows as plain text.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*" title="the sheet's private --_ws-&#42; palette, read with theme-token fallbacks"><code>Custom properties</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-ref</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>square</code> (default), <code>circle</code>, <code>plain</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Square (default)" schema="none" hint="The number of exercise 3 in an instruction."
+<p>Korrigieren Sie die falschen Aussagen aus <span class="ws-ref">3</span> a). Schreiben Sie ganze Sätze.</p>
+```
+
+```html example label="Circle" schema="none" hint="For sheets with circle heads."
+<p>Benutzen Sie die Wörter aus <span class="ws-ref" data-variant="circle">2</span>.</p>
+```
+
+```html example label="Plain" schema="none" hint="For the photocopy style."
+<p>Vergleiche mit Übung <span class="ws-ref" data-variant="plain">1</span>.</p>
+```
+
+<SourceFiles component="ws-ref" />
+</DocPage>

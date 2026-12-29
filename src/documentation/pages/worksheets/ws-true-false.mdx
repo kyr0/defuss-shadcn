@@ -1,0 +1,206 @@
+---
+title: "True / False"
+description: "Numbered statements in a table with a richtig and a falsch column - two radios per row, the key crossed."
+slug: "ws-true-false"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-true-false" title="True / False" component="ws-true-false">
+  Numbered statements in a table with a richtig and a falsch column - two radios per row (<DocLink href="ws-choice.html">Choice</DocLink>), <code>data-correct</code> on the right one. Rules between the rows, or shaded rows.
+</PageHeader>
+
+<SkillPanel component="ws-true-false">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-true-false"&gt;</code>: head, then <code>&lt;table class="ws-true-false-table"&gt;</code> - a header row (Aussage / richtig / falsch) and one row per statement, numbered by a CSS counter.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table" title="statements, columns and categories as a real table"><code>&lt;table&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio" title="one right answer per group (same name)"><code>&lt;input type="radio"&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_counter_styles/Using_CSS_counters" title="item numbers without hand-written digits"><code>CSS counters</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust" title="tints and coloured labels survive printing"><code>print-color-adjust</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-true-false</code>
+    <code>.ws-true-false-table</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>table</code> (default), <code>zebra</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-task-head.html">Task Head</DocLink>, <DocLink href="ws-choice.html">Choice</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Table (default)" schema="none" hint="Five statements in the textbook sheet."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-true-false">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <h2 class="ws-task-title">Richtig oder falsch?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Aussagen und kreuzen Sie an.</p>
+      </header>
+      <table class="ws-true-false-table">
+        <thead
+          ><tr><th scope="col">Aussage</th><th scope="col">richtig</th><th scope="col">falsch</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td>Ein anderes Wort für die Bundesregierung ist „Bundeskabinett“.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf1" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf1" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundespräsident oder die Bundespräsidentin leitet die Bundesregierung.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf2" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf2" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>In der Bundesversammlung sitzen nur die Abgeordneten des Bundestags.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf3" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf3" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundeskanzler oder die Bundeskanzlerin schlägt die Bundesministerinnen und Bundesminister vor.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf4" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf4" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Die Mitglieder des Bundesrats werden direkt vom Volk gewählt.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf5" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf5" aria-label="falsch" /></label></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Zebra" schema="none" hint="Shaded rows in the modern sheet."
+<article class="worksheet" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-true-false" data-variant="zebra">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">7</span>
+        <p class="ws-task-instruction">Lesen Sie noch einmal. Richtig oder falsch?</p>
+      </header>
+      <table class="ws-true-false-table">
+        <thead
+          ><tr
+            ><th scope="col"><span class="sr-only">Aussage</span></th
+            ><th scope="col">richtig</th><th scope="col">falsch</th></tr
+          ></thead
+        >
+        <tbody>
+          <tr
+            ><td>Pavel weiß, wie die Landtagswahl funktioniert.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tz1" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tz1" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Landtag wählt den Ministerpräsidenten oder die Ministerpräsidentin.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tz2" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tz2" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Nach einer Landtagswahl kann sich die Mehrheit im Bundesrat ändern.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tz3" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tz3" aria-label="falsch" /></label></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown on the sheet."
+<article class="worksheet" data-size="fit" data-answers="shown" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-true-false">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <h2 class="ws-task-title">Richtig oder falsch?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Aussagen und kreuzen Sie an.</p>
+      </header>
+      <table class="ws-true-false-table">
+        <thead
+          ><tr><th scope="col">Aussage</th><th scope="col">richtig</th><th scope="col">falsch</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td>Ein anderes Wort für die Bundesregierung ist „Bundeskabinett“.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf1" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf1" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundespräsident oder die Bundespräsidentin leitet die Bundesregierung.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf2" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf2" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>In der Bundesversammlung sitzen nur die Abgeordneten des Bundestags.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf3" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf3" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundeskanzler oder die Bundeskanzlerin schlägt die Bundesministerinnen und Bundesminister vor.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf4" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf4" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Die Mitglieder des Bundesrats werden direkt vom Volk gewählt.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf5" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf5" aria-label="falsch" /></label></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-true-false" />
+</DocPage>

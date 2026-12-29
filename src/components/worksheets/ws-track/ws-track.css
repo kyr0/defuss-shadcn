@@ -1,0 +1,69 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-track),
+  :where(.ws-track) *,
+  :where(.ws-track) *::before,
+  :where(.ws-track) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Track: the marker of a listening text - a headphones icon and the track number of the audio ("TR. 43"),
+     beside an exercise or in its head. Variants: icon (default: the icon above the number), pill (a dark pill
+     in the line) and plain (the number only). -- */
+  .ws-track {
+    display: inline-grid;
+    justify-items: center;
+    gap: 0.1em;
+    color: var(--_ws-ink, var(--card-foreground));
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    white-space: nowrap;
+
+    & > svg {
+      inline-size: 2.6em;
+      block-size: 2.6em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    & .ws-track-number {
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+
+    &[data-variant="pill"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0.2em 0.7em 0.2em 0.5em;
+      border-radius: 999px;
+      background: var(--_ws-ink, var(--card-foreground));
+      color: var(--card);
+      vertical-align: middle;
+
+      & > svg {
+        inline-size: 1.3em;
+        block-size: 1.3em;
+      }
+      & .ws-track-number {
+        color: inherit;
+      }
+    }
+    &[data-variant="plain"] > svg {
+      display: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-track[data-variant="pill"] {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}

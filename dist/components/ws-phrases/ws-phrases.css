@@ -1,0 +1,109 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-phrases),
+  :where(.ws-phrases) *,
+  :where(.ws-phrases) *::before,
+  :where(.ws-phrases) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Phrases: the phrases (Redemittel) a speaking or writing task offers, by function or in columns. Variants:
+     bracket (default: italic phrases between two round brackets, columns split by a rule), card (a framed card
+     with a shaded title) and list (arrow bullets, no frame). -- */
+  .ws-phrases {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+    gap: 0.15em 1.2em;
+    margin: 0.4em 0 0.8em;
+    padding: 0.5em 1.3em;
+    font-style: italic;
+
+    & .ws-phrases-title {
+      grid-column: 1 / -1;
+      margin: 0 0 0.15em;
+      font-size: 1em;
+      font-weight: 700;
+    }
+    & > ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    & > ul + ul {
+      padding-inline-start: 1.2em;
+      border-inline-start: 1px solid var(--_ws-ink, var(--card-foreground));
+    }
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inline-size: 0.7em;
+      border: 1px solid var(--_ws-ink, var(--card-foreground));
+      pointer-events: none;
+    }
+    &::before {
+      inset-inline-start: 0;
+      border-inline-end: 0;
+      border-radius: 0.7em 0 0 0.7em;
+    }
+    &::after {
+      inset-inline-end: 0;
+      border-inline-start: 0;
+      border-radius: 0 0.7em 0.7em 0;
+    }
+
+    &[data-variant="card"] {
+      padding: 0 0 0.6em;
+      border: 1px solid var(--border);
+      border-radius: var(--_ws-radius, var(--radius-md));
+      overflow: hidden;
+      font-style: normal;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+      & .ws-phrases-title {
+        margin-block-end: 0.4em;
+        padding: 0.35em 1em;
+        background: var(--_ws-chip, var(--muted));
+      }
+      & > ul {
+        padding-inline: 1em;
+      }
+      & > ul + ul {
+        border-inline-start: 0;
+      }
+    }
+    &[data-variant="list"] {
+      padding: 0;
+      font-style: normal;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+      & > ul + ul {
+        padding-inline-start: 0;
+        border-inline-start: 0;
+      }
+      & li::before {
+        content: "→ ";
+        color: var(--_ws-accent, var(--primary));
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-phrases::before,
+    .ws-phrases::after,
+    .ws-phrases > ul + ul {
+      border-color: CanvasText;
+    }
+  }
+}

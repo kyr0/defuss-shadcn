@@ -1,0 +1,187 @@
+---
+title: "Writing Task"
+description: "A writing task: situation, points to cover, phrases, lines and a model answer - plain, as a message or in the exam look."
+slug: "ws-writing"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-writing" title="Writing Task" component="ws-writing">
+  A writing task: the situation, the points the text must cover, <DocLink href="ws-phrases.html">Phrases</DocLink>, <DocLink href="ws-write-lines.html">Write Lines</DocLink> and a <DocLink href="ws-model-answer.html">Model Answer</DocLink> for the key. <code>message</code> sets the situation as an incoming message bubble, <code>exam</code> adds time and length chips in the exam look.
+</PageHeader>
+
+<SkillPanel component="ws-writing">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-writing"&gt;</code>: head, <code>&lt;p class="ws-writing-situation"&gt;</code> (or a <code>ws-text-card</code>), optional <code>&lt;ul class="ws-writing-meta"&gt;</code> (time, length) and <code>&lt;ul class="ws-writing-points"&gt;</code>, then phrases, lines and a model answer.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul" title="the words, phrases and items as a list"><code>&lt;ul&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:where" title="the answer view is a zero-specificity ancestor match - data-answers on any ancestor"><code>:where()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-writing-points</code>
+    <code>.ws-writing-meta</code>
+    <code>.ws-writing</code>
+    <code>.ws-writing-situation</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>plain</code> (default), <code>message</code>, <code>exam</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-task-head.html">Task Head</DocLink>, <DocLink href="ws-phrases.html">Phrases</DocLink>, <DocLink href="ws-write-lines.html">Write Lines</DocLink>, <DocLink href="ws-model-answer.html">Model Answer</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Message" schema="none" hint="The textbook sheet: a message bubble, points, phrases, six lines; the model answer appears in the key."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-writing" data-variant="message">
+      <header class="ws-task-head">
+        <span class="ws-task-number">5</span>
+        <h2 class="ws-task-title">Eine Nachricht an Mariam</h2>
+        <p class="ws-task-instruction">Antworten Sie Mariam. Schreiben Sie circa 60 Wörter.</p>
+      </header>
+      <p class="ws-writing-situation"
+        >Ich habe die letzte Stunde verpasst. Was ist eigentlich der Unterschied zwischen dem Bundestag und dem
+        Bundesrat?</p
+      >
+      <ul class="ws-writing-points">
+        <li>Wer sitzt im Bundestag und wer im Bundesrat?</li>
+        <li>Werden die Mitglieder gewählt?</li>
+        <li>Nennen Sie eine Aufgabe von jedem Organ.</li>
+      </ul>
+      <div class="ws-phrases">
+        <p class="ws-phrases-title">So können Sie schreiben</p>
+        <ul
+          ><li>Im Bundestag sitzen …</li
+          ><li>Die Abgeordneten werden … gewählt.</li></ul
+        >
+        <ul
+          ><li>Im Bundesrat sitzen dagegen …</li
+          ><li>Ein wichtiger Unterschied ist, dass …</li></ul
+        >
+      </div>
+      <div class="ws-write-lines" aria-hidden="true"
+        ><span></span><span></span><span></span><span></span><span></span><span></span
+      ></div>
+      <div class="ws-model-answer">
+        <p class="ws-model-answer-title">Lösungsvorschlag</p>
+        <p
+          >Hallo Mariam, gute Besserung! Im Bundestag sitzen die Abgeordneten. Sie werden alle vier Jahre vom Volk
+          gewählt. Der Bundestag beschließt die Gesetze. Im Bundesrat sitzen dagegen Vertreterinnen und Vertreter der 16
+          Landesregierungen. Sie werden nicht direkt gewählt. Der Bundesrat kontrolliert den Bundestag und kann Gesetze
+          stoppen. Viele Grüße</p
+        >
+      </div>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Plain" schema="none" hint="The photocopy style with dotted lines."
+<article class="worksheet" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-writing">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">6</span>
+        <p class="ws-task-instruction">Schreib über deine Familie.</p>
+      </header>
+      <p class="ws-writing-situation">Wer ist in deiner Familie? Wie heißen sie? Wo wohnen sie?</p>
+      <div class="ws-write-lines" data-variant="dotted" aria-hidden="true"
+        ><span></span><span></span><span></span><span></span
+      ></div>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Exam" schema="none" hint="Time and length chips, a framed writing area."
+<article class="worksheet" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-writing" data-variant="exam">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction"
+          >Sie möchten zum ersten Mal wählen. Schreiben Sie eine E-Mail an das Bürgerbüro.</p
+        >
+      </header>
+      <ul class="ws-writing-meta"
+        ><li>20 Minuten</li
+        ><li>circa 80 Wörter</li></ul
+      >
+      <ul class="ws-writing-points">
+        <li>Wann ist die nächste Wahl?</li>
+        <li>Wo ist Ihr Wahllokal?</li>
+        <li>Welche Dokumente brauchen Sie?</li>
+      </ul>
+      <div class="ws-write-lines" data-variant="box" aria-hidden="true"
+        ><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span
+      ></div>
+    </section>
+  </div>
+</article>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown shows the model answer."
+<article class="worksheet" data-size="fit" data-answers="shown" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-writing" data-variant="message">
+      <header class="ws-task-head">
+        <span class="ws-task-number">5</span>
+        <h2 class="ws-task-title">Eine Nachricht an Mariam</h2>
+        <p class="ws-task-instruction">Antworten Sie Mariam. Schreiben Sie circa 60 Wörter.</p>
+      </header>
+      <p class="ws-writing-situation"
+        >Ich habe die letzte Stunde verpasst. Was ist eigentlich der Unterschied zwischen dem Bundestag und dem
+        Bundesrat?</p
+      >
+      <ul class="ws-writing-points">
+        <li>Wer sitzt im Bundestag und wer im Bundesrat?</li>
+        <li>Werden die Mitglieder gewählt?</li>
+        <li>Nennen Sie eine Aufgabe von jedem Organ.</li>
+      </ul>
+      <div class="ws-phrases">
+        <p class="ws-phrases-title">So können Sie schreiben</p>
+        <ul
+          ><li>Im Bundestag sitzen …</li
+          ><li>Die Abgeordneten werden … gewählt.</li></ul
+        >
+        <ul
+          ><li>Im Bundesrat sitzen dagegen …</li
+          ><li>Ein wichtiger Unterschied ist, dass …</li></ul
+        >
+      </div>
+      <div class="ws-write-lines" aria-hidden="true"
+        ><span></span><span></span><span></span><span></span><span></span><span></span
+      ></div>
+      <div class="ws-model-answer">
+        <p class="ws-model-answer-title">Lösungsvorschlag</p>
+        <p
+          >Hallo Mariam, gute Besserung! Im Bundestag sitzen die Abgeordneten. Sie werden alle vier Jahre vom Volk
+          gewählt. Der Bundestag beschließt die Gesetze. Im Bundesrat sitzen dagegen Vertreterinnen und Vertreter der 16
+          Landesregierungen. Sie werden nicht direkt gewählt. Der Bundesrat kontrolliert den Bundestag und kann Gesetze
+          stoppen. Viele Grüße</p
+        >
+      </div>
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-writing" />
+</DocPage>

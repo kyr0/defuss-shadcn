@@ -1,0 +1,71 @@
+---
+title: "Exercises"
+description: "Which exercise for which task: 16 whole exercises for worksheets and textbook pages, with the variant for each case."
+slug: "ws-exercises"
+---
+
+import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-exercises" title="Exercises" introStyle="max-width:42rem;">
+  Sixteen whole exercises. Each is a <code>&lt;section&gt;</code> with its own head, works on a sheet, on a book page and alone on a course page, and carries its answers. Start from what the learner should do.
+</PageHeader>
+
+## Pick an exercise
+
+<div class="table-container mb-6">
+<table class="table">
+<thead><tr class="table-row"><th class="table-head" scope="col">The learner should ...</th><th class="table-head" scope="col">Exercise</th><th class="table-head" scope="col">Variants</th></tr></thead>
+<tbody>
+<tr class="table-row"><td class="table-cell">fill words into a text</td><td class="table-cell"><DocLink href="ws-gap-text.html">Gap Text</DocLink></td><td class="table-cell"><code>prose</code> running text; <code>sentences</code> numbered sentences; <code>hint</code> the base form in brackets; <code>dialogue</code> a conversation</td></tr>
+<tr class="table-row"><td class="table-cell">write the word a picture shows</td><td class="table-cell"><DocLink href="ws-picture-gaps.html">Picture Gaps</DocLink></td><td class="table-cell"><code>rows</code> the sentence beside its picture; <code>grid</code> two columns</td></tr>
+<tr class="table-row"><td class="table-cell">choose one or more answers</td><td class="table-cell"><DocLink href="ws-choice-list.html">Choice List</DocLink></td><td class="table-cell"><code>stacked</code> one below the other; <code>row</code> short options side by side; <code>columns</code> a test page; <code>inline</code> the options inside the sentence</td></tr>
+<tr class="table-row"><td class="table-cell">decide whether a statement is right</td><td class="table-cell"><DocLink href="ws-true-false.html">True / False</DocLink></td><td class="table-cell"><code>table</code> rules between the rows; <code>zebra</code> shaded rows</td></tr>
+<tr class="table-row"><td class="table-cell">connect terms and explanations</td><td class="table-cell"><DocLink href="ws-matching.html">Matching</DocLink></td><td class="table-cell"><code>list</code> two lists and an answer row; <code>cards</code> words and pictures of a first reader; <code>across</code> short items in two rows</td></tr>
+<tr class="table-row"><td class="table-cell">pick the word for a picture</td><td class="table-cell"><DocLink href="ws-picture-choice.html">Picture Choice</DocLink></td><td class="table-cell"><code>syllable</code> the first syllable; <code>words</code> whole words</td></tr>
+<tr class="table-row"><td class="table-cell">find things in a scene</td><td class="table-cell"><DocLink href="ws-picture-search.html">Picture Search</DocLink></td><td class="table-cell"><code>stacked</code> the words above the picture; <code>side</code> beside it</td></tr>
+<tr class="table-row"><td class="table-cell">draw what a sentence says</td><td class="table-cell"><DocLink href="ws-draw-grid.html">Draw Grid</DocLink></td><td class="table-cell"><code>grid</code> one ruled table; <code>cards</code> separate cards, also with a line to write on</td></tr>
+<tr class="table-row"><td class="table-cell">inflect single words</td><td class="table-cell"><DocLink href="ws-word-forms.html">Word Forms</DocLink></td><td class="table-cell"><code>prefix</code> the article before the word; <code>pairs</code> the form after it; <code>table</code> a table of forms</td></tr>
+<tr class="table-row"><td class="table-cell">build or rewrite a sentence</td><td class="table-cell"><DocLink href="ws-sentence-build.html">Sentence Building</DocLink></td><td class="table-cell"><code>tiles</code> scrambled words; <code>transform</code> a sentence to rewrite</td></tr>
+<tr class="table-row"><td class="table-cell">sort into categories</td><td class="table-cell"><DocLink href="ws-category-table.html">Category Table</DocLink></td><td class="table-cell"><code>tinted</code> tinted columns; <code>lined</code> rules only; <code>boxed</code> a paradigm</td></tr>
+<tr class="table-row"><td class="table-cell">put events in order</td><td class="table-cell"><DocLink href="ws-ordering.html">Ordering</DocLink></td><td class="table-cell"><code>boxes</code> an answer row; <code>numbered</code> a box before every sentence</td></tr>
+<tr class="table-row"><td class="table-cell">write a text</td><td class="table-cell"><DocLink href="ws-writing.html">Writing Task</DocLink></td><td class="table-cell"><code>plain</code> a task and lines; <code>message</code> an incoming message to answer; <code>exam</code> time and length as in an exam</td></tr>
+<tr class="table-row"><td class="table-cell">judge their own progress</td><td class="table-cell"><DocLink href="ws-self-check.html">Self-Check</DocLink></td><td class="table-cell"><code>list</code> faces at the end of the line; <code>table</code> ruled rows</td></tr>
+<tr class="table-row"><td class="table-cell">read a rule</td><td class="table-cell"><DocLink href="ws-grammar.html">Grammar</DocLink></td><td class="table-cell"><code>plain</code> a rule with examples; <code>boxed</code> a box to remember; <code>table</code> with a paradigm</td></tr>
+<tr class="table-row"><td class="table-cell">read several short texts</td><td class="table-cell"><DocLink href="ws-reading.html">Reading</DocLink></td><td class="table-cell"><code>stacked</code> one below the other; <code>columns</code> two columns</td></tr>
+</tbody>
+</table>
+</div>
+
+## Alone on a page
+
+<DocText>An exercise needs no sheet. Without one it takes the colours of the theme and the width it is given; its columns fold when it gets narrow.</DocText>
+
+```html example label="One exercise, no sheet" schema="none" hint="A Matching straight in the page: theme colours, its own width."
+<section class="ws-matching">
+  <header class="ws-task-head" data-variant="circle">
+    <span class="ws-task-number">1</span>
+    <p class="ws-task-instruction">Match the units with what they measure.</p>
+  </header>
+  <div class="ws-matching-columns">
+    <ol class="ws-matching-left">
+      <li><span class="ws-matching-key">1</span> metre</li>
+      <li><span class="ws-matching-key">2</span> litre</li>
+      <li><span class="ws-matching-key">3</span> gram</li>
+    </ol>
+    <ul class="ws-matching-right">
+      <li><span class="ws-matching-key">a</span> how heavy something is</li>
+      <li><span class="ws-matching-key">b</span> how long something is</li>
+      <li><span class="ws-matching-key">c</span> how much water a jug holds</li>
+    </ul>
+  </div>
+  <ol class="ws-matching-answers">
+    <li>1. <span class="ws-answer-box" data-key="b" data-example></span></li>
+    <li>2. <span class="ws-answer-box" data-key="c"></span></li>
+    <li>3. <span class="ws-answer-box" data-key="a"></span></li>
+  </ol>
+</section>
+```
+
+</DocPage>

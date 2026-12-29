@@ -1,0 +1,156 @@
+---
+title: "Page Footer"
+description: "The foot of a textbook or practice-book page - topic, note and page number, also in words - in ten looks, among them a true centimetre ruler and a trail through the unit."
+slug: "ws-page-footer"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-page-footer" title="Page Footer" component="ws-page-footer">
+  The foot of a textbook page: the topic, an optional note and the page number - also in words, as language books print it. Ten looks; the ruler is true to size on paper. In a <DocLink href="workbook.html">Workbook</DocLink> an empty number counts the pages. The number sits at the outer edge - right on a right page, left on a left page.
+</PageHeader>
+
+<SkillPanel component="ws-page-footer">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;footer class="ws-page-footer"&gt;</code> with the <code>.ws-page-footer-topic</code>, an optional <code>.ws-page-footer-note</code>, an optional <code>.ws-page-number-words</code> and the <code>.ws-page-number</code> - a number as written, or empty to count the pages of a workbook. The trail replaces the number with an <code>&lt;ol class="ws-page-footer-trail"&gt;</code>, one item per page of the unit. All art is drawn by CSS.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/footer" title="the foot of the page it belongs to"><code>&lt;footer&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_counter_styles/Using_CSS_counters" title="an empty page number counts the pages of the workbook"><code>CSS counters</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/mask" title="waves, spiral binding and the ruler scale are masks filled with the unit&#x27;s colour"><code>mask</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/clip-path" title="the notch of the ribbon, the tip of the pencil"><code>clip-path</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-current" title="the current step of the unit, the current page of the trail"><code>aria-current</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark" title="the unit colours in light and dark"><code>light-dark()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust" title="the coloured art survives printing"><code>print-color-adjust</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="system colours, the art dropped"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-page-footer</code>
+    <code>.ws-page-footer-topic</code>
+    <code>.ws-page-footer-note</code>
+    <code>.ws-page-footer-trail</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>line</code> (default), <code>circle</code>, <code>corner</code>, <code>tab</code>, <code>band</code>, <code>wave</code>, <code>ruler</code>, <code>pencil</code>, <code>dogear</code>, <code>trail</code>; <code>data-tone</code>: <code>teal</code>, <code>blue</code>, <code>violet</code>, <code>rose</code>, <code>red</code>, <code>orange</code>, <code>green</code>; <code>data-side</code>: <code>left</code>, <code>right</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Line (default)" schema="none" hint="A rule, the topic and the number."
+<footer class="ws-page-footer" data-tone="teal">
+  <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+  <p class="ws-page-number">43</p>
+</footer>
+```
+
+```html example label="Circle" schema="none" hint="The number in a disc on a dotted rule."
+<footer class="ws-page-footer" data-variant="circle" data-tone="blue">
+  <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+  <p class="ws-page-footer-note">Grammatik: Seite 118</p>
+  <p class="ws-page-number">43</p>
+</footer>
+```
+
+```html example label="Corner" schema="none" hint="A quarter disc with a pale ring in the outer corner."
+<footer class="ws-page-footer" data-variant="corner" data-tone="violet">
+  <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+  <p class="ws-page-number">43</p>
+</footer>
+```
+
+```html example label="Tab" schema="none" hint="A tab that rises from the bottom edge."
+<footer class="ws-page-footer" data-variant="tab" data-tone="rose">
+  <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+  <p class="ws-page-number">43</p>
+</footer>
+```
+
+```html example label="Band" schema="none" hint="A full bar, the number on paper."
+<footer class="ws-page-footer" data-variant="band" data-tone="red">
+  <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+  <p class="ws-page-number">43</p>
+</footer>
+```
+
+```html example label="Wave" schema="none" hint="A bar that starts in two waves."
+<footer class="ws-page-footer" data-variant="wave" data-tone="blue">
+  <p class="ws-page-footer-topic">Water</p>
+  <p class="ws-page-footer-note">Answers: page 94</p>
+  <p class="ws-page-number">19</p>
+</footer>
+```
+
+```html example label="Ruler" schema="none" hint="A centimetre scale, true to size on paper: a page can ask the learner to measure with it."
+<footer class="ws-page-footer" data-variant="ruler" data-tone="green">
+  <p class="ws-page-footer-topic">Measuring lengths</p>
+  <p class="ws-page-number">31</p>
+</footer>
+```
+
+```html example label="Pencil" schema="none" hint="A pencil that points at the number."
+<footer class="ws-page-footer" data-variant="pencil" data-tone="orange">
+  <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+  <p class="ws-page-number">43</p>
+</footer>
+```
+
+```html example label="Dog-ear" schema="none" hint="The outer corner folded up."
+<footer class="ws-page-footer" data-variant="dogear" data-tone="teal">
+  <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+  <p class="ws-page-number">43</p>
+</footer>
+```
+
+```html example label="Trail" schema="none" hint="The pages of the unit as stepping stones; the current one carries its number."
+<footer class="ws-page-footer" data-variant="trail" data-tone="orange">
+  <p class="ws-page-footer-topic">Das M</p>
+  <ol class="ws-page-footer-trail" aria-label="Seiten der Lektion"
+    ><li>10</li
+    ><li>11</li
+    ><li>12</li
+    ><li aria-current="page"><span class="ws-page-number">13</span></li
+    ><li>14</li
+    ><li>15</li
+    ><li>16</li
+    ><li>17</li></ol
+  >
+</footer>
+```
+
+## Number in words
+
+```html example label="In words" schema="none" hint="Language books print the page number in words too, so learners meet the numbers on every page."
+<footer class="ws-page-footer" data-variant="line" data-tone="teal">
+  <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+  <p class="ws-page-number-words">zweiundvierzig</p>
+  <p class="ws-page-number">42</p>
+</footer>
+```
+
+## Left and right pages
+
+```html example label="Facing pages" schema="none" hint="data-side=left and right: the number always sits at the outer edge. In a book the sheet sets the side with data-page."
+<div style="display: grid; gap: 1.5rem">
+  <footer class="ws-page-footer" data-variant="pencil" data-tone="violet" data-side="left">
+    <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+    <p class="ws-page-number">42</p>
+  </footer>
+  <footer class="ws-page-footer" data-variant="pencil" data-tone="violet" data-side="right">
+    <p class="ws-page-footer-topic">Lektion 4 · Wohnen</p>
+    <p class="ws-page-number">43</p>
+  </footer>
+</div>
+```
+
+<SourceFiles component="ws-page-footer" />
+</DocPage>

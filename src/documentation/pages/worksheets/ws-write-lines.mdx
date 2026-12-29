@@ -1,0 +1,84 @@
+---
+title: "Write Lines"
+description: "Lines to write on, one element per line: ruled, dotted, the four-line school ruling or a framed area; a line can carry its solved sentence for the key."
+slug: "ws-write-lines"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-write-lines" title="Write Lines" component="ws-write-lines">
+  Lines to write on - one child element per line, so a sheet prints exactly the lines it asks for. A line may carry <code>data-solution</code> (the solved sentence of a transformation or a correction): the key writes it on the line. Four rulings: ruled, dotted, the four-line ruling of a first reader and a framed writing area.
+</PageHeader>
+
+<SkillPanel component="ws-write-lines">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;div class="ws-write-lines"&gt;</code> with one empty <code>&lt;span&gt;</code> per line (display: block, 8.5mm high, a rule at the bottom). The school ruling draws its four lines with gradients on each line.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/linear-gradient" title="a cross or a rule drawn without an image"><code>linear-gradient()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/attr" title="the answer is the element's own data attribute, printed by ::after - one source for sheet and key"><code>attr()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/::after" title="the reserve (an invisible copy of the answer) and the printed answer"><code>::before / ::after</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:where" title="the answer view is a zero-specificity ancestor match - data-answers on any ancestor"><code>:where()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-write-lines</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>ruled</code> (default), <code>dotted</code>, <code>school</code>, <code>box</code>; <code>data-size</code>: <code>sm</code>, <code>lg</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Rulings
+
+```html example label="Ruled (default)" schema="none" hint="Three lines; the first solved by hand."
+<div class="ws-write-lines">
+  <span data-solution="Der Bundespräsident leitet nicht die Bundesregierung." data-example></span>
+  <span></span>
+  <span></span>
+</div>
+```
+
+```html example label="Dotted" schema="none" hint="A dotted rule per line."
+<div class="ws-write-lines" data-variant="dotted" aria-hidden="true"><span></span><span></span></div>
+```
+
+```html example label="School (four lines)" schema="none" hint="The four-line ruling of a first reader: ascender, x-height dashed, baseline strong, descender."
+<div class="ws-write-lines" data-variant="school" aria-hidden="true"><span></span><span></span></div>
+```
+
+```html example label="Box" schema="none" hint="The lines inside a frame: a writing area."
+<div class="ws-write-lines" data-variant="box" aria-hidden="true"
+  ><span></span><span></span><span></span><span></span
+></div>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown writes each line's data-solution on it."
+<div data-answers="shown">
+  <div class="ws-write-lines">
+    <span data-solution="Die Bundespräsidentin wird von der Bundesversammlung gewählt."></span>
+    <span data-solution="Die Gesetze werden vom Bundestag beschlossen."></span>
+  </div>
+</div>
+```
+
+## Line height
+
+```html example label="Sizes" schema="none" hint="sm and lg line heights."
+<div class="ws-write-lines" data-size="sm" aria-hidden="true"><span></span><span></span></div>
+<div class="ws-write-lines" data-size="lg" aria-hidden="true"><span></span><span></span></div>
+```
+
+<SourceFiles component="ws-write-lines" />
+</DocPage>

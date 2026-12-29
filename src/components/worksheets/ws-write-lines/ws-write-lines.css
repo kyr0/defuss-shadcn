@@ -1,0 +1,98 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-write-lines),
+  :where(.ws-write-lines) *,
+  :where(.ws-write-lines) *::before,
+  :where(.ws-write-lines) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Write lines: lines to write on, one child element per line - so a sheet prints exactly the lines it
+     asks for. A line may carry data-solution (the solved sentence of a transformation, a correction): an
+     ancestor with data-answers="shown" writes it on the line, data-example writes it by hand. Variants: ruled
+     (default), dotted, school (the four-line ruling of a first reader) and box (a framed writing area). -- */
+  .ws-write-lines {
+    display: grid;
+    margin-block: 0.3em 0.6em;
+
+    & > * {
+      position: relative;
+      display: block;
+      block-size: 8.5mm;
+      border-block-end: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+    }
+    & > [data-solution]::after {
+      position: absolute;
+      inset-inline-start: 0.2em;
+      inset-block-end: 0.18em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    & > [data-example]::after {
+      content: attr(data-solution);
+      color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+      font-size: 1.05em;
+    }
+
+    &[data-variant="dotted"] > * {
+      border-block-end-style: dotted;
+      border-block-end-width: 1.5px;
+    }
+    /* the four-line ruling: ascender, x-height (dashed), baseline (strong), descender */
+    &[data-variant="school"] > * {
+      block-size: 13mm;
+      border: 0;
+      background:
+        linear-gradient(var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) 0 0) 0 12% / 100%
+          1px no-repeat,
+        repeating-linear-gradient(
+            90deg,
+            color-mix(in oklch, var(--card-foreground) 40%, transparent) 0 5px,
+            transparent 5px 9px
+          )
+          0 40% / 100% 1px no-repeat,
+        linear-gradient(var(--_ws-ink, var(--card-foreground)) 0 0) 0 70% / 100% 1.3px no-repeat,
+        linear-gradient(var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) 0 0) 0 96% / 100%
+          1px no-repeat;
+    }
+    &[data-variant="box"] {
+      padding: 0.2em 0.9em 0.6em;
+      border: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      border-radius: var(--_ws-radius, var(--radius-sm));
+
+      & > * {
+        border-color: transparent;
+      }
+    }
+
+    &[data-size="sm"] > * {
+      block-size: 6.5mm;
+    }
+    &[data-size="lg"] > * {
+      block-size: 11mm;
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-write-lines > [data-solution]:not([data-example])::after {
+    content: attr(data-solution);
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    font-weight: 650;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-write-lines > * {
+      border-color: CanvasText;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-write-lines > * {
+      border-block-end-color: var(--card-foreground);
+    }
+  }
+}

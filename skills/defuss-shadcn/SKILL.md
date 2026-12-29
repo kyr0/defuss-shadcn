@@ -9,7 +9,7 @@ description: Build UI prototypes and pages with defuss-shadcn - shadcn-style com
 
 # defuss-shadcn 0.10.4 - Agent Skill
 
-281 components (182 CSS-only, 99 with a small ES module) built on native HTML elements, themed entirely by CSS custom properties (tweakcn-compatible tokens). You write **plain HTML markup** with the documented classes and `data-*` attributes; the shipped CSS styles it and the shipped JS wires behavior from those attributes. There is nothing to compile.
+319 components (220 CSS-only, 99 with a small ES module) built on native HTML elements, themed entirely by CSS custom properties (tweakcn-compatible tokens). You write **plain HTML markup** with the documented classes and `data-*` attributes; the shipped CSS styles it and the shipped JS wires behavior from those attributes. There is nothing to compile.
 
 ## 0. Quick start - do exactly this, in this order
 
@@ -362,6 +362,12 @@ Each link is the page's source (MDX: frontmatter + prose + ` ```html example ` f
   - [Chat Replay](../../src/documentation/pages/papers/paper-chat.mdx) - A short paper whose evidence is a conversation: a Session replays it turn by turn, the questions anchoring near the top and the replies streaming in word by word.
   - [Formulas](../../src/documentation/pages/papers/paper-math.mdx) - A short paper set in mathematics: why the sample variance divides by n - 1, in numbered display equations, inline formulas, an aligned derivation and a table - and how it prints.
   - [Interactive Math](../../src/documentation/pages/papers/paper-math-interactive.mdx) - A short paper whose mathematics the reader works with: a formula linked to its symbol table, a model the reader edits while the equation follows, and a derivative the Compute Engine explains step by step.
+
+### Worksheets
+
+- [Worksheets Overview](../../src/documentation/pages/worksheets/worksheets.mdx) - Worksheets, textbook pages and practice books as plain HTML: numbered pages with running heads and feet, 16 exercises, 17 parts, and the answer key in the same markup.
+- [Exercises](../../src/documentation/pages/worksheets/ws-exercises.mdx) - Which exercise for which task: 16 whole exercises for worksheets and textbook pages, with the variant for each case.
+- [Parts](../../src/documentation/pages/worksheets/ws-parts.mdx) - The 17 parts worksheets are made of - gaps, boxes, lines, word banks, pictures, notes - each usable alone in any page.
 
 ### Website
 
@@ -1331,6 +1337,236 @@ Grouped like the documentation sidebar. **Type:** ATM atom · MOL molecule (comp
 - **Why:** The line items stay a semantic Table whose rows carry their values; the runtime numbers, formats (Intl.NumberFormat in the invoice's locale and currency) and adds them up exactly - each line to the cent, the tax once per rate, half away from zero - so the printed totals always match the rows.
 - **When:** The body of an invoice, a quote, a credit note or an order confirmation - inside a Letter for a DIN 5008 sheet and a window envelope. A table of figures without totals is a Table; a price list on a website is a Pricing block.
 - **States:** `default` · **Skill:** [references/components/invoice.md](references/components/invoice.md) · **Examples:** [src/documentation/pages/documents/invoice.mdx](../../src/documentation/pages/documents/invoice.mdx)
+
+### Worksheets
+
+#### Workbook · TPL · CSS
+
+- **Why:** A textbook or practice book as HTML - pages that number themselves, facing pages that scale like an open book, one sheet of paper per page in print - made of worksheets with a Page Header and a Page Footer.
+- **When:** Several designed pages that belong together: a unit of a textbook, a practice book, a booklet. One exercise sheet that flows over as many pages as it needs is a Worksheet; a research text is a Paper.
+- **States:** `default` · **Skill:** [references/components/workbook.md](references/components/workbook.md) · **Examples:** [src/documentation/pages/worksheets/workbook.mdx](../../src/documentation/pages/worksheets/workbook.mdx)
+
+#### Worksheet · ORG · CSS
+
+- **Why:** One `<article>` that is an exercise sheet for language lessons - a sheet at paper scale on screen, an A4 or A5 page in print with page n of m - whose palette restyles every exercise (textbook, photocopy, first reader, modern) and whose answer key is one attribute away.
+- **When:** Exercise sheets, revision sheets, tests and first-reader pages to print or to show on a tablet. Designed textbook pages that belong together are a Workbook. A business letter is a Letter; a research text is a Paper; a quiz that is graded online is a Form.
+- **States:** `default` · **Skill:** [references/components/worksheet.md](references/components/worksheet.md) · **Examples:** [src/documentation/pages/worksheets/worksheet.mdx](../../src/documentation/pages/worksheets/worksheet.mdx)
+
+#### Page Header · ATM · CSS
+
+- **Why:** The running head every textbook page has - unit, topic, section, steps - as one header whose art (band, bookmark, quarter disc, wave, ribbon, spiral binding, chalkboard, unit opener) is CSS in the unit's colour and mirrors for left and right pages.
+- **When:** At the top of a book page (a worksheet with data-page), on every page of a workbook. The Name / Date head of a single sheet is the worksheet's own head (worksheet-head); a heading between exercises is a Banner.
+- **States:** `default` · **Skill:** [references/components/ws-page-header.md](references/components/ws-page-header.md) · **Examples:** [src/documentation/pages/worksheets/ws-page-header.mdx](../../src/documentation/pages/worksheets/ws-page-header.mdx)
+
+#### Page Footer · ATM · CSS
+
+- **Why:** The foot of a textbook page - topic, note, page number, the number in words - as one footer in ten looks (disc, corner, tab, band, wave, centimetre ruler, pencil, dog-ear, stepping stones) that counts the pages of a workbook by itself.
+- **When:** At the bottom of a book page (a worksheet with data-page), on every page of a workbook. A sheet that flows over several printed pages uses the worksheet's own footer label and page counter in the page margin.
+- **States:** `default` · **Skill:** [references/components/ws-page-footer.md](references/components/ws-page-footer.md) · **Examples:** [src/documentation/pages/worksheets/ws-page-footer.mdx](../../src/documentation/pages/worksheets/ws-page-footer.mdx)
+
+#### Thumb Index · ATM · CSS
+
+- **Why:** The thumb index of a printed textbook - a tab at the outer page edge, one step lower per unit - so a learner finds a unit in the closed book by its colour and position.
+- **When:** On every page of a workbook with several units. The head of the page is a Page Header; a tab that opens a panel on screen is Tabs.
+- **States:** `default` · **Skill:** [references/components/ws-thumb.md](references/components/ws-thumb.md) · **Examples:** [src/documentation/pages/worksheets/ws-thumb.mdx](../../src/documentation/pages/worksheets/ws-thumb.mdx)
+
+#### Gap Text · MOL · CSS
+
+- **Why:** A whole fill-in exercise - task head, word bank and the text with gaps - as running text, numbered sentences, base-form hints or a dialogue, with room for handwriting.
+- **When:** Cloze texts, verb forms, articles with a hint in brackets, a dialogue to complete. Gaps beside pictures are Picture Gaps; a table of forms is Word Forms.
+- **States:** `default` · **Skill:** [references/components/ws-gap-text.md](references/components/ws-gap-text.md) · **Examples:** [src/documentation/pages/worksheets/ws-gap-text.mdx](../../src/documentation/pages/worksheets/ws-gap-text.mdx)
+
+#### Picture Gaps · MOL · CSS
+
+- **Why:** Sentences completed with the help of pictures - one picture and one numbered sentence with a gap per item - beside or under each picture.
+- **When:** Adjectives, nouns, verbs that a picture shows (Der Tee ist heiß.). Pictures to tick are Picture Choice; a gap text without pictures is Gap Text.
+- **States:** `default` · **Skill:** [references/components/ws-picture-gaps.md](references/components/ws-picture-gaps.md) · **Examples:** [src/documentation/pages/worksheets/ws-picture-gaps.mdx](../../src/documentation/pages/worksheets/ws-picture-gaps.mdx)
+
+#### Choice List · MOL · CSS
+
+- **Why:** Multiple choice - numbered questions with options under them, in a row, in two columns, or inside the sentence - with the key crossed in the solution colour.
+- **When:** Comprehension questions, which article, which ending. Statements with richtig / falsch are True / False; options under pictures are Picture Choice.
+- **States:** `default` · **Skill:** [references/components/ws-choice-list.md](references/components/ws-choice-list.md) · **Examples:** [src/documentation/pages/worksheets/ws-choice-list.mdx](../../src/documentation/pages/worksheets/ws-choice-list.mdx)
+
+#### True / False · MOL · CSS
+
+- **Why:** Numbered statements in a table with a richtig and a falsch column - two radios per row, the key on the right one.
+- **When:** Comprehension checks after a text or a listening. Questions with more than two options are a Choice List.
+- **States:** `default` · **Skill:** [references/components/ws-true-false.md](references/components/ws-true-false.md) · **Examples:** [src/documentation/pages/worksheets/ws-true-false.mdx](../../src/documentation/pages/worksheets/ws-true-false.mdx)
+
+#### Matching · MOL · CSS
+
+- **Why:** Connect the items of two lists - terms and explanations, pictures and words - as one grid whose rows line up, with an answer row of boxes or a first reader's drawn example line.
+- **When:** Vocabulary and definitions, pictures and words, the same word twice in a first reader. Putting items in order is Ordering; sorting into columns is Category Table.
+- **States:** `default` · **Skill:** [references/components/ws-matching.md](references/components/ws-matching.md) · **Examples:** [src/documentation/pages/worksheets/ws-matching.mdx](../../src/documentation/pages/worksheets/ws-matching.mdx)
+
+#### Picture Choice · MOL · CSS
+
+- **Why:** A picture and its options - a first reader's syllable choice (moon - Ma / Mo / Mi) or a word to pick for a photo - in a grid of items.
+- **When:** Initial sounds, syllables, words for pictures. Questions without pictures are a Choice List; things to find in one picture are Picture Search.
+- **States:** `default` · **Skill:** [references/components/ws-picture-choice.md](references/components/ws-picture-choice.md) · **Examples:** [src/documentation/pages/worksheets/ws-picture-choice.mdx](../../src/documentation/pages/worksheets/ws-picture-choice.mdx)
+
+#### Picture Search · MOL · CSS
+
+- **Why:** Find the things of a word bank in one picture and cross them - the example struck through and crossed, the solution marks in the key.
+- **When:** Vocabulary of a scene, initial sounds (H - Haus, Hase, Hund). One picture per word is Picture Choice.
+- **States:** `default` · **Skill:** [references/components/ws-picture-search.md](references/components/ws-picture-search.md) · **Examples:** [src/documentation/pages/worksheets/ws-picture-search.mdx](../../src/documentation/pages/worksheets/ws-picture-search.mdx)
+
+#### Draw Grid · MOL · CSS
+
+- **Why:** Draw what a sentence asks for - a grid of empty cells with the prompt at the top of each, optionally a line to write the word.
+- **When:** Reading comprehension for beginners (Male ein Ei.), vocabulary drawing. Writing only is Write Lines.
+- **States:** `default` · **Skill:** [references/components/ws-draw-grid.md](references/components/ws-draw-grid.md) · **Examples:** [src/documentation/pages/worksheets/ws-draw-grid.mdx](../../src/documentation/pages/worksheets/ws-draw-grid.mdx)
+
+#### Word Forms · MOL · CSS
+
+- **Why:** A grid of words to inflect - the article before the noun, the plural after it, or a Singular | Plural table - with an underlined Beispiel line.
+- **When:** Genus, plural, verb forms, comparison - one word per item. Forms inside sentences are a Gap Text; a paradigm to fill is a Category Table.
+- **States:** `default` · **Skill:** [references/components/ws-word-forms.md](references/components/ws-word-forms.md) · **Examples:** [src/documentation/pages/worksheets/ws-word-forms.mdx](../../src/documentation/pages/worksheets/ws-word-forms.mdx)
+
+#### Sentence Building · MOL · CSS
+
+- **Why:** Put words in order or transform a sentence and write the result on a line that carries the solved sentence.
+- **When:** Word order, passive, perfect, subordinate clauses. Single forms are Word Forms; free writing is a Writing Task.
+- **States:** `default` · **Skill:** [references/components/ws-sentence-build.md](references/components/ws-sentence-build.md) · **Examples:** [src/documentation/pages/worksheets/ws-sentence-build.mdx](../../src/documentation/pages/worksheets/ws-sentence-build.mdx)
+
+#### Category Table · MOL · CSS
+
+- **Why:** Sort or complete by category - headed columns with gaps in the cells, a column tinted by one col element - tinted, ruled or boxed.
+- **When:** Bund | Land, der | die | das, a verb paradigm. Words to connect are Matching; one form per word is Word Forms.
+- **States:** `default` · **Skill:** [references/components/ws-category-table.md](references/components/ws-category-table.md) · **Examples:** [src/documentation/pages/worksheets/ws-category-table.mdx](../../src/documentation/pages/worksheets/ws-category-table.mdx)
+
+#### Ordering · MOL · CSS
+
+- **Why:** Put events or steps in order - lettered sentences in scrambled order and an answer row of boxes, or a box before each sentence for its position.
+- **When:** Story events, a process, a daily routine. Two lists to connect are Matching; words of one sentence are Sentence Building.
+- **States:** `default` · **Skill:** [references/components/ws-ordering.md](references/components/ws-ordering.md) · **Examples:** [src/documentation/pages/worksheets/ws-ordering.mdx](../../src/documentation/pages/worksheets/ws-ordering.mdx)
+
+#### Writing Task · MOL · CSS
+
+- **Why:** A writing task - a situation, the points to cover, phrases, lines and a model answer for the key - plain, as an incoming message or in the exam look.
+- **When:** Messages, e-mails, short texts. A sentence per item is Sentence Building; a supporting box is a Note.
+- **States:** `default` · **Skill:** [references/components/ws-writing.md](references/components/ws-writing.md) · **Examples:** [src/documentation/pages/worksheets/ws-writing.mdx](../../src/documentation/pages/worksheets/ws-writing.mdx)
+
+#### Self-Check · MOL · CSS
+
+- **Why:** Jetzt kann ich ... - can-do statements, each with a face scale, as an arrow list or ruled rows under a legend.
+- **When:** At the end of a sheet or a unit. A quiz with right answers is a Choice List.
+- **States:** `default` · **Skill:** [references/components/ws-self-check.md](references/components/ws-self-check.md) · **Examples:** [src/documentation/pages/worksheets/ws-self-check.mdx](../../src/documentation/pages/worksheets/ws-self-check.mdx)
+
+#### Grammar · MOL · CSS
+
+- **Why:** A rule with its examples - the explanation, bold example sentences with italic glosses, an optional track for the recording - plain, in a Merke box or with a paradigm table.
+- **When:** The grammar box of a learning page. A one-line rule beside a task is a Note; a table to fill is a Category Table.
+- **States:** `default` · **Skill:** [references/components/ws-grammar.md](references/components/ws-grammar.md) · **Examples:** [src/documentation/pages/worksheets/ws-grammar.mdx](../../src/documentation/pages/worksheets/ws-grammar.mdx)
+
+#### Reading · MOL · CSS
+
+- **Why:** Short texts of different types, labelled A, B, C, and statements that point at them with an answer box or a gap.
+- **When:** Reading for detail across several short texts. One text with true / false statements is a Text Card plus True / False.
+- **States:** `default` · **Skill:** [references/components/ws-reading.md](references/components/ws-reading.md) · **Examples:** [src/documentation/pages/worksheets/ws-reading.mdx](../../src/documentation/pages/worksheets/ws-reading.mdx)
+
+#### Banner · ATM · CSS
+
+- **Why:** The head of a section of a sheet - 4 zum Üben, Wiederholung - as a coloured label with a curved end and a dotted line, a full band or a tab.
+- **When:** Above a group of exercises (practice, revision, a learning page). The head of one exercise is a Task Head; the sheet's title is the Worksheet head.
+- **States:** `default` · **Skill:** [references/components/ws-banner.md](references/components/ws-banner.md) · **Examples:** [src/documentation/pages/worksheets/ws-banner.mdx](../../src/documentation/pages/worksheets/ws-banner.mdx)
+
+#### Task Head · ATM · CSS
+
+- **Why:** The head of one exercise - its number, an optional title and the instruction - in five looks (number square, circle, plain photocopy style, display number, a first reader's dotted rule) from one markup.
+- **When:** At the top of every exercise on a worksheet - a ws-* molecule starts with it. A section heading above several exercises is a Banner; a rule box is a Note.
+- **States:** `default` · **Skill:** [references/components/ws-task-head.md](references/components/ws-task-head.md) · **Examples:** [src/documentation/pages/worksheets/ws-task-head.mdx](../../src/documentation/pages/worksheets/ws-task-head.mdx)
+
+#### Exercise Reference · ATM · CSS
+
+- **Why:** Points at another exercise inside running text in the same look as its number - never a literal [3].
+- **When:** In an instruction or a note that refers to another exercise (Benutzen Sie die Wörter aus 3 a). The head of the exercise itself is a Task Head.
+- **States:** `default` · **Skill:** [references/components/ws-ref.md](references/components/ws-ref.md) · **Examples:** [src/documentation/pages/worksheets/ws-ref.mdx](../../src/documentation/pages/worksheets/ws-ref.mdx)
+
+#### Gap · ATM · CSS
+
+- **Why:** One blank that carries its own answer - as wide as the answer plus room for handwriting, so the answer key never overflows the line.
+- **When:** Every fill-in blank - in a sentence, a table cell, a word list. A whole line to write on is Write Lines; a box for one letter is an Answer Box.
+- **States:** `default` · **Skill:** [references/components/ws-gap.md](references/components/ws-gap.md) · **Examples:** [src/documentation/pages/worksheets/ws-gap.mdx](../../src/documentation/pages/worksheets/ws-gap.mdx)
+
+#### Answer Box · ATM · CSS
+
+- **Why:** A box for one letter or number - the answer row of a matching, a position in an ordering - that carries its key.
+- **When:** Wherever the learner writes a single letter or number - matching, ordering, which text a statement belongs to. A word or a phrase goes in a Gap.
+- **States:** `default` · **Skill:** [references/components/ws-answer-box.md](references/components/ws-answer-box.md) · **Examples:** [src/documentation/pages/worksheets/ws-answer-box.mdx](../../src/documentation/pages/worksheets/ws-answer-box.mdx)
+
+#### Choice · ATM · CSS
+
+- **Why:** One option to tick as a native checkbox or radio drawn like a printed box - a cross when ticked, the key crossed in the solution colour.
+- **When:** Every option of multiple choice, true / false and a first reader's syllable choice. A list of questions with options is a Choice List; a statement table is True / False.
+- **States:** `default` · **Skill:** [references/components/ws-choice.md](references/components/ws-choice.md) · **Examples:** [src/documentation/pages/worksheets/ws-choice.mdx](../../src/documentation/pages/worksheets/ws-choice.mdx)
+
+#### Write Lines · ATM · CSS
+
+- **Why:** Exactly the lines a task asks for - one element per line - ruled, dotted, a first reader's four-line ruling or a framed area, each line able to carry its solved sentence.
+- **When:** Wherever the learner writes a sentence or a text - corrections, transformations, a message. A single word goes in a Gap.
+- **States:** `default` · **Skill:** [references/components/ws-write-lines.md](references/components/ws-write-lines.md) · **Examples:** [src/documentation/pages/worksheets/ws-write-lines.mdx](../../src/documentation/pages/worksheets/ws-write-lines.mdx)
+
+#### Word Bank · ATM · CSS
+
+- **Why:** The words an exercise offers as a list - word chips, a dashed word box, a first reader's word cards or a plain line - with the used example struck through.
+- **When:** Above a gap text, a table, a picture search - wherever the learner picks from given words. Scrambled words of one sentence are Tiles; one large word is a Word Card.
+- **States:** `default` · **Skill:** [references/components/ws-word-bank.md](references/components/ws-word-bank.md) · **Examples:** [src/documentation/pages/worksheets/ws-word-bank.mdx](../../src/documentation/pages/worksheets/ws-word-bank.mdx)
+
+#### Word Card · ATM · CSS
+
+- **Why:** One word on a card - a first reader's matching halves, a label under a picture - with part of the word greyed or stressed.
+- **When:** A single word that is a thing to match or to read aloud. A row of words to pick from is a Word Bank.
+- **States:** `default` · **Skill:** [references/components/ws-word-card.md](references/components/ws-word-card.md) · **Examples:** [src/documentation/pages/worksheets/ws-word-card.mdx](../../src/documentation/pages/worksheets/ws-word-card.mdx)
+
+#### Tiles · ATM · CSS
+
+- **Why:** The scrambled words of one sentence as tiles - shaded, dashed to cut out, raised, or split by slashes.
+- **When:** Inside a sentence-building item. The words for a whole exercise are a Word Bank.
+- **States:** `default` · **Skill:** [references/components/ws-tiles.md](references/components/ws-tiles.md) · **Examples:** [src/documentation/pages/worksheets/ws-tiles.mdx](../../src/documentation/pages/worksheets/ws-tiles.mdx)
+
+#### Phrases · ATM · CSS
+
+- **Why:** The phrases (Redemittel) a speaking or writing task offers, in columns - between round brackets, on a card or as a list.
+- **When:** Beside a writing or speaking task. Single words to insert are a Word Bank; a rule is a Note.
+- **States:** `default` · **Skill:** [references/components/ws-phrases.md](references/components/ws-phrases.md) · **Examples:** [src/documentation/pages/worksheets/ws-phrases.mdx](../../src/documentation/pages/worksheets/ws-phrases.mdx)
+
+#### Picture · ATM · CSS
+
+- **Why:** An image as an exercise needs it - photo, drawing on a pastel blob, framed print, grey copy - with a letter label and marks that cross things in the picture for the example and the key.
+- **When:** Every picture on a sheet - beside a gap sentence, in a matching, in a picture search. A decorative icon in a head is the Task Head's icon.
+- **States:** `default` · **Skill:** [references/components/ws-picture.md](references/components/ws-picture.md) · **Examples:** [src/documentation/pages/worksheets/ws-picture.mdx](../../src/documentation/pages/worksheets/ws-picture.mdx)
+
+#### Text Card · ATM · CSS
+
+- **Why:** A short text to read set as the text type it is - chat, e-mail, news item, forum post, notice or plain card - with a letter label statements can point at.
+- **When:** The texts of a reading task. A rule with examples is Grammar; a supporting fact is a Note.
+- **States:** `default` · **Skill:** [references/components/ws-text-card.md](references/components/ws-text-card.md) · **Examples:** [src/documentation/pages/worksheets/ws-text-card.mdx](../../src/documentation/pages/worksheets/ws-text-card.mdx)
+
+#### Track · ATM · CSS
+
+- **Why:** The marker of a listening text - headphones and the track number of the audio - above the number, as a pill or as bare text.
+- **When:** Beside an exercise or a grammar box that has a recording. A link to the audio itself is a link or an Audio Player.
+- **States:** `default` · **Skill:** [references/components/ws-track.md](references/components/ws-track.md) · **Examples:** [src/documentation/pages/worksheets/ws-track.mdx](../../src/documentation/pages/worksheets/ws-track.mdx)
+
+#### Note · ATM · CSS
+
+- **Why:** One supporting box beside a task - the fact it needs, a learning tip, a rule to remember or a learner's handwritten notes - with its label in markup.
+- **When:** Background a task needs (Info), a strategy (Tipp), a grammar rule in short (Merke), group notes. A rule with example sentences is Grammar; phrases to use are Phrases.
+- **States:** `default` · **Skill:** [references/components/ws-note.md](references/components/ws-note.md) · **Examples:** [src/documentation/pages/worksheets/ws-note.mdx](../../src/documentation/pages/worksheets/ws-note.mdx)
+
+#### Model Answer · ATM · CSS
+
+- **Why:** The solution of an open task, hidden on the learner's sheet and printed in the key - or always visible as a printed key at the end of a sheet.
+- **When:** After an open task (a text to write, a sentence to explain). The answer of a gap, a box or an option is on that element.
+- **States:** `default` · **Skill:** [references/components/ws-model-answer.md](references/components/ws-model-answer.md) · **Examples:** [src/documentation/pages/worksheets/ws-model-answer.mdx](../../src/documentation/pages/worksheets/ws-model-answer.mdx)
+
+#### Face Scale · ATM · CSS
+
+- **Why:** A learner's self-assessment of one can-do statement - three radios drawn as faces or traffic lights in CSS.
+- **When:** After each statement of a Self-Check. A rating of a product is Rating.
+- **States:** `default` · **Skill:** [references/components/ws-face-scale.md](references/components/ws-face-scale.md) · **Examples:** [src/documentation/pages/worksheets/ws-face-scale.mdx](../../src/documentation/pages/worksheets/ws-face-scale.mdx)
 
 ### Website
 

@@ -9,7 +9,7 @@ disable-model-invocation: true
 # defuss-shadcn / shadcn-plan
 
 Precondition: a person asked for this plan. Do not implement unless they ask for the plan and the implementation.
-Scope: what to build with defuss-shadcn 0.10.4 (281 components: 90 ATM, 42 MOL, 9 ORG, 136 BLK, 4 TPL). The process around it - evidence, tests, gates - stays with the project's own method (defuss-vae `plan`, for example); this skill adds the defuss-shadcn specifics.
+Scope: what to build with defuss-shadcn 0.10.4 (319 components: 110 ATM, 58 MOL, 10 ORG, 136 BLK, 5 TPL). The process around it - evidence, tests, gates - stays with the project's own method (defuss-vae `plan`, for example); this skill adds the defuss-shadcn specifics.
 
 ## Where things are
 

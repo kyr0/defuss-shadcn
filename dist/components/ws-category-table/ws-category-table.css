@@ -1,0 +1,105 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-category-table),
+  :where(.ws-category-table) *,
+  :where(.ws-category-table) *::before,
+  :where(.ws-category-table) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Category table: sort or complete by category - headed columns (Bund | Land, der | die | das, Bio | Papier)
+     with gaps or write lines in the cells, often with a word bank above. A <col data-tone="1-5"> tints its
+     column (green, yellow, blue, rose, grey). Variants: tinted (default: tinted columns, rules between rows),
+     lined (rules only) and boxed (every cell framed). -- */
+  .ws-category-table {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-category-table-table {
+      inline-size: 100%;
+      margin: 0;
+      border-collapse: collapse;
+      font-size: 0.95em;
+
+      & caption {
+        padding: 0.35em 0.7em;
+        caption-side: top;
+        background: var(--_ws-ink, var(--card-foreground));
+        color: var(--card);
+        font-weight: 700;
+        text-align: start;
+      }
+      & :is(th, td) {
+        padding: 0.45em 0.6em;
+        border-block-end: 1px solid color-mix(in oklch, var(--_ws-ink, var(--card-foreground)) 30%, transparent);
+        text-align: start;
+        vertical-align: top;
+      }
+      & thead th {
+        font-weight: 700;
+      }
+      & tbody th {
+        inline-size: 30%;
+        font-weight: 500;
+      }
+      & col[data-tone="1"] {
+        background: light-dark(oklch(0.93 0.035 165), oklch(0.33 0.035 165));
+      }
+      & col[data-tone="2"] {
+        background: light-dark(oklch(0.95 0.045 105), oklch(0.34 0.04 105));
+      }
+      & col[data-tone="3"] {
+        background: light-dark(oklch(0.93 0.03 230), oklch(0.32 0.035 230));
+      }
+      & col[data-tone="4"] {
+        background: light-dark(oklch(0.94 0.03 25), oklch(0.33 0.035 25));
+      }
+      & col[data-tone="5"] {
+        background: light-dark(oklch(0.94 0.005 260), oklch(0.32 0.005 260));
+      }
+    }
+
+    &[data-variant="lined"] col[data-tone] {
+      background: none;
+    }
+    &[data-variant="boxed"] .ws-category-table-table {
+      & col[data-tone] {
+        background: none;
+      }
+      & :is(th, td) {
+        border: 1px solid var(--_ws-ink, var(--card-foreground));
+      }
+    }
+  }
+  @container (max-width: 110mm) {
+    .ws-category-table .ws-category-table-table {
+      font-size: 0.85em;
+
+      & :is(th, td) {
+        padding-inline: 0.35em;
+      }
+      & .ws-gap {
+        min-inline-size: 3.5em;
+      }
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-category-table {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+@media screen {
+  @layer components {
+    /* a table wider than a phone scrolls in its own box; paper has no scroll box */
+    .ws-category-table {
+      overflow-x: auto;
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 # Component catalog
 
-281 components by sidebar section. **Type**: ATM Atom, MOL Molecule, ORG Organism, BLK Block, TPL Template. **States**: the names `el.api.setState(name)` accepts (`default` only = no state API). **JS**: ships a script.
+319 components by sidebar section. **Type**: ATM Atom, MOL Molecule, ORG Organism, BLK Block, TPL Template. **States**: the names `el.api.setState(name)` accepts (`default` only = no state API). **JS**: ships a script.
 
 Each name links to its component skill (markup, variants, sizes, ARIA, states) in the defuss-shadcn skill next to this one. Not there (this folder installed alone)? Fetch `https://raw.githubusercontent.com/kyr0/defuss-shadcn/v0.10.4/skills/defuss-shadcn/references/components/<name>.md`.
 
@@ -285,6 +285,49 @@ Each name links to its component skill (markup, variants, sizes, ARIA, states) i
 | --- | --- | --- | --- | --- |
 | [Letter](../../defuss-shadcn/references/components/letter.md) `letter` | TPL | default | - | Business letters, notices, cover letters and anything that goes into a window envelope - and the frame of an invoice (an Invoice is a letter whose body is .invoice). A research document is a Paper; a message in an app is a Card or a Toast. |
 | [Invoice](../../defuss-shadcn/references/components/invoice.md) `invoice` | BLK | default | yes | The body of an invoice, a quote, a credit note or an order confirmation - inside a Letter for a DIN 5008 sheet and a window envelope. A table of figures without totals is a Table; a price list on a website is a Pricing block. |
+
+## Worksheets
+
+| Component | Type | States | JS | When |
+| --- | --- | --- | --- | --- |
+| [Workbook](../../defuss-shadcn/references/components/workbook.md) `workbook` | TPL | default | - | Several designed pages that belong together: a unit of a textbook, a practice book, a booklet. One exercise sheet that flows over as many pages as it needs is a Worksheet; a research text is a Paper. |
+| [Worksheet](../../defuss-shadcn/references/components/worksheet.md) `worksheet` | ORG | default | - | Exercise sheets, revision sheets, tests and first-reader pages to print or to show on a tablet. Designed textbook pages that belong together are a Workbook. A business letter is a Letter; a research text is a Paper; a quiz that is graded online is a Form. |
+| [Page Header](../../defuss-shadcn/references/components/ws-page-header.md) `ws-page-header` | ATM | default | - | At the top of a book page (a worksheet with data-page), on every page of a workbook. The Name / Date head of a single sheet is the worksheet's own head (worksheet-head); a heading between exercises is a Banner. |
+| [Page Footer](../../defuss-shadcn/references/components/ws-page-footer.md) `ws-page-footer` | ATM | default | - | At the bottom of a book page (a worksheet with data-page), on every page of a workbook. A sheet that flows over several printed pages uses the worksheet's own footer label and page counter in the page margin. |
+| [Thumb Index](../../defuss-shadcn/references/components/ws-thumb.md) `ws-thumb` | ATM | default | - | On every page of a workbook with several units. The head of the page is a Page Header; a tab that opens a panel on screen is Tabs. |
+| [Gap Text](../../defuss-shadcn/references/components/ws-gap-text.md) `ws-gap-text` | MOL | default | - | Cloze texts, verb forms, articles with a hint in brackets, a dialogue to complete. Gaps beside pictures are Picture Gaps; a table of forms is Word Forms. |
+| [Picture Gaps](../../defuss-shadcn/references/components/ws-picture-gaps.md) `ws-picture-gaps` | MOL | default | - | Adjectives, nouns, verbs that a picture shows (Der Tee ist heiß.). Pictures to tick are Picture Choice; a gap text without pictures is Gap Text. |
+| [Choice List](../../defuss-shadcn/references/components/ws-choice-list.md) `ws-choice-list` | MOL | default | - | Comprehension questions, which article, which ending. Statements with richtig / falsch are True / False; options under pictures are Picture Choice. |
+| [True / False](../../defuss-shadcn/references/components/ws-true-false.md) `ws-true-false` | MOL | default | - | Comprehension checks after a text or a listening. Questions with more than two options are a Choice List. |
+| [Matching](../../defuss-shadcn/references/components/ws-matching.md) `ws-matching` | MOL | default | - | Vocabulary and definitions, pictures and words, the same word twice in a first reader. Putting items in order is Ordering; sorting into columns is Category Table. |
+| [Picture Choice](../../defuss-shadcn/references/components/ws-picture-choice.md) `ws-picture-choice` | MOL | default | - | Initial sounds, syllables, words for pictures. Questions without pictures are a Choice List; things to find in one picture are Picture Search. |
+| [Picture Search](../../defuss-shadcn/references/components/ws-picture-search.md) `ws-picture-search` | MOL | default | - | Vocabulary of a scene, initial sounds (H - Haus, Hase, Hund). One picture per word is Picture Choice. |
+| [Draw Grid](../../defuss-shadcn/references/components/ws-draw-grid.md) `ws-draw-grid` | MOL | default | - | Reading comprehension for beginners (Male ein Ei.), vocabulary drawing. Writing only is Write Lines. |
+| [Word Forms](../../defuss-shadcn/references/components/ws-word-forms.md) `ws-word-forms` | MOL | default | - | Genus, plural, verb forms, comparison - one word per item. Forms inside sentences are a Gap Text; a paradigm to fill is a Category Table. |
+| [Sentence Building](../../defuss-shadcn/references/components/ws-sentence-build.md) `ws-sentence-build` | MOL | default | - | Word order, passive, perfect, subordinate clauses. Single forms are Word Forms; free writing is a Writing Task. |
+| [Category Table](../../defuss-shadcn/references/components/ws-category-table.md) `ws-category-table` | MOL | default | - | Bund \| Land, der \| die \| das, a verb paradigm. Words to connect are Matching; one form per word is Word Forms. |
+| [Ordering](../../defuss-shadcn/references/components/ws-ordering.md) `ws-ordering` | MOL | default | - | Story events, a process, a daily routine. Two lists to connect are Matching; words of one sentence are Sentence Building. |
+| [Writing Task](../../defuss-shadcn/references/components/ws-writing.md) `ws-writing` | MOL | default | - | Messages, e-mails, short texts. A sentence per item is Sentence Building; a supporting box is a Note. |
+| [Self-Check](../../defuss-shadcn/references/components/ws-self-check.md) `ws-self-check` | MOL | default | - | At the end of a sheet or a unit. A quiz with right answers is a Choice List. |
+| [Grammar](../../defuss-shadcn/references/components/ws-grammar.md) `ws-grammar` | MOL | default | - | The grammar box of a learning page. A one-line rule beside a task is a Note; a table to fill is a Category Table. |
+| [Reading](../../defuss-shadcn/references/components/ws-reading.md) `ws-reading` | MOL | default | - | Reading for detail across several short texts. One text with true / false statements is a Text Card plus True / False. |
+| [Banner](../../defuss-shadcn/references/components/ws-banner.md) `ws-banner` | ATM | default | - | Above a group of exercises (practice, revision, a learning page). The head of one exercise is a Task Head; the sheet's title is the Worksheet head. |
+| [Task Head](../../defuss-shadcn/references/components/ws-task-head.md) `ws-task-head` | ATM | default | - | At the top of every exercise on a worksheet - a ws-* molecule starts with it. A section heading above several exercises is a Banner; a rule box is a Note. |
+| [Exercise Reference](../../defuss-shadcn/references/components/ws-ref.md) `ws-ref` | ATM | default | - | In an instruction or a note that refers to another exercise (Benutzen Sie die Wörter aus 3 a). The head of the exercise itself is a Task Head. |
+| [Gap](../../defuss-shadcn/references/components/ws-gap.md) `ws-gap` | ATM | default | - | Every fill-in blank - in a sentence, a table cell, a word list. A whole line to write on is Write Lines; a box for one letter is an Answer Box. |
+| [Answer Box](../../defuss-shadcn/references/components/ws-answer-box.md) `ws-answer-box` | ATM | default | - | Wherever the learner writes a single letter or number - matching, ordering, which text a statement belongs to. A word or a phrase goes in a Gap. |
+| [Choice](../../defuss-shadcn/references/components/ws-choice.md) `ws-choice` | ATM | default | - | Every option of multiple choice, true / false and a first reader's syllable choice. A list of questions with options is a Choice List; a statement table is True / False. |
+| [Write Lines](../../defuss-shadcn/references/components/ws-write-lines.md) `ws-write-lines` | ATM | default | - | Wherever the learner writes a sentence or a text - corrections, transformations, a message. A single word goes in a Gap. |
+| [Word Bank](../../defuss-shadcn/references/components/ws-word-bank.md) `ws-word-bank` | ATM | default | - | Above a gap text, a table, a picture search - wherever the learner picks from given words. Scrambled words of one sentence are Tiles; one large word is a Word Card. |
+| [Word Card](../../defuss-shadcn/references/components/ws-word-card.md) `ws-word-card` | ATM | default | - | A single word that is a thing to match or to read aloud. A row of words to pick from is a Word Bank. |
+| [Tiles](../../defuss-shadcn/references/components/ws-tiles.md) `ws-tiles` | ATM | default | - | Inside a sentence-building item. The words for a whole exercise are a Word Bank. |
+| [Phrases](../../defuss-shadcn/references/components/ws-phrases.md) `ws-phrases` | ATM | default | - | Beside a writing or speaking task. Single words to insert are a Word Bank; a rule is a Note. |
+| [Picture](../../defuss-shadcn/references/components/ws-picture.md) `ws-picture` | ATM | default | - | Every picture on a sheet - beside a gap sentence, in a matching, in a picture search. A decorative icon in a head is the Task Head's icon. |
+| [Text Card](../../defuss-shadcn/references/components/ws-text-card.md) `ws-text-card` | ATM | default | - | The texts of a reading task. A rule with examples is Grammar; a supporting fact is a Note. |
+| [Track](../../defuss-shadcn/references/components/ws-track.md) `ws-track` | ATM | default | - | Beside an exercise or a grammar box that has a recording. A link to the audio itself is a link or an Audio Player. |
+| [Note](../../defuss-shadcn/references/components/ws-note.md) `ws-note` | ATM | default | - | Background a task needs (Info), a strategy (Tipp), a grammar rule in short (Merke), group notes. A rule with example sentences is Grammar; phrases to use are Phrases. |
+| [Model Answer](../../defuss-shadcn/references/components/ws-model-answer.md) `ws-model-answer` | ATM | default | - | After an open task (a text to write, a sentence to explain). The answer of a gap, a box or an option is on that element. |
+| [Face Scale](../../defuss-shadcn/references/components/ws-face-scale.md) `ws-face-scale` | ATM | default | - | After each statement of a Self-Check. A rating of a product is Rating. |
 
 ## Website
 

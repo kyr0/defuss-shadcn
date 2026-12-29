@@ -1,0 +1,125 @@
+---
+title: "Grammar"
+description: "A rule with its examples: the explanation, bold examples with italic glosses and an optional track - plain, boxed or with a table."
+slug: "ws-grammar"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-grammar" title="Grammar" component="ws-grammar">
+  A rule with its examples: the explanation, example sentences in bold, each with an optional gloss in italics (a translation, a paraphrase), and a <DocLink href="ws-track.html">Track</DocLink> in the first column for the recording. <code>boxed</code> tints it as a Merke box, <code>table</code> adds a paradigm table.
+</PageHeader>
+
+<SkillPanel component="ws-grammar">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-grammar"&gt;</code>: an optional <code>span.ws-track</code>, then <code>.ws-grammar-body</code> with paragraphs, <code>&lt;ul class="ws-grammar-examples"&gt;</code> (<code>&lt;b&gt;</code> example + <code>.ws-grammar-gloss</code>) and an optional <code>&lt;table class="ws-grammar-table"&gt;</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has" title="the layout follows the parts that are present"><code>:has()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" title="number | text columns that keep their alignment"><code>CSS Grid</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table" title="statements, columns and categories as a real table"><code>&lt;table&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust" title="tints and coloured labels survive printing"><code>print-color-adjust</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-grammar</code>
+    <code>.ws-grammar-body</code>
+    <code>.ws-grammar-examples</code>
+    <code>.ws-grammar-gloss</code>
+    <code>.ws-grammar-table</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>plain</code> (default), <code>boxed</code>, <code>table</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-track.html">Track</DocLink>, <DocLink href="ws-task-head.html">Task Head</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Plain (with a track)" schema="none" hint="The modern sheet: a display number, a track beside the rule, bold examples with italic glosses."
+<article class="worksheet" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-grammar">
+      <span class="ws-track"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+          <rect x="2.5" y="14" width="5" height="7" rx="1.5" />
+          <rect x="16.5" y="14" width="5" height="7" rx="1.5" /></svg
+        ><span class="ws-track-number">TR. 43</span></span
+      >
+      <div class="ws-grammar-body">
+        <header class="ws-task-head" data-variant="large">
+          <span class="ws-task-number">11</span>
+          <h2 class="ws-task-title">Adjektive nach „sein“</h2>
+        </header>
+        <p>Nach „sein“ hat das Adjektiv keine Endung. Es ist im Singular und im Plural gleich.</p>
+        <ul class="ws-grammar-examples">
+          <li><b>Der Tee ist heiß.</b><span class="ws-grammar-gloss" lang="en">The tea is hot.</span></li>
+          <li><b>Die Häuser sind alt.</b><span class="ws-grammar-gloss" lang="en">The houses are old.</span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Boxed" schema="none" hint="A tinted Merke box."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-grammar" data-variant="boxed">
+      <div class="ws-grammar-body">
+        <p><b>Passiv:</b> werden + Partizip II. Wer etwas macht, steht mit von + Dativ.</p>
+        <ul class="ws-grammar-examples">
+          <li
+            ><b>Der Bundestag wählt die Bundeskanzlerin.</b
+            ><span class="ws-grammar-gloss">→ Die Bundeskanzlerin wird vom Bundestag gewählt.</span></li
+          >
+        </ul>
+      </div>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Table" schema="none" hint="The photocopy style with a paradigm table."
+<article class="worksheet" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-grammar" data-variant="table">
+      <div class="ws-grammar-body">
+        <p
+          >Nomen haben einen Artikel: der (maskulin), die (feminin) oder das (neutral). Im Plural ist der Artikel immer
+          die.</p
+        >
+        <table class="ws-grammar-table">
+          <thead
+            ><tr
+              ><th scope="col"></th><th scope="col">maskulin</th><th scope="col">feminin</th><th scope="col">neutral</th
+              ><th scope="col">Plural</th></tr
+            ></thead
+          >
+          <tbody>
+            <tr
+              ><th scope="row">Nominativ</th><td>der Tisch</td><td>die Lampe</td><td>das Buch</td
+              ><td>die Bücher</td></tr
+            >
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-grammar" />
+</DocPage>

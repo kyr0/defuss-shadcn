@@ -1,0 +1,282 @@
+---
+title: "Choice List"
+description: "Multiple choice: numbered questions with their options stacked, in a row, in two columns or inside the sentence."
+slug: "ws-choice-list"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-choice-list" title="Choice List" component="ws-choice-list">
+  Multiple choice: numbered questions, each with its <DocLink href="ws-choice.html">Choice</DocLink> options - stacked under the question, side by side, in two columns of questions (a test page) or inside the sentence (Die Bundesversammlung trifft sich [ ] jedes Jahr [ ] alle fünf Jahre). <code>data-correct</code> on the options is the key.
+</PageHeader>
+
+<SkillPanel component="ws-choice-list">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-choice-list"&gt;</code>: head, then <code>&lt;ol class="ws-choice-list-items"&gt;</code> - each <code>&lt;li&gt;</code> a <code>.ws-choice-list-question</code> and a <code>&lt;fieldset class="ws-choice-list-options"&gt;</code> of <code>label.ws-choice</code>; the inline variant puts the options in the sentence.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset" title="groups the options of one item"><code>&lt;fieldset&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio" title="one right answer per group (same name)"><code>&lt;input type="radio"&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/checkbox" title="several right answers; ticked on screen, empty in print"><code>&lt;input type="checkbox"&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_counter_styles/Using_CSS_counters" title="item numbers without hand-written digits"><code>CSS counters</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" title="number | text columns that keep their alignment"><code>CSS Grid</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" title="columns collapse on a narrow sheet"><code>Container queries</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-choice-list</code>
+    <code>.ws-choice-list-items</code>
+    <code>.ws-choice-list-question</code>
+    <code>.ws-choice-list-options</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>stacked</code> (default), <code>row</code>, <code>columns</code>, <code>inline</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-task-head.html">Task Head</DocLink>, <DocLink href="ws-choice.html">Choice</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Stacked (default)" schema="none" hint="Three questions, three options each."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-choice-list">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <h2 class="ws-task-title">Ein Chat vor der Landtagswahl</h2>
+        <p class="ws-task-instruction">Was ist richtig? Kreuzen Sie an. Nur eine Antwort ist richtig.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li>
+          <p class="ws-choice-list-question">Bei der Landtagswahl wählen die Wahlberechtigten …</p>
+          <fieldset class="ws-choice-list-options">
+            <label class="ws-choice"
+              ><input type="radio" name="cs1" /> den Ministerpräsidenten oder die Ministerpräsidentin.</label
+            >
+            <label class="ws-choice" data-correct
+              ><input type="radio" name="cs1" /> die Abgeordneten des Landtags.</label
+            >
+            <label class="ws-choice"><input type="radio" name="cs1" /> die Mitglieder des Bundesrats.</label>
+          </fieldset>
+        </li>
+        <li>
+          <p class="ws-choice-list-question">Den Ministerpräsidenten oder die Ministerpräsidentin wählt …</p>
+          <fieldset class="ws-choice-list-options">
+            <label class="ws-choice"><input type="radio" name="cs2" /> der Bundestag.</label>
+            <label class="ws-choice" data-correct><input type="radio" name="cs2" /> der Landtag.</label>
+            <label class="ws-choice"><input type="radio" name="cs2" /> die Bundesversammlung.</label>
+          </fieldset>
+        </li>
+        <li>
+          <p class="ws-choice-list-question">Eine Landtagswahl ist auch für die Bundespolitik wichtig, weil …</p>
+          <fieldset class="ws-choice-list-options">
+            <label class="ws-choice"
+              ><input type="radio" name="cs3" /> der Landtag die Gesetze für ganz Deutschland beschließt.</label
+            >
+            <label class="ws-choice" data-correct
+              ><input type="radio" name="cs3" /> sich danach die Mehrheit im Bundesrat ändern kann.</label
+            >
+            <label class="ws-choice"><input type="radio" name="cs3" /> der Landtag den Bundeskanzler wählt.</label>
+          </fieldset>
+        </li>
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Row" schema="none" hint="The photocopy style: the options side by side, the first solved."
+<article class="worksheet" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-choice-list" data-variant="row">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction">Welcher Artikel passt? Kreuze an.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li
+          ><p class="ws-choice-list-question">Tisch</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-correct data-example><input type="radio" name="cr1" /> der</label>
+            <label class="ws-choice"><input type="radio" name="cr1" /> die</label>
+            <label class="ws-choice"><input type="radio" name="cr1" /> das</label></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Lampe</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice"><input type="radio" name="cr2" /> der</label>
+            <label class="ws-choice" data-correct><input type="radio" name="cr2" /> die</label>
+            <label class="ws-choice"><input type="radio" name="cr2" /> das</label></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Buch</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice"><input type="radio" name="cr3" /> der</label>
+            <label class="ws-choice"><input type="radio" name="cr3" /> die</label>
+            <label class="ws-choice" data-correct><input type="radio" name="cr3" /> das</label></fieldset
+          ></li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Columns" schema="none" hint="Two columns of questions; the first allows two answers (checkboxes)."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-choice-list" data-variant="columns">
+      <header class="ws-task-head" data-variant="circle">
+        <span class="ws-task-number">1</span>
+        <p class="ws-task-instruction">Kreuzen Sie an. Manchmal sind zwei Antworten richtig.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li data-multi
+          ><p class="ws-choice-list-question">Zur Legislative im Bund gehören …</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="checkbox" name="cc1" /> der Bundestag.</label
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="checkbox" name="cc1" /> der Bundesrat.</label
+            ><label class="ws-choice" data-variant="circle"
+              ><input type="checkbox" name="cc1" /> die Bundesregierung.</label
+            ></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Das Staatsoberhaupt ist …</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-variant="circle"><input type="radio" name="cc2" /> der Bundeskanzler.</label
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="radio" name="cc2" /> der Bundespräsident.</label
+            ><label class="ws-choice" data-variant="circle"
+              ><input type="radio" name="cc2" /> der Bundestagspräsident.</label
+            ></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Das Bundesverfassungsgericht hat seinen Sitz in …</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-variant="circle"><input type="radio" name="cc3" /> Berlin.</label
+            ><label class="ws-choice" data-variant="circle"><input type="radio" name="cc3" /> Bonn.</label
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="radio" name="cc3" /> Karlsruhe.</label
+            ></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Die Bundesregierung heißt auch …</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="radio" name="cc4" /> Bundeskabinett.</label
+            ><label class="ws-choice" data-variant="circle"><input type="radio" name="cc4" /> Bundesrat.</label
+            ><label class="ws-choice" data-variant="circle"
+              ><input type="radio" name="cc4" /> Bundesversammlung.</label
+            ></fieldset
+          ></li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Inline" schema="none" hint="The options as pills inside the sentence."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-choice-list" data-variant="inline">
+      <header class="ws-task-head">
+        <span class="ws-task-number">4</span>
+        <h2 class="ws-task-title">Was passt?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Sätze und kreuzen Sie die richtige Ergänzung an.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li
+          >Der Bundespräsident oder die Bundespräsidentin wird
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci1" /> von der Bundesversammlung gewählt.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ci1" /> direkt vom Volk gewählt.</label
+          ></li
+        >
+        <li
+          >Die Bundesversammlung trifft sich normalerweise
+          <label class="ws-choice" data-variant="pill"><input type="radio" name="ci2" /> jedes Jahr.</label>
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci2" /> alle fünf Jahre.</label
+          ></li
+        >
+        <li
+          >Neue Gesetze für ganz Deutschland
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci3" /> kann die Bundesregierung vorschlagen.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ci3" /> beschließt das Bundesverfassungsgericht.</label
+          ></li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown crosses the right options."
+<article class="worksheet" data-size="fit" data-answers="shown" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-choice-list" data-variant="inline">
+      <header class="ws-task-head">
+        <span class="ws-task-number">4</span>
+        <h2 class="ws-task-title">Was passt?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Sätze und kreuzen Sie die richtige Ergänzung an.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li
+          >Der Bundespräsident oder die Bundespräsidentin wird
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci1" /> von der Bundesversammlung gewählt.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ci1" /> direkt vom Volk gewählt.</label
+          ></li
+        >
+        <li
+          >Die Bundesversammlung trifft sich normalerweise
+          <label class="ws-choice" data-variant="pill"><input type="radio" name="ci2" /> jedes Jahr.</label>
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci2" /> alle fünf Jahre.</label
+          ></li
+        >
+        <li
+          >Neue Gesetze für ganz Deutschland
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci3" /> kann die Bundesregierung vorschlagen.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ci3" /> beschließt das Bundesverfassungsgericht.</label
+          ></li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-choice-list" />
+</DocPage>

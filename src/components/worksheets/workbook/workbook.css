@@ -1,0 +1,111 @@
+/* the number of a page, computed on .workbook-page and inherited into its sheet */
+@property --_ws-page {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.workbook),
+  :where(.workbook-page) {
+    box-sizing: border-box;
+  }
+
+  /* -- Workbook: the pages of a textbook or practice book, one .workbook-page per sheet (.worksheet[data-page]). The
+     workbook numbers them - an empty .ws-page-number in a page's footer prints its page, the first one
+     --workbook-start - and lays them out: one below the other (default) or as open spreads of two facing pages
+     (data-layout="spread"), each page scaled like a picture so a spread keeps its proportions at any width. In print
+     every page is one sheet of paper.
+
+     The number is the page's place among its siblings, inherited by the sheet as a registered integer: a sheet is a
+     size container, and WebKit reads a counter of an ancestor outside it as 0. A browser without sibling-index() counts
+     with the plain CSS counter. VERIFIED: (tmp/ws-new/engines2.ts, workbook.e2e) Chromium 153, Firefox 155 and WebKit
+     26.6 print 42 and 43. */
+  .workbook {
+    container: workbook / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 0;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ws-page;
+
+    & > .workbook-page {
+      flex: 0 1 100%;
+      min-inline-size: 0;
+      counter-increment: ws-page;
+    }
+    & > .workbook-page:first-child {
+      counter-increment: ws-page var(--workbook-start, 1);
+    }
+  }
+  @supports (z-index: sibling-index()) {
+    .workbook > .workbook-page {
+      --_ws-page: calc(var(--workbook-start, 1) + sibling-index() - 1);
+    }
+    .workbook .ws-page-number:empty {
+      counter-reset: ws-page var(--_ws-page);
+    }
+  }
+
+  /* -- an open book: two pages side by side, a shadow at the spine. A first page on the right stands alone, as in a
+     bound book. -- */
+  @container workbook (min-width: 280mm) {
+    .workbook[data-layout="spread"] > .workbook-page {
+      display: flex;
+      flex: 0 0 calc(50cqi - 0.5px);
+
+      & > .worksheet {
+        block-size: auto;
+        border-radius: 0;
+      }
+      & > .worksheet[data-page="left"] {
+        border-inline-end: 0;
+        background-image: linear-gradient(to left, oklch(0 0 0 / 0.14), oklch(0 0 0 / 0.03) 5mm, transparent 12mm);
+      }
+      & > .worksheet[data-page="right"] {
+        border-inline-start: 0;
+        background-image: linear-gradient(to right, oklch(0 0 0 / 0.14), oklch(0 0 0 / 0.03) 5mm, transparent 12mm);
+      }
+    }
+    .workbook[data-layout="spread"] > .workbook-page:first-child:has(> [data-page="right"]) {
+      margin-inline-start: 50cqi;
+    }
+    /* each page is laid out at its paper width and scaled to half the book */
+    @supports (zoom: calc(1cqi / 1mm)) {
+      .workbook[data-layout="spread"] > .workbook-page > .worksheet {
+        flex: none;
+        inline-size: 210mm;
+        zoom: min(1.2, calc((50cqi - 0.5px) / 210mm));
+      }
+      .workbook[data-layout="spread"] > .workbook-page > .worksheet[data-size="a5"] {
+        inline-size: 148mm;
+        zoom: min(1.4, calc((50cqi - 0.5px) / 148mm));
+      }
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .workbook {
+      display: block;
+    }
+    .workbook > .workbook-page {
+      display: block;
+      margin: 0 !important;
+
+      & > .worksheet {
+        zoom: 1 !important;
+        background-image: none !important;
+      }
+    }
+    .workbook > .workbook-page + .workbook-page {
+      break-before: page;
+    }
+  }
+}

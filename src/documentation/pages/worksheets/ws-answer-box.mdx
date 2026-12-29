@@ -1,0 +1,73 @@
+---
+title: "Answer Box"
+description: "A box for one letter or number that carries its key: the answer row of a matching, the position in an ordering."
+slug: "ws-answer-box"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-answer-box" title="Answer Box" component="ws-answer-box">
+  A box for one letter or number - the answer row of a matching (1. [e]), a position in an ordering, the text a statement belongs to. <code>data-key</code> holds the answer; <code>data-example</code> writes it by hand, the key prints it in the solution colour.
+</PageHeader>
+
+<SkillPanel component="ws-answer-box">
+  <SkillField label="Native basis">
+<SkillText>An empty <code>&lt;span class="ws-answer-box" data-key="e"&gt;</code>; <code>::after</code> prints the key or the example.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/attr" title="the answer is the element's own data attribute, printed by ::after - one source for sheet and key"><code>attr()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/::after" title="the reserve (an invisible copy of the answer) and the printed answer"><code>::before / ::after</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:where" title="the answer view is a zero-specificity ancestor match - data-answers on any ancestor"><code>:where()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-answer-box</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>box</code> (default), <code>circle</code>, <code>line</code>; <code>data-example</code>: (boolean); <code>data-size</code>: <code>sm</code>, <code>lg</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Box (default)" schema="none" hint="An answer row: the first box solved by hand."
+<p style="display: flex; flex-wrap: wrap; gap: 1.2em; font-weight: 600"
+  >1. <span class="ws-answer-box" data-key="e" data-example></span> 2.
+  <span class="ws-answer-box" data-key="c"></span> 3. <span class="ws-answer-box" data-key="h"></span
+></p>
+```
+
+```html example label="Circle and line" schema="none" hint="A circle for numbers, a line for a short answer."
+<p style="display: flex; flex-wrap: wrap; gap: 1.2em; align-items: center"
+  >A <span class="ws-answer-box" data-variant="circle" data-key="2"></span> B
+  <span class="ws-answer-box" data-variant="line" data-key="4"></span
+></p>
+```
+
+```html example label="Sizes" schema="none" hint="sm and lg."
+<p style="display: flex; flex-wrap: wrap; gap: 1.2em; align-items: center"
+  ><span class="ws-answer-box" data-size="sm"></span> <span class="ws-answer-box"></span>
+  <span class="ws-answer-box" data-size="lg"></span
+></p>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown prints every key."
+<p data-answers="shown" style="display: flex; flex-wrap: wrap; gap: 1.2em; font-weight: 600"
+  >1. <span class="ws-answer-box" data-key="B"></span> 2. <span class="ws-answer-box" data-key="E"></span> 3.
+  <span class="ws-answer-box" data-key="D"></span
+></p>
+```
+
+<SourceFiles component="ws-answer-box" />
+</DocPage>

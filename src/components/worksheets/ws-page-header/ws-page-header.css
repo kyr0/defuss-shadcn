@@ -1,0 +1,583 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-page-header),
+  :where(.ws-page-header) *,
+  :where(.ws-page-header) *::before,
+  :where(.ws-page-header) *::after,
+  .ws-page-header::before,
+  .ws-page-header::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Page header: the running head of a textbook or practice-book page - the unit (number, optional word), the
+     topic and the section of the book, optionally the steps of the unit with the current one marked. On a book
+     page (.worksheet[data-page]) its art bleeds to the paper edge; alone it fills its own box.
+
+     The unit sits at the outer edge: first on a left page (and on a page without a side), last on a right page
+     (data-page="right" on the sheet, data-side="right" on the header). Variants: line (default: a number square,
+     a rule), band (a full bar, the number in a circle that hangs below it), tab (a bookmark from the top edge),
+     corner (a quarter disc in the outer corner), wave (a bar with a wavy edge), ribbon (a notched ribbon from the
+     outer edge), notebook (spiral binding, a handwritten topic), board (a chalkboard with a ledge) and opener (the
+     first page of a unit: a display number, the title, the goals, a picture). data-tone picks the unit's colour
+     (on the sheet for the whole page, on the header for the header alone). -- */
+  .ws-page-header {
+    --_ws-head-ink: var(--_ws-ink, var(--card-foreground));
+    --_ws-head-accent: var(--_ws-accent, var(--primary));
+    --_ws-head-pad: var(--_ws-margin, 1.1em);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em 0.75em;
+    margin: 0;
+    padding: 0.85em var(--_ws-head-pad) 0.6em;
+    color: var(--_ws-head-ink);
+    line-height: 1.25;
+    break-after: avoid;
+
+    &[data-tone] {
+      --_ws-head-accent: light-dark(oklch(0.48 0.12 var(--_ws-hue, 215)), oklch(0.8 0.1 var(--_ws-hue, 215)));
+    }
+    &[data-tone="teal"] {
+      --_ws-hue: 200;
+    }
+    &[data-tone="blue"] {
+      --_ws-hue: 255;
+    }
+    &[data-tone="violet"] {
+      --_ws-hue: 295;
+    }
+    &[data-tone="rose"] {
+      --_ws-hue: 0;
+    }
+    &[data-tone="red"] {
+      --_ws-hue: 27;
+    }
+    &[data-tone="orange"] {
+      --_ws-hue: 50;
+    }
+    &[data-tone="green"] {
+      --_ws-hue: 145;
+    }
+
+    & .ws-page-header-unit {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35em;
+      min-inline-size: 1.75em;
+      block-size: 1.75em;
+      padding-inline: 0.4em;
+      border-radius: 3px;
+      background: var(--_ws-head-accent);
+      color: var(--card);
+      font-size: 1.1em;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+
+      & small {
+        font-size: 0.6em;
+        font-weight: 600;
+      }
+    }
+    & .ws-page-header-topic {
+      min-inline-size: 0;
+      margin: 0;
+      font-size: 1.05em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+    & .ws-page-header-label {
+      margin: 0;
+      margin-inline-start: auto;
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-size: 0.8em;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    /* the steps of the unit (A B C D, Hören Lesen Sprechen): the current one is filled */
+    & .ws-page-header-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3em;
+      margin: 0;
+      margin-inline-start: auto;
+      padding: 0;
+      list-style: none;
+      font-size: 0.8em;
+      font-weight: 650;
+
+      & > li {
+        min-inline-size: 1.9em;
+        padding: 0.15em 0.6em;
+        border: 1.2px solid currentColor;
+        border-radius: 999px;
+        line-height: 1.35;
+        text-align: center;
+      }
+      & > li[aria-current] {
+        border-color: var(--_ws-head-accent);
+        background: var(--_ws-head-accent);
+        color: var(--card);
+      }
+    }
+    & .ws-page-header-label + .ws-page-header-steps {
+      margin-inline-start: 0;
+    }
+
+    /* line: a rule with a heavy start under the unit */
+    &:where(:not([data-variant]), [data-variant="line"])::after {
+      content: "";
+      order: 9;
+      flex: 1 0 100%;
+      block-size: 4px;
+      background:
+        linear-gradient(var(--_ws-head-accent) 0 0) var(--_ws-head-start, 0%) 0 / 3.4em 4px no-repeat,
+        linear-gradient(var(--_ws-head-accent) 0 0) 0 100% / 100% 1px no-repeat;
+    }
+
+    /* band: the number hangs out of the bar */
+    &[data-variant="band"] {
+      margin-block-end: 1.15em;
+      padding-block: 0.55em;
+      background: var(--_ws-head-accent);
+      color: var(--card);
+
+      & .ws-page-header-unit {
+        flex-direction: column;
+        gap: 0.1em;
+        min-inline-size: 2.75em;
+        block-size: 2.75em;
+        margin-block: 0.1em -1.15em;
+        padding: 0;
+        border: 0.2em solid var(--_ws-head-accent);
+        border-radius: 50%;
+        background: var(--card);
+        color: var(--_ws-head-accent);
+        font-size: 1.5em;
+
+        & small {
+          font-size: 0.36em;
+        }
+      }
+      & .ws-page-header-label {
+        color: inherit;
+      }
+      & .ws-page-header-steps > li[aria-current] {
+        border-color: var(--card);
+        background: var(--card);
+        color: var(--_ws-head-accent);
+      }
+    }
+
+    /* tab: a bookmark that hangs from the top edge */
+    &[data-variant="tab"] {
+      align-items: flex-end;
+      padding-block-start: 0;
+
+      & .ws-page-header-unit {
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 0.15em;
+        min-inline-size: 2.2em;
+        block-size: 2.7em;
+        padding: 0 0.35em 0.4em;
+        border-radius: 0 0 0.35em 0.35em;
+        font-size: 1.55em;
+
+        & small {
+          font-size: 0.42em;
+        }
+      }
+    }
+
+    /* corner: a quarter disc with a pale ring in the outer corner */
+    &[data-variant="corner"] {
+      min-block-size: 6em;
+      align-items: flex-start;
+      padding-block-start: 1.1em;
+      padding-inline-start: max(var(--_ws-head-pad), 6.8em);
+
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        inline-size: 6em;
+        block-size: 6em;
+        border-end-end-radius: 100%;
+        background: radial-gradient(
+          circle at var(--_ws-head-start, 0%) 0,
+          var(--_ws-head-accent) 0 4.7em,
+          color-mix(in oklab, var(--_ws-head-accent) 28%, transparent) 4.75em
+        );
+      }
+      & .ws-page-header-unit {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        flex-direction: column;
+        gap: 0.1em;
+        inline-size: 2.2em;
+        block-size: 2.2em;
+        padding: 0;
+        background: none;
+        font-size: 1.8em;
+        line-height: 0.95;
+
+        & small {
+          font-size: 0.4em;
+        }
+      }
+      & .ws-page-header-topic {
+        font-size: 1.2em;
+      }
+    }
+
+    /* wave: a bar that ends in two waves */
+    &[data-variant="wave"] {
+      min-block-size: 5em;
+      align-items: flex-start;
+      padding-block: 0.8em 2.1em;
+      color: var(--card);
+
+      &::before,
+      &::after {
+        --_ws-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0h120v8C100 18 80 18 60 8S20-2 0 8z'/%3E%3C/svg%3E");
+
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 0.75em;
+        background: var(--_ws-head-accent);
+        mask:
+          linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 1.15em) no-repeat,
+          var(--_ws-wave) 0 100% / 9em 1.2em repeat-x;
+      }
+      &::after {
+        z-index: -2;
+        inset-block-end: 0;
+        opacity: 0.35;
+        mask-position:
+          0 0,
+          4em 100%;
+      }
+      & .ws-page-header-unit {
+        border-radius: 50%;
+        background: var(--card);
+        color: var(--_ws-head-accent);
+        padding-inline: 0.2em;
+      }
+      & .ws-page-header-unit:has(> small) {
+        border-radius: 999px;
+        padding-inline: 0.6em;
+      }
+      & .ws-page-header-label {
+        color: inherit;
+      }
+      & .ws-page-header-steps > li[aria-current] {
+        border-color: var(--card);
+        background: var(--card);
+        color: var(--_ws-head-accent);
+      }
+    }
+
+    /* ribbon: the unit and the topic on one ribbon from the outer edge, its end notched */
+    &[data-variant="ribbon"] {
+      column-gap: 0;
+      padding-block-start: 1.1em;
+      padding-inline-start: 0;
+
+      & .ws-page-header-unit {
+        align-self: stretch;
+        block-size: auto;
+        min-inline-size: calc(var(--_ws-head-pad) / 1.1 + 1.6em);
+        padding-inline: 0.5em;
+        border-radius: 0;
+        background: color-mix(in oklab, var(--_ws-head-accent) 82%, black);
+      }
+      & .ws-page-header-topic {
+        padding: 0.4em 2em 0.4em 0.9em;
+        background: var(--_ws-head-accent);
+        color: var(--card);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 0.85em) 50%, 100% 100%, 0 100%);
+      }
+      & .ws-page-header-label {
+        padding-inline-start: 0.75em;
+      }
+    }
+
+    /* notebook: a spiral binding along the top edge, the topic by hand */
+    &[data-variant="notebook"] {
+      padding-block-start: 2.5em;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        block-size: 1.9em;
+        background: color-mix(in oklab, var(--_ws-head-ink) 62%, transparent);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Ccircle cx='12' cy='23' r='3.4'/%3E%3Cpath d='M9.2-1C6.6 8 7.4 17 11.4 22.4M13.6-1C11 8 11.8 17 13.6 21.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
+          50% 0 / 1.52em 1.9em round;
+      }
+      & .ws-page-header-unit {
+        border: 1.6px solid var(--_ws-head-accent);
+        border-radius: 48% 52% 45% 55% / 55% 46% 54% 45%;
+        background: none;
+        color: var(--_ws-head-accent);
+        font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+      }
+      & .ws-page-header-topic {
+        font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+        font-size: 1.35em;
+        text-decoration: underline wavy 1.5px var(--_ws-head-accent);
+        text-underline-offset: 0.3em;
+      }
+    }
+
+    /* board: a chalkboard, its ledge below */
+    &[data-variant="board"] {
+      margin: 0.9em var(--_ws-head-pad) 0.4em;
+      padding: 0.7em 1em 0.75em;
+      border: 0.3em solid oklch(0.58 0.07 65);
+      border-block-end-width: 0.6em;
+      border-radius: 4px;
+      background: oklch(0.37 0.045 165) radial-gradient(ellipse at 70% 20%, oklch(1 0 0 / 0.09), transparent 60%);
+      color: oklch(0.97 0.01 110);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+
+      & .ws-page-header-unit {
+        border: 2px solid currentColor;
+        border-radius: 52% 48% 55% 45% / 46% 55% 45% 54%;
+        background: none;
+        color: oklch(0.9 0.13 95);
+      }
+      & .ws-page-header-topic {
+        font-size: 1.3em;
+        font-weight: 600;
+      }
+      & .ws-page-header-label {
+        color: inherit;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      & .ws-page-header-steps > li[aria-current] {
+        border-color: oklch(0.9 0.13 95);
+        background: oklch(0.9 0.13 95);
+        color: oklch(0.3 0.045 165);
+      }
+    }
+
+    /* opener: the first page of a unit */
+    &[data-variant="opener"] {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: end;
+      gap: 0.5em 1.1em;
+      padding-block: 1.5em 1.2em;
+      background: color-mix(in oklab, var(--_ws-head-accent) 12%, var(--card));
+
+      &:has(> .ws-page-header-art) {
+        grid-template-columns: auto minmax(0, 1fr) minmax(0, 32%);
+      }
+      & .ws-page-header-unit {
+        grid-row: 1 / span 2;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        min-inline-size: 0;
+        block-size: auto;
+        padding: 0;
+        background: none;
+        color: var(--_ws-head-accent);
+        font-size: 6em;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 0.8;
+
+        & small {
+          margin-block-end: 0.9em;
+          font-size: 0.16em;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          line-height: 1;
+          text-transform: uppercase;
+        }
+      }
+      & .ws-page-header-label {
+        grid-row: 1;
+        grid-column: 2;
+        align-self: end;
+        margin: 0;
+        color: var(--_ws-head-accent);
+      }
+      & .ws-page-header-topic {
+        grid-row: 2;
+        grid-column: 2;
+        align-self: end;
+        font-size: 2.3em;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      & .ws-page-header-art {
+        grid-row: 1 / span 3;
+        grid-column: 3;
+        align-self: stretch;
+        inline-size: 100%;
+        block-size: 100%;
+        min-block-size: 7em;
+        max-block-size: 13em;
+        border-radius: 1.4em 0.4em 1.4em 0.4em;
+        object-fit: cover;
+      }
+      & .ws-page-header-steps {
+        grid-column: 2;
+        margin: 0;
+      }
+    }
+    /* the goals of the unit: ticks in two columns */
+    & .ws-page-header-goals {
+      grid-column: 1 / span 2;
+      flex: 1 0 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+      gap: 0.25em 1.4em;
+      margin: 0.5em 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.92em;
+
+      & > li {
+        display: grid;
+        grid-template-columns: 1.3em minmax(0, 1fr);
+
+        &::before {
+          content: "✓";
+          color: var(--_ws-head-accent);
+          font-weight: 800;
+        }
+      }
+    }
+  }
+
+  /* -- a right page mirrors the head: the unit at the right edge, the section at the left -- */
+  .ws-page-header:is([data-side="right"], [data-page="right"] > *) {
+    --_ws-head-start: 100%;
+
+    &:not([data-variant="opener"]) {
+      flex-direction: row-reverse;
+    }
+    & :is(.ws-page-header-label, .ws-page-header-steps) {
+      margin-inline: 0 auto;
+    }
+    & .ws-page-header-label + .ws-page-header-steps {
+      margin-inline: 0;
+    }
+    &[data-variant="corner"] {
+      padding-inline: var(--_ws-head-pad) max(var(--_ws-head-pad), 6.8em);
+
+      &::before {
+        inset-inline: auto 0;
+        border-end-end-radius: 0;
+        border-end-start-radius: 100%;
+      }
+      & .ws-page-header-unit {
+        inset-inline: auto 0;
+      }
+    }
+    &[data-variant="ribbon"] {
+      padding-inline: var(--_ws-head-pad) 0;
+
+      & .ws-page-header-topic {
+        padding-inline: 2em 0.9em;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.85em 50%);
+      }
+      & .ws-page-header-label {
+        padding-inline: 0 0.75em;
+      }
+    }
+    &[data-variant="opener"] :is(.ws-page-header-label, .ws-page-header-steps) {
+      margin: 0;
+    }
+  }
+}
+
+@media (max-width: 30rem) {
+  @layer components {
+    /* a phone: the opener's picture goes below the title */
+    .ws-page-header[data-variant="opener"]:has(> .ws-page-header-art) {
+      grid-template-columns: auto minmax(0, 1fr);
+
+      & .ws-page-header-art {
+        grid-row: auto;
+        grid-column: 1 / -1;
+      }
+      & .ws-page-header-unit {
+        font-size: 4.4em;
+      }
+    }
+  }
+}
+
+@container worksheet (max-width: 30rem) {
+  @layer components {
+    /* a narrow sheet, as on a phone */
+    .ws-page-header[data-variant="opener"]:has(> .ws-page-header-art) {
+      grid-template-columns: auto minmax(0, 1fr);
+
+      & .ws-page-header-art {
+        grid-row: auto;
+        grid-column: 1 / -1;
+      }
+      & .ws-page-header-unit {
+        font-size: 4.4em;
+      }
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-page-header {
+      print-color-adjust: exact;
+    }
+    .ws-page-header[data-variant="board"] {
+      box-shadow: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-page-header {
+      border-block-end: 1px solid CanvasText;
+
+      & .ws-page-header-unit,
+      & .ws-page-header-steps > li[aria-current] {
+        forced-color-adjust: none;
+        background: CanvasText;
+        color: Canvas;
+      }
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-page-header:is(:not([data-variant]), [data-variant="line"], [data-variant="tab"]) .ws-page-header-label {
+      color: var(--card-foreground);
+    }
+  }
+}

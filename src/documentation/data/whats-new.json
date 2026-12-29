@@ -2,6 +2,64 @@
   "version": 1,
   "releases": [
     {
+      "version": "unreleased",
+      "created": [
+        "workbook",
+        "worksheet",
+        "worksheets",
+        "ws-answer-box",
+        "ws-banner",
+        "ws-category-table",
+        "ws-choice",
+        "ws-choice-list",
+        "ws-draw-grid",
+        "ws-exercises",
+        "ws-face-scale",
+        "ws-gap",
+        "ws-gap-text",
+        "ws-grammar",
+        "ws-matching",
+        "ws-model-answer",
+        "ws-note",
+        "ws-ordering",
+        "ws-page-footer",
+        "ws-page-header",
+        "ws-parts",
+        "ws-phrases",
+        "ws-picture",
+        "ws-picture-choice",
+        "ws-picture-gaps",
+        "ws-picture-search",
+        "ws-reading",
+        "ws-ref",
+        "ws-self-check",
+        "ws-sentence-build",
+        "ws-task-head",
+        "ws-text-card",
+        "ws-thumb",
+        "ws-tiles",
+        "ws-track",
+        "ws-true-false",
+        "ws-word-bank",
+        "ws-word-card",
+        "ws-word-forms",
+        "ws-write-lines",
+        "ws-writing"
+      ],
+      "updated": [
+        "index",
+        "system-in-numbers"
+      ],
+      "examples": {
+        "system-in-numbers": {
+          "created": [],
+          "updated": [
+            "Design System Report"
+          ]
+        }
+      }
+    },
+    {
       "version": "0.10.4",
       "created": [],
       "updated": [

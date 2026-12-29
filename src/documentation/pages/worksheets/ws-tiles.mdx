@@ -1,0 +1,76 @@
+---
+title: "Tiles"
+description: "The scrambled words of one sentence: shaded tiles, dashed tiles to cut out, raised cards or words split by slashes."
+slug: "ws-tiles"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-tiles" title="Tiles" component="ws-tiles">
+  The scrambled words of one sentence (gewählt / vom Landtag / wird / die Ministerpräsidentin) - shaded tiles, dashed tiles to cut out, raised cards or words split by slashes.
+</PageHeader>
+
+<SkillPanel component="ws-tiles">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;ul class="ws-tiles"&gt;</code> of <code>&lt;li&gt;</code> words, in scrambled order.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul" title="the words, phrases and items as a list"><code>&lt;ul&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-tiles</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>tile</code> (default), <code>outline</code>, <code>card</code>, <code>slash</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Tile (default)" schema="none" hint="Shaded tiles."
+<ul class="ws-tiles" aria-label="Wörter"
+  ><li>gewählt</li
+  ><li>vom Landtag</li
+  ><li>wird</li
+  ><li>die Ministerpräsidentin</li></ul
+>
+```
+
+```html example label="Outline" schema="none" hint="Dashed white tiles to cut out."
+<ul class="ws-tiles" data-variant="outline" aria-label="Wörter"
+  ><li>ernannt</li
+  ><li>werden</li
+  ><li>die Bundesminister</li
+  ><li>vom Bundespräsidenten</li></ul
+>
+```
+
+```html example label="Card" schema="none" hint="Raised cards."
+<ul class="ws-tiles" data-variant="card" aria-label="Wörter"
+  ><li>alle vier Jahre</li
+  ><li>der Bundestag</li
+  ><li>gewählt</li
+  ><li>wird</li></ul
+>
+```
+
+```html example label="Slash" schema="none" hint="No boxes: slashes between the words."
+<ul class="ws-tiles" data-variant="slash" aria-label="Wörter"
+  ><li>wohnt</li
+  ><li>in Köln</li
+  ><li>meine Schwester</li></ul
+>
+```
+
+<SourceFiles component="ws-tiles" />
+</DocPage>

@@ -1,0 +1,58 @@
+---
+title: "Banner"
+description: "The head of a section of a sheet: a coloured label with a curved end and a dotted line, a full band or a tab."
+slug: "ws-banner"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-banner" title="Banner" component="ws-banner">
+  The head of a section of a sheet - 4 zum Üben, Wiederholung, Lernseite. A coloured label with a curved end and a dotted line running on (the default), a full-width band or a tab on an underline. <code>.ws-banner-number</code> sets the section number large.
+</PageHeader>
+
+<SkillPanel component="ws-banner">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;header class="ws-banner"&gt;</code> with an <code>&lt;h2 class="ws-banner-label"&gt;</code> (optional <code>.ws-banner-number</code> inside); the dotted line is its <code>::after</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/radial-gradient" title="dotted rules, eyes of a face"><code>radial-gradient()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust" title="tints and coloured labels survive printing"><code>print-color-adjust</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-banner</code>
+    <code>.ws-banner-label</code>
+    <code>.ws-banner-number</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>swoosh</code> (default), <code>band</code>, <code>tab</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Swoosh (default)" schema="none" hint="A coloured label with a curved end and a dotted line running on."
+<header class="ws-banner"
+  ><h2 class="ws-banner-label"><span class="ws-banner-number">4</span> zum Üben</h2></header
+>
+```
+
+```html example label="Band" schema="none" hint="A full-width band."
+<header class="ws-banner" data-variant="band"><h2 class="ws-banner-label">Wiederholung</h2></header>
+```
+
+```html example label="Tab" schema="none" hint="A tab on an underline."
+<header class="ws-banner" data-variant="tab"><h2 class="ws-banner-label">Lernseite</h2></header>
+```
+
+<SourceFiles component="ws-banner" />
+</DocPage>

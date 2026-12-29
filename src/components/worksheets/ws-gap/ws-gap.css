@@ -1,0 +1,115 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-gap),
+  :where(.ws-gap) *,
+  :where(.ws-gap) *::before,
+  :where(.ws-gap) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Gap: one blank in a sentence, a table cell or a list. It carries its own answer (data-solution) and is
+     as wide as that answer plus room for handwriting: an invisible copy of the solution in the widest face it
+     will print in (bold) reserves the width, so the answer key never overflows the line. data-example writes
+     the solution by hand (the first item, solved for the learner); an ancestor with data-answers="shown"
+     prints every solution in the solution colour. data-size sets the minimum: sm (a short word), md (default),
+     lg, xl, end (a word ending: "trink[e]"). -- */
+  .ws-gap {
+    position: relative;
+    display: inline-block;
+    min-inline-size: 7em;
+    padding-inline: 0.45em;
+    border-block-end: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+    color: inherit;
+    line-height: 1.15;
+    text-align: center;
+    text-indent: 0;
+    vertical-align: baseline;
+    white-space: nowrap;
+
+    /* the reserve: the solution, invisible, bold - the widest face it can print in */
+    &[data-solution]::before {
+      content: attr(data-solution);
+      visibility: hidden;
+      font-weight: 700;
+      padding-inline: 0.2em;
+    }
+    /* a gap without a solution still has its height */
+    &:not([data-solution])::before {
+      content: "\00a0";
+    }
+    /* the printed answer lies exactly over the reserve: same padding, same line height, same baseline */
+    &::after {
+      position: absolute;
+      inset: 0;
+      padding: inherit;
+      line-height: inherit;
+      text-align: center;
+      white-space: nowrap;
+    }
+    &[data-example]::after {
+      content: attr(data-solution);
+      color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+      font-size: 1.1em;
+    }
+
+    &[data-variant="box"] {
+      padding-block: 0.12em;
+      border: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      border-radius: 3px;
+    }
+    &[data-variant="dotted"] {
+      border-block-end-style: dotted;
+      border-block-end-width: 1.5px;
+    }
+    &[data-variant="shade"] {
+      padding-block: 0.1em;
+      border: 0;
+      border-radius: 3px;
+      background: var(--_ws-chip, var(--muted));
+    }
+
+    &[data-size="sm"] {
+      min-inline-size: 3em;
+    }
+    &[data-size="md"] {
+      min-inline-size: 7em;
+    }
+    &[data-size="lg"] {
+      min-inline-size: 12em;
+    }
+    &[data-size="xl"] {
+      min-inline-size: 18em;
+    }
+    &[data-size="end"] {
+      min-inline-size: 1.6em;
+      margin: 0;
+      padding-inline: 0.1em;
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-gap[data-solution]:not([data-example])::after {
+    content: attr(data-solution);
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    font-weight: 700;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-gap {
+      border-color: CanvasText;
+    }
+    .ws-gap::after {
+      color: CanvasText;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-gap {
+      border-color: var(--card-foreground);
+    }
+  }
+}

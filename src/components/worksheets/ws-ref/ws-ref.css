@@ -1,0 +1,55 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-ref),
+  :where(.ws-ref) *,
+  :where(.ws-ref) *::before,
+  :where(.ws-ref) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Exercise reference: the number of another exercise inside running text, in the same look as the task
+     head's number - "Benutzen Sie die Wörter aus [3] a)." Never a literal "[3]". -- */
+  .ws-ref {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.35em;
+    block-size: 1.35em;
+    margin-inline: 0.1em;
+    padding-inline: 0.25em;
+    border-radius: 2px;
+    background: var(--_ws-number-bg, var(--card-foreground));
+    color: var(--_ws-number-fg, var(--card));
+    font-size: 0.8em;
+    font-style: normal;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    vertical-align: 0.08em;
+
+    &[data-variant="circle"] {
+      border-radius: 50%;
+      background: var(--_ws-accent, var(--primary));
+      color: var(--card);
+    }
+    &[data-variant="plain"] {
+      min-inline-size: 0;
+      block-size: auto;
+      margin: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      font-size: 1em;
+      vertical-align: baseline;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-ref:not([data-variant="plain"]) {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}

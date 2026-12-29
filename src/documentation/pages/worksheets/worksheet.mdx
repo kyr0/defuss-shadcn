@@ -1,0 +1,1641 @@
+---
+title: "Worksheet"
+description: "An exercise sheet as one HTML article that prints by itself - four styles from one palette, A4, A5 or as tall as its content, the answer key one attribute away."
+slug: "worksheet"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="worksheet" title="Worksheet" component="worksheet">
+  An exercise sheet as one <code>&lt;article&gt;</code> that the browser prints by itself. A head with level, title and Name / Datum fields, a body of exercises (the <code>ws-&#42;</code> molecules), banners and notes. On screen it is a sheet at paper scale that follows the theme; in print the page is the sheet - A4 (or A5) with 14mm margins, the footer label and Seite n von m in the page margin, black on white. The sheet owns the palette: <code>data-variant</code> restyles every exercise at once - <code>textbook</code> (teal instructions, black number squares, green chips), <code>classic</code> (the photocopy style: ink only, bold numbered instructions), <code>primer</code> (a first reader: large rounded type, orange dotted rules, pastel cards) and <code>modern</code> (green display numbers and banners). <code>data-answers="shown"</code> turns the same markup into the answer key.
+</PageHeader>
+
+<div class="flex flex-wrap items-center gap-2 mb-6">
+  <a class="btn" href="full-worksheet.html" target="_blank" rel="noopener"><i data-lucide="maximize-2"></i> Open full screen</a>
+  <span class="text-sm text-muted-foreground">The first example printed: open it full screen and print - three A4 pages, Seite 1 von 3 in the margin.</span>
+</div>
+
+<SkillPanel component="worksheet">
+  <SkillField label="Native basis">
+<SkillText>One <code>&lt;article class="worksheet"&gt;</code>: a <code>&lt;header class="worksheet-head"&gt;</code> with the kicker (<code>.worksheet-kicker</code> with <code>.worksheet-level</code>), the title (<code>&lt;h1 class="worksheet-title"&gt;</code>, its <code>.worksheet-answers-label</code> shows in the key), an optional subtitle and the Name / Datum fields (<code>&lt;dl class="worksheet-fields"&gt;</code>); then <code>.worksheet-body</code> with the exercises; then <code>&lt;footer class="worksheet-footer"&gt;</code> (screen only - in print its label goes in the page margin). On screen the article is a sheet at A4 (A5) scale; in print CSS Paged Media (<code>@page worksheet</code> / <code>worksheet-a5</code>) gives the size, the margins and the page counter. The sheet sets the private <code>--_ws-&#42;</code> palette every <code>ws-&#42;</code> part reads.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@page" title="the A4 and A5 page profiles with the page margin boxes"><code>@page</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/page" title="the sheet prints on its named page"><code>page</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@page#page-margin_boxes" title="Seite 2 von 3 in the page margin"><code>counter(page) / counter(pages)</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:lang" title="the page label follows the sheet's language"><code>:lang()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has" title="the layout follows the parts that are present"><code>:has()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*" title="the sheet's private --_ws-&#42; palette, read with theme-token fallbacks"><code>Custom properties</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark" title="the hue literals of the palette in light and dark"><code>light-dark()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" title="columns collapse on a narrow sheet"><code>Container queries</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/column-count" title="a two-column test sheet"><code>column-count</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/aspect-ratio" title="the screen sheet is at least A4 (A5) tall"><code>aspect-ratio</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/break-inside" title="an exercise never splits across pages"><code>break-inside</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/print-color-adjust" title="tints and coloured labels survive printing"><code>print-color-adjust</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-contrast" title="ink-coloured rules and instructions"><code>prefers-contrast</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.worksheet</code>
+    <code>.worksheet-head</code>
+    <code>.worksheet-kicker</code>
+    <code>.worksheet-level</code>
+    <code>.worksheet-title</code>
+    <code>.worksheet-subtitle</code>
+    <code>.worksheet-answers-label</code>
+    <code>.worksheet-fields</code>
+    <code>.worksheet-body</code>
+    <code>.worksheet-footer</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>textbook</code> (default), <code>classic</code>, <code>primer</code>, <code>modern</code>; <code>data-answers</code>: <code>shown</code>; <code>data-size</code>: <code>a4</code> (default), <code>a5</code>, <code>fit</code>; <code>data-page</code>: no value, <code>left</code>, <code>right</code> (a page of a <DocLink href="workbook.html">Workbook</DocLink>); <code>data-tone</code>: <code>teal</code>, <code>blue</code>, <code>violet</code>, <code>rose</code>, <code>red</code>, <code>orange</code>, <code>green</code>; <code>data-columns</code>: <code>2</code>; <code>lang</code>: any.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-gap-text.html">Gap Text</DocLink>, <DocLink href="ws-picture-gaps.html">Picture Gaps</DocLink>, <DocLink href="ws-choice-list.html">Choice List</DocLink>, <DocLink href="ws-true-false.html">True / False</DocLink>, <DocLink href="ws-matching.html">Matching</DocLink>, <DocLink href="ws-picture-choice.html">Picture Choice</DocLink>, <DocLink href="ws-picture-search.html">Picture Search</DocLink>, <DocLink href="ws-draw-grid.html">Draw Grid</DocLink>, <DocLink href="ws-word-forms.html">Word Forms</DocLink>, <DocLink href="ws-sentence-build.html">Sentence Building</DocLink>, <DocLink href="ws-category-table.html">Category Table</DocLink>, <DocLink href="ws-ordering.html">Ordering</DocLink>, <DocLink href="ws-writing.html">Writing Task</DocLink>, <DocLink href="ws-self-check.html">Self-Check</DocLink>, <DocLink href="ws-grammar.html">Grammar</DocLink>, <DocLink href="ws-reading.html">Reading</DocLink>, <DocLink href="ws-banner.html">Banner</DocLink>, <DocLink href="ws-note.html">Note</DocLink>, <DocLink href="ws-model-answer.html">Model Answer</DocLink></SkillText>
+  </SkillField>
+
+  <SkillField label="Print">
+<SkillText>The sheet prints on its named page: A4 with 14 / 14 / 16mm margins (A5: 10 / 10 / 12mm), the label from <code>--_worksheet-footer</code> bottom left and Seite n von m bottom right. Black on white, whatever the theme - the tints and the solution colour print (<code>print-color-adjust: exact</code>). An exercise never splits across pages; <code>data-break="allow"</code> on a long one lets it.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Sheet styles
+
+```html example standalone label="Textbook (A4)" schema="none" hint="The default style: a B1 revision sheet - matching, gap text, true / false, inline choice, a writing task and a self-check. Open it full screen and print: three A4 pages with Seite 1 von 3 in the margin, no exercise split." previewStyle="align-items:stretch;padding:1.5rem;"
+<article class="worksheet" lang="de" aria-label="Arbeitsblatt: Die Verfassungsorgane des Bundes">
+  <header class="worksheet-head">
+    <div>
+      <p class="worksheet-kicker"
+        ><span class="worksheet-level">B1</span> Politik in der Demokratie · Verfassungsorgane</p
+      >
+      <h1 class="worksheet-title"
+        >Die Verfassungsorgane des Bundes <span class="worksheet-answers-label">Lösungen</span></h1
+      >
+      <p class="worksheet-subtitle"
+        >Wiederholung: Bundestag, Bundesrat, Bundesregierung, Bundespräsident/in und Bundesversammlung</p
+      >
+    </div>
+    <dl class="worksheet-fields">
+      <div><dt>Name</dt><dd></dd></div>
+      <div><dt>Datum</dt><dd></dd></div>
+    </dl>
+  </header>
+  <div class="worksheet-body">
+    <section class="ws-matching">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <h2 class="ws-task-title">Wichtige Begriffe</h2>
+        <p class="ws-task-instruction"
+          >Was bedeuten die Wörter? Verbinden Sie und schreiben Sie die Buchstaben in die Kästchen. Eine Erklärung passt
+          nicht.</p
+        >
+      </header>
+      <div class="ws-matching-columns">
+        <ol class="ws-matching-left">
+          <li><span class="ws-matching-key">1</span> die Fraktion</li>
+          <li><span class="ws-matching-key">2</span> der/die Abgeordnete</li>
+          <li><span class="ws-matching-key">3</span> die Legislative</li>
+          <li><span class="ws-matching-key">4</span> das Staatsoberhaupt</li>
+        </ol>
+        <ul class="ws-matching-right">
+          <li><span class="ws-matching-key">a</span> die höchste Vertreterin oder der höchste Vertreter des Staates</li>
+          <li
+            ><span class="ws-matching-key">b</span> Hier arbeitet der Bundeskanzler oder die Bundeskanzlerin
+            meistens.</li
+          >
+          <li><span class="ws-matching-key">c</span> die Abgeordneten einer Partei im Parlament</li>
+          <li
+            ><span class="ws-matching-key">d</span> ein Mitglied in einem Parlament, das die Bürgerinnen und Bürger
+            gewählt haben</li
+          >
+          <li
+            ><span class="ws-matching-key">e</span> Sie macht die Gesetze. Im Bund gehören der Bundestag und der
+            Bundesrat dazu.</li
+          >
+        </ul>
+      </div>
+      <ol class="ws-matching-answers">
+        <li>1. <span class="ws-answer-box" data-key="c" data-example></span></li>
+        <li>2. <span class="ws-answer-box" data-key="d"></span></li>
+        <li>3. <span class="ws-answer-box" data-key="e"></span></li>
+        <li>4. <span class="ws-answer-box" data-key="a"></span></li>
+      </ol>
+    </section>
+    <section class="ws-gap-text">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Der Bundestag</h2>
+        <p class="ws-task-instruction">Lesen Sie den Text und ergänzen Sie die Wörter. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">Abgeordnete</li
+        ><li>vier</li
+        ><li>Fraktion</li
+        ><li>beschließt</li
+        ><li>wählt</li
+        ><li>kontrolliert</li
+        ><li>Berlin</li
+        ><li data-distractor>fünf</li>
+      </ul>
+      <p class="ws-gap-text-body"
+        >Der Bundestag ist das Parlament für ganz Deutschland. Seine Mitglieder heißen
+        <span class="ws-gap" data-solution="Abgeordnete" data-example></span>. Die Bürgerinnen und Bürger wählen sie
+        alle <span class="ws-gap" data-solution="vier" data-size="sm"></span> Jahre. Die Abgeordneten einer Partei
+        bilden zusammen eine <span class="ws-gap" data-solution="Fraktion"></span>. Der Bundestag
+        <span class="ws-gap" data-solution="beschließt"></span> die Gesetze für ganz Deutschland. Er
+        <span class="ws-gap" data-solution="wählt"></span> den Bundeskanzler oder die Bundeskanzlerin und er
+        <span class="ws-gap" data-solution="kontrolliert"></span> die Bundesregierung. Der Bundestag hat seinen Sitz in
+        <span class="ws-gap" data-solution="Berlin"></span>.</p
+      >
+    </section>
+    <section class="ws-true-false">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <h2 class="ws-task-title">Richtig oder falsch?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Aussagen und kreuzen Sie an.</p>
+      </header>
+      <table class="ws-true-false-table">
+        <thead
+          ><tr><th scope="col">Aussage</th><th scope="col">richtig</th><th scope="col">falsch</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td>Ein anderes Wort für die Bundesregierung ist „Bundeskabinett“.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf1" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf1" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundespräsident oder die Bundespräsidentin leitet die Bundesregierung.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf2" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf2" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>In der Bundesversammlung sitzen nur die Abgeordneten des Bundestags.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf3" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf3" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundeskanzler oder die Bundeskanzlerin schlägt die Bundesministerinnen und Bundesminister vor.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf4" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf4" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Die Mitglieder des Bundesrats werden direkt vom Volk gewählt.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf5" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf5" aria-label="falsch" /></label></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="ws-choice-list" data-variant="inline">
+      <header class="ws-task-head">
+        <span class="ws-task-number">4</span>
+        <h2 class="ws-task-title">Was passt?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Sätze und kreuzen Sie die richtige Ergänzung an.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li
+          >Der Bundespräsident oder die Bundespräsidentin wird
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci1" /> von der Bundesversammlung gewählt.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ci1" /> direkt vom Volk gewählt.</label
+          ></li
+        >
+        <li
+          >Die Bundesversammlung trifft sich normalerweise
+          <label class="ws-choice" data-variant="pill"><input type="radio" name="ci2" /> jedes Jahr.</label>
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci2" /> alle fünf Jahre.</label
+          ></li
+        >
+        <li
+          >Neue Gesetze für ganz Deutschland
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci3" /> kann die Bundesregierung vorschlagen.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ci3" /> beschließt das Bundesverfassungsgericht.</label
+          ></li
+        >
+      </ol>
+    </section>
+    <section class="ws-writing" data-variant="message">
+      <header class="ws-task-head">
+        <span class="ws-task-number">5</span>
+        <h2 class="ws-task-title">Eine Nachricht an Mariam</h2>
+        <p class="ws-task-instruction">Antworten Sie Mariam. Schreiben Sie circa 60 Wörter.</p>
+      </header>
+      <p class="ws-writing-situation"
+        >Ich habe die letzte Stunde verpasst. Was ist eigentlich der Unterschied zwischen dem Bundestag und dem
+        Bundesrat?</p
+      >
+      <ul class="ws-writing-points">
+        <li>Wer sitzt im Bundestag und wer im Bundesrat?</li>
+        <li>Werden die Mitglieder gewählt?</li>
+        <li>Nennen Sie eine Aufgabe von jedem Organ.</li>
+      </ul>
+      <div class="ws-phrases">
+        <p class="ws-phrases-title">So können Sie schreiben</p>
+        <ul
+          ><li>Im Bundestag sitzen …</li
+          ><li>Die Abgeordneten werden … gewählt.</li></ul
+        >
+        <ul
+          ><li>Im Bundesrat sitzen dagegen …</li
+          ><li>Ein wichtiger Unterschied ist, dass …</li></ul
+        >
+      </div>
+      <div class="ws-write-lines" aria-hidden="true"
+        ><span></span><span></span><span></span><span></span><span></span><span></span
+      ></div>
+      <div class="ws-model-answer">
+        <p class="ws-model-answer-title">Lösungsvorschlag</p>
+        <p
+          >Hallo Mariam, gute Besserung! Im Bundestag sitzen die Abgeordneten. Sie werden alle vier Jahre vom Volk
+          gewählt. Der Bundestag beschließt die Gesetze. Im Bundesrat sitzen dagegen Vertreterinnen und Vertreter der 16
+          Landesregierungen. Sie werden nicht direkt gewählt. Der Bundesrat kontrolliert den Bundestag und kann Gesetze
+          stoppen. Viele Grüße</p
+        >
+      </div>
+    </section>
+    <section class="ws-self-check">
+      <header class="ws-task-head">
+        <span class="ws-task-number">6</span>
+        <h2 class="ws-task-title">Jetzt kann ich …</h2>
+      </header>
+      <ul class="ws-self-check-items">
+        <li
+          ><span>die Verfassungsorgane des Bundes nennen und ihre Aufgaben erklären.</span>
+          <fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="sc1" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc1" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc1" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+        <li
+          ><span>sagen, wer den Bundeskanzler, den Bundespräsidenten und den Ministerpräsidenten wählt.</span>
+          <fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="sc2" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc2" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc2" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+        <li
+          ><span>Sätze im Passiv bilden: Die Kanzlerin wird vom Bundestag gewählt.</span>
+          <fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="sc3" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc3" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc3" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+      </ul>
+    </section>
+  </div>
+  <footer class="worksheet-footer"><span>DaF · B1 · Verfassungsorgane des Bundes</span></footer>
+</article>
+```
+
+```html example label="Classic (photocopy style)" schema="none" hint="data-variant=classic: ink only, bold numbered instructions with a section label, an underlined Beispiel, the key printed at the end of the sheet." previewStyle="align-items:stretch;padding:1.5rem;"
+<article class="worksheet" data-variant="classic" lang="de" aria-label="Arbeitsblatt: Der, die, das: Genus und Plural">
+  <header class="worksheet-head">
+    <div>
+      <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Grammatik · Nomen</p>
+      <h1 class="worksheet-title"
+        >Der, die, das: Genus und Plural <span class="worksheet-answers-label">Lösungen</span></h1
+      >
+    </div>
+    <dl class="worksheet-fields">
+      <div><dt>Name</dt><dd></dd></div>
+      <div><dt>Datum</dt><dd></dd></div>
+    </dl>
+  </header>
+  <div class="worksheet-body">
+    <section class="ws-word-forms">
+      <header class="ws-task-head" data-variant="plain">
+        <h2 class="ws-task-title">Genus</h2>
+        <span class="ws-task-number">1</span>
+        <p class="ws-task-instruction">Schreibe den Artikel: der, die oder das?</p>
+      </header>
+      <p class="ws-word-forms-example"
+        ><span class="ws-word-forms-example-label">Beispiel:</span>
+        <span class="ws-gap" data-solution="der" data-example data-size="sm"></span> Tisch</p
+      >
+      <ul class="ws-word-forms-items">
+        <li><span class="ws-gap" data-solution="die" data-size="sm"></span> Lampe</li>
+        <li><span class="ws-gap" data-solution="das" data-size="sm"></span> Buch</li>
+        <li><span class="ws-gap" data-solution="der" data-size="sm"></span> Stuhl</li>
+        <li><span class="ws-gap" data-solution="das" data-size="sm"></span> Fenster</li>
+        <li><span class="ws-gap" data-solution="die" data-size="sm"></span> Tasche</li>
+        <li><span class="ws-gap" data-solution="der" data-size="sm"></span> Schlüssel</li>
+      </ul>
+    </section>
+    <section class="ws-word-forms" data-variant="pairs">
+      <header class="ws-task-head" data-variant="plain">
+        <h2 class="ws-task-title">Plural</h2>
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction">Schreibe den Plural.</p>
+      </header>
+      <p class="ws-word-forms-example"
+        ><span class="ws-word-forms-example-label">Beispiel:</span> das Kind –
+        <span class="ws-gap" data-solution="die Kinder" data-example></span
+      ></p>
+      <ul class="ws-word-forms-items">
+        <li>der Tisch – <span class="ws-gap" data-solution="die Tische"></span></li>
+        <li>die Lampe – <span class="ws-gap" data-solution="die Lampen"></span></li>
+        <li>das Buch – <span class="ws-gap" data-solution="die Bücher"></span></li>
+        <li>der Stuhl – <span class="ws-gap" data-solution="die Stühle"></span></li>
+        <li>das Auto – <span class="ws-gap" data-solution="die Autos"></span></li>
+        <li>die Frau – <span class="ws-gap" data-solution="die Frauen"></span></li>
+      </ul>
+    </section>
+    <section class="ws-gap-text" data-variant="hint">
+      <header class="ws-task-head" data-variant="plain">
+        <h2 class="ws-task-title">Nominativ</h2>
+        <span class="ws-task-number">3</span>
+        <p class="ws-task-instruction">Ergänze das Nomen mit dem richtigen Artikel.</p>
+      </header>
+      <p class="ws-gap-text-example"
+        ><span class="ws-gap-text-example-label">Beispiel:</span>
+        <span class="ws-gap" data-solution="Das Kind" data-example data-size="lg"></span>
+        <span class="ws-gap-text-hint">(Kind)</span> spielt im Garten.</p
+      >
+      <ol class="ws-gap-text-items">
+        <li
+          ><span class="ws-gap" data-solution="Der Mann" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Mann)</span> schreibt einen Brief.</li
+        >
+        <li
+          ><span class="ws-gap" data-solution="Die Frau" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Frau)</span> kauft Brot.</li
+        >
+        <li
+          ><span class="ws-gap" data-solution="Der Lehrer" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Lehrer)</span> erklärt die Aufgabe.</li
+        >
+        <li
+          ><span class="ws-gap" data-solution="Die Lampe" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Lampe)</span> ist neu.</li
+        >
+        <li
+          ><span class="ws-gap" data-solution="Das Auto" data-size="lg"></span>
+          <span class="ws-gap-text-hint">(Auto)</span> ist rot.</li
+        >
+      </ol>
+    </section>
+    <section class="ws-category-table" data-variant="lined">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">4</span>
+        <p class="ws-task-instruction">Ordne die Nomen: der, die oder das?</p>
+      </header>
+      <ul class="ws-word-bank" data-variant="plain" aria-label="Nomen">
+        <li>Tisch</li
+        ><li>Lampe</li
+        ><li>Buch</li
+        ><li>Stuhl</li
+        ><li>Tasche</li
+        ><li>Fenster</li>
+      </ul>
+      <table class="ws-category-table-table">
+        <thead
+          ><tr><th scope="col">der</th><th scope="col">die</th><th scope="col">das</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td><span class="ws-gap" data-solution="Tisch"></span></td
+            ><td><span class="ws-gap" data-solution="Lampe"></span></td
+            ><td><span class="ws-gap" data-solution="Buch"></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="Stuhl"></span></td
+            ><td><span class="ws-gap" data-solution="Tasche"></span></td
+            ><td><span class="ws-gap" data-solution="Fenster"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="ws-model-answer" data-variant="key">
+      <p class="ws-model-answer-title">Lösung:</p>
+      <p
+        >1. die, das, der, das, die, der · 2. die Tische, die Lampen, die Bücher, die Stühle, die Autos, die Frauen · 3.
+        Der Mann, Die Frau, Der Lehrer, Die Lampe, Das Auto · 4. der: Tisch, Stuhl; die: Lampe, Tasche; das: Buch,
+        Fenster</p
+      >
+    </div>
+  </div>
+  <footer class="worksheet-footer"><span>DaF · A1 · Nomen</span></footer>
+</article>
+```
+
+```html example label="Primer (first reader)" schema="none" hint="data-variant=primer: large rounded type, orange dotted rules with a pencil, pastel blobs and cards, examples crossed in red." previewStyle="align-items:stretch;padding:1.5rem;"
+<article class="worksheet" data-variant="primer" lang="de" aria-label="Arbeitsblatt: Wörter mit M">
+  <header class="worksheet-head">
+    <div>
+      <p class="worksheet-kicker"><span class="worksheet-level">Alpha</span> Lesen und schreiben</p>
+      <h1 class="worksheet-title">Wörter mit M <span class="worksheet-answers-label">Lösungen</span></h1>
+    </div>
+    <dl class="worksheet-fields">
+      <div><dt>Name</dt><dd></dd></div>
+      <div><dt>Datum</dt><dd></dd></div>
+    </dl>
+  </header>
+  <div class="worksheet-body">
+    <section class="ws-picture-choice">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Welcher Anfang passt? Kreuze an.</p>
+        <svg
+          class="ws-task-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+          <path d="M14 5l5 5" />
+        </svg>
+      </header>
+      <ul class="ws-picture-choice-items">
+        <li>
+          <figure class="ws-picture" data-variant="illustration"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+              <path
+                d="M64 14a36 36 0 1 0 22 62A31 31 0 0 1 64 14z"
+                fill="#f6d55c"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="60" cy="44" r="2.6" fill="currentColor" />
+              <path
+                d="M52 60q6 5 13 1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></figure>
+          <fieldset class="ws-picture-choice-options" aria-label="Anfang">
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="pc1" /> Ma</label>
+            <label class="ws-choice" data-correct data-example data-variant="syllable"
+              ><input type="radio" name="pc1" /> Mo</label
+            >
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="pc1" /> Mi</label>
+          </fieldset>
+        </li>
+        <li>
+          <figure class="ws-picture" data-variant="illustration" data-tone="yellow"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Milch">
+              <path
+                d="M40 10h20v12l9 13v51a5 5 0 0 1-5 5H36a5 5 0 0 1-5-5V35l9-13z"
+                fill="#fff"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M31 50h38v22H31z"
+                fill="#9cc9e8"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M40 22h20"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></figure>
+          <fieldset class="ws-picture-choice-options" aria-label="Anfang">
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="pc2" /> Mo</label>
+            <label class="ws-choice" data-correct data-variant="syllable"><input type="radio" name="pc2" /> Mi</label>
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="pc2" /> Mu</label>
+          </fieldset>
+        </li>
+        <li>
+          <figure class="ws-picture" data-variant="illustration" data-tone="blue"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Maus">
+              <rect
+                x="30"
+                y="30"
+                width="40"
+                height="58"
+                rx="20"
+                fill="#e8e8ee"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M50 30v20M30 50h40"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M50 30C50 18 60 16 66 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></figure>
+          <fieldset class="ws-picture-choice-options" aria-label="Anfang">
+            <label class="ws-choice" data-correct data-variant="syllable"><input type="radio" name="pc3" /> Ma</label>
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="pc3" /> Me</label>
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="pc3" /> Mu</label>
+          </fieldset>
+        </li>
+        <li>
+          <figure class="ws-picture" data-variant="illustration" data-tone="rose"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Muschel">
+              <path
+                d="M50 86 14 46a40 40 0 0 1 72 0z"
+                fill="#f3d9b1"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M50 86 30 32M50 86 50 26M50 86 70 32M50 86 22 40M50 86 78 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M42 86h16"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></figure>
+          <fieldset class="ws-picture-choice-options" aria-label="Anfang">
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="pc4" /> Mi</label>
+            <label class="ws-choice" data-correct data-variant="syllable"><input type="radio" name="pc4" /> Mu</label>
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="pc4" /> Mo</label>
+          </fieldset>
+        </li>
+      </ul>
+    </section>
+    <section class="ws-matching" data-variant="cards">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Gleiche Wörter: Verbinde.</p>
+        <svg
+          class="ws-task-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+          <path d="M14 5l5 5" />
+        </svg>
+      </header>
+      <div class="ws-matching-columns">
+        <ul class="ws-matching-left">
+          <li data-key="Mama"
+            ><figure class="ws-picture" data-variant="illustration" data-tone="none"
+              ><svg viewBox="0 0 100 100" role="img" aria-label="Mama">
+                <circle
+                  cx="50"
+                  cy="52"
+                  r="26"
+                  fill="#f6d2b8"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M24 48q4-26 26-26t26 26q-8-12-26-12T24 48z"
+                  fill="#8b5a2b"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path d="M76 40q14 6 8 22" fill="none" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round" />
+                <circle cx="41" cy="52" r="2.5" fill="currentColor" />
+                <circle cx="59" cy="52" r="2.5" fill="currentColor" />
+                <path
+                  d="M42 64q8 7 16 0"
+                  fill="#e57373"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 84q16 10 32 0"
+                  fill="#f6c945"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></figure
+            ><span class="ws-word-card">Ma<span data-tone="muted">ma</span></span></li
+          >
+          <li data-key="Oma"
+            ><figure class="ws-picture" data-variant="illustration" data-tone="none"
+              ><svg viewBox="0 0 100 100" role="img" aria-label="Oma">
+                <circle
+                  cx="50"
+                  cy="54"
+                  r="26"
+                  fill="#f6d2b8"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M22 52q0-30 28-30t28 30q-6-16-28-16T22 52z"
+                  fill="#c8c8c8"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="41" cy="54" r="6" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <circle cx="59" cy="54" r="6" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <path d="M47 54h6" stroke="currentColor" stroke-width="2.2" />
+                <path
+                  d="M42 67q8 6 16 0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M32 86q18 8 36 0"
+                  fill="#d9534f"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></figure
+            ><span class="ws-word-card">O<span data-tone="muted">ma</span></span></li
+          >
+          <li data-key="Mia"
+            ><figure class="ws-picture" data-variant="illustration" data-tone="none"
+              ><svg viewBox="0 0 100 100" role="img" aria-label="Mia">
+                <circle
+                  cx="50"
+                  cy="54"
+                  r="25"
+                  fill="#e8b98f"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M20 56q-6-34 30-34t30 34q-4-10-10-12-2-8-20-8T30 44q-6 2-10 12z"
+                  fill="#5a3b22"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="41" cy="55" r="2.5" fill="currentColor" />
+                <circle cx="59" cy="55" r="2.5" fill="currentColor" />
+                <path
+                  d="M42 66q8 7 16 0"
+                  fill="#e57373"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 86q16 8 32 0"
+                  fill="#f4a3a3"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></figure
+            ><span class="ws-word-card">Mi<span data-tone="muted">a</span></span></li
+          >
+          <li data-key="Mimi"
+            ><figure class="ws-picture" data-variant="illustration" data-tone="none"
+              ><svg viewBox="0 0 100 100" role="img" aria-label="Katze Mimi">
+                <path
+                  d="M26 40 30 14l16 16h8l16-16 4 26"
+                  fill="#bdbdbd"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <ellipse
+                  cx="50"
+                  cy="56"
+                  rx="28"
+                  ry="24"
+                  fill="#bdbdbd"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="40"
+                  cy="52"
+                  r="4"
+                  fill="#f6d55c"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="60"
+                  cy="52"
+                  r="4"
+                  fill="#f6d55c"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path d="M46 62h8l-4 4z" fill="currentColor" />
+                <path
+                  d="M50 66v4M28 64l-12-2M28 68l-12 4M72 64l12-2M72 68l12 4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                /></svg></figure
+            ><span class="ws-word-card">Mi<span data-tone="muted">mi</span></span></li
+          >
+        </ul>
+        <svg
+          class="ws-matching-example"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          style="grid-row: 1 / 3"
+        >
+          <path d="M2 25 C 45 25, 55 75, 98 75" />
+        </svg>
+        <ul class="ws-matching-right">
+          <li><span class="ws-word-card" data-variant="outline">Mia</span></li>
+          <li><span class="ws-word-card" data-variant="outline">Mama</span></li>
+          <li><span class="ws-word-card" data-variant="outline">Mimi</span></li>
+          <li><span class="ws-word-card" data-variant="outline">Oma</span></li>
+        </ul>
+      </div>
+    </section>
+    <section class="ws-draw-grid">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Lies und male.</p>
+        <svg
+          class="ws-task-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+          <path d="M14 5l5 5" />
+        </svg>
+      </header>
+      <ul class="ws-draw-grid-cells">
+        <li><p class="ws-draw-grid-prompt">Male ein Ei.</p></li>
+        <li><p class="ws-draw-grid-prompt">Male einen Mond.</p></li>
+        <li><p class="ws-draw-grid-prompt">Male eine Maus.</p></li>
+        <li><p class="ws-draw-grid-prompt">Male eine Melone.</p></li>
+      </ul>
+    </section>
+  </div>
+  <footer class="worksheet-footer"><span>Alphabetisierung · M m</span></footer>
+</article>
+```
+
+```html example label="Modern" schema="none" hint="data-variant=modern: green display numbers, a grammar box with a track, a 4 zum Üben banner." previewStyle="align-items:stretch;padding:1.5rem;"
+<article class="worksheet" data-variant="modern" lang="de" aria-label="Arbeitsblatt: Adjektive">
+  <header class="worksheet-head">
+    <div>
+      <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Kapitel 4 · Wie ist das?</p>
+      <h1 class="worksheet-title">Adjektive <span class="worksheet-answers-label">Lösungen</span></h1>
+      <p class="worksheet-subtitle">groß und klein, alt und neu, heiß und kalt</p>
+    </div>
+    <dl class="worksheet-fields">
+      <div><dt>Name</dt><dd></dd></div>
+      <div><dt>Datum</dt><dd></dd></div>
+    </dl>
+  </header>
+  <div class="worksheet-body">
+    <section class="ws-grammar">
+      <span class="ws-track"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 14v-2a9 9 0 0 1 18 0v2" />
+          <rect x="2.5" y="14" width="5" height="7" rx="1.5" />
+          <rect x="16.5" y="14" width="5" height="7" rx="1.5" /></svg
+        ><span class="ws-track-number">TR. 43</span></span
+      >
+      <div class="ws-grammar-body">
+        <header class="ws-task-head" data-variant="large">
+          <span class="ws-task-number">11</span>
+          <h2 class="ws-task-title">Adjektive nach „sein“</h2>
+        </header>
+        <p>Nach „sein“ hat das Adjektiv keine Endung. Es ist im Singular und im Plural gleich.</p>
+        <ul class="ws-grammar-examples">
+          <li><b>Der Tee ist heiß.</b><span class="ws-grammar-gloss" lang="en">The tea is hot.</span></li>
+          <li><b>Die Häuser sind alt.</b><span class="ws-grammar-gloss" lang="en">The houses are old.</span></li>
+        </ul>
+      </div>
+    </section>
+    <header class="ws-banner">
+      <h2 class="ws-banner-label"><span class="ws-banner-number">4</span> zum Üben</h2>
+    </header>
+    <section class="ws-picture-gaps">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">12</span>
+        <p class="ws-task-instruction">Was passt? Ergänzen Sie das Adjektiv.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Adjektive">
+        <li data-state="used">lang</li
+        ><li>heiß</li
+        ><li>alt</li
+        ><li>groß</li
+        ><li>klein</li
+        ><li data-distractor>neu</li>
+      </ul>
+      <ol class="ws-picture-gaps-items">
+        <li
+          ><figure class="ws-picture" data-variant="illustration" data-tone="green"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Langer Weg">
+              <path d="M0 46h100v54H0z" fill="#d7ecd0" />
+              <path
+                d="M44 46h12l30 54H14z"
+                fill="#d6d6d6"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M50 52v8M50 68v10M50 86v12" stroke="#fff" stroke-width="3" />
+              <path
+                d="M0 46h100"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></figure
+          ><p class="ws-picture-gaps-text"
+            >Der Weg ist <span class="ws-gap" data-solution="lang" data-example></span>.</p
+          ></li
+        >
+        <li
+          ><figure class="ws-picture" data-variant="illustration" data-tone="rose"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Tasse Tee">
+              <path
+                d="M22 46h46v18a20 20 0 0 1-20 20h-6a20 20 0 0 1-20-20z"
+                fill="#f0e2d0"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M68 52h6a9 9 0 0 1 0 18h-8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M36 36q-6-8 0-16M48 36q-6-8 0-16M60 36q-6-8 0-16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></figure
+          ><p class="ws-picture-gaps-text">Der Tee ist <span class="ws-gap" data-solution="heiß"></span>.</p></li
+        >
+        <li
+          ><figure class="ws-picture" data-variant="illustration" data-tone="yellow"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Altes Haus">
+              <path
+                d="M18 48 50 18l32 30v42H18z"
+                fill="#e3d2b8"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M28 56h14v14H28zM58 56h14v14H58z"
+                fill="#fff"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M28 56l14 14M72 56 58 70" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M44 90V76h12v14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M30 34l6 4M64 30l-4 6" stroke="currentColor" stroke-width="2" /></svg></figure
+          ><p class="ws-picture-gaps-text">Das Haus ist <span class="ws-gap" data-solution="alt"></span>.</p></li
+        >
+        <li
+          ><figure class="ws-picture" data-variant="illustration" data-tone="blue"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Baum und Busch">
+              <path
+                d="M30 92V60"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="30"
+                cy="38"
+                r="24"
+                fill="#8fcf8f"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <ellipse
+                cx="74"
+                cy="80"
+                rx="16"
+                ry="12"
+                fill="#a8d8a8"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 92h88"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></figure
+          ><p class="ws-picture-gaps-text"
+            >Der Baum ist <span class="ws-gap" data-solution="groß"></span>, der Busch ist
+            <span class="ws-gap" data-solution="klein"></span>.</p
+          ></li
+        >
+      </ol>
+    </section>
+    <section class="ws-reading" data-variant="columns">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">13</span>
+        <p class="ws-task-instruction">Lesen Sie die Nachrichten. Wer schreibt was? Ergänzen Sie den Namen.</p>
+      </header>
+      <div class="ws-reading-texts">
+        <article class="ws-text-card" data-variant="mail" aria-label="E-Mail von Jana">
+          <div class="ws-text-card-body"
+            ><p class="ws-text-card-meta"><span>Von: Jana</span></p
+            ><p>Unsere Wohnung ist klein, aber hell. Die Küche ist neu.</p></div
+          >
+        </article>
+        <article class="ws-text-card" data-variant="mail" aria-label="E-Mail von Omid">
+          <div class="ws-text-card-body"
+            ><p class="ws-text-card-meta"><span>Von: Omid</span></p
+            ><p>Mein Haus ist alt und groß. Der Garten ist sehr schön.</p></div
+          >
+        </article>
+      </div>
+      <ol class="ws-reading-statements">
+        <li><span>Die Küche ist neu.</span><span class="ws-gap" data-solution="Jana" data-example></span></li>
+        <li><span>Das Haus hat einen Garten.</span><span class="ws-gap" data-solution="Omid"></span></li>
+      </ol>
+    </section>
+    <section class="ws-self-check" data-variant="table">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">14</span>
+        <p class="ws-task-instruction">Das kann ich jetzt. Kreuzen Sie an.</p>
+      </header>
+      <p class="ws-self-check-legend" aria-hidden="true"><span>gut</span><span>es geht</span><span>noch nicht</span></p>
+      <ul class="ws-self-check-items">
+        <li
+          ><span>Dinge mit Adjektiven beschreiben</span>
+          <fieldset class="ws-face-scale" data-variant="traffic" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="st1" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="st1" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="st1" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+        <li
+          ><span>sagen, was groß und was klein ist</span>
+          <fieldset class="ws-face-scale" data-variant="traffic" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="st2" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="st2" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="st2" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+      </ul>
+    </section>
+  </div>
+  <footer class="worksheet-footer"><span>DaF · A1 · Kapitel 4</span></footer>
+</article>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="The textbook sheet with data-answers=shown: the same markup prints every answer in dark green and shows the Lösungen label; the model answer appears." previewStyle="align-items:stretch;padding:1.5rem;"
+<article class="worksheet" data-answers="shown" lang="de" aria-label="Arbeitsblatt: Die Verfassungsorgane des Bundes">
+  <header class="worksheet-head">
+    <div>
+      <p class="worksheet-kicker"
+        ><span class="worksheet-level">B1</span> Politik in der Demokratie · Verfassungsorgane</p
+      >
+      <h1 class="worksheet-title"
+        >Die Verfassungsorgane des Bundes <span class="worksheet-answers-label">Lösungen</span></h1
+      >
+      <p class="worksheet-subtitle"
+        >Wiederholung: Bundestag, Bundesrat, Bundesregierung, Bundespräsident/in und Bundesversammlung</p
+      >
+    </div>
+    <dl class="worksheet-fields">
+      <div><dt>Name</dt><dd></dd></div>
+      <div><dt>Datum</dt><dd></dd></div>
+    </dl>
+  </header>
+  <div class="worksheet-body">
+    <section class="ws-matching">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <h2 class="ws-task-title">Wichtige Begriffe</h2>
+        <p class="ws-task-instruction"
+          >Was bedeuten die Wörter? Verbinden Sie und schreiben Sie die Buchstaben in die Kästchen. Eine Erklärung passt
+          nicht.</p
+        >
+      </header>
+      <div class="ws-matching-columns">
+        <ol class="ws-matching-left">
+          <li><span class="ws-matching-key">1</span> die Fraktion</li>
+          <li><span class="ws-matching-key">2</span> der/die Abgeordnete</li>
+          <li><span class="ws-matching-key">3</span> die Legislative</li>
+          <li><span class="ws-matching-key">4</span> das Staatsoberhaupt</li>
+        </ol>
+        <ul class="ws-matching-right">
+          <li><span class="ws-matching-key">a</span> die höchste Vertreterin oder der höchste Vertreter des Staates</li>
+          <li
+            ><span class="ws-matching-key">b</span> Hier arbeitet der Bundeskanzler oder die Bundeskanzlerin
+            meistens.</li
+          >
+          <li><span class="ws-matching-key">c</span> die Abgeordneten einer Partei im Parlament</li>
+          <li
+            ><span class="ws-matching-key">d</span> ein Mitglied in einem Parlament, das die Bürgerinnen und Bürger
+            gewählt haben</li
+          >
+          <li
+            ><span class="ws-matching-key">e</span> Sie macht die Gesetze. Im Bund gehören der Bundestag und der
+            Bundesrat dazu.</li
+          >
+        </ul>
+      </div>
+      <ol class="ws-matching-answers">
+        <li>1. <span class="ws-answer-box" data-key="c" data-example></span></li>
+        <li>2. <span class="ws-answer-box" data-key="d"></span></li>
+        <li>3. <span class="ws-answer-box" data-key="e"></span></li>
+        <li>4. <span class="ws-answer-box" data-key="a"></span></li>
+      </ol>
+    </section>
+    <section class="ws-gap-text">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Der Bundestag</h2>
+        <p class="ws-task-instruction">Lesen Sie den Text und ergänzen Sie die Wörter. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">Abgeordnete</li
+        ><li>vier</li
+        ><li>Fraktion</li
+        ><li>beschließt</li
+        ><li>wählt</li
+        ><li>kontrolliert</li
+        ><li>Berlin</li
+        ><li data-distractor>fünf</li>
+      </ul>
+      <p class="ws-gap-text-body"
+        >Der Bundestag ist das Parlament für ganz Deutschland. Seine Mitglieder heißen
+        <span class="ws-gap" data-solution="Abgeordnete" data-example></span>. Die Bürgerinnen und Bürger wählen sie
+        alle <span class="ws-gap" data-solution="vier" data-size="sm"></span> Jahre. Die Abgeordneten einer Partei
+        bilden zusammen eine <span class="ws-gap" data-solution="Fraktion"></span>. Der Bundestag
+        <span class="ws-gap" data-solution="beschließt"></span> die Gesetze für ganz Deutschland. Er
+        <span class="ws-gap" data-solution="wählt"></span> den Bundeskanzler oder die Bundeskanzlerin und er
+        <span class="ws-gap" data-solution="kontrolliert"></span> die Bundesregierung. Der Bundestag hat seinen Sitz in
+        <span class="ws-gap" data-solution="Berlin"></span>.</p
+      >
+    </section>
+    <section class="ws-true-false">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <h2 class="ws-task-title">Richtig oder falsch?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Aussagen und kreuzen Sie an.</p>
+      </header>
+      <table class="ws-true-false-table">
+        <thead
+          ><tr><th scope="col">Aussage</th><th scope="col">richtig</th><th scope="col">falsch</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td>Ein anderes Wort für die Bundesregierung ist „Bundeskabinett“.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf1" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf1" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundespräsident oder die Bundespräsidentin leitet die Bundesregierung.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf2" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf2" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>In der Bundesversammlung sitzen nur die Abgeordneten des Bundestags.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf3" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf3" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundeskanzler oder die Bundeskanzlerin schlägt die Bundesministerinnen und Bundesminister vor.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf4" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf4" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Die Mitglieder des Bundesrats werden direkt vom Volk gewählt.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="tf5" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="tf5" aria-label="falsch" /></label></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="ws-choice-list" data-variant="inline">
+      <header class="ws-task-head">
+        <span class="ws-task-number">4</span>
+        <h2 class="ws-task-title">Was passt?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Sätze und kreuzen Sie die richtige Ergänzung an.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li
+          >Der Bundespräsident oder die Bundespräsidentin wird
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci1" /> von der Bundesversammlung gewählt.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ci1" /> direkt vom Volk gewählt.</label
+          ></li
+        >
+        <li
+          >Die Bundesversammlung trifft sich normalerweise
+          <label class="ws-choice" data-variant="pill"><input type="radio" name="ci2" /> jedes Jahr.</label>
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci2" /> alle fünf Jahre.</label
+          ></li
+        >
+        <li
+          >Neue Gesetze für ganz Deutschland
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ci3" /> kann die Bundesregierung vorschlagen.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ci3" /> beschließt das Bundesverfassungsgericht.</label
+          ></li
+        >
+      </ol>
+    </section>
+    <section class="ws-writing" data-variant="message">
+      <header class="ws-task-head">
+        <span class="ws-task-number">5</span>
+        <h2 class="ws-task-title">Eine Nachricht an Mariam</h2>
+        <p class="ws-task-instruction">Antworten Sie Mariam. Schreiben Sie circa 60 Wörter.</p>
+      </header>
+      <p class="ws-writing-situation"
+        >Ich habe die letzte Stunde verpasst. Was ist eigentlich der Unterschied zwischen dem Bundestag und dem
+        Bundesrat?</p
+      >
+      <ul class="ws-writing-points">
+        <li>Wer sitzt im Bundestag und wer im Bundesrat?</li>
+        <li>Werden die Mitglieder gewählt?</li>
+        <li>Nennen Sie eine Aufgabe von jedem Organ.</li>
+      </ul>
+      <div class="ws-phrases">
+        <p class="ws-phrases-title">So können Sie schreiben</p>
+        <ul
+          ><li>Im Bundestag sitzen …</li
+          ><li>Die Abgeordneten werden … gewählt.</li></ul
+        >
+        <ul
+          ><li>Im Bundesrat sitzen dagegen …</li
+          ><li>Ein wichtiger Unterschied ist, dass …</li></ul
+        >
+      </div>
+      <div class="ws-write-lines" aria-hidden="true"
+        ><span></span><span></span><span></span><span></span><span></span><span></span
+      ></div>
+      <div class="ws-model-answer">
+        <p class="ws-model-answer-title">Lösungsvorschlag</p>
+        <p
+          >Hallo Mariam, gute Besserung! Im Bundestag sitzen die Abgeordneten. Sie werden alle vier Jahre vom Volk
+          gewählt. Der Bundestag beschließt die Gesetze. Im Bundesrat sitzen dagegen Vertreterinnen und Vertreter der 16
+          Landesregierungen. Sie werden nicht direkt gewählt. Der Bundesrat kontrolliert den Bundestag und kann Gesetze
+          stoppen. Viele Grüße</p
+        >
+      </div>
+    </section>
+    <section class="ws-self-check">
+      <header class="ws-task-head">
+        <span class="ws-task-number">6</span>
+        <h2 class="ws-task-title">Jetzt kann ich …</h2>
+      </header>
+      <ul class="ws-self-check-items">
+        <li
+          ><span>die Verfassungsorgane des Bundes nennen und ihre Aufgaben erklären.</span>
+          <fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="sc1" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc1" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc1" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+        <li
+          ><span>sagen, wer den Bundeskanzler, den Bundespräsidenten und den Ministerpräsidenten wählt.</span>
+          <fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="sc2" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc2" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc2" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+        <li
+          ><span>Sätze im Passiv bilden: Die Kanzlerin wird vom Bundestag gewählt.</span>
+          <fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="sc3" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc3" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="sc3" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+      </ul>
+    </section>
+  </div>
+  <footer class="worksheet-footer"><span>DaF · B1 · Verfassungsorgane des Bundes</span></footer>
+</article>
+```
+
+## Layouts
+
+```html example label="Two columns (test)" schema="none" hint="data-columns=2: the body in two columns; every exercise is a container, so its own columns collapse in the narrow column." previewStyle="align-items:stretch;padding:1.5rem;"
+<article class="worksheet" data-columns="2" lang="de" aria-label="Arbeitsblatt: Teste dich: Bund und Länder">
+  <header class="worksheet-head">
+    <div>
+      <p class="worksheet-kicker"><span class="worksheet-level">B1</span> Test</p>
+      <h1 class="worksheet-title">Teste dich: Bund und Länder <span class="worksheet-answers-label">Lösungen</span></h1>
+    </div>
+    <dl class="worksheet-fields">
+      <div><dt>Name</dt><dd></dd></div>
+      <div><dt>Datum</dt><dd></dd></div>
+    </dl>
+  </header>
+  <div class="worksheet-body">
+    <section class="ws-choice-list">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <h2 class="ws-task-title">Ein Chat vor der Landtagswahl</h2>
+        <p class="ws-task-instruction">Was ist richtig? Kreuzen Sie an. Nur eine Antwort ist richtig.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li>
+          <p class="ws-choice-list-question">Bei der Landtagswahl wählen die Wahlberechtigten …</p>
+          <fieldset class="ws-choice-list-options">
+            <label class="ws-choice"
+              ><input type="radio" name="cs1" /> den Ministerpräsidenten oder die Ministerpräsidentin.</label
+            >
+            <label class="ws-choice" data-correct
+              ><input type="radio" name="cs1" /> die Abgeordneten des Landtags.</label
+            >
+            <label class="ws-choice"><input type="radio" name="cs1" /> die Mitglieder des Bundesrats.</label>
+          </fieldset>
+        </li>
+        <li>
+          <p class="ws-choice-list-question">Den Ministerpräsidenten oder die Ministerpräsidentin wählt …</p>
+          <fieldset class="ws-choice-list-options">
+            <label class="ws-choice"><input type="radio" name="cs2" /> der Bundestag.</label>
+            <label class="ws-choice" data-correct><input type="radio" name="cs2" /> der Landtag.</label>
+            <label class="ws-choice"><input type="radio" name="cs2" /> die Bundesversammlung.</label>
+          </fieldset>
+        </li>
+        <li>
+          <p class="ws-choice-list-question">Eine Landtagswahl ist auch für die Bundespolitik wichtig, weil …</p>
+          <fieldset class="ws-choice-list-options">
+            <label class="ws-choice"
+              ><input type="radio" name="cs3" /> der Landtag die Gesetze für ganz Deutschland beschließt.</label
+            >
+            <label class="ws-choice" data-correct
+              ><input type="radio" name="cs3" /> sich danach die Mehrheit im Bundesrat ändern kann.</label
+            >
+            <label class="ws-choice"><input type="radio" name="cs3" /> der Landtag den Bundeskanzler wählt.</label>
+          </fieldset>
+        </li>
+      </ol>
+    </section>
+    <section class="ws-ordering">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Nach der Landtagswahl: Was passiert im Bundesrat?</h2>
+        <p class="ws-task-instruction"
+          >In welcher Reihenfolge passiert das? Schreiben Sie die Buchstaben in die Kästchen.</p
+        >
+      </header>
+      <ul class="ws-ordering-items">
+        <li><span class="ws-ordering-label">A</span> Die Mehrheit im Bundesrat ändert sich.</li>
+        <li><span class="ws-ordering-label">B</span> Die Bürgerinnen und Bürger wählen einen neuen Landtag.</li>
+        <li><span class="ws-ordering-label">C</span> Das Regieren wird für die Bundesregierung schwieriger.</li>
+        <li
+          ><span class="ws-ordering-label">D</span> Die neue Landesregierung schickt andere Vertreterinnen und Vertreter
+          in den Bundesrat.</li
+        >
+        <li><span class="ws-ordering-label">E</span> Der Landtag wählt eine neue Ministerpräsidentin.</li>
+      </ul>
+      <ol class="ws-ordering-answers">
+        <li>1. <span class="ws-answer-box" data-key="B" data-example></span></li
+        ><li>2. <span class="ws-answer-box" data-key="E"></span></li
+        ><li>3. <span class="ws-answer-box" data-key="D"></span></li
+        ><li>4. <span class="ws-answer-box" data-key="A"></span></li
+        ><li>5. <span class="ws-answer-box" data-key="C"></span></li>
+      </ol>
+    </section>
+    <section class="ws-word-forms" data-variant="table">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <h2 class="ws-task-title">Der, die oder das?</h2>
+        <p class="ws-task-instruction">Ergänzen Sie den Artikel und den Plural.</p>
+      </header>
+      <table class="ws-word-forms-table">
+        <thead
+          ><tr><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td><span class="ws-gap" data-solution="der" data-size="sm" data-example></span> Landtag</td
+            ><td><span class="ws-gap" data-solution="die Landtage" data-example></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="die" data-size="sm"></span> Fraktion</td
+            ><td><span class="ws-gap" data-solution="die Fraktionen"></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="das" data-size="sm"></span> Parlament</td
+            ><td><span class="ws-gap" data-solution="die Parlamente"></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="die" data-size="sm"></span> Regierung</td
+            ><td><span class="ws-gap" data-solution="die Regierungen"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="ws-matching" data-variant="across">
+      <header class="ws-task-head">
+        <span class="ws-task-number">4</span>
+        <p class="ws-task-instruction">Was passt zusammen? Verbinde.</p>
+      </header>
+      <div class="ws-matching-columns">
+        <ol class="ws-matching-left">
+          <li><span class="ws-matching-key">1</span> der Bundestag</li>
+          <li><span class="ws-matching-key">2</span> der Bundesrat</li>
+          <li><span class="ws-matching-key">3</span> die Bundesregierung</li>
+        </ol>
+        <ul class="ws-matching-right">
+          <li><span class="ws-matching-key">a</span> schlägt Gesetze vor</li>
+          <li><span class="ws-matching-key">b</span> beschließt die Gesetze</li>
+          <li><span class="ws-matching-key">c</span> vertritt die Länder</li>
+        </ul>
+      </div>
+      <ol class="ws-matching-answers">
+        <li>1. <span class="ws-answer-box" data-key="b"></span></li>
+        <li>2. <span class="ws-answer-box" data-key="c"></span></li>
+        <li>3. <span class="ws-answer-box" data-key="a"></span></li>
+      </ol>
+    </section>
+  </div>
+  <footer class="worksheet-footer"><span>DaF · B1 · Test</span></footer>
+</article>
+```
+
+```html example label="A5" schema="none" hint="data-size=a5: an A5 sheet that prints on A5." previewStyle="align-items:stretch;padding:1.5rem;"
+<article
+  class="worksheet"
+  data-variant="classic"
+  data-size="a5"
+  lang="de"
+  aria-label="Arbeitsblatt: Der, die oder das?"
+>
+  <header class="worksheet-head">
+    <div>
+      <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Kurz geübt</p>
+      <h1 class="worksheet-title">Der, die oder das? <span class="worksheet-answers-label">Lösungen</span></h1>
+    </div>
+    <dl class="worksheet-fields">
+      <div><dt>Name</dt><dd></dd></div>
+      <div><dt>Datum</dt><dd></dd></div>
+    </dl>
+  </header>
+  <div class="worksheet-body">
+    <section class="ws-choice-list" data-variant="row">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">1</span>
+        <p class="ws-task-instruction">Welcher Artikel passt? Kreuze an.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li
+          ><p class="ws-choice-list-question">Tisch</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-correct data-example><input type="radio" name="cr1" /> der</label>
+            <label class="ws-choice"><input type="radio" name="cr1" /> die</label>
+            <label class="ws-choice"><input type="radio" name="cr1" /> das</label></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Lampe</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice"><input type="radio" name="cr2" /> der</label>
+            <label class="ws-choice" data-correct><input type="radio" name="cr2" /> die</label>
+            <label class="ws-choice"><input type="radio" name="cr2" /> das</label></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Buch</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice"><input type="radio" name="cr3" /> der</label>
+            <label class="ws-choice"><input type="radio" name="cr3" /> die</label>
+            <label class="ws-choice" data-correct><input type="radio" name="cr3" /> das</label></fieldset
+          ></li
+        >
+      </ol>
+    </section>
+    <section class="ws-word-forms">
+      <header class="ws-task-head" data-variant="plain">
+        <h2 class="ws-task-title">Genus</h2>
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction">Schreibe den Artikel: der, die oder das?</p>
+      </header>
+      <p class="ws-word-forms-example"
+        ><span class="ws-word-forms-example-label">Beispiel:</span>
+        <span class="ws-gap" data-solution="der" data-example data-size="sm"></span> Tisch</p
+      >
+      <ul class="ws-word-forms-items">
+        <li><span class="ws-gap" data-solution="die" data-size="sm"></span> Lampe</li>
+        <li><span class="ws-gap" data-solution="das" data-size="sm"></span> Buch</li>
+        <li><span class="ws-gap" data-solution="der" data-size="sm"></span> Stuhl</li>
+        <li><span class="ws-gap" data-solution="das" data-size="sm"></span> Fenster</li>
+        <li><span class="ws-gap" data-solution="die" data-size="sm"></span> Tasche</li>
+        <li><span class="ws-gap" data-solution="der" data-size="sm"></span> Schlüssel</li>
+      </ul>
+    </section>
+  </div>
+  <footer class="worksheet-footer"><span>DaF · A1 · Artikel</span></footer>
+</article>
+```
+
+```html example label="Fit (one exercise)" schema="none" hint="data-size=fit: as tall as its content - one exercise in a course page; no Name / Datum fields." previewStyle="align-items:stretch;padding:1.5rem;"
+<article class="worksheet" data-size="fit" lang="de" aria-label="Arbeitsblatt: Wer wählt wen?">
+  <header class="worksheet-head">
+    <div>
+      <p class="worksheet-kicker"><span class="worksheet-level">B1</span> Online-Kurs · Lektion 3</p>
+      <h1 class="worksheet-title">Wer wählt wen? <span class="worksheet-answers-label">Lösungen</span></h1>
+    </div>
+  </header>
+  <div class="worksheet-body">
+    <section class="ws-gap-text" data-variant="sentences">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <h2 class="ws-task-title">Wer wählt wen? Wer macht was?</h2>
+        <p class="ws-task-instruction"
+          >Ergänzen Sie die Verben in der richtigen Form. Manche Verben brauchen Sie mehrmals.</p
+        >
+      </header>
+      <ul class="ws-word-bank" data-variant="box" aria-label="Verben">
+        <li>wählen</li
+        ><li>ernennen</li
+        ><li>schicken</li
+        ><li>beschließen</li
+        ><li>kontrollieren</li>
+      </ul>
+      <ol class="ws-gap-text-items">
+        <li
+          >Das Volk <span class="ws-gap" data-solution="wählt" data-example></span> den Bundestag und die Landtage.</li
+        >
+        <li
+          >Der Bundespräsident oder die Bundespräsidentin <span class="ws-gap" data-solution="ernennt"></span> die
+          Bundesministerinnen und Bundesminister.</li
+        >
+        <li
+          >Die Landesregierungen <span class="ws-gap" data-solution="schicken"></span> Vertreterinnen und Vertreter in
+          den Bundesrat.</li
+        >
+        <li>Der Bundestag <span class="ws-gap" data-solution="beschließt"></span> die Gesetze für ganz Deutschland.</li>
+        <li
+          >Das Bundesverfassungsgericht <span class="ws-gap" data-solution="kontrolliert"></span>, ob die Gesetze zum
+          Grundgesetz passen.</li
+        >
+      </ol>
+    </section>
+  </div>
+  <footer class="worksheet-footer"><span>DaF · B1</span></footer>
+</article>
+```
+
+<SourceFiles component="worksheet" />
+</DocPage>

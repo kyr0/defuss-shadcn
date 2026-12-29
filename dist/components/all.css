@@ -65194,3 +65194,4909 @@
     }
   }
 }
+
+/* ── components/workbook/workbook.css ── */
+/* the number of a page, computed on .workbook-page and inherited into its sheet */
+@property --_ws-page {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.workbook),
+  :where(.workbook-page) {
+    box-sizing: border-box;
+  }
+
+  /* -- Workbook: the pages of a textbook or practice book, one .workbook-page per sheet (.worksheet[data-page]). The
+     workbook numbers them - an empty .ws-page-number in a page's footer prints its page, the first one
+     --workbook-start - and lays them out: one below the other (default) or as open spreads of two facing pages
+     (data-layout="spread"), each page scaled like a picture so a spread keeps its proportions at any width. In print
+     every page is one sheet of paper.
+
+     The number is the page's place among its siblings, inherited by the sheet as a registered integer: a sheet is a
+     size container, and WebKit reads a counter of an ancestor outside it as 0. A browser without sibling-index() counts
+     with the plain CSS counter. VERIFIED: (tmp/ws-new/engines2.ts, workbook.e2e) Chromium 153, Firefox 155 and WebKit
+     26.6 print 42 and 43. */
+  .workbook {
+    container: workbook / inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 0;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ws-page;
+
+    & > .workbook-page {
+      flex: 0 1 100%;
+      min-inline-size: 0;
+      counter-increment: ws-page;
+    }
+    & > .workbook-page:first-child {
+      counter-increment: ws-page var(--workbook-start, 1);
+    }
+  }
+  @supports (z-index: sibling-index()) {
+    .workbook > .workbook-page {
+      --_ws-page: calc(var(--workbook-start, 1) + sibling-index() - 1);
+    }
+    .workbook .ws-page-number:empty {
+      counter-reset: ws-page var(--_ws-page);
+    }
+  }
+
+  /* -- an open book: two pages side by side, a shadow at the spine. A first page on the right stands alone, as in a
+     bound book. -- */
+  @container workbook (min-width: 280mm) {
+    .workbook[data-layout="spread"] > .workbook-page {
+      display: flex;
+      flex: 0 0 calc(50cqi - 0.5px);
+
+      & > .worksheet {
+        block-size: auto;
+        border-radius: 0;
+      }
+      & > .worksheet[data-page="left"] {
+        border-inline-end: 0;
+        background-image: linear-gradient(to left, oklch(0 0 0 / 0.14), oklch(0 0 0 / 0.03) 5mm, transparent 12mm);
+      }
+      & > .worksheet[data-page="right"] {
+        border-inline-start: 0;
+        background-image: linear-gradient(to right, oklch(0 0 0 / 0.14), oklch(0 0 0 / 0.03) 5mm, transparent 12mm);
+      }
+    }
+    .workbook[data-layout="spread"] > .workbook-page:first-child:has(> [data-page="right"]) {
+      margin-inline-start: 50cqi;
+    }
+    /* each page is laid out at its paper width and scaled to half the book */
+    @supports (zoom: calc(1cqi / 1mm)) {
+      .workbook[data-layout="spread"] > .workbook-page > .worksheet {
+        flex: none;
+        inline-size: 210mm;
+        zoom: min(1.2, calc((50cqi - 0.5px) / 210mm));
+      }
+      .workbook[data-layout="spread"] > .workbook-page > .worksheet[data-size="a5"] {
+        inline-size: 148mm;
+        zoom: min(1.4, calc((50cqi - 0.5px) / 148mm));
+      }
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .workbook {
+      display: block;
+    }
+    .workbook > .workbook-page {
+      display: block;
+      margin: 0 !important;
+
+      & > .worksheet {
+        zoom: 1 !important;
+        background-image: none !important;
+      }
+    }
+    .workbook > .workbook-page + .workbook-page {
+      break-before: page;
+    }
+  }
+}
+
+/* ── components/worksheet/worksheet.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.worksheet),
+  :where(.worksheet) *,
+  :where(.worksheet) *::before,
+  :where(.worksheet) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Worksheet: an exercise sheet for language and school lessons as one <article>. On screen it is a sheet at
+     paper scale (A4, or A5 with data-size="a5") that follows the theme; in print the page is the sheet - A4 with
+     14mm margins, the footer label and "page n of m" in the page margin boxes, black on white.
+
+     The sheet owns the family palette: every ws-* part (task head, gap, choice, word bank ...) reads the private
+     --_ws-* properties set here and falls back to theme tokens when it stands alone. data-variant picks a preset:
+     textbook (the default: teal instructions, black number squares, green word chips), classic (ink only, bold
+     numbered instructions - the photocopy style), primer (a first-reader style: large rounded type, orange dotted
+     rules, pastel cards) and modern (green display numbers and banners). A school can override any --_ws-*
+     property on its sheet.
+
+     The answer key is a view, not a second file: data-answers="shown" on the sheet (or any ancestor) prints every
+     gap's data-solution, every correct choice, every answer box's data-key and the model answers in the solution
+     colour - the student sheet and the key are the same markup. */
+  .worksheet {
+    --_ws-ink: var(--card-foreground);
+    --_ws-muted: var(--muted-foreground);
+    --_ws-accent: light-dark(oklch(0.46 0.09 215), oklch(0.8 0.08 215));
+    --_ws-number-bg: var(--card-foreground);
+    --_ws-number-fg: var(--card);
+    --_ws-chip: light-dark(oklch(0.94 0.06 125), oklch(0.37 0.05 125));
+    --_ws-info: light-dark(oklch(0.95 0.025 215), oklch(0.31 0.03 215));
+    --_ws-paper: light-dark(oklch(0.975 0.018 90), oklch(0.28 0.012 90));
+    --_ws-solution: light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150));
+    --_ws-example: light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260));
+    --_ws-mark: light-dark(oklch(0.55 0.2 27), oklch(0.72 0.16 27));
+    --_ws-dots: light-dark(oklch(0.78 0.14 65), oklch(0.72 0.13 65));
+    --_ws-rule: color-mix(in oklch, var(--card-foreground) 55%, transparent);
+    --_ws-font: var(--font-sans);
+    --_ws-hand: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+    --_ws-radius: var(--radius-sm);
+    --_ws-space: 7mm;
+
+    container: worksheet / inline-size;
+    inline-size: 100%;
+    max-inline-size: 210mm;
+    aspect-ratio: 210 / 297;
+    margin-inline: auto;
+    padding: clamp(1rem, 6.7%, 14mm);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--card);
+    color: var(--_ws-ink);
+    box-shadow: var(--shadow-md);
+    font-family: var(--_ws-font);
+    font-size: 11pt;
+    line-height: 1.45;
+    text-align: start;
+
+    /* the photocopy style: ink only, bold numbered instructions, no tints */
+    &[data-variant="classic"] {
+      --_ws-accent: var(--card-foreground);
+      --_ws-chip: transparent;
+      --_ws-info: light-dark(oklch(0.96 0 0), oklch(0.3 0 0));
+      --_ws-paper: transparent;
+      --_ws-example: var(--card-foreground);
+      --_ws-rule: var(--card-foreground);
+      font-size: 11.5pt;
+    }
+    /* a first reader: large rounded type, orange dotted rules, pastel cards */
+    &[data-variant="primer"] {
+      --_ws-accent: var(--card-foreground);
+      --_ws-chip: light-dark(oklch(0.96 0.045 85), oklch(0.34 0.04 85));
+      --_ws-paper: light-dark(oklch(0.965 0.04 85), oklch(0.33 0.035 85));
+      --_ws-info: light-dark(oklch(0.96 0.035 85), oklch(0.32 0.03 85));
+      --_ws-rule: color-mix(in oklch, var(--card-foreground) 45%, transparent);
+      --_ws-font: "Andika", "Sassoon Primary", "Comic Neue", "Trebuchet MS", var(--font-sans);
+      --_ws-radius: 10px;
+      --_ws-space: 10mm;
+      font-size: 14pt;
+      line-height: 1.5;
+    }
+    /* green display numbers and banners */
+    &[data-variant="modern"] {
+      --_ws-accent: light-dark(oklch(0.6 0.16 135), oklch(0.8 0.15 135));
+      --_ws-number-bg: light-dark(oklch(0.6 0.16 135), oklch(0.8 0.15 135));
+      --_ws-number-fg: var(--card);
+      --_ws-chip: light-dark(oklch(0.95 0.04 135), oklch(0.35 0.05 135));
+      --_ws-info: light-dark(oklch(0.96 0.035 135), oklch(0.32 0.04 135));
+      --_ws-paper: light-dark(oklch(0.97 0.01 135), oklch(0.29 0.01 135));
+      --_ws-dots: light-dark(oklch(0.74 0.12 135), oklch(0.7 0.12 135));
+      --_ws-radius: 6px;
+    }
+    &[data-size="a5"] {
+      max-inline-size: 148mm;
+      aspect-ratio: 148 / 210;
+      padding: clamp(1rem, 6.8%, 10mm);
+    }
+    /* as tall as its content: one exercise in a web page, a course platform, a card */
+    &[data-size="fit"] {
+      aspect-ratio: auto;
+      padding: clamp(1rem, 4%, 8mm);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  /* the unit's colour: one hue for the instructions, numbers, tints and the page's head and foot */
+  .worksheet[data-tone] {
+    --_ws-accent: light-dark(oklch(0.48 0.12 var(--_ws-hue, 215)), oklch(0.8 0.1 var(--_ws-hue, 215)));
+    --_ws-chip: light-dark(oklch(0.94 0.032 var(--_ws-hue, 215)), oklch(0.36 0.05 var(--_ws-hue, 215)));
+    --_ws-info: light-dark(oklch(0.96 0.025 var(--_ws-hue, 215)), oklch(0.31 0.03 var(--_ws-hue, 215)));
+    --_ws-dots: light-dark(oklch(0.74 0.11 var(--_ws-hue, 215)), oklch(0.7 0.1 var(--_ws-hue, 215)));
+  }
+  .worksheet[data-tone="teal"] {
+    --_ws-hue: 200;
+  }
+  .worksheet[data-tone="blue"] {
+    --_ws-hue: 255;
+  }
+  .worksheet[data-tone="violet"] {
+    --_ws-hue: 295;
+  }
+  .worksheet[data-tone="rose"] {
+    --_ws-hue: 0;
+  }
+  .worksheet[data-tone="red"] {
+    --_ws-hue: 27;
+  }
+  .worksheet[data-tone="orange"] {
+    --_ws-hue: 50;
+  }
+  .worksheet[data-tone="green"] {
+    --_ws-hue: 145;
+  }
+  .worksheet[data-tone][data-variant="modern"] {
+    --_ws-number-bg: var(--_ws-accent);
+  }
+
+  /* -- a book page (data-page, with "left" or "right" in a bound book): one sheet is one page of paper. The page has
+     no padding of its own, so a ws-page-header and a ws-page-footer bleed to the paper edge and the footer stands
+     at the bottom; the head, the body and they share one margin, --_ws-margin (the margin at the spine is wider). */
+  .worksheet[data-page] {
+    --_ws-margin: clamp(1rem, 6.7cqi, 14mm);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: clip;
+
+    & > .worksheet-head {
+      margin-block-start: 1.2em;
+      margin-inline: var(--_ws-margin);
+    }
+    & > .worksheet-body {
+      flex: 1 0 auto;
+      padding: 0.9em var(--_ws-margin) 1.2em;
+    }
+    & > .worksheet-footer {
+      margin: 0 var(--_ws-margin) 1.2em;
+    }
+  }
+  .worksheet[data-page="left"] > .worksheet-body {
+    padding-inline-end: calc(var(--_ws-margin) + 4mm);
+  }
+  .worksheet[data-page="right"] > .worksheet-body {
+    padding-inline-start: calc(var(--_ws-margin) + 4mm);
+  }
+
+  /* -- head: kicker with level badge, title, subtitle, Name / Datum fields -- */
+  .worksheet-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.5rem 1.5rem;
+    margin-block-end: var(--_ws-space);
+    padding-block-end: 0.75rem;
+    border-block-end: 2px solid var(--_ws-ink);
+    break-after: avoid;
+  }
+  .worksheet-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0 0 0.35em;
+    color: var(--_ws-muted);
+    font-size: 8.5pt;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .worksheet-level {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 2.2em;
+    padding: 0.15em 0.6em;
+    border-radius: 999px;
+    background: var(--_ws-number-bg);
+    color: var(--_ws-number-fg);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .worksheet-title {
+    margin: 0;
+    font-size: 2em;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .worksheet-subtitle {
+    margin: 0.3em 0 0;
+    color: var(--_ws-muted);
+    text-wrap: pretty;
+  }
+  .worksheet-answers-label {
+    display: none;
+    margin-inline-start: 0.5em;
+    padding: 0.1em 0.6em;
+    border-radius: 999px;
+    background: var(--_ws-solution);
+    color: var(--card);
+    font-size: 0.45em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+  }
+  :where([data-answers="shown"]) .worksheet-answers-label {
+    display: inline-block;
+  }
+  .worksheet-fields {
+    display: grid;
+    grid-template-columns: max-content minmax(32mm, 45mm);
+    align-content: end;
+    gap: 0.55em 0.75em;
+    margin: 0;
+    font-size: 9pt;
+
+    & > div {
+      display: contents;
+    }
+    & dt {
+      color: var(--_ws-muted);
+    }
+    & dd {
+      margin: 0;
+      min-block-size: 1.4em;
+      border-block-end: 1px solid var(--_ws-ink);
+    }
+  }
+  .worksheet[data-variant="primer"] .worksheet-head {
+    border-block-end: 0;
+  }
+  .worksheet[data-variant="modern"] .worksheet-title {
+    color: var(--_ws-accent);
+  }
+  /* a narrow sheet stacks the fields below the title */
+  @container worksheet (max-width: 120mm) {
+    .worksheet-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* -- body: the exercises (ws-* molecules), banners and notes, one rhythm between them -- */
+  .worksheet-body {
+    display: flow-root;
+
+    & > * {
+      margin-block: 0;
+    }
+    /* each exercise is a container: the molecules' column queries follow the exercise's width (a column of a
+       two-column sheet, an A5 page), not the sheet's */
+    & > * {
+      container-type: inline-size;
+    }
+  }
+  /* the rhythm of the sheet wins over a part's own margin (a Note, a Banner) */
+  .worksheet .worksheet-body > * + * {
+    margin-block-start: var(--_ws-space);
+  }
+  .worksheet[data-columns="2"] .worksheet-body {
+    column-count: 2;
+    column-gap: 8mm;
+    column-rule: 1px solid var(--border);
+
+    & > * {
+      break-inside: avoid;
+    }
+    & > * + * {
+      margin-block-start: 0;
+      padding-block-start: var(--_ws-space);
+    }
+  }
+  /* a phone has room for one column */
+  @container worksheet (max-width: 120mm) {
+    .worksheet[data-columns="2"] .worksheet-body {
+      column-count: 1;
+    }
+  }
+  .worksheet-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem 1.5rem;
+    margin-block-start: var(--_ws-space);
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--border);
+    color: var(--_ws-muted);
+    font-size: 8pt;
+  }
+
+  /* -- print: the page is the sheet. The footer label comes from --_worksheet-footer on :root (a page inherits
+     from the root element, not from the sheet - set it there: <html style="--_worksheet-footer: 'DaF · B1'">),
+     the page counter follows the sheet's language. Print only: a :has() on the root is re-checked on every DOM
+     change, and on screen nothing reads these. -- */
+  @media print {
+    :root {
+      --_worksheet-page: "Page";
+      --_worksheet-of: "of";
+    }
+    :root:has(.worksheet:lang(de)) {
+      --_worksheet-page: "Seite";
+      --_worksheet-of: "von";
+    }
+    :root:has(.worksheet),
+    :root:has(.worksheet) > body {
+      background: #fff !important;
+    }
+    .worksheet {
+      page: worksheet;
+      inline-size: auto;
+      max-inline-size: none;
+      aspect-ratio: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background-color: #fff;
+      color: #000;
+      color-scheme: light;
+      print-color-adjust: exact;
+    }
+    .worksheet[data-size="a5"] {
+      page: worksheet-a5;
+      padding: 0;
+    }
+    .worksheet + .worksheet {
+      break-before: page;
+    }
+    /* a book page is the paper: no page margins, the head and the foot reach the edge. At least one sheet high - a page
+       with too much content runs onto the next sheet, it never loses a line */
+    .worksheet[data-page] {
+      page: worksheet-page;
+      inline-size: 210mm;
+      min-block-size: 297mm;
+      overflow: visible;
+    }
+    .worksheet[data-page][data-size="a5"] {
+      page: worksheet-page-a5;
+      inline-size: 148mm;
+      min-block-size: 210mm;
+    }
+    .worksheet-body > * {
+      break-inside: avoid;
+    }
+    .worksheet-body > [data-break="allow"] {
+      break-inside: auto;
+    }
+    .worksheet-footer {
+      display: none;
+    }
+  }
+
+  @page worksheet {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+
+    @bottom-left {
+      content: var(--_worksheet-footer, "");
+      color: #555;
+      font: 8pt var(--font-sans);
+    }
+    @bottom-right {
+      content: var(--_worksheet-page) " " counter(page) " " var(--_worksheet-of) " " counter(pages);
+      color: #555;
+      font: 8pt var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  @page worksheet-a5 {
+    size: A5;
+    margin: 10mm 10mm 12mm;
+
+    @bottom-left {
+      content: var(--_worksheet-footer, "");
+      color: #555;
+      font: 7.5pt var(--font-sans);
+    }
+    @bottom-right {
+      content: counter(page);
+      color: #555;
+      font: 7.5pt var(--font-sans);
+    }
+  }
+  @page worksheet-page {
+    size: A4;
+    margin: 0;
+  }
+  @page worksheet-page-a5 {
+    size: A5;
+    margin: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .worksheet {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+    .worksheet-level,
+    .worksheet-answers-label {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .worksheet {
+      --_ws-muted: var(--card-foreground);
+      --_ws-rule: var(--card-foreground);
+      border-color: var(--foreground);
+    }
+  }
+}
+
+/* ── components/ws-answer-box/ws-answer-box.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-answer-box),
+  :where(.ws-answer-box) *,
+  :where(.ws-answer-box) *::before,
+  :where(.ws-answer-box) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Answer box: a box for one letter or number - the answer row of a matching, the position in an ordering,
+     the text a statement belongs to. data-key holds the answer; data-example writes it by hand, an ancestor with
+     data-answers="shown" prints it in the solution colour. -- */
+  .ws-answer-box {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.75em;
+    block-size: 1.75em;
+    border: 1px solid var(--_ws-ink, var(--card-foreground));
+    border-radius: 2px;
+    background: var(--card);
+    font-weight: 700;
+    line-height: 1;
+    vertical-align: middle;
+
+    /* an empty box keeps a text baseline, so a row of boxes and a filled one line up */
+    &::after {
+      content: "\00a0";
+    }
+    &[data-example]::after {
+      content: attr(data-key);
+      color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+      font-weight: 400;
+      font-size: 1.1em;
+    }
+
+    &[data-variant="circle"] {
+      border-radius: 50%;
+    }
+    &[data-variant="line"] {
+      inline-size: 3em;
+      border-width: 0 0 1px;
+      border-radius: 0;
+      background: none;
+    }
+
+    &[data-size="sm"] {
+      inline-size: 1.4em;
+      block-size: 1.4em;
+      font-size: 0.9em;
+    }
+    &[data-size="lg"] {
+      inline-size: 2.3em;
+      block-size: 2.3em;
+      font-size: 1.15em;
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-answer-box[data-key]:not([data-example])::after {
+    content: attr(data-key);
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-answer-box {
+      border-color: CanvasText;
+    }
+  }
+}
+
+/* ── components/ws-banner/ws-banner.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-banner),
+  :where(.ws-banner) *,
+  :where(.ws-banner) *::before,
+  :where(.ws-banner) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Banner: the head of a section of a sheet - "4 zum Üben", "Wiederholung", "Lernseite". Variants: swoosh
+     (default: a coloured label with a curved end and a dotted line running on), band (a full-width bar) and tab
+     (a tab on an underline). -- */
+  .ws-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin: 0 0 1em;
+    break-after: avoid;
+
+    & .ws-banner-label {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.6em;
+      margin: 0;
+      padding: 0.25em 2.6em 0.3em 1.1em;
+      border-start-end-radius: 70% 100%;
+      background: var(--_ws-accent, var(--primary));
+      color: var(--card);
+      font-size: 1.05em;
+      font-weight: 650;
+      line-height: 1.2;
+    }
+    & .ws-banner-number {
+      font-size: 2em;
+      font-weight: 750;
+      line-height: 1;
+    }
+    /* the dotted line running on to the right edge */
+    &::after {
+      content: "";
+      flex: 1;
+      align-self: flex-end;
+      block-size: 6px;
+      margin-block-end: 0.15em;
+      background: radial-gradient(circle, var(--_ws-dots, var(--_ws-accent, var(--primary))) 0 1.5px, transparent 2px) 0
+        50% / 9px 6px repeat-x;
+    }
+
+    &[data-variant="band"] {
+      & .ws-banner-label {
+        flex: 1;
+        border-radius: var(--_ws-radius, var(--radius-sm));
+      }
+      &::after {
+        content: none;
+      }
+    }
+    &[data-variant="tab"] {
+      border-block-end: 3px solid var(--_ws-accent, var(--primary));
+
+      & .ws-banner-label {
+        padding: 0.3em 1em 0.2em;
+        border-radius: var(--_ws-radius, var(--radius-sm)) var(--_ws-radius, var(--radius-sm)) 0 0;
+      }
+      &::after {
+        content: none;
+      }
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-banner {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-banner .ws-banner-label {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}
+
+/* ── components/ws-category-table/ws-category-table.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-category-table),
+  :where(.ws-category-table) *,
+  :where(.ws-category-table) *::before,
+  :where(.ws-category-table) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Category table: sort or complete by category - headed columns (Bund | Land, der | die | das, Bio | Papier)
+     with gaps or write lines in the cells, often with a word bank above. A <col data-tone="1-5"> tints its
+     column (green, yellow, blue, rose, grey). Variants: tinted (default: tinted columns, rules between rows),
+     lined (rules only) and boxed (every cell framed). -- */
+  .ws-category-table {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-category-table-table {
+      inline-size: 100%;
+      margin: 0;
+      border-collapse: collapse;
+      font-size: 0.95em;
+
+      & caption {
+        padding: 0.35em 0.7em;
+        caption-side: top;
+        background: var(--_ws-ink, var(--card-foreground));
+        color: var(--card);
+        font-weight: 700;
+        text-align: start;
+      }
+      & :is(th, td) {
+        padding: 0.45em 0.6em;
+        border-block-end: 1px solid color-mix(in oklch, var(--_ws-ink, var(--card-foreground)) 30%, transparent);
+        text-align: start;
+        vertical-align: top;
+      }
+      & thead th {
+        font-weight: 700;
+      }
+      & tbody th {
+        inline-size: 30%;
+        font-weight: 500;
+      }
+      & col[data-tone="1"] {
+        background: light-dark(oklch(0.93 0.035 165), oklch(0.33 0.035 165));
+      }
+      & col[data-tone="2"] {
+        background: light-dark(oklch(0.95 0.045 105), oklch(0.34 0.04 105));
+      }
+      & col[data-tone="3"] {
+        background: light-dark(oklch(0.93 0.03 230), oklch(0.32 0.035 230));
+      }
+      & col[data-tone="4"] {
+        background: light-dark(oklch(0.94 0.03 25), oklch(0.33 0.035 25));
+      }
+      & col[data-tone="5"] {
+        background: light-dark(oklch(0.94 0.005 260), oklch(0.32 0.005 260));
+      }
+    }
+
+    &[data-variant="lined"] col[data-tone] {
+      background: none;
+    }
+    &[data-variant="boxed"] .ws-category-table-table {
+      & col[data-tone] {
+        background: none;
+      }
+      & :is(th, td) {
+        border: 1px solid var(--_ws-ink, var(--card-foreground));
+      }
+    }
+  }
+  @container (max-width: 110mm) {
+    .ws-category-table .ws-category-table-table {
+      font-size: 0.85em;
+
+      & :is(th, td) {
+        padding-inline: 0.35em;
+      }
+      & .ws-gap {
+        min-inline-size: 3.5em;
+      }
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-category-table {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+@media screen {
+  @layer components {
+    /* a table wider than a phone scrolls in its own box; paper has no scroll box */
+    .ws-category-table {
+      overflow-x: auto;
+    }
+  }
+}
+
+/* ── components/ws-choice/ws-choice.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-choice),
+  :where(.ws-choice) *,
+  :where(.ws-choice) *::before,
+  :where(.ws-choice) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Choice: one option to tick - a native checkbox or radio in a <label>, drawn as the box or circle a
+     printed sheet has. A ticked box shows a cross (a learner on screen, a print shows it empty); data-example
+     crosses it for the solved first item; data-correct marks the key, which an ancestor with
+     data-answers="shown" crosses in the solution colour. Variants: box (default), circle, pill (an option
+     inside a sentence, in a shaded box) and syllable (a first reader's large circle with large text). -- */
+  .ws-choice {
+    --_ws-cross:
+      linear-gradient(
+        45deg,
+        transparent calc(50% - 0.075em),
+        currentColor calc(50% - 0.075em) calc(50% + 0.075em),
+        transparent calc(50% + 0.075em)
+      ),
+      linear-gradient(
+        -45deg,
+        transparent calc(50% - 0.075em),
+        currentColor calc(50% - 0.075em) calc(50% + 0.075em),
+        transparent calc(50% + 0.075em)
+      );
+
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    line-height: 1.35;
+    cursor: pointer;
+
+    & > input {
+      appearance: none;
+      flex: none;
+      inline-size: 1em;
+      block-size: 1em;
+      margin: 0;
+      border: 1.2px solid var(--_ws-ink, var(--card-foreground));
+      border-radius: 2px;
+      background: var(--card) no-repeat center / 100% 100%;
+      color: var(--_ws-ink, var(--card-foreground));
+      cursor: pointer;
+      translate: 0 0.14em;
+
+      &:checked {
+        background-image: var(--_ws-cross);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+      &:disabled {
+        cursor: default;
+      }
+    }
+    &[data-example] > input {
+      background-image: var(--_ws-cross);
+      color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+    }
+
+    &[data-variant="circle"] > input {
+      border-radius: 50%;
+    }
+    &[data-variant="pill"] {
+      padding: 0.05em 0.5em 0.1em 0.4em;
+      border-radius: 3px;
+      background: var(--_ws-chip, var(--muted));
+    }
+    /* a first reader: a large grey circle, large text, the example crossed in red */
+    &[data-variant="syllable"] {
+      align-items: center;
+      gap: 0.5em;
+      font-size: 1.7em;
+      line-height: 1.15;
+
+      & > input {
+        inline-size: 1.05em;
+        block-size: 1.05em;
+        border: 1.5px solid var(--_ws-muted, var(--muted-foreground));
+        border-radius: 50%;
+        translate: none;
+      }
+      &[data-example] > input {
+        color: var(--_ws-mark, var(--destructive));
+        background-size: 125% 125%;
+      }
+    }
+
+    &[data-size="sm"] {
+      font-size: 0.9em;
+    }
+    &[data-size="lg"] {
+      font-size: 1.2em;
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-choice[data-correct]:not([data-example]) > input {
+    background-image: var(--_ws-cross);
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    border-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-choice > input {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background-color: Canvas;
+      color: CanvasText;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-choice[data-variant="syllable"] > input {
+      border-color: var(--card-foreground);
+    }
+  }
+}
+
+/* ── components/ws-choice-list/ws-choice-list.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-choice-list),
+  :where(.ws-choice-list) *,
+  :where(.ws-choice-list) *::before,
+  :where(.ws-choice-list) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Choice list: multiple choice - numbered questions, each with its options (ws-choice). Variants: stacked
+     (default: the options under the question), row (the options side by side), columns (two columns of
+     questions - a test page) and inline (the options sit inside the sentence: "Der Bundespräsident wird [ ] von
+     der Bundesversammlung [ ] vom Volk gewählt."). data-multi on an item announces several right answers. -- */
+  .ws-choice-list {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-choice-list-items {
+      display: grid;
+      gap: 0.8em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: ws-choice-list;
+
+      & > li {
+        counter-increment: ws-choice-list;
+        break-inside: avoid;
+      }
+    }
+    & .ws-choice-list-question {
+      margin: 0 0 0.3em;
+      font-weight: 600;
+      text-wrap: pretty;
+
+      &::before {
+        content: counter(ws-choice-list) ".";
+        display: inline-block;
+        min-inline-size: 1.6em;
+      }
+    }
+    & .ws-choice-list-options {
+      display: grid;
+      gap: 0.25em;
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0 0 0 1.6em;
+      border: 0;
+    }
+
+    &[data-variant="row"] .ws-choice-list-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3em 1.6em;
+    }
+    &[data-variant="columns"] .ws-choice-list-items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9em 1.8em;
+    }
+    &[data-variant="inline"] .ws-choice-list-items {
+      gap: 0.45em;
+
+      & > li {
+        padding-inline-start: 1.6em;
+        line-height: 2;
+        text-indent: -1.6em;
+
+        &::before {
+          content: counter(ws-choice-list) ".";
+          display: inline-block;
+          min-inline-size: 1.6em;
+          text-indent: 0;
+        }
+      }
+      & .ws-choice {
+        text-indent: 0;
+      }
+    }
+  }
+  @container (max-width: 110mm) {
+    .ws-choice-list[data-variant="columns"] .ws-choice-list-items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* ── components/ws-draw-grid/ws-draw-grid.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-draw-grid),
+  :where(.ws-draw-grid) *,
+  :where(.ws-draw-grid) *::before,
+  :where(.ws-draw-grid) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Draw grid: draw what a sentence asks for ("Male ein Ei.") - a grid of empty cells, the prompt at the top of
+     each. data-columns 2 (default) or 3; data-size the cell height (sm 35mm, md 55mm default, lg 80mm).
+     Variants: grid (default: one ruled table of cells), cards (separate rounded cards) and label (each cell ends
+     in a writing line - draw, then write the word). -- */
+  .ws-draw-grid {
+    --_ws-cell: 55mm;
+
+    break-inside: avoid;
+
+    & .ws-draw-grid-cells {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      margin: 0;
+      padding: 1px;
+      list-style: none;
+      background: var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 40%, transparent));
+
+      & > li {
+        display: flex;
+        flex-direction: column;
+        min-block-size: var(--_ws-cell);
+        padding: 0.5em 0.8em;
+        background: var(--card);
+        break-inside: avoid;
+      }
+    }
+    & .ws-draw-grid-prompt {
+      margin: 0;
+      font-size: 1.3em;
+      text-align: center;
+    }
+    & .ws-write-lines {
+      margin-block: auto 0;
+    }
+
+    &[data-columns="3"] .ws-draw-grid-cells {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    &[data-variant="cards"] .ws-draw-grid-cells {
+      gap: 0.8em;
+      padding: 0;
+      background: none;
+
+      & > li {
+        border: 1.5px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 45%, transparent));
+        border-radius: var(--_ws-radius, var(--radius-lg));
+      }
+    }
+
+    &[data-size="sm"] {
+      --_ws-cell: 35mm;
+    }
+    &[data-size="lg"] {
+      --_ws-cell: 80mm;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-draw-grid .ws-draw-grid-cells {
+      background: CanvasText;
+    }
+  }
+}
+
+/* ── components/ws-face-scale/ws-face-scale.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-face-scale),
+  :where(.ws-face-scale) *,
+  :where(.ws-face-scale) *::before,
+  :where(.ws-face-scale) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Face scale: a learner's self-assessment of one can-do statement - three radios drawn as faces (good,
+     so-so, not yet) or as traffic lights. Native radios in labels: on screen the learner picks one, the print
+     shows three empty faces. The faces are CSS (border, two radial-gradient eyes, a border-arc mouth). -- */
+  .ws-face-scale {
+    display: inline-flex;
+    gap: 0.3em;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    vertical-align: middle;
+
+    & > label {
+      position: relative;
+      display: inline-grid;
+      cursor: pointer;
+    }
+    & input {
+      appearance: none;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    & .ws-face {
+      position: relative;
+      display: block;
+      inline-size: 1.3em;
+      block-size: 1.3em;
+      border: 1.3px solid var(--_ws-ink, var(--card-foreground));
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 38%, var(--_ws-ink, var(--card-foreground)) 0 0.075em, transparent 0.085em),
+        radial-gradient(circle at 66% 38%, var(--_ws-ink, var(--card-foreground)) 0 0.075em, transparent 0.085em);
+      pointer-events: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 28%;
+        inset-block-start: 52%;
+        block-size: 20%;
+        border: 0 solid var(--_ws-ink, var(--card-foreground));
+      }
+      &[data-face="good"]::after {
+        border-block-end-width: 1.3px;
+        border-radius: 0 0 50% 50% / 0 0 100% 100%;
+      }
+      &[data-face="ok"]::after {
+        inset-block-start: 62%;
+        block-size: 0;
+        border-block-start-width: 1.3px;
+      }
+      &[data-face="bad"]::after {
+        inset-block-start: 60%;
+        border-block-start-width: 1.3px;
+        border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      }
+    }
+    & input:checked + .ws-face {
+      background-color: color-mix(in oklch, var(--_ws-accent, var(--primary)) 22%, transparent);
+    }
+    & label:has(> input:focus-visible) .ws-face {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    /* traffic lights: three coloured dots */
+    &[data-variant="traffic"] .ws-face {
+      border-color: transparent;
+      background: light-dark(oklch(0.72 0.17 145), oklch(0.7 0.15 145));
+
+      &::after {
+        content: none;
+      }
+      &[data-face="ok"] {
+        background: light-dark(oklch(0.85 0.16 90), oklch(0.78 0.14 90));
+      }
+      &[data-face="bad"] {
+        background: light-dark(oklch(0.64 0.2 27), oklch(0.66 0.17 27));
+      }
+    }
+    &[data-variant="traffic"] input:checked + .ws-face {
+      border-color: var(--_ws-ink, var(--card-foreground));
+      box-shadow: 0 0 0 2px var(--card) inset;
+    }
+
+    &[data-size="sm"] {
+      font-size: 0.85em;
+    }
+    &[data-size="lg"] {
+      font-size: 1.3em;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-face-scale[data-variant="traffic"] {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-face-scale .ws-face {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background:
+        radial-gradient(circle at 34% 38%, CanvasText 0 0.075em, transparent 0.085em),
+        radial-gradient(circle at 66% 38%, CanvasText 0 0.075em, transparent 0.085em), Canvas;
+    }
+    .ws-face-scale .ws-face::after {
+      border-color: CanvasText;
+    }
+    .ws-face-scale input:checked + .ws-face {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+
+/* ── components/ws-gap/ws-gap.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-gap),
+  :where(.ws-gap) *,
+  :where(.ws-gap) *::before,
+  :where(.ws-gap) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Gap: one blank in a sentence, a table cell or a list. It carries its own answer (data-solution) and is
+     as wide as that answer plus room for handwriting: an invisible copy of the solution in the widest face it
+     will print in (bold) reserves the width, so the answer key never overflows the line. data-example writes
+     the solution by hand (the first item, solved for the learner); an ancestor with data-answers="shown"
+     prints every solution in the solution colour. data-size sets the minimum: sm (a short word), md (default),
+     lg, xl, end (a word ending: "trink[e]"). -- */
+  .ws-gap {
+    position: relative;
+    display: inline-block;
+    min-inline-size: 7em;
+    padding-inline: 0.45em;
+    border-block-end: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+    color: inherit;
+    line-height: 1.15;
+    text-align: center;
+    text-indent: 0;
+    vertical-align: baseline;
+    white-space: nowrap;
+
+    /* the reserve: the solution, invisible, bold - the widest face it can print in */
+    &[data-solution]::before {
+      content: attr(data-solution);
+      visibility: hidden;
+      font-weight: 700;
+      padding-inline: 0.2em;
+    }
+    /* a gap without a solution still has its height */
+    &:not([data-solution])::before {
+      content: "\00a0";
+    }
+    /* the printed answer lies exactly over the reserve: same padding, same line height, same baseline */
+    &::after {
+      position: absolute;
+      inset: 0;
+      padding: inherit;
+      line-height: inherit;
+      text-align: center;
+      white-space: nowrap;
+    }
+    &[data-example]::after {
+      content: attr(data-solution);
+      color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+      font-size: 1.1em;
+    }
+
+    &[data-variant="box"] {
+      padding-block: 0.12em;
+      border: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      border-radius: 3px;
+    }
+    &[data-variant="dotted"] {
+      border-block-end-style: dotted;
+      border-block-end-width: 1.5px;
+    }
+    &[data-variant="shade"] {
+      padding-block: 0.1em;
+      border: 0;
+      border-radius: 3px;
+      background: var(--_ws-chip, var(--muted));
+    }
+
+    &[data-size="sm"] {
+      min-inline-size: 3em;
+    }
+    &[data-size="md"] {
+      min-inline-size: 7em;
+    }
+    &[data-size="lg"] {
+      min-inline-size: 12em;
+    }
+    &[data-size="xl"] {
+      min-inline-size: 18em;
+    }
+    &[data-size="end"] {
+      min-inline-size: 1.6em;
+      margin: 0;
+      padding-inline: 0.1em;
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-gap[data-solution]:not([data-example])::after {
+    content: attr(data-solution);
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    font-weight: 700;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-gap {
+      border-color: CanvasText;
+    }
+    .ws-gap::after {
+      color: CanvasText;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-gap {
+      border-color: var(--card-foreground);
+    }
+  }
+}
+
+/* ── components/ws-gap-text/ws-gap-text.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-gap-text),
+  :where(.ws-gap-text) *,
+  :where(.ws-gap-text) *::before,
+  :where(.ws-gap-text) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Gap text: a whole fill-in exercise - task head, an optional word bank, then the text with gaps. Variants:
+     prose (default: running text), sentences (numbered sentences), hint (each line starts with the gap and gives
+     the base form in brackets: "____ (Mann) schreibt einen Brief.") and dialogue (speaker | line rows). An
+     optional example line (.ws-gap-text-example) shows the solved model: "Beispiel: ____ / Der Mann ...". The
+     generous line height leaves room for handwriting. -- */
+  .ws-gap-text {
+    break-inside: avoid;
+
+    & .ws-gap-text-body {
+      margin: 0;
+      line-height: 2.05;
+      text-wrap: pretty;
+    }
+    & .ws-gap-text-body + .ws-gap-text-body {
+      margin-block-start: 0.4em;
+    }
+    & .ws-gap-text-items {
+      display: grid;
+      gap: 0.35em;
+      margin: 0;
+      padding-inline-start: 1.7em;
+      line-height: 1.95;
+
+      & > li {
+        padding-inline-start: 0.2em;
+      }
+      & > li::marker {
+        font-weight: 600;
+      }
+    }
+    & .ws-gap-text-example {
+      margin: 0 0 0.6em;
+      line-height: 1.95;
+    }
+    & .ws-gap-text-example-label {
+      margin-inline-end: 0.4em;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    & .ws-gap-text-dialogue {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      gap: 0.3em 1em;
+      margin: 0;
+      line-height: 1.95;
+
+      & dt {
+        font-weight: 700;
+      }
+      & dd {
+        margin: 0;
+      }
+    }
+
+    /* "____ (Frau) spielt mit den Kindern." - the gap leads, no numbers */
+    &[data-variant="hint"] .ws-gap-text-items {
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        padding: 0;
+      }
+    }
+    & .ws-gap-text-hint {
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+    &[data-variant="hint"] .ws-gap-text-hint {
+      color: inherit;
+    }
+  }
+}
+
+/* ── components/ws-grammar/ws-grammar.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-grammar),
+  :where(.ws-grammar) *,
+  :where(.ws-grammar) *::before,
+  :where(.ws-grammar) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Grammar: a rule with its examples - the explanation, then example sentences in bold, each with an
+     optional gloss in italics (a translation, a paraphrase). An optional ws-track in the first column links the
+     recording. Variants: plain (default: a textbook explanation), boxed (a tinted "Merke" box) and table (a
+     paradigm table under the explanation: der / die / das, ich / du / er ...). -- */
+  .ws-grammar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 1.2em;
+    break-inside: avoid;
+
+    &:has(> .ws-track) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    & > .ws-track {
+      grid-row: 1 / span 2;
+      align-self: start;
+      margin-block-start: 0.6em;
+    }
+    & .ws-grammar-body {
+      min-inline-size: 0;
+
+      & > p {
+        margin: 0 0 0.4em;
+        text-wrap: pretty;
+      }
+    }
+    & .ws-grammar-examples {
+      margin: 0;
+      padding-inline-start: 1.4em;
+
+      & > li {
+        margin-block: 0.3em;
+      }
+      & b {
+        font-weight: 700;
+      }
+    }
+    & .ws-grammar-gloss {
+      display: block;
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-style: italic;
+    }
+    & .ws-grammar-table {
+      margin-block-start: 0.5em;
+      border-collapse: collapse;
+
+      & :is(th, td) {
+        padding: 0.3em 1em 0.3em 0;
+        border-block-end: 1px solid var(--border);
+        text-align: start;
+      }
+      & th {
+        font-weight: 650;
+      }
+      & thead th {
+        border-block-end: 1.5px solid var(--_ws-ink, var(--card-foreground));
+      }
+    }
+
+    &[data-variant="boxed"] {
+      padding: 0.8em 1.1em;
+      border-inline-start: 4px solid var(--_ws-accent, var(--primary));
+      border-radius: 0 var(--_ws-radius, var(--radius-md)) var(--_ws-radius, var(--radius-md)) 0;
+      background: var(--_ws-info, var(--muted));
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-grammar[data-variant="boxed"] {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+@media screen {
+  @layer components {
+    /* a table wider than a phone scrolls in its own box; paper has no scroll box */
+    .ws-grammar .ws-grammar-body {
+      overflow-x: auto;
+    }
+  }
+}
+
+/* ── components/ws-matching/ws-matching.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-matching),
+  :where(.ws-matching) *,
+  :where(.ws-matching) *::before,
+  :where(.ws-matching) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Matching: connect the items of two lists - terms and explanations, pictures and words, the same word
+     twice. Both lists stay lists in the DOM (left first, then right) and lay out as one grid: the lists are
+     display: contents, so their items share rows and a long item never pushes its row out of line
+     (grid-auto-flow: dense fills the left and the right column from the first row).
+
+     Variants: list (default: framed items, dots at the inner edges, an answer row of boxes below), cards (a first
+     reader: pictures and word cards, no frames, a wide gutter to draw the line in; an optional
+     .ws-matching-example SVG draws the solved first line) and across (the lists as two rows, top and bottom).
+     The answer row (.ws-matching-answers) holds ws-answer-box per left item; in the cards variant the key sits on
+     the left items (data-key) and an ancestor with data-answers="shown" prints it beside them. -- */
+  .ws-matching {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-matching-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 16mm minmax(0, 1fr);
+      grid-auto-flow: row dense;
+      row-gap: 0.55em;
+      margin: 0 0 0.7em;
+    }
+    & > .ws-picture {
+      margin-block-end: 0.9em;
+    }
+    & .ws-matching-left,
+    & .ws-matching-right {
+      display: contents;
+    }
+    & .ws-matching-left > li {
+      grid-column: 1;
+    }
+    & .ws-matching-right > li {
+      grid-column: 3;
+    }
+    & :is(.ws-matching-left, .ws-matching-right) > li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.6em;
+      min-block-size: 2.3em;
+      padding: 0.3em 0.8em;
+      border: 1px solid var(--border);
+      border-radius: var(--_ws-radius, var(--radius-md));
+      background: var(--card);
+      text-wrap: pretty;
+    }
+    & .ws-matching-key {
+      flex: none;
+      color: var(--_ws-accent, var(--primary));
+      font-weight: 700;
+    }
+    & .ws-matching-left .ws-matching-key::after {
+      content: ".";
+    }
+    & .ws-matching-right .ws-matching-key::after {
+      content: ")";
+    }
+    /* the dots to draw the line between */
+    & .ws-matching-left > li::after,
+    & .ws-matching-right > li::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 50%;
+      inline-size: 0.6em;
+      block-size: 0.6em;
+      border-radius: 50%;
+      background: var(--_ws-ink, var(--card-foreground));
+      translate: 0 -50%;
+    }
+    & .ws-matching-left > li::after {
+      inset-inline-end: -0.3em;
+    }
+    & .ws-matching-right > li::before {
+      inset-inline-start: -0.3em;
+    }
+    & .ws-matching-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45em 1.4em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+        font-weight: 600;
+      }
+    }
+
+    /* a first reader: pictures and word cards, a wide gutter, the example line */
+    &[data-variant="cards"] {
+      & .ws-matching-columns {
+        grid-template-columns: minmax(0, 1fr) minmax(14mm, 30mm) minmax(0, 1fr);
+        row-gap: 0.9em;
+      }
+      & :is(.ws-matching-left, .ws-matching-right) > li {
+        gap: 1em;
+        padding: 0;
+        border: 0;
+        background: none;
+      }
+      & .ws-matching-left > li {
+        justify-content: flex-end;
+      }
+      & .ws-matching-left > li::after,
+      & .ws-matching-right > li::before {
+        content: none;
+      }
+      & .ws-matching-left .ws-picture {
+        inline-size: 4.2em;
+        margin-inline-end: auto;
+      }
+    }
+    & .ws-matching-example {
+      grid-column: 2;
+      inline-size: 100%;
+      block-size: 100%;
+      overflow: visible;
+      pointer-events: none;
+
+      & path {
+        fill: none;
+        stroke: var(--_ws-mark, var(--destructive));
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+      }
+    }
+
+    /* the lists as two rows: terms on top, explanations below */
+    &[data-variant="across"] {
+      & .ws-matching-columns {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto 12mm auto;
+      }
+      & .ws-matching-left,
+      & .ws-matching-right {
+        display: grid;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+        gap: 0.6em;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      & .ws-matching-left {
+        grid-row: 1;
+      }
+      & .ws-matching-right {
+        grid-row: 3;
+      }
+      & :is(.ws-matching-left, .ws-matching-right) > li {
+        grid-column: auto;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+      & .ws-matching-left > li::after {
+        inset-block: auto -0.3em;
+        inset-inline: 50% auto;
+        translate: -50% 0;
+      }
+      & .ws-matching-right > li::before {
+        inset-block-start: -0.3em;
+        inset-inline-start: 50%;
+        translate: -50% 0;
+      }
+    }
+  }
+
+  /* the key in cards: the partner's word in the gutter, beside the item - it never takes room from the picture */
+  :where([data-answers="shown"]) .ws-matching[data-variant="cards"] .ws-matching-left > li[data-key]::after {
+    content: "→ " attr(data-key);
+    inset-block-start: auto;
+    inset-block-end: -0.2em;
+    inset-inline-start: 100%;
+    inline-size: auto;
+    block-size: auto;
+    margin-inline-start: 0.4em;
+    border-radius: 0;
+    background: none;
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    font-size: 0.6em;
+    font-weight: 700;
+    white-space: nowrap;
+    translate: none;
+  }
+  @container (max-width: 110mm) {
+    .ws-matching:not([data-variant="cards"], [data-variant="across"]) .ws-matching-columns {
+      grid-template-columns: minmax(0, 5fr) 9mm minmax(0, 6fr);
+    }
+    .ws-matching :is(.ws-matching-left, .ws-matching-right) > li {
+      gap: 0.4em;
+      padding-inline: 0.6em;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+    .ws-matching[data-variant="cards"] .ws-matching-columns {
+      grid-template-columns: minmax(0, 1fr) 12mm minmax(0, 1fr);
+    }
+    .ws-matching[data-variant="cards"] .ws-word-card {
+      min-inline-size: 0;
+      padding-inline: 0.5em;
+      font-size: 1.1em;
+      overflow-wrap: normal;
+      hyphens: manual;
+    }
+    .ws-matching[data-variant="cards"] .ws-matching-left .ws-picture {
+      inline-size: 2.6em;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-matching :is(.ws-matching-left, .ws-matching-right) > li {
+      border-color: CanvasText;
+    }
+    .ws-matching .ws-matching-left > li::after,
+    .ws-matching .ws-matching-right > li::before {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    .ws-matching .ws-matching-example path {
+      stroke: CanvasText;
+    }
+  }
+}
+
+/* ── components/ws-model-answer/ws-model-answer.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-model-answer),
+  :where(.ws-model-answer) *,
+  :where(.ws-model-answer) *::before,
+  :where(.ws-model-answer) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Model answer: the solution of an open task (a text to write, a sentence to explain). Hidden on the
+     learner's sheet; an ancestor with data-answers="shown" prints it. Variants: bar (default: a solution-colour
+     bar), boxed (a "Lösung:" pill above the lines) and key (always visible - an answer key printed at the end
+     of the sheet itself, as a photocopied grammar sheet has it). -- */
+  .ws-model-answer {
+    display: none;
+    margin: 0.4em 0 0.8em;
+    padding: 0.5em 1em;
+    border-inline-start: 3px solid var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    break-inside: avoid;
+
+    & > * {
+      margin: 0;
+    }
+    & > * + * {
+      margin-block-start: 0.35em;
+    }
+    & .ws-model-answer-title {
+      font-weight: 700;
+    }
+
+    &[data-variant="boxed"] {
+      padding: 0;
+      border: 0;
+      color: inherit;
+
+      & .ws-model-answer-title {
+        display: inline-block;
+        margin-block-end: 0.4em;
+        padding: 0.05em 0.6em;
+        border: 1.5px solid var(--_ws-ink, var(--card-foreground));
+        border-radius: 0.5em;
+      }
+    }
+    &[data-variant="key"] {
+      display: block;
+      padding: 0;
+      border: 0;
+      color: inherit;
+
+      & .ws-model-answer-title {
+        display: inline-block;
+        padding: 0.05em 0.6em;
+        border: 1.5px solid var(--_ws-ink, var(--card-foreground));
+        border-radius: 0.5em;
+      }
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-model-answer {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-model-answer {
+      border-color: CanvasText;
+      color: CanvasText;
+    }
+  }
+}
+
+/* ── components/ws-note/ws-note.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-note),
+  :where(.ws-note) *,
+  :where(.ws-note) *::before,
+  :where(.ws-note) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Note: one supporting box - the fact a task needs (info: a folded corner and an "Info" pill), a learning
+     strategy (tip: a tilted note with a red tag), a rule to remember (rule: a bar and a heading) or a learner's
+     handwritten notes (hand). The label is markup (.ws-note-label), so it follows the sheet's language. -- */
+  .ws-note {
+    position: relative;
+    margin: 0 0 0.8em;
+    padding: 0.75em 1em;
+    background: linear-gradient(225deg, transparent 0.9em, var(--_ws-info, var(--muted)) 0.9em);
+    color: var(--_ws-ink, var(--card-foreground));
+    font-size: 0.93em;
+    break-inside: avoid;
+
+    & > :is(p, ul, ol) {
+      margin: 0;
+    }
+    & > :is(p, ul, ol) + :is(p, ul, ol) {
+      margin-block-start: 0.4em;
+    }
+    & .ws-note-label {
+      float: inline-end;
+      margin: -0.15em 1.2em 0.3em 0.8em;
+      padding: 0 0.5em;
+      border-radius: 999px;
+      background: color-mix(in oklch, var(--_ws-accent, var(--primary)) 14%, transparent);
+      color: var(--_ws-accent, var(--primary));
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+
+    /* a tilted note with a red tag */
+    &[data-variant="tip"] {
+      margin-inline: 0.4em;
+      padding: 1em 1.1em 0.8em;
+      background: var(--card);
+      box-shadow: var(--shadow-md);
+      rotate: -0.8deg;
+
+      & .ws-note-label {
+        position: absolute;
+        inset-block-start: -0.75em;
+        inset-inline-end: 1em;
+        float: none;
+        margin: 0;
+        border-radius: 0;
+        background: var(--_ws-mark, var(--destructive));
+        color: var(--card);
+        rotate: 4deg;
+      }
+    }
+    /* a rule to remember: a bar, the label as its heading */
+    &[data-variant="rule"] {
+      border-inline-start: 4px solid var(--_ws-ink, var(--card-foreground));
+      border-radius: 0 var(--_ws-radius, var(--radius-sm)) var(--_ws-radius, var(--radius-sm)) 0;
+      background: var(--_ws-info, var(--muted));
+
+      & .ws-note-label {
+        display: block;
+        float: none;
+        margin: 0 0 0.3em;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font-size: 1em;
+      }
+    }
+    /* a learner's notes in group work: handwriting on paper */
+    &[data-variant="hand"] {
+      margin-inline: 0.4em;
+      background: var(--_ws-paper, var(--muted));
+      color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+      font-size: 1em;
+      box-shadow: var(--shadow-sm);
+      rotate: 0.6deg;
+
+      & .ws-note-label {
+        color: inherit;
+        background: none;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @layer components {
+    .ws-note:is([data-variant="tip"], [data-variant="hand"]) {
+      rotate: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-note {
+      border: 1px solid CanvasText;
+    }
+    .ws-note .ws-note-label {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-note .ws-note-label {
+      color: var(--card-foreground);
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    /* a shadow prints as a grey box in some viewers: paper gets an edge instead */
+    .ws-note[data-variant] {
+      box-shadow: none;
+    }
+    .ws-note[data-variant="tip"] {
+      border: 1px solid var(--border);
+    }
+  }
+}
+
+/* ── components/ws-ordering/ws-ordering.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-ordering),
+  :where(.ws-ordering) *,
+  :where(.ws-ordering) *::before,
+  :where(.ws-ordering) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Ordering: put events or steps in order - lettered sentences (A-F) in scrambled order. Variants: boxes
+     (default: an answer row "1. [B] 2. [ ] ..." below - write the letters) and numbered (a box before every
+     sentence - write its position). The key is ws-answer-box data-key. -- */
+  .ws-ordering {
+    break-inside: avoid;
+
+    & .ws-ordering-items {
+      display: grid;
+      gap: 0.35em;
+      margin: 0 0 0.7em;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        grid-template-columns: 1.7em minmax(0, 1fr);
+        align-items: baseline;
+        text-wrap: pretty;
+      }
+    }
+    & .ws-ordering-label {
+      color: var(--_ws-accent, var(--primary));
+      font-weight: 700;
+    }
+    & .ws-ordering-answers {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45em 1.4em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35em;
+        font-weight: 600;
+      }
+    }
+
+    &[data-variant="numbered"] .ws-ordering-items > li {
+      grid-template-columns: 2.4em 1.7em minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+}
+
+/* ── components/ws-page-footer/ws-page-footer.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-page-footer),
+  :where(.ws-page-footer) *,
+  :where(.ws-page-footer) *::before,
+  :where(.ws-page-footer) *::after,
+  .ws-page-footer::before,
+  .ws-page-footer::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Page footer: the foot of a textbook or practice-book page - the topic, an optional note (a link to the
+     grammar, the solutions) and the page number, optionally also in words (zweiundvierzig). An empty
+     .ws-page-number counts the pages of a workbook; a number in the markup is printed as written.
+
+     The number sits at the outer edge: last on a right page (and on a page without a side), first on a left page
+     (data-page="left" on the sheet, data-side="left" on the footer). Variants: line (default: a rule), circle (the
+     number in a disc on a dotted rule), corner (a quarter disc in the outer corner), tab (a tab that rises from the
+     bottom edge), band (a full bar), wave (a bar with a wavy edge), ruler (a centimetre scale, true to size on
+     paper), pencil (a pencil that points at the number), dogear (a folded corner) and trail (the pages of the unit
+     as stepping stones). data-tone picks the unit's colour. -- */
+  .ws-page-footer {
+    --_ws-foot-ink: var(--_ws-ink, var(--card-foreground));
+    --_ws-foot-accent: var(--_ws-accent, var(--primary));
+    --_ws-foot-pad: var(--_ws-margin, 1.1em);
+    --_ws-foot-flip: 1;
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 0.35em 0.9em;
+    margin: 0;
+    padding: 0.6em var(--_ws-foot-pad) 0.95em;
+    color: var(--_ws-foot-ink);
+    font-size: 0.85em;
+    line-height: 1.25;
+    break-before: avoid;
+    break-inside: avoid;
+
+    &[data-tone] {
+      --_ws-foot-accent: light-dark(oklch(0.48 0.12 var(--_ws-hue, 215)), oklch(0.8 0.1 var(--_ws-hue, 215)));
+    }
+    &[data-tone="teal"] {
+      --_ws-hue: 200;
+    }
+    &[data-tone="blue"] {
+      --_ws-hue: 255;
+    }
+    &[data-tone="violet"] {
+      --_ws-hue: 295;
+    }
+    &[data-tone="rose"] {
+      --_ws-hue: 0;
+    }
+    &[data-tone="red"] {
+      --_ws-hue: 27;
+    }
+    &[data-tone="orange"] {
+      --_ws-hue: 50;
+    }
+    &[data-tone="green"] {
+      --_ws-hue: 145;
+    }
+
+    & > p {
+      margin: 0;
+    }
+    & .ws-page-footer-topic {
+      min-inline-size: 0;
+      margin-inline-end: auto;
+      font-weight: 600;
+    }
+    & .ws-page-footer-note {
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-size: 0.92em;
+    }
+    & .ws-page-number-words {
+      color: var(--_ws-foot-accent);
+      font-style: italic;
+    }
+    & .ws-page-number {
+      flex: none;
+      min-inline-size: 1.4em;
+      font-size: 1.35em;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      text-align: center;
+
+      &:empty::before {
+        content: counter(ws-page);
+      }
+    }
+
+    /* line: a rule above */
+    &:where(:not([data-variant]), [data-variant="line"])::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: var(--_ws-foot-pad);
+      border-block-start: 1px solid var(--_ws-foot-accent);
+    }
+
+    /* circle: the number in a disc on a dotted rule, the texts below it */
+    &[data-variant="circle"] {
+      padding-block-start: 1.9em;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 1.05em;
+        inset-inline: var(--_ws-foot-pad);
+        block-size: 6px;
+        background: radial-gradient(circle, var(--_ws-dots, var(--_ws-foot-accent)) 0 1.5px, transparent 2px) 0 50% /
+          9px 6px repeat-x;
+      }
+      & .ws-page-number {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 50%;
+        display: grid;
+        place-items: center;
+        min-inline-size: 2.1em;
+        block-size: 2.1em;
+        border: 0.25em solid var(--card);
+        border-radius: 50%;
+        background: var(--_ws-foot-accent);
+        color: var(--card);
+        font-size: 1.25em;
+        translate: -50% 0;
+      }
+    }
+
+    /* corner: a quarter disc with a pale ring in the outer corner */
+    &[data-variant="corner"] {
+      min-block-size: 5em;
+      align-items: flex-end;
+
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        inline-size: 5.4em;
+        block-size: 5.4em;
+        border-start-start-radius: 100%;
+        background: radial-gradient(
+          circle at var(--_ws-foot-outer, 100%) 100%,
+          var(--_ws-foot-accent) 0 4.2em,
+          color-mix(in oklab, var(--_ws-foot-accent) 28%, transparent) 4.25em
+        );
+      }
+      & .ws-page-number {
+        position: absolute;
+        inset-block-end: 0.65em;
+        inset-inline-end: 0.5em;
+        color: var(--card);
+        font-size: 1.6em;
+      }
+      &:where(:not([data-side="left"])) {
+        padding-inline-end: 6.6em;
+      }
+    }
+
+    /* tab: a tab that rises from the bottom edge */
+    &[data-variant="tab"] {
+      align-items: flex-end;
+      padding-block-end: 0;
+
+      & > p:not(.ws-page-number) {
+        padding-block-end: 0.95em;
+      }
+      & .ws-page-number {
+        min-inline-size: 2.6em;
+        padding: 0.55em 0.5em 0.8em;
+        border-radius: 0.4em 0.4em 0 0;
+        background: var(--_ws-foot-accent);
+        color: var(--card);
+      }
+    }
+
+    /* band: a full bar, the number on paper */
+    &[data-variant="band"] {
+      padding-block: 0.55em;
+      background: var(--_ws-foot-accent);
+      color: var(--card);
+
+      & .ws-page-footer-note,
+      & .ws-page-number-words {
+        color: inherit;
+      }
+      & .ws-page-number {
+        min-inline-size: 2em;
+        padding: 0.25em 0.4em;
+        border-radius: 3px;
+        background: var(--card);
+        color: var(--_ws-foot-accent);
+      }
+    }
+
+    /* wave: a bar that starts in two waves */
+    &[data-variant="wave"] {
+      padding-block: 2em 0.7em;
+      color: var(--card);
+
+      &::before,
+      &::after {
+        --_ws-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16h120V8C100-2 80-2 60 8S20 18 0 8z'/%3E%3C/svg%3E");
+
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0.7em 0 0;
+        background: var(--_ws-foot-accent);
+        mask:
+          linear-gradient(#000 0 0) 0 100% / 100% calc(100% - 1.15em) no-repeat,
+          var(--_ws-wave) 0 0 / 9em 1.2em repeat-x;
+      }
+      &::after {
+        z-index: -2;
+        inset-block-start: 0;
+        opacity: 0.35;
+        mask-position:
+          0 100%,
+          4em 0;
+      }
+      & .ws-page-footer-note,
+      & .ws-page-number-words {
+        color: inherit;
+      }
+    }
+
+    /* ruler: a centimetre scale; on paper 1cm is 1cm, so a page can ask the learner to measure with it */
+    &[data-variant="ruler"] {
+      --_ws-scale: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200mm' height='9mm' viewBox='0 0 200 9'%3E%3Cdefs%3E%3Cpattern id='m' width='10' height='9' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.1 0v4M1 0v2M2 0v2M3 0v2M4 0v2M5 0v3M6 0v2M7 0v2M8 0v2M9 0v2' stroke='%23000' stroke-width='.2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='200' height='9' fill='url(%23m)'/%3E%3Cg font-family='sans-serif' font-size='3' text-anchor='middle'%3E%3Ctext x='1.1' y='7.6'%3E0%3C/text%3E%3Ctext x='10' y='7.6'%3E1%3C/text%3E%3Ctext x='20' y='7.6'%3E2%3C/text%3E%3Ctext x='30' y='7.6'%3E3%3C/text%3E%3Ctext x='40' y='7.6'%3E4%3C/text%3E%3Ctext x='50' y='7.6'%3E5%3C/text%3E%3Ctext x='60' y='7.6'%3E6%3C/text%3E%3Ctext x='70' y='7.6'%3E7%3C/text%3E%3Ctext x='80' y='7.6'%3E8%3C/text%3E%3Ctext x='90' y='7.6'%3E9%3C/text%3E%3Ctext x='100' y='7.6'%3E10%3C/text%3E%3Ctext x='110' y='7.6'%3E11%3C/text%3E%3Ctext x='120' y='7.6'%3E12%3C/text%3E%3Ctext x='130' y='7.6'%3E13%3C/text%3E%3Ctext x='140' y='7.6'%3E14%3C/text%3E%3Ctext x='150' y='7.6'%3E15%3C/text%3E%3Ctext x='160' y='7.6'%3E16%3C/text%3E%3Ctext x='170' y='7.6'%3E17%3C/text%3E%3Ctext x='180' y='7.6'%3E18%3C/text%3E%3Ctext x='190' y='7.6'%3E19%3C/text%3E%3C/g%3E%3C/svg%3E");
+
+      padding-block-start: calc(9mm + 1em);
+
+      /* the ruler's body, then its scale in ink */
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.2em;
+        inset-inline: var(--_ws-foot-pad);
+        block-size: 9mm;
+      }
+      &::before {
+        z-index: -1;
+        border-radius: 1mm;
+        background: light-dark(oklch(0.94 0.06 95), oklch(0.36 0.045 95));
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--_ws-foot-ink) 35%, transparent);
+      }
+      &::after {
+        margin-inline: 2mm;
+        background: var(--_ws-foot-ink);
+        mask: var(--_ws-scale) 0 0 / 200mm 9mm no-repeat;
+      }
+    }
+
+    /* pencil: it points at the number */
+    &[data-variant="pencil"] {
+      & .ws-page-footer-topic {
+        margin: 0;
+      }
+      & :is(.ws-page-footer-note, .ws-page-number-words, .ws-page-number) {
+        order: 2;
+      }
+      &::before {
+        content: "";
+        order: 1;
+        flex: 1;
+        min-inline-size: 5em;
+        block-size: 0.85em;
+        border-radius: 0.2em 0 0 0.2em;
+        background:
+          linear-gradient(oklch(1 0 0 / 0.35), transparent 35% 65%, oklch(0 0 0 / 0.25)),
+          linear-gradient(
+            90deg,
+            light-dark(oklch(0.78 0.1 10), oklch(0.7 0.1 10)) 0 1em,
+            oklch(0.76 0.01 250) 1em 1.7em,
+            var(--_ws-foot-accent) 1.7em calc(100% - 1.7em),
+            oklch(0.86 0.06 75) calc(100% - 1.7em) calc(100% - 0.55em),
+            oklch(0.28 0 0) calc(100% - 0.55em)
+          );
+        clip-path: polygon(0 0, calc(100% - 1.7em) 0, 100% 50%, calc(100% - 1.7em) 100%, 0 100%);
+        scale: var(--_ws-foot-flip) 1;
+      }
+    }
+
+    /* dogear: the outer corner folded up, the next page under it */
+    &[data-variant="dogear"] {
+      padding-block: 1.6em 1.1em;
+
+      &:where(:not([data-side="left"])) {
+        padding-inline-end: calc(var(--_ws-foot-pad) + 3.6em);
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        inline-size: 4em;
+        block-size: 4em;
+        background: linear-gradient(
+          135deg,
+          color-mix(in oklab, var(--_ws-foot-accent) 30%, var(--card)) 0 30%,
+          color-mix(in oklab, var(--_ws-foot-accent) 62%, var(--card)) 49.5%,
+          light-dark(oklch(0.9 0 0), oklch(0.1 0 0)) 50.5%,
+          var(--background) 66%
+        );
+        border-start-start-radius: 0.5em;
+        box-shadow: -2px -2px 5px -2px color-mix(in oklab, var(--_ws-foot-ink) 35%, transparent);
+        scale: var(--_ws-foot-flip) 1;
+      }
+    }
+
+    /* trail: the pages of the unit as stepping stones, the current one with its number */
+    &[data-variant="trail"] .ws-page-footer-trail {
+      display: flex;
+      align-items: center;
+      gap: 0.35em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        place-items: center;
+        inline-size: 0.75em;
+        block-size: 0.6em;
+        border-radius: 50%;
+        background: color-mix(in oklab, var(--_ws-foot-accent) 35%, transparent);
+        font-size: 1em;
+      }
+      /* the number of another page is read, not shown */
+      & > li:not([aria-current]) {
+        overflow: hidden;
+        text-indent: 300%;
+        white-space: nowrap;
+      }
+      /* a path of stones rises and falls */
+      & > li:nth-child(even) {
+        translate: 0 -0.35em;
+      }
+      & > li[aria-current] {
+        inline-size: auto;
+        min-inline-size: 2.3em;
+        block-size: 2em;
+        padding-inline: 0.4em;
+        background: var(--_ws-foot-accent);
+        color: var(--card);
+        translate: none;
+      }
+    }
+  }
+
+  /* -- a left page mirrors the foot: the number at the left edge, the topic at the right -- */
+  .ws-page-footer:is([data-side="left"], [data-page="left"] > *) {
+    --_ws-foot-flip: -1;
+    --_ws-foot-outer: 0%;
+
+    flex-direction: row-reverse;
+
+    & .ws-page-footer-topic {
+      margin-inline: auto 0;
+    }
+    &[data-variant="corner"] {
+      padding-inline: 6.6em var(--_ws-foot-pad);
+
+      &::after {
+        inset-inline: 0 auto;
+        border-start-start-radius: 0;
+        border-start-end-radius: 100%;
+      }
+      & .ws-page-number {
+        inset-inline: 0.5em auto;
+      }
+    }
+    &[data-variant="dogear"] {
+      padding-inline: calc(var(--_ws-foot-pad) + 3.6em) var(--_ws-foot-pad);
+
+      &::after {
+        inset-inline: 0 auto;
+      }
+    }
+    &[data-variant="pencil"] .ws-page-footer-topic {
+      margin: 0;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-page-footer {
+      print-color-adjust: exact;
+    }
+    /* nothing lies under a printed page */
+    .ws-page-footer[data-variant="dogear"]::after {
+      box-shadow: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-page-footer {
+      border-block-start: 1px solid CanvasText;
+
+      & .ws-page-number,
+      & .ws-page-footer-trail > li[aria-current] {
+        forced-color-adjust: none;
+        background: Canvas;
+        color: CanvasText;
+      }
+      &:not([data-variant="ruler"])::before,
+      &:not([data-variant="ruler"])::after {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-page-footer:not([data-variant="band"], [data-variant="wave"]) .ws-page-footer-note {
+      color: var(--card-foreground);
+    }
+  }
+}
+
+/* ── components/ws-page-header/ws-page-header.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-page-header),
+  :where(.ws-page-header) *,
+  :where(.ws-page-header) *::before,
+  :where(.ws-page-header) *::after,
+  .ws-page-header::before,
+  .ws-page-header::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Page header: the running head of a textbook or practice-book page - the unit (number, optional word), the
+     topic and the section of the book, optionally the steps of the unit with the current one marked. On a book
+     page (.worksheet[data-page]) its art bleeds to the paper edge; alone it fills its own box.
+
+     The unit sits at the outer edge: first on a left page (and on a page without a side), last on a right page
+     (data-page="right" on the sheet, data-side="right" on the header). Variants: line (default: a number square,
+     a rule), band (a full bar, the number in a circle that hangs below it), tab (a bookmark from the top edge),
+     corner (a quarter disc in the outer corner), wave (a bar with a wavy edge), ribbon (a notched ribbon from the
+     outer edge), notebook (spiral binding, a handwritten topic), board (a chalkboard with a ledge) and opener (the
+     first page of a unit: a display number, the title, the goals, a picture). data-tone picks the unit's colour
+     (on the sheet for the whole page, on the header for the header alone). -- */
+  .ws-page-header {
+    --_ws-head-ink: var(--_ws-ink, var(--card-foreground));
+    --_ws-head-accent: var(--_ws-accent, var(--primary));
+    --_ws-head-pad: var(--_ws-margin, 1.1em);
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em 0.75em;
+    margin: 0;
+    padding: 0.85em var(--_ws-head-pad) 0.6em;
+    color: var(--_ws-head-ink);
+    line-height: 1.25;
+    break-after: avoid;
+
+    &[data-tone] {
+      --_ws-head-accent: light-dark(oklch(0.48 0.12 var(--_ws-hue, 215)), oklch(0.8 0.1 var(--_ws-hue, 215)));
+    }
+    &[data-tone="teal"] {
+      --_ws-hue: 200;
+    }
+    &[data-tone="blue"] {
+      --_ws-hue: 255;
+    }
+    &[data-tone="violet"] {
+      --_ws-hue: 295;
+    }
+    &[data-tone="rose"] {
+      --_ws-hue: 0;
+    }
+    &[data-tone="red"] {
+      --_ws-hue: 27;
+    }
+    &[data-tone="orange"] {
+      --_ws-hue: 50;
+    }
+    &[data-tone="green"] {
+      --_ws-hue: 145;
+    }
+
+    & .ws-page-header-unit {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35em;
+      min-inline-size: 1.75em;
+      block-size: 1.75em;
+      padding-inline: 0.4em;
+      border-radius: 3px;
+      background: var(--_ws-head-accent);
+      color: var(--card);
+      font-size: 1.1em;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+
+      & small {
+        font-size: 0.6em;
+        font-weight: 600;
+      }
+    }
+    & .ws-page-header-topic {
+      min-inline-size: 0;
+      margin: 0;
+      font-size: 1.05em;
+      font-weight: 700;
+      text-wrap: balance;
+    }
+    & .ws-page-header-label {
+      margin: 0;
+      margin-inline-start: auto;
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-size: 0.8em;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    /* the steps of the unit (A B C D, Hören Lesen Sprechen): the current one is filled */
+    & .ws-page-header-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3em;
+      margin: 0;
+      margin-inline-start: auto;
+      padding: 0;
+      list-style: none;
+      font-size: 0.8em;
+      font-weight: 650;
+
+      & > li {
+        min-inline-size: 1.9em;
+        padding: 0.15em 0.6em;
+        border: 1.2px solid currentColor;
+        border-radius: 999px;
+        line-height: 1.35;
+        text-align: center;
+      }
+      & > li[aria-current] {
+        border-color: var(--_ws-head-accent);
+        background: var(--_ws-head-accent);
+        color: var(--card);
+      }
+    }
+    & .ws-page-header-label + .ws-page-header-steps {
+      margin-inline-start: 0;
+    }
+
+    /* line: a rule with a heavy start under the unit */
+    &:where(:not([data-variant]), [data-variant="line"])::after {
+      content: "";
+      order: 9;
+      flex: 1 0 100%;
+      block-size: 4px;
+      background:
+        linear-gradient(var(--_ws-head-accent) 0 0) var(--_ws-head-start, 0%) 0 / 3.4em 4px no-repeat,
+        linear-gradient(var(--_ws-head-accent) 0 0) 0 100% / 100% 1px no-repeat;
+    }
+
+    /* band: the number hangs out of the bar */
+    &[data-variant="band"] {
+      margin-block-end: 1.15em;
+      padding-block: 0.55em;
+      background: var(--_ws-head-accent);
+      color: var(--card);
+
+      & .ws-page-header-unit {
+        flex-direction: column;
+        gap: 0.1em;
+        min-inline-size: 2.75em;
+        block-size: 2.75em;
+        margin-block: 0.1em -1.15em;
+        padding: 0;
+        border: 0.2em solid var(--_ws-head-accent);
+        border-radius: 50%;
+        background: var(--card);
+        color: var(--_ws-head-accent);
+        font-size: 1.5em;
+
+        & small {
+          font-size: 0.36em;
+        }
+      }
+      & .ws-page-header-label {
+        color: inherit;
+      }
+      & .ws-page-header-steps > li[aria-current] {
+        border-color: var(--card);
+        background: var(--card);
+        color: var(--_ws-head-accent);
+      }
+    }
+
+    /* tab: a bookmark that hangs from the top edge */
+    &[data-variant="tab"] {
+      align-items: flex-end;
+      padding-block-start: 0;
+
+      & .ws-page-header-unit {
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 0.15em;
+        min-inline-size: 2.2em;
+        block-size: 2.7em;
+        padding: 0 0.35em 0.4em;
+        border-radius: 0 0 0.35em 0.35em;
+        font-size: 1.55em;
+
+        & small {
+          font-size: 0.42em;
+        }
+      }
+    }
+
+    /* corner: a quarter disc with a pale ring in the outer corner */
+    &[data-variant="corner"] {
+      min-block-size: 6em;
+      align-items: flex-start;
+      padding-block-start: 1.1em;
+      padding-inline-start: max(var(--_ws-head-pad), 6.8em);
+
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        inline-size: 6em;
+        block-size: 6em;
+        border-end-end-radius: 100%;
+        background: radial-gradient(
+          circle at var(--_ws-head-start, 0%) 0,
+          var(--_ws-head-accent) 0 4.7em,
+          color-mix(in oklab, var(--_ws-head-accent) 28%, transparent) 4.75em
+        );
+      }
+      & .ws-page-header-unit {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        flex-direction: column;
+        gap: 0.1em;
+        inline-size: 2.2em;
+        block-size: 2.2em;
+        padding: 0;
+        background: none;
+        font-size: 1.8em;
+        line-height: 0.95;
+
+        & small {
+          font-size: 0.4em;
+        }
+      }
+      & .ws-page-header-topic {
+        font-size: 1.2em;
+      }
+    }
+
+    /* wave: a bar that ends in two waves */
+    &[data-variant="wave"] {
+      min-block-size: 5em;
+      align-items: flex-start;
+      padding-block: 0.8em 2.1em;
+      color: var(--card);
+
+      &::before,
+      &::after {
+        --_ws-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0h120v8C100 18 80 18 60 8S20-2 0 8z'/%3E%3C/svg%3E");
+
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0 0 0.75em;
+        background: var(--_ws-head-accent);
+        mask:
+          linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 1.15em) no-repeat,
+          var(--_ws-wave) 0 100% / 9em 1.2em repeat-x;
+      }
+      &::after {
+        z-index: -2;
+        inset-block-end: 0;
+        opacity: 0.35;
+        mask-position:
+          0 0,
+          4em 100%;
+      }
+      & .ws-page-header-unit {
+        border-radius: 50%;
+        background: var(--card);
+        color: var(--_ws-head-accent);
+        padding-inline: 0.2em;
+      }
+      & .ws-page-header-unit:has(> small) {
+        border-radius: 999px;
+        padding-inline: 0.6em;
+      }
+      & .ws-page-header-label {
+        color: inherit;
+      }
+      & .ws-page-header-steps > li[aria-current] {
+        border-color: var(--card);
+        background: var(--card);
+        color: var(--_ws-head-accent);
+      }
+    }
+
+    /* ribbon: the unit and the topic on one ribbon from the outer edge, its end notched */
+    &[data-variant="ribbon"] {
+      column-gap: 0;
+      padding-block-start: 1.1em;
+      padding-inline-start: 0;
+
+      & .ws-page-header-unit {
+        align-self: stretch;
+        block-size: auto;
+        min-inline-size: calc(var(--_ws-head-pad) / 1.1 + 1.6em);
+        padding-inline: 0.5em;
+        border-radius: 0;
+        background: color-mix(in oklab, var(--_ws-head-accent) 82%, black);
+      }
+      & .ws-page-header-topic {
+        padding: 0.4em 2em 0.4em 0.9em;
+        background: var(--_ws-head-accent);
+        color: var(--card);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 0.85em) 50%, 100% 100%, 0 100%);
+      }
+      & .ws-page-header-label {
+        padding-inline-start: 0.75em;
+      }
+    }
+
+    /* notebook: a spiral binding along the top edge, the topic by hand */
+    &[data-variant="notebook"] {
+      padding-block-start: 2.5em;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        block-size: 1.9em;
+        background: color-mix(in oklab, var(--_ws-head-ink) 62%, transparent);
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30'%3E%3Ccircle cx='12' cy='23' r='3.4'/%3E%3Cpath d='M9.2-1C6.6 8 7.4 17 11.4 22.4M13.6-1C11 8 11.8 17 13.6 21.5' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")
+          50% 0 / 1.52em 1.9em round;
+      }
+      & .ws-page-header-unit {
+        border: 1.6px solid var(--_ws-head-accent);
+        border-radius: 48% 52% 45% 55% / 55% 46% 54% 45%;
+        background: none;
+        color: var(--_ws-head-accent);
+        font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+      }
+      & .ws-page-header-topic {
+        font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+        font-size: 1.35em;
+        text-decoration: underline wavy 1.5px var(--_ws-head-accent);
+        text-underline-offset: 0.3em;
+      }
+    }
+
+    /* board: a chalkboard, its ledge below */
+    &[data-variant="board"] {
+      margin: 0.9em var(--_ws-head-pad) 0.4em;
+      padding: 0.7em 1em 0.75em;
+      border: 0.3em solid oklch(0.58 0.07 65);
+      border-block-end-width: 0.6em;
+      border-radius: 4px;
+      background: oklch(0.37 0.045 165) radial-gradient(ellipse at 70% 20%, oklch(1 0 0 / 0.09), transparent 60%);
+      color: oklch(0.97 0.01 110);
+      box-shadow: var(--shadow-sm);
+      font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+
+      & .ws-page-header-unit {
+        border: 2px solid currentColor;
+        border-radius: 52% 48% 55% 45% / 46% 55% 45% 54%;
+        background: none;
+        color: oklch(0.9 0.13 95);
+      }
+      & .ws-page-header-topic {
+        font-size: 1.3em;
+        font-weight: 600;
+      }
+      & .ws-page-header-label {
+        color: inherit;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+      & .ws-page-header-steps > li[aria-current] {
+        border-color: oklch(0.9 0.13 95);
+        background: oklch(0.9 0.13 95);
+        color: oklch(0.3 0.045 165);
+      }
+    }
+
+    /* opener: the first page of a unit */
+    &[data-variant="opener"] {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: end;
+      gap: 0.5em 1.1em;
+      padding-block: 1.5em 1.2em;
+      background: color-mix(in oklab, var(--_ws-head-accent) 12%, var(--card));
+
+      &:has(> .ws-page-header-art) {
+        grid-template-columns: auto minmax(0, 1fr) minmax(0, 32%);
+      }
+      & .ws-page-header-unit {
+        grid-row: 1 / span 2;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        min-inline-size: 0;
+        block-size: auto;
+        padding: 0;
+        background: none;
+        color: var(--_ws-head-accent);
+        font-size: 6em;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 0.8;
+
+        & small {
+          margin-block-end: 0.9em;
+          font-size: 0.16em;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          line-height: 1;
+          text-transform: uppercase;
+        }
+      }
+      & .ws-page-header-label {
+        grid-row: 1;
+        grid-column: 2;
+        align-self: end;
+        margin: 0;
+        color: var(--_ws-head-accent);
+      }
+      & .ws-page-header-topic {
+        grid-row: 2;
+        grid-column: 2;
+        align-self: end;
+        font-size: 2.3em;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      & .ws-page-header-art {
+        grid-row: 1 / span 3;
+        grid-column: 3;
+        align-self: stretch;
+        inline-size: 100%;
+        block-size: 100%;
+        min-block-size: 7em;
+        max-block-size: 13em;
+        border-radius: 1.4em 0.4em 1.4em 0.4em;
+        object-fit: cover;
+      }
+      & .ws-page-header-steps {
+        grid-column: 2;
+        margin: 0;
+      }
+    }
+    /* the goals of the unit: ticks in two columns */
+    & .ws-page-header-goals {
+      grid-column: 1 / span 2;
+      flex: 1 0 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+      gap: 0.25em 1.4em;
+      margin: 0.5em 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.92em;
+
+      & > li {
+        display: grid;
+        grid-template-columns: 1.3em minmax(0, 1fr);
+
+        &::before {
+          content: "✓";
+          color: var(--_ws-head-accent);
+          font-weight: 800;
+        }
+      }
+    }
+  }
+
+  /* -- a right page mirrors the head: the unit at the right edge, the section at the left -- */
+  .ws-page-header:is([data-side="right"], [data-page="right"] > *) {
+    --_ws-head-start: 100%;
+
+    &:not([data-variant="opener"]) {
+      flex-direction: row-reverse;
+    }
+    & :is(.ws-page-header-label, .ws-page-header-steps) {
+      margin-inline: 0 auto;
+    }
+    & .ws-page-header-label + .ws-page-header-steps {
+      margin-inline: 0;
+    }
+    &[data-variant="corner"] {
+      padding-inline: var(--_ws-head-pad) max(var(--_ws-head-pad), 6.8em);
+
+      &::before {
+        inset-inline: auto 0;
+        border-end-end-radius: 0;
+        border-end-start-radius: 100%;
+      }
+      & .ws-page-header-unit {
+        inset-inline: auto 0;
+      }
+    }
+    &[data-variant="ribbon"] {
+      padding-inline: var(--_ws-head-pad) 0;
+
+      & .ws-page-header-topic {
+        padding-inline: 2em 0.9em;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0.85em 50%);
+      }
+      & .ws-page-header-label {
+        padding-inline: 0 0.75em;
+      }
+    }
+    &[data-variant="opener"] :is(.ws-page-header-label, .ws-page-header-steps) {
+      margin: 0;
+    }
+  }
+}
+
+@media (max-width: 30rem) {
+  @layer components {
+    /* a phone: the opener's picture goes below the title */
+    .ws-page-header[data-variant="opener"]:has(> .ws-page-header-art) {
+      grid-template-columns: auto minmax(0, 1fr);
+
+      & .ws-page-header-art {
+        grid-row: auto;
+        grid-column: 1 / -1;
+      }
+      & .ws-page-header-unit {
+        font-size: 4.4em;
+      }
+    }
+  }
+}
+
+@container worksheet (max-width: 30rem) {
+  @layer components {
+    /* a narrow sheet, as on a phone */
+    .ws-page-header[data-variant="opener"]:has(> .ws-page-header-art) {
+      grid-template-columns: auto minmax(0, 1fr);
+
+      & .ws-page-header-art {
+        grid-row: auto;
+        grid-column: 1 / -1;
+      }
+      & .ws-page-header-unit {
+        font-size: 4.4em;
+      }
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-page-header {
+      print-color-adjust: exact;
+    }
+    .ws-page-header[data-variant="board"] {
+      box-shadow: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-page-header {
+      border-block-end: 1px solid CanvasText;
+
+      & .ws-page-header-unit,
+      & .ws-page-header-steps > li[aria-current] {
+        forced-color-adjust: none;
+        background: CanvasText;
+        color: Canvas;
+      }
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-page-header:is(:not([data-variant]), [data-variant="line"], [data-variant="tab"]) .ws-page-header-label {
+      color: var(--card-foreground);
+    }
+  }
+}
+
+/* ── components/ws-phrases/ws-phrases.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-phrases),
+  :where(.ws-phrases) *,
+  :where(.ws-phrases) *::before,
+  :where(.ws-phrases) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Phrases: the phrases (Redemittel) a speaking or writing task offers, by function or in columns. Variants:
+     bracket (default: italic phrases between two round brackets, columns split by a rule), card (a framed card
+     with a shaded title) and list (arrow bullets, no frame). -- */
+  .ws-phrases {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13em, 1fr));
+    gap: 0.15em 1.2em;
+    margin: 0.4em 0 0.8em;
+    padding: 0.5em 1.3em;
+    font-style: italic;
+
+    & .ws-phrases-title {
+      grid-column: 1 / -1;
+      margin: 0 0 0.15em;
+      font-size: 1em;
+      font-weight: 700;
+    }
+    & > ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    & > ul + ul {
+      padding-inline-start: 1.2em;
+      border-inline-start: 1px solid var(--_ws-ink, var(--card-foreground));
+    }
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inline-size: 0.7em;
+      border: 1px solid var(--_ws-ink, var(--card-foreground));
+      pointer-events: none;
+    }
+    &::before {
+      inset-inline-start: 0;
+      border-inline-end: 0;
+      border-radius: 0.7em 0 0 0.7em;
+    }
+    &::after {
+      inset-inline-end: 0;
+      border-inline-start: 0;
+      border-radius: 0 0.7em 0.7em 0;
+    }
+
+    &[data-variant="card"] {
+      padding: 0 0 0.6em;
+      border: 1px solid var(--border);
+      border-radius: var(--_ws-radius, var(--radius-md));
+      overflow: hidden;
+      font-style: normal;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+      & .ws-phrases-title {
+        margin-block-end: 0.4em;
+        padding: 0.35em 1em;
+        background: var(--_ws-chip, var(--muted));
+      }
+      & > ul {
+        padding-inline: 1em;
+      }
+      & > ul + ul {
+        border-inline-start: 0;
+      }
+    }
+    &[data-variant="list"] {
+      padding: 0;
+      font-style: normal;
+
+      &::before,
+      &::after {
+        content: none;
+      }
+      & > ul + ul {
+        padding-inline-start: 0;
+        border-inline-start: 0;
+      }
+      & li::before {
+        content: "→ ";
+        color: var(--_ws-accent, var(--primary));
+        font-weight: 700;
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-phrases::before,
+    .ws-phrases::after,
+    .ws-phrases > ul + ul {
+      border-color: CanvasText;
+    }
+  }
+}
+
+/* ── components/ws-picture/ws-picture.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-picture),
+  :where(.ws-picture) *,
+  :where(.ws-picture) *::before,
+  :where(.ws-picture) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Picture: an image (an <img>, a <picture> or an inline <svg>) as an exercise needs it - a photo, a drawing
+     on a pastel blob, a framed print, with an optional letter label (A, B ...) and a caption. Marks
+     (.ws-picture-mark, placed by --ws-picture-x / --ws-picture-y in % of the figure) cross things in the picture: data-example always, the others
+     when an ancestor has data-answers="shown". data-tone="mono" prints the photo in grey; on an illustration
+     data-tone picks the blob colour (green, yellow, blue, rose). -- */
+  .ws-picture {
+    position: relative;
+    display: grid;
+    gap: 0.3em;
+    inline-size: 100%;
+    margin: 0;
+
+    & > :is(img, svg, picture) {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    & > picture > img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+    & > figcaption {
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-size: 0.85em;
+      line-height: 1.3;
+      text-align: center;
+    }
+    & .ws-picture-label {
+      position: absolute;
+      inset-block-start: 0.35em;
+      inset-inline-start: 0.35em;
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: 1.5em;
+      block-size: 1.5em;
+      padding-inline: 0.2em;
+      border-radius: 2px;
+      background: var(--card);
+      color: var(--_ws-mark, var(--destructive));
+      font-weight: 750;
+      line-height: 1;
+      box-shadow: var(--shadow-xs);
+    }
+    & .ws-picture-mark {
+      position: absolute;
+      inset-inline-start: var(--ws-picture-x, 50%);
+      inset-block-start: var(--ws-picture-y, 50%);
+      display: none;
+      inline-size: 2.4em;
+      block-size: 2.4em;
+      translate: -50% -50%;
+      color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+      background:
+        linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%),
+        linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%);
+      pointer-events: none;
+    }
+    & .ws-picture-mark[data-example] {
+      display: block;
+      color: var(--_ws-mark, var(--destructive));
+    }
+
+    &[data-variant="photo"] > :is(img, svg, picture) {
+      border-radius: 0;
+    }
+    /* a drawing on a pastel blob, no frame */
+    &[data-variant="illustration"] {
+      --_ws-blob: light-dark(oklch(0.9 0.07 125), oklch(0.42 0.06 125));
+
+      & > :is(img, svg, picture) {
+        aspect-ratio: 1;
+        object-fit: contain;
+        padding: 8%;
+        border-radius: 38% 46% 40% 44% / 44% 38% 46% 40%;
+        background: var(--_ws-blob);
+      }
+      &[data-tone="yellow"] {
+        --_ws-blob: light-dark(oklch(0.93 0.07 95), oklch(0.45 0.06 95));
+      }
+      &[data-tone="blue"] {
+        --_ws-blob: light-dark(oklch(0.92 0.045 230), oklch(0.42 0.05 230));
+      }
+      &[data-tone="rose"] {
+        --_ws-blob: light-dark(oklch(0.92 0.045 20), oklch(0.42 0.05 20));
+      }
+      &[data-tone="none"] {
+        --_ws-blob: transparent;
+      }
+    }
+    &[data-variant="framed"] {
+      padding: 0.35em;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow-xs);
+    }
+    &[data-tone="mono"] > :is(img, svg, picture) {
+      filter: grayscale(1) contrast(1.05);
+    }
+
+    /* a wide picture: a scene, a diagram, a map */
+    &[data-ratio="wide"] > :is(img, svg, picture) {
+      aspect-ratio: 16 / 9;
+    }
+
+    &[data-size="sm"] {
+      inline-size: 22mm;
+    }
+    &[data-size="md"] {
+      inline-size: 34mm;
+    }
+    &[data-size="lg"] {
+      inline-size: 52mm;
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-picture .ws-picture-mark {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-picture .ws-picture-mark {
+      forced-color-adjust: none;
+      color: CanvasText;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-picture[data-variant="framed"],
+    .ws-picture .ws-picture-label {
+      box-shadow: none;
+    }
+  }
+}
+
+/* ── components/ws-picture-choice/ws-picture-choice.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-picture-choice),
+  :where(.ws-picture-choice) *,
+  :where(.ws-picture-choice) *::before,
+  :where(.ws-picture-choice) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Picture choice: a picture and its options - a first reader's "Wortanfänge: Kreuze an." (moon: Ma / Mo /
+     Mi), or a word to pick for a photo. Each item is a picture and a fieldset of ws-choice radios. data-columns
+     sets the grid (1-4, default 2). Variants: syllable (default: large circles and large text) and words
+     (ordinary option size). -- */
+  .ws-picture-choice {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-picture-choice-items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3em 2.2em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 1em;
+        break-inside: avoid;
+      }
+    }
+    & .ws-picture-choice-options {
+      display: grid;
+      gap: 0.3em;
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    & .ws-picture {
+      max-inline-size: 30mm;
+      justify-self: end;
+    }
+
+    &[data-columns="1"] .ws-picture-choice-items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    &[data-columns="3"] .ws-picture-choice-items {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    &[data-columns="4"] .ws-picture-choice-items {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    &[data-variant="words"] .ws-picture {
+      max-inline-size: 38mm;
+    }
+  }
+  @container (max-width: 110mm) {
+    .ws-picture-choice:not([data-columns="1"]) .ws-picture-choice-items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* ── components/ws-picture-gaps/ws-picture-gaps.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-picture-gaps),
+  :where(.ws-picture-gaps) *,
+  :where(.ws-picture-gaps) *::before,
+  :where(.ws-picture-gaps) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Picture gaps: complete sentences with the help of pictures - one picture and one numbered sentence with a
+     gap per item ("Markus ist ____, Stefan ist klein."). Variants: rows (default: the picture - 20 to 26mm - on the
+     left, the sentence beside it) and grid (two columns, the sentence under its picture, at most 42mm). -- */
+  .ws-picture-gaps {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-picture-gaps-items {
+      display: grid;
+      gap: 0.55em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: ws-picture-gaps;
+
+      & > li {
+        display: grid;
+        grid-template-columns: minmax(20mm, 26mm) minmax(0, 1fr);
+        align-items: center;
+        gap: 1.2em;
+        counter-increment: ws-picture-gaps;
+        break-inside: avoid;
+      }
+    }
+    & .ws-picture-gaps-text {
+      margin: 0;
+      line-height: 2.1;
+      text-wrap: pretty;
+
+      &::before {
+        content: counter(ws-picture-gaps) ".";
+        display: inline-block;
+        min-inline-size: 1.6em;
+      }
+    }
+
+    &[data-variant="grid"] .ws-picture-gaps-items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1em 1.6em;
+
+      & > li {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        align-content: start;
+        gap: 0.4em;
+      }
+      & .ws-picture {
+        max-inline-size: 42mm;
+      }
+    }
+  }
+  @container (max-width: 110mm) {
+    .ws-picture-gaps[data-variant="grid"] .ws-picture-gaps-items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* ── components/ws-picture-search/ws-picture-search.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-picture-search),
+  :where(.ws-picture-search) *,
+  :where(.ws-picture-search) *::before,
+  :where(.ws-picture-search) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Picture search: find the things of a word bank in a picture and cross them ("Kreuze die Dinge im Bild
+     an.") - the example word struck through in the bank and crossed in the picture (a ws-picture-mark with
+     data-example), the solution marks shown in the answer key. Words that are not in the picture are the
+     distractors. Variants: stacked (default: the words above the picture) and side (the words in a column beside
+     it). -- */
+  .ws-picture-search {
+    break-inside: avoid;
+
+    & .ws-word-bank {
+      margin-block-end: 1em;
+    }
+    & .ws-picture > :is(img, svg, picture) {
+      border-radius: var(--_ws-radius, var(--radius-md));
+    }
+
+    &[data-variant="side"] .ws-picture-search-body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.2em;
+
+      & .ws-word-bank {
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0;
+      }
+    }
+  }
+}
+
+/* ── components/ws-reading/ws-reading.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-reading),
+  :where(.ws-reading) *,
+  :where(.ws-reading) *::before,
+  :where(.ws-reading) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Reading: short texts of different types (ws-text-card, labelled A, B ...) and statements that point at them
+     - each statement ends in a ws-answer-box or a ws-gap for the text's letter. Variants: stacked (default) and
+     columns (the texts in two columns). Mark it data-break="allow" on a sheet when the texts are long. -- */
+  .ws-reading {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    & .ws-reading-texts {
+      display: grid;
+      gap: 0.2em;
+      margin: 0 0 0.6em;
+    }
+    & .ws-reading-statements {
+      display: grid;
+      gap: 0.35em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: ws-reading;
+
+      & > li {
+        display: grid;
+        grid-template-columns: 1.7em minmax(0, 1fr) auto;
+        align-items: baseline;
+        gap: 0.4em;
+        counter-increment: ws-reading;
+        text-wrap: pretty;
+
+        &::before {
+          content: counter(ws-reading) ".";
+        }
+      }
+    }
+
+    &[data-variant="columns"] .ws-reading-texts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 1.2em;
+    }
+  }
+  @container (max-width: 110mm) {
+    .ws-reading[data-variant="columns"] .ws-reading-texts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* ── components/ws-ref/ws-ref.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-ref),
+  :where(.ws-ref) *,
+  :where(.ws-ref) *::before,
+  :where(.ws-ref) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Exercise reference: the number of another exercise inside running text, in the same look as the task
+     head's number - "Benutzen Sie die Wörter aus [3] a)." Never a literal "[3]". -- */
+  .ws-ref {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.35em;
+    block-size: 1.35em;
+    margin-inline: 0.1em;
+    padding-inline: 0.25em;
+    border-radius: 2px;
+    background: var(--_ws-number-bg, var(--card-foreground));
+    color: var(--_ws-number-fg, var(--card));
+    font-size: 0.8em;
+    font-style: normal;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    vertical-align: 0.08em;
+
+    &[data-variant="circle"] {
+      border-radius: 50%;
+      background: var(--_ws-accent, var(--primary));
+      color: var(--card);
+    }
+    &[data-variant="plain"] {
+      min-inline-size: 0;
+      block-size: auto;
+      margin: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      font-size: 1em;
+      vertical-align: baseline;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-ref:not([data-variant="plain"]) {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}
+
+/* ── components/ws-self-check/ws-self-check.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-self-check),
+  :where(.ws-self-check) *,
+  :where(.ws-self-check) *::before,
+  :where(.ws-self-check) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Self-check: "Jetzt kann ich ..." - can-do statements, each with a ws-face-scale. Variants: list (default:
+     arrow bullets, the faces at the end of the line) and table (ruled rows under a legend row). -- */
+  .ws-self-check {
+    break-inside: avoid;
+
+    & .ws-self-check-items {
+      display: grid;
+      gap: 0.35em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        grid-template-columns: 1.3em minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.5em;
+
+        &::before {
+          content: "→";
+          font-weight: 700;
+        }
+      }
+    }
+    & .ws-self-check-legend {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.8em;
+      margin: 0 0 0.3em;
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-size: 0.8em;
+    }
+
+    &[data-variant="table"] .ws-self-check-items {
+      gap: 0;
+
+      & > li {
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding-block: 0.35em;
+        border-block-end: 1px solid var(--border);
+
+        &::before {
+          content: none;
+        }
+      }
+    }
+  }
+}
+
+/* ── components/ws-sentence-build/ws-sentence-build.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-sentence-build),
+  :where(.ws-sentence-build) *,
+  :where(.ws-sentence-build) *::before,
+  :where(.ws-sentence-build) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Sentence building: put words in order or transform a sentence, and write the result on a line. Each item is
+     ws-tiles (the scrambled words) or a prompt sentence, then ws-write-lines - its line carries the solved
+     sentence (data-solution). Variants: tiles (default) and transform (a sentence to rewrite: Aktiv → Passiv,
+     present → perfect). -- */
+  .ws-sentence-build {
+    break-inside: avoid;
+
+    & .ws-sentence-build-items {
+      display: grid;
+      gap: 0.5em;
+      margin: 0;
+      padding-inline-start: 1.7em;
+
+      & > li {
+        padding-inline-start: 0.2em;
+        break-inside: avoid;
+      }
+      & > li::marker {
+        font-weight: 600;
+      }
+    }
+    & .ws-sentence-build-prompt {
+      margin: 0;
+    }
+    & .ws-write-lines {
+      margin-block: 0.1em 0;
+    }
+    &[data-variant="transform"] .ws-sentence-build-prompt::after {
+      content: " →";
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+  }
+}
+
+/* ── components/ws-task-head/ws-task-head.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-task-head),
+  :where(.ws-task-head) *,
+  :where(.ws-task-head) *::before,
+  :where(.ws-task-head) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Task head: the head of one exercise - its number, an optional title and the instruction (imperative +
+     product: "Lesen Sie und kreuzen Sie an."). Five looks: square (a black number square, the textbook default),
+     circle, plain ("3." bold, the instruction bold - the photocopy style; a title becomes the small section
+     label above), large (a display number in the accent colour) and rule (a first reader: the instruction
+     right-aligned on an orange dotted rule, an optional pencil icon). data-level="sub" turns the number into
+     the second level, a), b). Outside a .worksheet the colours fall back to theme tokens. -- */
+  .ws-task-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.3em 0.6em;
+    margin: 0 0 0.7em;
+    color: var(--_ws-ink, var(--card-foreground));
+    break-after: avoid;
+
+    & .ws-task-number {
+      grid-column: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 1.65em;
+      block-size: 1.65em;
+      padding-inline: 0.3em;
+      border-radius: 3px;
+      background: var(--_ws-number-bg, var(--card-foreground));
+      color: var(--_ws-number-fg, var(--card));
+      font-size: 0.9em;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    & .ws-task-title {
+      grid-column: 2;
+      margin: 0;
+      font-size: 1.15em;
+      font-weight: 650;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    & .ws-task-instruction {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--_ws-accent, var(--primary));
+      font-weight: 600;
+      text-wrap: pretty;
+    }
+    /* no title: the instruction takes its place beside the number */
+    &:not(:has(> .ws-task-title)) > .ws-task-instruction {
+      grid-column: 2;
+    }
+    & .ws-task-icon {
+      inline-size: 1.6em;
+      block-size: 1.6em;
+      flex: none;
+    }
+
+    &[data-variant="circle"] .ws-task-number {
+      padding-inline: 0.1em;
+      border-radius: 50%;
+      background: var(--_ws-accent, var(--primary));
+      color: var(--card);
+    }
+
+    /* the photocopy style: "3. Setze das Nomen ..." in bold, a title is the section label above */
+    &[data-variant="plain"] {
+      align-items: baseline;
+      column-gap: 0.35em;
+
+      & .ws-task-number {
+        min-inline-size: 0;
+        block-size: auto;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font-size: 1.1em;
+
+        &::after {
+          content: ".";
+        }
+      }
+      & .ws-task-instruction {
+        grid-column: 2;
+        color: inherit;
+        font-size: 1.1em;
+        font-weight: 700;
+      }
+      & .ws-task-title {
+        grid-row: 1;
+        grid-column: 1 / -1;
+        color: var(--_ws-muted, var(--muted-foreground));
+        font-size: 0.95em;
+        font-weight: 650;
+      }
+    }
+    &[data-variant="plain"]:has(> .ws-task-title) > .ws-task-number,
+    &[data-variant="plain"]:has(> .ws-task-title) > .ws-task-instruction {
+      grid-row: 2;
+    }
+
+    /* a display number ("12") in the accent colour, the instruction in plain text below it */
+    &[data-variant="large"] {
+      align-items: end;
+
+      & .ws-task-number {
+        min-inline-size: 0;
+        block-size: auto;
+        padding: 0;
+        background: none;
+        color: var(--_ws-accent, var(--primary));
+        font-size: 2.6em;
+        font-weight: 700;
+        line-height: 0.9;
+      }
+      & .ws-task-instruction {
+        grid-column: 1 / -1;
+        color: inherit;
+        font-weight: 400;
+      }
+    }
+
+    /* a first reader: the instruction right-aligned on a dotted rule, the icon on the rule */
+    &[data-variant="rule"] {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 0.4em;
+      padding-block-end: 0.55em;
+      background: radial-gradient(circle, var(--_ws-dots, var(--_ws-accent, var(--primary))) 0 1.6px, transparent 2.1px)
+        0 100% / 10px 6px repeat-x;
+
+      & .ws-task-number {
+        margin-inline-end: auto;
+      }
+      & .ws-task-title {
+        margin-inline-end: auto;
+        font-size: 1em;
+      }
+      & .ws-task-instruction {
+        color: inherit;
+        font-weight: 400;
+      }
+      & .ws-task-icon {
+        margin-block-end: -0.45em;
+        color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      }
+    }
+
+    /* the second level: a), b) */
+    &[data-level="sub"] {
+      & .ws-task-number {
+        min-inline-size: 0;
+        block-size: auto;
+        padding: 0;
+        background: none;
+        color: var(--_ws-accent, var(--primary));
+        font-size: 1em;
+
+        &::after {
+          content: ")";
+        }
+      }
+    }
+
+    &[data-size="sm"] {
+      font-size: 0.9em;
+    }
+    &[data-size="lg"] {
+      font-size: 1.15em;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-task-head .ws-task-number {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+    .ws-task-head:is([data-variant="plain"], [data-variant="large"], [data-level="sub"]) .ws-task-number {
+      background: none;
+      color: CanvasText;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-task-head .ws-task-instruction {
+      color: var(--card-foreground);
+    }
+  }
+}
+
+/* ── components/ws-text-card/ws-text-card.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-text-card),
+  :where(.ws-text-card) *,
+  :where(.ws-text-card) *::before,
+  :where(.ws-text-card) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Text card: a short text to read, set as the text type it is - a chat, an e-mail, a news item, a forum post,
+     a notice or a plain card - with an optional letter label (A, B ...) so statements can point at it. -- */
+  .ws-text-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6em;
+    margin: 0 0 0.8em;
+    break-inside: avoid;
+
+    &:has(> .ws-text-card-label) {
+      grid-template-columns: 1.6em minmax(0, 1fr);
+    }
+    & .ws-text-card-label {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 1.5em;
+      block-size: 1.5em;
+      border: 1.5px solid var(--_ws-mark, var(--destructive));
+      border-radius: 2px;
+      color: var(--_ws-mark, var(--destructive));
+      font-weight: 750;
+      line-height: 1;
+    }
+    & .ws-text-card-body {
+      padding: 0.7em 1em;
+      background: var(--_ws-paper, var(--muted));
+      box-shadow: var(--shadow-xs);
+
+      & > * {
+        margin: 0;
+      }
+      & > * + * {
+        margin-block-start: 0.45em;
+      }
+      & h3 {
+        font-size: 1.05em;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+    }
+
+    /* a chat: speaker | message rows */
+    &[data-variant="chat"] .ws-text-card-body {
+      padding: 0;
+      background: var(--card);
+
+      & > dl {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        margin: 0;
+      }
+      & dt {
+        padding: 0.4em 0.8em;
+        background: var(--_ws-chip, var(--muted));
+        color: var(--_ws-accent, var(--primary));
+        font-variant: small-caps;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+      }
+      & dd {
+        margin: 0;
+        padding: 0.4em 0.8em;
+        border-block-end: 1px solid var(--border);
+        background: var(--_ws-info, var(--muted));
+      }
+      & dd + dt {
+        margin-block-start: 0;
+      }
+    }
+    /* an e-mail: a head with sender and recipient */
+    &[data-variant="mail"] .ws-text-card-body {
+      background: var(--card);
+      border: 1px solid var(--border);
+
+      & .ws-text-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2em 1.2em;
+        margin: -0.7em -1em 0.6em;
+        padding: 0.4em 1em;
+        border-block-end: 1px solid var(--border);
+        background: var(--_ws-chip, var(--muted));
+        color: var(--_ws-muted, var(--muted-foreground));
+        font-size: 0.85em;
+      }
+    }
+    /* a news item: a heavy rule, the headline in bold */
+    &[data-variant="news"] .ws-text-card-body {
+      border-block-start: 3px solid var(--_ws-ink, var(--card-foreground));
+      background: var(--card);
+      box-shadow: none;
+      font-family: var(--font-serif);
+    }
+    /* a forum post: a browser bar, a user name */
+    &[data-variant="forum"] .ws-text-card-body {
+      padding-block-start: 0;
+      border: 1px solid var(--border);
+      background: var(--card);
+
+      & .ws-text-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+        margin: 0 -1em 0.5em;
+        padding: 0.3em 1em;
+        border-block-end: 1px solid var(--border);
+        background: var(--_ws-chip, var(--muted));
+        font-size: 0.85em;
+        font-weight: 700;
+
+        &::before {
+          content: "";
+          inline-size: 2.4em;
+          block-size: 0.55em;
+          background: radial-gradient(circle, var(--_ws-muted, var(--muted-foreground)) 0 0.22em, transparent 0.24em) 0
+            50% / 0.8em 0.55em repeat-x;
+        }
+      }
+    }
+    /* a notice on a board: a pin, a dashed edge */
+    &[data-variant="notice"] .ws-text-card-body {
+      position: relative;
+      padding-block-start: 1.1em;
+      border: 1.5px dashed var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      background: var(--card);
+      box-shadow: none;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.35em;
+        inset-inline-start: 50%;
+        inline-size: 0.7em;
+        block-size: 0.7em;
+        border-radius: 50%;
+        background: var(--_ws-mark, var(--destructive));
+        translate: -50% 0;
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-text-card .ws-text-card-body {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-text-card .ws-text-card-body {
+      box-shadow: none;
+    }
+  }
+}
+
+/* ── components/ws-thumb/ws-thumb.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-thumb),
+  :where(.ws-thumb) * {
+    box-sizing: border-box;
+  }
+
+  /* -- Thumb index: the coloured tab at the outer edge of a book page that finds a unit in the closed book - the
+     unit's number and name, set sideways. --ws-thumb-index / --ws-thumb-count place it (tab 4 of 8), so the tabs of a
+     book step down its edge. On a book page (.worksheet[data-page]) it sits at the paper edge, right by default and
+     left on a left page; alone it stands in the flow. Variants: solid (default), outline and cut (a half-round
+     notch, as cut into a dictionary). -- */
+  .ws-thumb {
+    --_ws-thumb-accent: var(--_ws-accent, var(--primary));
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    /* physical sides: the writing mode turns the logical ones */
+    min-height: 7em;
+    margin: 0;
+    padding: 0.8em 0.35em;
+    border-radius: 0.5em 0 0 0.5em;
+    background: var(--_ws-thumb-accent);
+    color: var(--card);
+    font-size: 0.8em;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+
+    &[data-tone] {
+      --_ws-thumb-accent: light-dark(oklch(0.48 0.12 var(--_ws-hue, 215)), oklch(0.8 0.1 var(--_ws-hue, 215)));
+    }
+    &[data-tone="teal"] {
+      --_ws-hue: 200;
+    }
+    &[data-tone="blue"] {
+      --_ws-hue: 255;
+    }
+    &[data-tone="violet"] {
+      --_ws-hue: 295;
+    }
+    &[data-tone="rose"] {
+      --_ws-hue: 0;
+    }
+    &[data-tone="red"] {
+      --_ws-hue: 27;
+    }
+    &[data-tone="orange"] {
+      --_ws-hue: 50;
+    }
+    &[data-tone="green"] {
+      --_ws-hue: 145;
+    }
+
+    /* the number stands upright */
+    & .ws-thumb-number {
+      font-size: 1.35em;
+      font-weight: 800;
+      line-height: 1;
+      text-combine-upright: all;
+    }
+
+    &[data-variant="outline"] {
+      border: 1.5px solid var(--_ws-thumb-accent);
+      border-right: 0;
+      background: var(--card);
+      color: var(--_ws-thumb-accent);
+    }
+    &[data-variant="cut"] {
+      min-height: 0;
+      height: 3em;
+      padding: 0.5em;
+      border-radius: 1.5em 0 0 1.5em;
+      box-shadow: inset 0.25em 0 0.4em -0.2em oklch(0 0 0 / 0.45);
+
+      & .ws-thumb-name {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+  }
+
+  /* on a book page: at the outer edge, one step per unit between 12 % and 88 % of the page */
+  .worksheet[data-page] > .ws-thumb {
+    position: absolute;
+    z-index: 1;
+    top: calc(12% + 76% * (var(--ws-thumb-index, 1) - 0.5) / var(--ws-thumb-count, 8));
+    right: 0;
+    translate: 0 -50%;
+  }
+  .ws-thumb:is([data-side="left"], [data-page="left"] > *) {
+    border-radius: 0 0.5em 0.5em 0;
+
+    &[data-variant="outline"] {
+      border-width: 1.5px 1.5px 1.5px 0;
+    }
+    &[data-variant="cut"] {
+      border-radius: 0 1.5em 1.5em 0;
+      box-shadow: inset -0.25em 0 0.4em -0.2em oklch(0 0 0 / 0.45);
+    }
+  }
+  .worksheet[data-page="left"] > .ws-thumb {
+    right: auto;
+    left: 0;
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-thumb {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-thumb {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+
+/* ── components/ws-tiles/ws-tiles.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-tiles),
+  :where(.ws-tiles) *,
+  :where(.ws-tiles) *::before,
+  :where(.ws-tiles) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Tiles: the word tiles of a sentence-building task, in scrambled order. Variants: tile (default, shaded),
+     outline (dashed - to cut out), card (raised) and slash ("gewählt / wird / vom Landtag", no boxes). -- */
+  .ws-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    margin: 0 0 0.3em;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      padding: 0.2em 0.7em;
+      border: 1px solid var(--border);
+      border-radius: var(--_ws-radius, var(--radius-sm));
+      background: var(--_ws-chip, var(--muted));
+      font-weight: 600;
+    }
+
+    &[data-variant="outline"] > li {
+      border: 1.5px dashed var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      background: var(--card);
+    }
+    &[data-variant="card"] > li {
+      background: var(--card);
+      box-shadow: var(--shadow-sm);
+    }
+    &[data-variant="slash"] {
+      gap: 0;
+
+      & > li {
+        padding: 0;
+        border: 0;
+        background: none;
+        font-weight: 400;
+      }
+      & > li + li::before {
+        content: "/";
+        padding-inline: 0.45em;
+        color: var(--_ws-muted, var(--muted-foreground));
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-tiles > li {
+      border-color: CanvasText;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    /* a shadow prints as a grey box in some viewers */
+    .ws-tiles > * {
+      box-shadow: none !important;
+    }
+  }
+}
+
+/* ── components/ws-track/ws-track.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-track),
+  :where(.ws-track) *,
+  :where(.ws-track) *::before,
+  :where(.ws-track) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Track: the marker of a listening text - a headphones icon and the track number of the audio ("TR. 43"),
+     beside an exercise or in its head. Variants: icon (default: the icon above the number), pill (a dark pill
+     in the line) and plain (the number only). -- */
+  .ws-track {
+    display: inline-grid;
+    justify-items: center;
+    gap: 0.1em;
+    color: var(--_ws-ink, var(--card-foreground));
+    font-size: 0.75em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    white-space: nowrap;
+
+    & > svg {
+      inline-size: 2.6em;
+      block-size: 2.6em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    & .ws-track-number {
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+
+    &[data-variant="pill"] {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0.2em 0.7em 0.2em 0.5em;
+      border-radius: 999px;
+      background: var(--_ws-ink, var(--card-foreground));
+      color: var(--card);
+      vertical-align: middle;
+
+      & > svg {
+        inline-size: 1.3em;
+        block-size: 1.3em;
+      }
+      & .ws-track-number {
+        color: inherit;
+      }
+    }
+    &[data-variant="plain"] > svg {
+      display: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-track[data-variant="pill"] {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}
+
+/* ── components/ws-true-false/ws-true-false.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-true-false),
+  :where(.ws-true-false) *,
+  :where(.ws-true-false) *::before,
+  :where(.ws-true-false) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- True / false: numbered statements in a table with a "richtig" and a "falsch" column - two radios per row
+     (ws-choice), the right one carries data-correct. Variants: table (default: rules between the rows) and zebra
+     (shaded rows, no rules). -- */
+  .ws-true-false {
+    break-inside: avoid;
+
+    & .ws-true-false-table {
+      inline-size: 100%;
+      margin: 0;
+      border-collapse: collapse;
+
+      & th {
+        inline-size: 4.6em;
+        padding: 0 0 0.3em;
+        color: var(--_ws-muted, var(--muted-foreground));
+        font-size: 0.85em;
+        font-weight: 500;
+        text-align: center;
+      }
+      & th:first-child {
+        inline-size: auto;
+        text-align: start;
+      }
+      & td {
+        padding: 0.35em 0;
+        border-block-start: 1px solid var(--border);
+        vertical-align: top;
+      }
+      & td:not(:first-child) {
+        text-align: center;
+      }
+      & tbody {
+        counter-reset: ws-true-false;
+      }
+      & tbody > tr {
+        counter-increment: ws-true-false;
+        break-inside: avoid;
+      }
+      & td:first-child {
+        padding-inline-start: 1.7em;
+        text-indent: -1.7em;
+        text-wrap: pretty;
+
+        &::before {
+          content: counter(ws-true-false) ".";
+          display: inline-block;
+          min-inline-size: 1.7em;
+          text-indent: 0;
+        }
+      }
+      & .ws-choice {
+        text-indent: 0;
+      }
+    }
+
+    &[data-variant="zebra"] .ws-true-false-table {
+      & td {
+        border: 0;
+      }
+      & td:first-child {
+        padding-inline-start: 2.1em;
+      }
+      & tbody > tr:nth-child(odd) {
+        background: color-mix(in oklch, var(--_ws-chip, var(--muted)) 60%, transparent);
+      }
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-true-false[data-variant="zebra"] {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+/* ── components/ws-word-bank/ws-word-bank.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-word-bank),
+  :where(.ws-word-bank) *,
+  :where(.ws-word-bank) *::before,
+  :where(.ws-word-bank) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Word bank: the words an exercise offers - a word box (Wortkasten), word chips, the word cards of a first
+     reader or a plain list. The used example is crossed out (data-state="used"); a distractor carries
+     data-distractor (no visual difference - it is for checkers). Inside an item, <span data-tone="muted">
+     greys a part of the word (a first reader shows the known letters dark, the rest grey). -- */
+  .ws-word-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 0.55em;
+    margin: 0 0 0.8em;
+    padding: 0;
+    list-style: none;
+
+    & > li {
+      padding: 0.1em 0.6em;
+      border-radius: 3px;
+      background: var(--_ws-chip, var(--muted));
+    }
+    & > li[data-state="used"] {
+      text-decoration: line-through 1.5px;
+      text-decoration-color: currentColor;
+    }
+    & [data-tone="muted"] {
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+
+    /* the word box: a dashed frame, white pills */
+    &[data-variant="box"] {
+      justify-content: center;
+      padding: 0.65em 0.9em;
+      border: 1.5px dashed var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      border-radius: var(--radius-md);
+      background: color-mix(in oklch, var(--_ws-chip, var(--muted)) 45%, transparent);
+
+      & > li {
+        padding: 0.15em 0.85em;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: var(--card);
+        font-weight: 600;
+      }
+    }
+
+    /* a first reader's word cards: a grid of framed cards, the example struck through diagonally */
+    &[data-variant="cards"] {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(6.5em, 1fr));
+      gap: 0.7em;
+
+      & > li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-block-size: 2.2em;
+        padding: 0.2em 0.6em;
+        border: 1.5px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 45%, transparent));
+        border-radius: var(--_ws-radius, var(--radius-lg));
+        background: var(--card);
+        font-size: 1.3em;
+      }
+      & > li[data-state="used"] {
+        text-decoration: none;
+        background: linear-gradient(
+            to bottom right,
+            transparent calc(50% - 1.5px),
+            var(--_ws-mark, var(--destructive)) calc(50% - 1.5px) calc(50% + 1.5px),
+            transparent calc(50% + 1.5px)
+          )
+          var(--card);
+      }
+    }
+
+    /* a plain list: "Haus · Kind · Frau" */
+    &[data-variant="plain"] {
+      gap: 0.2em 0;
+
+      & > li {
+        padding: 0;
+        background: none;
+      }
+      & > li + li::before {
+        content: "·";
+        padding-inline: 0.5em;
+        color: var(--_ws-muted, var(--muted-foreground));
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-word-bank > li {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+
+/* ── components/ws-word-card/ws-word-card.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-word-card),
+  :where(.ws-word-card) *,
+  :where(.ws-word-card) *::before,
+  :where(.ws-word-card) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Word card: one word on a card - the halves of a first reader's matching ("Mama" - "Mama"), a label under
+     a picture. <span data-tone="muted"> greys a part of the word; <b> stresses one. Variants: card (a pastel
+     card, default), outline (a framed white card) and chip (a small inline chip). -- */
+  .ws-word-card {
+    display: inline-block;
+    min-inline-size: 4.5em;
+    padding: 0.3em 0.9em;
+    border-radius: var(--_ws-radius, var(--radius-lg));
+    background: var(--_ws-paper, var(--muted));
+    color: var(--_ws-ink, var(--card-foreground));
+    font-size: 1.5em;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: break-word;
+
+    & [data-tone="muted"] {
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+    & b {
+      font-weight: 750;
+    }
+
+    &[data-variant="outline"] {
+      border: 1.5px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 45%, transparent));
+      background: var(--card);
+    }
+    &[data-variant="chip"] {
+      min-inline-size: 0;
+      padding: 0.1em 0.6em;
+      border-radius: 3px;
+      background: var(--_ws-chip, var(--muted));
+      font-size: 1em;
+    }
+
+    &[data-size="sm"] {
+      font-size: 1.1em;
+    }
+    &[data-size="lg"] {
+      font-size: 2em;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-word-card {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+
+/* ── components/ws-word-forms/ws-word-forms.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-word-forms),
+  :where(.ws-word-forms) *,
+  :where(.ws-word-forms) *::before,
+  :where(.ws-word-forms) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Word forms: a grid of words to inflect - the article to add ("____ Haus"), the plural to form ("das Haus –
+     ____"), a form table (Singular | Plural). Gaps are ws-gap. An optional example line shows the solved model
+     ("Beispiel: ____ Mann / der Mann"). data-columns 1-4 (default 2). Variants: prefix (default: the gap before
+     the word, aligned in a column), pairs (word – gap, the gap filling the rest of the cell) and table (a
+     <table> with headed columns). -- */
+  .ws-word-forms {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-word-forms-example {
+      margin: 0 0 0.7em;
+      line-height: 1.9;
+    }
+    & .ws-word-forms-example-label {
+      margin-inline-end: 0.35em;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    & .ws-word-forms-items {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45em 2em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4em;
+        min-inline-size: 0;
+        line-height: 1.9;
+      }
+      & .ws-gap {
+        flex: none;
+      }
+    }
+    &[data-variant="pairs"] .ws-word-forms-items .ws-gap {
+      flex: 1;
+    }
+    & .ws-word-forms-table {
+      inline-size: 100%;
+      border-collapse: collapse;
+
+      & th {
+        padding: 0.2em 0.6em 0.3em 0;
+        border-block-end: 1.5px solid var(--_ws-ink, var(--card-foreground));
+        font-weight: 650;
+        text-align: start;
+      }
+      & td {
+        padding: 0.3em 0.6em 0.3em 0;
+        border-block-end: 1px solid var(--border);
+        line-height: 1.8;
+        white-space: nowrap;
+      }
+    }
+
+    &[data-columns="1"] .ws-word-forms-items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    &[data-columns="3"] .ws-word-forms-items {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    &[data-columns="4"] .ws-word-forms-items {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @container (max-width: 110mm) {
+    .ws-word-forms:is([data-columns="3"], [data-columns="4"]) .ws-word-forms-items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (max-width: 90mm) {
+    .ws-word-forms:not([data-columns="1"]) .ws-word-forms-items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* ── components/ws-write-lines/ws-write-lines.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-write-lines),
+  :where(.ws-write-lines) *,
+  :where(.ws-write-lines) *::before,
+  :where(.ws-write-lines) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Write lines: lines to write on, one child element per line - so a sheet prints exactly the lines it
+     asks for. A line may carry data-solution (the solved sentence of a transformation, a correction): an
+     ancestor with data-answers="shown" writes it on the line, data-example writes it by hand. Variants: ruled
+     (default), dotted, school (the four-line ruling of a first reader) and box (a framed writing area). -- */
+  .ws-write-lines {
+    display: grid;
+    margin-block: 0.3em 0.6em;
+
+    & > * {
+      position: relative;
+      display: block;
+      block-size: 8.5mm;
+      border-block-end: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+    }
+    & > [data-solution]::after {
+      position: absolute;
+      inset-inline-start: 0.2em;
+      inset-block-end: 0.18em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    & > [data-example]::after {
+      content: attr(data-solution);
+      color: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+      font-size: 1.05em;
+    }
+
+    &[data-variant="dotted"] > * {
+      border-block-end-style: dotted;
+      border-block-end-width: 1.5px;
+    }
+    /* the four-line ruling: ascender, x-height (dashed), baseline (strong), descender */
+    &[data-variant="school"] > * {
+      block-size: 13mm;
+      border: 0;
+      background:
+        linear-gradient(var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) 0 0) 0 12% / 100%
+          1px no-repeat,
+        repeating-linear-gradient(
+            90deg,
+            color-mix(in oklch, var(--card-foreground) 40%, transparent) 0 5px,
+            transparent 5px 9px
+          )
+          0 40% / 100% 1px no-repeat,
+        linear-gradient(var(--_ws-ink, var(--card-foreground)) 0 0) 0 70% / 100% 1.3px no-repeat,
+        linear-gradient(var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) 0 0) 0 96% / 100%
+          1px no-repeat;
+    }
+    &[data-variant="box"] {
+      padding: 0.2em 0.9em 0.6em;
+      border: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      border-radius: var(--_ws-radius, var(--radius-sm));
+
+      & > * {
+        border-color: transparent;
+      }
+    }
+
+    &[data-size="sm"] > * {
+      block-size: 6.5mm;
+    }
+    &[data-size="lg"] > * {
+      block-size: 11mm;
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-write-lines > [data-solution]:not([data-example])::after {
+    content: attr(data-solution);
+    color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    font-weight: 650;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-write-lines > * {
+      border-color: CanvasText;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-write-lines > * {
+      border-block-end-color: var(--card-foreground);
+    }
+  }
+}
+
+/* ── components/ws-writing/ws-writing.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-writing),
+  :where(.ws-writing) *,
+  :where(.ws-writing) *::before,
+  :where(.ws-writing) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Writing task: a situation, the points to write about, phrases, lines and a model answer for the key. The
+     situation is a paragraph or a ws-text-card; .ws-writing-points lists what the text must cover; .ws-writing-meta
+     gives time and length as chips. Variants: plain (default), message (the situation as an incoming message
+     bubble) and exam (the meta chips and the points in the exam look: "20 Minuten · circa 80 Wörter"). -- */
+  .ws-writing {
+    & .ws-writing-situation {
+      margin: 0 0 0.5em;
+      text-wrap: pretty;
+    }
+    & .ws-writing-points {
+      margin: 0.2em 0 0.6em;
+      padding-inline-start: 1.3em;
+
+      & > li::marker {
+        color: var(--_ws-accent, var(--primary));
+      }
+    }
+    & .ws-writing-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4em;
+      margin: 0 0 0.5em;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        padding: 0.05em 0.7em;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--_ws-muted, var(--muted-foreground));
+        font-size: 0.82em;
+        font-weight: 600;
+      }
+    }
+
+    /* the situation as a message that came in */
+    &[data-variant="message"] .ws-writing-situation {
+      position: relative;
+      max-inline-size: 85%;
+      margin-block-end: 0.9em;
+      padding: 0.6em 0.9em;
+      border-radius: 0.9em 0.9em 0.9em 0.2em;
+      background: var(--_ws-info, var(--muted));
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-end: -0.45em;
+        inset-inline-start: 0;
+        border-block-start: 0.5em solid var(--_ws-info, var(--muted));
+        border-inline-end: 0.7em solid transparent;
+      }
+    }
+    &[data-variant="exam"] {
+      & .ws-writing-meta > li {
+        border-color: transparent;
+        background: var(--_ws-ink, var(--card-foreground));
+        color: var(--card);
+      }
+      & .ws-writing-points > li::marker {
+        content: "■ ";
+        font-size: 0.8em;
+      }
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-writing[data-variant="exam"] .ws-writing-meta > li {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}

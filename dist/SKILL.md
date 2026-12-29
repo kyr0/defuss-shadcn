@@ -2890,6 +2890,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Screenshots:** screenshots/{light,dark}/wishlist-item.png
 **Skill:** [components/wishlist-item/component-skill.md](components/wishlist-item/component-skill.md)
 
+## Workbook
+
+**Type:** TPL
+**Why:** A textbook or practice book as HTML - pages that number themselves, facing pages that scale like an open book, one sheet of paper per page in print - made of worksheets with a Page Header and a Page Footer.
+**When:** Several designed pages that belong together: a unit of a textbook, a practice book, a booklet. One exercise sheet that flows over as many pages as it needs is a Worksheet; a research text is a Paper.
+**Files:** dist/components/workbook/workbook.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/workbook.png
+**Skill:** [components/workbook/component-skill.md](components/workbook/component-skill.md)
+
 ## Workflow
 
 **Type:** MOL
@@ -2899,3 +2909,373 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Supported states:** default, readonly
 **Screenshots:** screenshots/{light,dark}/workflow.png, screenshots/{light,dark}/workflow-readonly.png
 **Skill:** [components/workflow/component-skill.md](components/workflow/component-skill.md)
+
+## Worksheet
+
+**Type:** ORG
+**Why:** One <article> that is an exercise sheet for language lessons - a sheet at paper scale on screen, an A4 or A5 page in print with page n of m - whose palette restyles every exercise (textbook, photocopy, first reader, modern) and whose answer key is one attribute away.
+**When:** Exercise sheets, revision sheets, tests and first-reader pages to print or to show on a tablet. Designed textbook pages that belong together are a Workbook. A business letter is a Letter; a research text is a Paper; a quiz that is graded online is a Form.
+**Files:** dist/components/worksheet/worksheet.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/worksheet.png
+**Skill:** [components/worksheet/component-skill.md](components/worksheet/component-skill.md)
+
+## Answer Box
+
+**Type:** ATM
+**Why:** A box for one letter or number - the answer row of a matching, a position in an ordering - that carries its key.
+**When:** Wherever the learner writes a single letter or number - matching, ordering, which text a statement belongs to. A word or a phrase goes in a Gap.
+**Files:** dist/components/ws-answer-box/ws-answer-box.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-answer-box.png
+**Skill:** [components/ws-answer-box/component-skill.md](components/ws-answer-box/component-skill.md)
+
+## Banner
+
+**Type:** ATM
+**Why:** The head of a section of a sheet - 4 zum Üben, Wiederholung - as a coloured label with a curved end and a dotted line, a full band or a tab.
+**When:** Above a group of exercises (practice, revision, a learning page). The head of one exercise is a Task Head; the sheet's title is the Worksheet head.
+**Files:** dist/components/ws-banner/ws-banner.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-banner.png
+**Skill:** [components/ws-banner/component-skill.md](components/ws-banner/component-skill.md)
+
+## Category Table
+
+**Type:** MOL
+**Why:** Sort or complete by category - headed columns with gaps in the cells, a column tinted by one col element - tinted, ruled or boxed.
+**When:** Bund | Land, der | die | das, a verb paradigm. Words to connect are Matching; one form per word is Word Forms.
+**Files:** dist/components/ws-category-table/ws-category-table.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-category-table.png
+**Skill:** [components/ws-category-table/component-skill.md](components/ws-category-table/component-skill.md)
+
+## Choice
+
+**Type:** ATM
+**Why:** One option to tick as a native checkbox or radio drawn like a printed box - a cross when ticked, the key crossed in the solution colour.
+**When:** Every option of multiple choice, true / false and a first reader's syllable choice. A list of questions with options is a Choice List; a statement table is True / False.
+**Files:** dist/components/ws-choice/ws-choice.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-choice.png
+**Skill:** [components/ws-choice/component-skill.md](components/ws-choice/component-skill.md)
+
+## Choice List
+
+**Type:** MOL
+**Why:** Multiple choice - numbered questions with options under them, in a row, in two columns, or inside the sentence - with the key crossed in the solution colour.
+**When:** Comprehension questions, which article, which ending. Statements with richtig / falsch are True / False; options under pictures are Picture Choice.
+**Files:** dist/components/ws-choice-list/ws-choice-list.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-choice-list.png
+**Skill:** [components/ws-choice-list/component-skill.md](components/ws-choice-list/component-skill.md)
+
+## Draw Grid
+
+**Type:** MOL
+**Why:** Draw what a sentence asks for - a grid of empty cells with the prompt at the top of each, optionally a line to write the word.
+**When:** Reading comprehension for beginners (Male ein Ei.), vocabulary drawing. Writing only is Write Lines.
+**Files:** dist/components/ws-draw-grid/ws-draw-grid.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-draw-grid.png
+**Skill:** [components/ws-draw-grid/component-skill.md](components/ws-draw-grid/component-skill.md)
+
+## Face Scale
+
+**Type:** ATM
+**Why:** A learner's self-assessment of one can-do statement - three radios drawn as faces or traffic lights in CSS.
+**When:** After each statement of a Self-Check. A rating of a product is Rating.
+**Files:** dist/components/ws-face-scale/ws-face-scale.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-face-scale.png
+**Skill:** [components/ws-face-scale/component-skill.md](components/ws-face-scale/component-skill.md)
+
+## Gap
+
+**Type:** ATM
+**Why:** One blank that carries its own answer - as wide as the answer plus room for handwriting, so the answer key never overflows the line.
+**When:** Every fill-in blank - in a sentence, a table cell, a word list. A whole line to write on is Write Lines; a box for one letter is an Answer Box.
+**Files:** dist/components/ws-gap/ws-gap.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-gap.png
+**Skill:** [components/ws-gap/component-skill.md](components/ws-gap/component-skill.md)
+
+## Gap Text
+
+**Type:** MOL
+**Why:** A whole fill-in exercise - task head, word bank and the text with gaps - as running text, numbered sentences, base-form hints or a dialogue, with room for handwriting.
+**When:** Cloze texts, verb forms, articles with a hint in brackets, a dialogue to complete. Gaps beside pictures are Picture Gaps; a table of forms is Word Forms.
+**Files:** dist/components/ws-gap-text/ws-gap-text.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-gap-text.png
+**Skill:** [components/ws-gap-text/component-skill.md](components/ws-gap-text/component-skill.md)
+
+## Grammar
+
+**Type:** MOL
+**Why:** A rule with its examples - the explanation, bold example sentences with italic glosses, an optional track for the recording - plain, in a Merke box or with a paradigm table.
+**When:** The grammar box of a learning page. A one-line rule beside a task is a Note; a table to fill is a Category Table.
+**Files:** dist/components/ws-grammar/ws-grammar.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-grammar.png
+**Skill:** [components/ws-grammar/component-skill.md](components/ws-grammar/component-skill.md)
+
+## Matching
+
+**Type:** MOL
+**Why:** Connect the items of two lists - terms and explanations, pictures and words - as one grid whose rows line up, with an answer row of boxes or a first reader's drawn example line.
+**When:** Vocabulary and definitions, pictures and words, the same word twice in a first reader. Putting items in order is Ordering; sorting into columns is Category Table.
+**Files:** dist/components/ws-matching/ws-matching.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-matching.png
+**Skill:** [components/ws-matching/component-skill.md](components/ws-matching/component-skill.md)
+
+## Model Answer
+
+**Type:** ATM
+**Why:** The solution of an open task, hidden on the learner's sheet and printed in the key - or always visible as a printed key at the end of a sheet.
+**When:** After an open task (a text to write, a sentence to explain). The answer of a gap, a box or an option is on that element.
+**Files:** dist/components/ws-model-answer/ws-model-answer.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-model-answer.png
+**Skill:** [components/ws-model-answer/component-skill.md](components/ws-model-answer/component-skill.md)
+
+## Note
+
+**Type:** ATM
+**Why:** One supporting box beside a task - the fact it needs, a learning tip, a rule to remember or a learner's handwritten notes - with its label in markup.
+**When:** Background a task needs (Info), a strategy (Tipp), a grammar rule in short (Merke), group notes. A rule with example sentences is Grammar; phrases to use are Phrases.
+**Files:** dist/components/ws-note/ws-note.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-note.png
+**Skill:** [components/ws-note/component-skill.md](components/ws-note/component-skill.md)
+
+## Ordering
+
+**Type:** MOL
+**Why:** Put events or steps in order - lettered sentences in scrambled order and an answer row of boxes, or a box before each sentence for its position.
+**When:** Story events, a process, a daily routine. Two lists to connect are Matching; words of one sentence are Sentence Building.
+**Files:** dist/components/ws-ordering/ws-ordering.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-ordering.png
+**Skill:** [components/ws-ordering/component-skill.md](components/ws-ordering/component-skill.md)
+
+## Page Footer
+
+**Type:** ATM
+**Why:** The foot of a textbook page - topic, note, page number, the number in words - as one footer in ten looks (disc, corner, tab, band, wave, centimetre ruler, pencil, dog-ear, stepping stones) that counts the pages of a workbook by itself.
+**When:** At the bottom of a book page (a worksheet with data-page), on every page of a workbook. A sheet that flows over several printed pages uses the worksheet's own footer label and page counter in the page margin.
+**Files:** dist/components/ws-page-footer/ws-page-footer.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-page-footer.png
+**Skill:** [components/ws-page-footer/component-skill.md](components/ws-page-footer/component-skill.md)
+
+## Page Header
+
+**Type:** ATM
+**Why:** The running head every textbook page has - unit, topic, section, steps - as one header whose art (band, bookmark, quarter disc, wave, ribbon, spiral binding, chalkboard, unit opener) is CSS in the unit's colour and mirrors for left and right pages.
+**When:** At the top of a book page (a worksheet with data-page), on every page of a workbook. The Name / Date head of a single sheet is the worksheet's own head (worksheet-head); a heading between exercises is a Banner.
+**Files:** dist/components/ws-page-header/ws-page-header.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-page-header.png
+**Skill:** [components/ws-page-header/component-skill.md](components/ws-page-header/component-skill.md)
+
+## Phrases
+
+**Type:** ATM
+**Why:** The phrases (Redemittel) a speaking or writing task offers, in columns - between round brackets, on a card or as a list.
+**When:** Beside a writing or speaking task. Single words to insert are a Word Bank; a rule is a Note.
+**Files:** dist/components/ws-phrases/ws-phrases.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-phrases.png
+**Skill:** [components/ws-phrases/component-skill.md](components/ws-phrases/component-skill.md)
+
+## Picture
+
+**Type:** ATM
+**Why:** An image as an exercise needs it - photo, drawing on a pastel blob, framed print, grey copy - with a letter label and marks that cross things in the picture for the example and the key.
+**When:** Every picture on a sheet - beside a gap sentence, in a matching, in a picture search. A decorative icon in a head is the Task Head's icon.
+**Files:** dist/components/ws-picture/ws-picture.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-picture.png
+**Skill:** [components/ws-picture/component-skill.md](components/ws-picture/component-skill.md)
+
+## Picture Choice
+
+**Type:** MOL
+**Why:** A picture and its options - a first reader's syllable choice (moon - Ma / Mo / Mi) or a word to pick for a photo - in a grid of items.
+**When:** Initial sounds, syllables, words for pictures. Questions without pictures are a Choice List; things to find in one picture are Picture Search.
+**Files:** dist/components/ws-picture-choice/ws-picture-choice.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-picture-choice.png
+**Skill:** [components/ws-picture-choice/component-skill.md](components/ws-picture-choice/component-skill.md)
+
+## Picture Gaps
+
+**Type:** MOL
+**Why:** Sentences completed with the help of pictures - one picture and one numbered sentence with a gap per item - beside or under each picture.
+**When:** Adjectives, nouns, verbs that a picture shows (Der Tee ist heiß.). Pictures to tick are Picture Choice; a gap text without pictures is Gap Text.
+**Files:** dist/components/ws-picture-gaps/ws-picture-gaps.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-picture-gaps.png
+**Skill:** [components/ws-picture-gaps/component-skill.md](components/ws-picture-gaps/component-skill.md)
+
+## Picture Search
+
+**Type:** MOL
+**Why:** Find the things of a word bank in one picture and cross them - the example struck through and crossed, the solution marks in the key.
+**When:** Vocabulary of a scene, initial sounds (H - Haus, Hase, Hund). One picture per word is Picture Choice.
+**Files:** dist/components/ws-picture-search/ws-picture-search.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-picture-search.png
+**Skill:** [components/ws-picture-search/component-skill.md](components/ws-picture-search/component-skill.md)
+
+## Reading
+
+**Type:** MOL
+**Why:** Short texts of different types, labelled A, B, C, and statements that point at them with an answer box or a gap.
+**When:** Reading for detail across several short texts. One text with true / false statements is a Text Card plus True / False.
+**Files:** dist/components/ws-reading/ws-reading.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-reading.png
+**Skill:** [components/ws-reading/component-skill.md](components/ws-reading/component-skill.md)
+
+## Exercise Reference
+
+**Type:** ATM
+**Why:** Points at another exercise inside running text in the same look as its number - never a literal [3].
+**When:** In an instruction or a note that refers to another exercise (Benutzen Sie die Wörter aus 3 a). The head of the exercise itself is a Task Head.
+**Files:** dist/components/ws-ref/ws-ref.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-ref.png
+**Skill:** [components/ws-ref/component-skill.md](components/ws-ref/component-skill.md)
+
+## Self-Check
+
+**Type:** MOL
+**Why:** Jetzt kann ich ... - can-do statements, each with a face scale, as an arrow list or ruled rows under a legend.
+**When:** At the end of a sheet or a unit. A quiz with right answers is a Choice List.
+**Files:** dist/components/ws-self-check/ws-self-check.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-self-check.png
+**Skill:** [components/ws-self-check/component-skill.md](components/ws-self-check/component-skill.md)
+
+## Sentence Building
+
+**Type:** MOL
+**Why:** Put words in order or transform a sentence and write the result on a line that carries the solved sentence.
+**When:** Word order, passive, perfect, subordinate clauses. Single forms are Word Forms; free writing is a Writing Task.
+**Files:** dist/components/ws-sentence-build/ws-sentence-build.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-sentence-build.png
+**Skill:** [components/ws-sentence-build/component-skill.md](components/ws-sentence-build/component-skill.md)
+
+## Task Head
+
+**Type:** ATM
+**Why:** The head of one exercise - its number, an optional title and the instruction - in five looks (number square, circle, plain photocopy style, display number, a first reader's dotted rule) from one markup.
+**When:** At the top of every exercise on a worksheet - a ws-* molecule starts with it. A section heading above several exercises is a Banner; a rule box is a Note.
+**Files:** dist/components/ws-task-head/ws-task-head.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-task-head.png
+**Skill:** [components/ws-task-head/component-skill.md](components/ws-task-head/component-skill.md)
+
+## Text Card
+
+**Type:** ATM
+**Why:** A short text to read set as the text type it is - chat, e-mail, news item, forum post, notice or plain card - with a letter label statements can point at.
+**When:** The texts of a reading task. A rule with examples is Grammar; a supporting fact is a Note.
+**Files:** dist/components/ws-text-card/ws-text-card.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-text-card.png
+**Skill:** [components/ws-text-card/component-skill.md](components/ws-text-card/component-skill.md)
+
+## Thumb Index
+
+**Type:** ATM
+**Why:** The thumb index of a printed textbook - a tab at the outer page edge, one step lower per unit - so a learner finds a unit in the closed book by its colour and position.
+**When:** On every page of a workbook with several units. The head of the page is a Page Header; a tab that opens a panel on screen is Tabs.
+**Files:** dist/components/ws-thumb/ws-thumb.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-thumb.png
+**Skill:** [components/ws-thumb/component-skill.md](components/ws-thumb/component-skill.md)
+
+## Tiles
+
+**Type:** ATM
+**Why:** The scrambled words of one sentence as tiles - shaded, dashed to cut out, raised, or split by slashes.
+**When:** Inside a sentence-building item. The words for a whole exercise are a Word Bank.
+**Files:** dist/components/ws-tiles/ws-tiles.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-tiles.png
+**Skill:** [components/ws-tiles/component-skill.md](components/ws-tiles/component-skill.md)
+
+## Track
+
+**Type:** ATM
+**Why:** The marker of a listening text - headphones and the track number of the audio - above the number, as a pill or as bare text.
+**When:** Beside an exercise or a grammar box that has a recording. A link to the audio itself is a link or an Audio Player.
+**Files:** dist/components/ws-track/ws-track.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-track.png
+**Skill:** [components/ws-track/component-skill.md](components/ws-track/component-skill.md)
+
+## True / False
+
+**Type:** MOL
+**Why:** Numbered statements in a table with a richtig and a falsch column - two radios per row, the key on the right one.
+**When:** Comprehension checks after a text or a listening. Questions with more than two options are a Choice List.
+**Files:** dist/components/ws-true-false/ws-true-false.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-true-false.png
+**Skill:** [components/ws-true-false/component-skill.md](components/ws-true-false/component-skill.md)
+
+## Word Bank
+
+**Type:** ATM
+**Why:** The words an exercise offers as a list - word chips, a dashed word box, a first reader's word cards or a plain line - with the used example struck through.
+**When:** Above a gap text, a table, a picture search - wherever the learner picks from given words. Scrambled words of one sentence are Tiles; one large word is a Word Card.
+**Files:** dist/components/ws-word-bank/ws-word-bank.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-word-bank.png
+**Skill:** [components/ws-word-bank/component-skill.md](components/ws-word-bank/component-skill.md)
+
+## Word Card
+
+**Type:** ATM
+**Why:** One word on a card - a first reader's matching halves, a label under a picture - with part of the word greyed or stressed.
+**When:** A single word that is a thing to match or to read aloud. A row of words to pick from is a Word Bank.
+**Files:** dist/components/ws-word-card/ws-word-card.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-word-card.png
+**Skill:** [components/ws-word-card/component-skill.md](components/ws-word-card/component-skill.md)
+
+## Word Forms
+
+**Type:** MOL
+**Why:** A grid of words to inflect - the article before the noun, the plural after it, or a Singular | Plural table - with an underlined Beispiel line.
+**When:** Genus, plural, verb forms, comparison - one word per item. Forms inside sentences are a Gap Text; a paradigm to fill is a Category Table.
+**Files:** dist/components/ws-word-forms/ws-word-forms.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-word-forms.png
+**Skill:** [components/ws-word-forms/component-skill.md](components/ws-word-forms/component-skill.md)
+
+## Write Lines
+
+**Type:** ATM
+**Why:** Exactly the lines a task asks for - one element per line - ruled, dotted, a first reader's four-line ruling or a framed area, each line able to carry its solved sentence.
+**When:** Wherever the learner writes a sentence or a text - corrections, transformations, a message. A single word goes in a Gap.
+**Files:** dist/components/ws-write-lines/ws-write-lines.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-write-lines.png
+**Skill:** [components/ws-write-lines/component-skill.md](components/ws-write-lines/component-skill.md)
+
+## Writing Task
+
+**Type:** MOL
+**Why:** A writing task - a situation, the points to cover, phrases, lines and a model answer for the key - plain, as an incoming message or in the exam look.
+**When:** Messages, e-mails, short texts. A sentence per item is Sentence Building; a supporting box is a Note.
+**Files:** dist/components/ws-writing/ws-writing.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-writing.png
+**Skill:** [components/ws-writing/component-skill.md](components/ws-writing/component-skill.md)

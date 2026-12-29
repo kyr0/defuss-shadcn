@@ -1,0 +1,60 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-word-card),
+  :where(.ws-word-card) *,
+  :where(.ws-word-card) *::before,
+  :where(.ws-word-card) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Word card: one word on a card - the halves of a first reader's matching ("Mama" - "Mama"), a label under
+     a picture. <span data-tone="muted"> greys a part of the word; <b> stresses one. Variants: card (a pastel
+     card, default), outline (a framed white card) and chip (a small inline chip). -- */
+  .ws-word-card {
+    display: inline-block;
+    min-inline-size: 4.5em;
+    padding: 0.3em 0.9em;
+    border-radius: var(--_ws-radius, var(--radius-lg));
+    background: var(--_ws-paper, var(--muted));
+    color: var(--_ws-ink, var(--card-foreground));
+    font-size: 1.5em;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: break-word;
+
+    & [data-tone="muted"] {
+      color: var(--_ws-muted, var(--muted-foreground));
+    }
+    & b {
+      font-weight: 750;
+    }
+
+    &[data-variant="outline"] {
+      border: 1.5px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 45%, transparent));
+      background: var(--card);
+    }
+    &[data-variant="chip"] {
+      min-inline-size: 0;
+      padding: 0.1em 0.6em;
+      border-radius: 3px;
+      background: var(--_ws-chip, var(--muted));
+      font-size: 1em;
+    }
+
+    &[data-size="sm"] {
+      font-size: 1.1em;
+    }
+    &[data-size="lg"] {
+      font-size: 2em;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-word-card {
+      border: 1px solid CanvasText;
+    }
+  }
+}

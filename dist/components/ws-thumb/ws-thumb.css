@@ -1,0 +1,128 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-thumb),
+  :where(.ws-thumb) * {
+    box-sizing: border-box;
+  }
+
+  /* -- Thumb index: the coloured tab at the outer edge of a book page that finds a unit in the closed book - the
+     unit's number and name, set sideways. --ws-thumb-index / --ws-thumb-count place it (tab 4 of 8), so the tabs of a
+     book step down its edge. On a book page (.worksheet[data-page]) it sits at the paper edge, right by default and
+     left on a left page; alone it stands in the flow. Variants: solid (default), outline and cut (a half-round
+     notch, as cut into a dictionary). -- */
+  .ws-thumb {
+    --_ws-thumb-accent: var(--_ws-accent, var(--primary));
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+    /* physical sides: the writing mode turns the logical ones */
+    min-height: 7em;
+    margin: 0;
+    padding: 0.8em 0.35em;
+    border-radius: 0.5em 0 0 0.5em;
+    background: var(--_ws-thumb-accent);
+    color: var(--card);
+    font-size: 0.8em;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+
+    &[data-tone] {
+      --_ws-thumb-accent: light-dark(oklch(0.48 0.12 var(--_ws-hue, 215)), oklch(0.8 0.1 var(--_ws-hue, 215)));
+    }
+    &[data-tone="teal"] {
+      --_ws-hue: 200;
+    }
+    &[data-tone="blue"] {
+      --_ws-hue: 255;
+    }
+    &[data-tone="violet"] {
+      --_ws-hue: 295;
+    }
+    &[data-tone="rose"] {
+      --_ws-hue: 0;
+    }
+    &[data-tone="red"] {
+      --_ws-hue: 27;
+    }
+    &[data-tone="orange"] {
+      --_ws-hue: 50;
+    }
+    &[data-tone="green"] {
+      --_ws-hue: 145;
+    }
+
+    /* the number stands upright */
+    & .ws-thumb-number {
+      font-size: 1.35em;
+      font-weight: 800;
+      line-height: 1;
+      text-combine-upright: all;
+    }
+
+    &[data-variant="outline"] {
+      border: 1.5px solid var(--_ws-thumb-accent);
+      border-right: 0;
+      background: var(--card);
+      color: var(--_ws-thumb-accent);
+    }
+    &[data-variant="cut"] {
+      min-height: 0;
+      height: 3em;
+      padding: 0.5em;
+      border-radius: 1.5em 0 0 1.5em;
+      box-shadow: inset 0.25em 0 0.4em -0.2em oklch(0 0 0 / 0.45);
+
+      & .ws-thumb-name {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+    }
+  }
+
+  /* on a book page: at the outer edge, one step per unit between 12 % and 88 % of the page */
+  .worksheet[data-page] > .ws-thumb {
+    position: absolute;
+    z-index: 1;
+    top: calc(12% + 76% * (var(--ws-thumb-index, 1) - 0.5) / var(--ws-thumb-count, 8));
+    right: 0;
+    translate: 0 -50%;
+  }
+  .ws-thumb:is([data-side="left"], [data-page="left"] > *) {
+    border-radius: 0 0.5em 0.5em 0;
+
+    &[data-variant="outline"] {
+      border-width: 1.5px 1.5px 1.5px 0;
+    }
+    &[data-variant="cut"] {
+      border-radius: 0 1.5em 1.5em 0;
+      box-shadow: inset -0.25em 0 0.4em -0.2em oklch(0 0 0 / 0.45);
+    }
+  }
+  .worksheet[data-page="left"] > .ws-thumb {
+    right: auto;
+    left: 0;
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-thumb {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-thumb {
+      border: 1px solid CanvasText;
+    }
+  }
+}

@@ -1,0 +1,167 @@
+---
+title: "Word Forms"
+description: "A grid of words to inflect: the article before the noun, the plural after it, or a Singular | Plural table, with a Beispiel line."
+slug: "ws-word-forms"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-word-forms" title="Word Forms" component="ws-word-forms">
+  A grid of words to inflect: the article to add (____ Haus), the plural to form (das Haus, ____), a Singular | Plural table. The gaps are <DocLink href="ws-gap.html">Gaps</DocLink>; an underlined Beispiel line shows the solved model - the look of the photocopied grammar sheet.
+</PageHeader>
+
+<SkillPanel component="ws-word-forms">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-word-forms"&gt;</code>: head, optional <code>&lt;p class="ws-word-forms-example"&gt;</code>, then <code>&lt;ul class="ws-word-forms-items"&gt;</code> (prefix, pairs) or <code>&lt;table class="ws-word-forms-table"&gt;</code> (table).</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" title="number | text columns that keep their alignment"><code>CSS Grid</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table" title="statements, columns and categories as a real table"><code>&lt;table&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul" title="the words, phrases and items as a list"><code>&lt;ul&gt;</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-word-forms</code>
+    <code>.ws-word-forms-example</code>
+    <code>.ws-word-forms-example-label</code>
+    <code>.ws-word-forms-items</code>
+    <code>.ws-word-forms-table</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>prefix</code> (default), <code>pairs</code>, <code>table</code>; <code>data-columns</code>: <code>1</code>, <code>2</code> (default), <code>3</code>, <code>4</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-task-head.html">Task Head</DocLink>, <DocLink href="ws-gap.html">Gap</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Prefix (Genus)" schema="none" hint="The photocopy style: a section label, an underlined Beispiel, the article before each noun."
+<article class="worksheet" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-word-forms">
+      <header class="ws-task-head" data-variant="plain">
+        <h2 class="ws-task-title">Genus</h2>
+        <span class="ws-task-number">1</span>
+        <p class="ws-task-instruction">Schreibe den Artikel: der, die oder das?</p>
+      </header>
+      <p class="ws-word-forms-example"
+        ><span class="ws-word-forms-example-label">Beispiel:</span>
+        <span class="ws-gap" data-solution="der" data-example data-size="sm"></span> Tisch</p
+      >
+      <ul class="ws-word-forms-items">
+        <li><span class="ws-gap" data-solution="die" data-size="sm"></span> Lampe</li>
+        <li><span class="ws-gap" data-solution="das" data-size="sm"></span> Buch</li>
+        <li><span class="ws-gap" data-solution="der" data-size="sm"></span> Stuhl</li>
+        <li><span class="ws-gap" data-solution="das" data-size="sm"></span> Fenster</li>
+        <li><span class="ws-gap" data-solution="die" data-size="sm"></span> Tasche</li>
+        <li><span class="ws-gap" data-solution="der" data-size="sm"></span> Schlüssel</li>
+      </ul>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Pairs (Plural)" schema="none" hint="The gap after the word fills the rest of the cell."
+<article class="worksheet" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-word-forms" data-variant="pairs">
+      <header class="ws-task-head" data-variant="plain">
+        <h2 class="ws-task-title">Plural</h2>
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction">Schreibe den Plural.</p>
+      </header>
+      <p class="ws-word-forms-example"
+        ><span class="ws-word-forms-example-label">Beispiel:</span> das Kind –
+        <span class="ws-gap" data-solution="die Kinder" data-example></span
+      ></p>
+      <ul class="ws-word-forms-items">
+        <li>der Tisch – <span class="ws-gap" data-solution="die Tische"></span></li>
+        <li>die Lampe – <span class="ws-gap" data-solution="die Lampen"></span></li>
+        <li>das Buch – <span class="ws-gap" data-solution="die Bücher"></span></li>
+        <li>der Stuhl – <span class="ws-gap" data-solution="die Stühle"></span></li>
+        <li>das Auto – <span class="ws-gap" data-solution="die Autos"></span></li>
+        <li>die Frau – <span class="ws-gap" data-solution="die Frauen"></span></li>
+      </ul>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Table" schema="none" hint="Singular and plural in a headed table."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-word-forms" data-variant="table">
+      <header class="ws-task-head">
+        <span class="ws-task-number">4</span>
+        <h2 class="ws-task-title">Der, die oder das?</h2>
+        <p class="ws-task-instruction">Ergänzen Sie den Artikel und den Plural.</p>
+      </header>
+      <table class="ws-word-forms-table">
+        <thead
+          ><tr><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td><span class="ws-gap" data-solution="der" data-size="sm" data-example></span> Landtag</td
+            ><td><span class="ws-gap" data-solution="die Landtage" data-example></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="die" data-size="sm"></span> Fraktion</td
+            ><td><span class="ws-gap" data-solution="die Fraktionen"></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="das" data-size="sm"></span> Parlament</td
+            ><td><span class="ws-gap" data-solution="die Parlamente"></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="die" data-size="sm"></span> Regierung</td
+            ><td><span class="ws-gap" data-solution="die Regierungen"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown on the sheet."
+<article class="worksheet" data-size="fit" data-variant="classic" data-answers="shown" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-word-forms" data-variant="pairs">
+      <header class="ws-task-head" data-variant="plain">
+        <h2 class="ws-task-title">Plural</h2>
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction">Schreibe den Plural.</p>
+      </header>
+      <p class="ws-word-forms-example"
+        ><span class="ws-word-forms-example-label">Beispiel:</span> das Kind –
+        <span class="ws-gap" data-solution="die Kinder" data-example></span
+      ></p>
+      <ul class="ws-word-forms-items">
+        <li>der Tisch – <span class="ws-gap" data-solution="die Tische"></span></li>
+        <li>die Lampe – <span class="ws-gap" data-solution="die Lampen"></span></li>
+        <li>das Buch – <span class="ws-gap" data-solution="die Bücher"></span></li>
+        <li>der Stuhl – <span class="ws-gap" data-solution="die Stühle"></span></li>
+        <li>das Auto – <span class="ws-gap" data-solution="die Autos"></span></li>
+        <li>die Frau – <span class="ws-gap" data-solution="die Frauen"></span></li>
+      </ul>
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-word-forms" />
+</DocPage>

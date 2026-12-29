@@ -1,0 +1,123 @@
+---
+title: "Task Head"
+description: "The head of one exercise: the number, an optional title and the instruction, in five looks - square, circle, plain, large and the dotted rule of a first reader."
+slug: "ws-task-head"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-task-head" title="Task Head" component="ws-task-head">
+  The head of one exercise: its number, an optional title and the instruction (imperative + product: Lesen Sie und kreuzen Sie an.). One markup, five looks - the textbook's black number square, a circle, the photocopy style (3. in bold), a display number in the accent colour and a first reader's instruction on a dotted rule. <code>data-level="sub"</code> makes the number a second level: a), b).
+</PageHeader>
+
+<SkillPanel component="ws-task-head">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;header class="ws-task-head"&gt;</code> with the number (<code>.ws-task-number</code>), an optional title (<code>&lt;h2 class="ws-task-title"&gt;</code>) and the instruction (<code>&lt;p class="ws-task-instruction"&gt;</code>). A grid: the number beside the title, the instruction below - without a title the instruction takes its place. An optional <code>svg.ws-task-icon</code> (a pencil, headphones) sits at the end.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" title="number | text columns that keep their alignment"><code>CSS Grid</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has" title="the layout follows the parts that are present"><code>:has()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/radial-gradient" title="dotted rules, eyes of a face"><code>radial-gradient()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*" title="the sheet's private --_ws-&#42; palette, read with theme-token fallbacks"><code>Custom properties</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap" title="balanced titles, no orphans in instructions"><code>text-wrap</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values" title="inline / block sides - right-to-left works"><code>Logical properties</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-task-head</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>square</code> (default), <code>circle</code>, <code>plain</code>, <code>large</code>, <code>rule</code>; <code>data-level</code>: <code>sub</code>; <code>data-size</code>: <code>sm</code>, <code>lg</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Square (default)" schema="none" hint="The textbook look: a black number square, the title beside it, the instruction below in the accent colour."
+<header class="ws-task-head">
+  <span class="ws-task-number">2</span>
+  <h2 class="ws-task-title">Der Bundestag</h2>
+  <p class="ws-task-instruction">Lesen Sie den Text und ergänzen Sie die Wörter. Ein Wort passt nicht.</p>
+</header>
+```
+
+```html example label="Square without a title" schema="none" hint="Without .ws-task-title the instruction takes the place beside the number."
+<header class="ws-task-head">
+  <span class="ws-task-number">4</span>
+  <p class="ws-task-instruction">Lesen Sie die Sätze und kreuzen Sie die richtige Ergänzung an.</p>
+</header>
+```
+
+```html example label="Circle" schema="none" hint="The number in a circle in the accent colour."
+<header class="ws-task-head" data-variant="circle">
+  <span class="ws-task-number">3</span>
+  <h2 class="ws-task-title">Richtig oder falsch?</h2>
+  <p class="ws-task-instruction">Lesen Sie die Aussagen und kreuzen Sie an.</p>
+</header>
+```
+
+```html example label="Plain (photocopy style)" schema="none" hint="3. and the instruction in bold, the title as a small section label above - the look of a black-and-white grammar sheet."
+<header class="ws-task-head" data-variant="plain">
+  <h2 class="ws-task-title">Nominativ</h2>
+  <span class="ws-task-number">3</span>
+  <p class="ws-task-instruction">Ergänze den Artikel im Nominativ.</p>
+</header>
+```
+
+```html example label="Large" schema="none" hint="A display number in the accent colour, the instruction in plain text below."
+<header class="ws-task-head" data-variant="large">
+  <span class="ws-task-number">12</span>
+  <p class="ws-task-instruction">Was passt? Ergänzen Sie das Adjektiv.</p>
+</header>
+```
+
+```html example label="Rule (first reader)" schema="none" hint="A first reader: the instruction right-aligned on an orange dotted rule, a pencil icon on the rule."
+<header class="ws-task-head" data-variant="rule">
+  <p class="ws-task-instruction">Welcher Anfang passt? Kreuze an.</p>
+  <svg
+    class="ws-task-icon"
+    viewBox="0 0 24 24"
+    aria-hidden="true"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+    <path d="M14 5l5 5" />
+  </svg>
+</header>
+```
+
+## Levels and sizes
+
+```html example label="Second level" schema="none" hint="data-level=sub: the number prints as a), the instruction follows."
+<header class="ws-task-head" data-level="sub">
+  <span class="ws-task-number">b</span>
+  <p class="ws-task-instruction">Korrigieren Sie die falschen Aussagen. Schreiben Sie ganze Sätze.</p>
+</header>
+```
+
+```html example label="Small and large" schema="none" hint="data-size steps the head with the surrounding text."
+<header class="ws-task-head" data-size="sm">
+  <span class="ws-task-number">1</span>
+  <p class="ws-task-instruction">Hören Sie und sprechen Sie nach.</p>
+</header>
+<header class="ws-task-head" data-size="lg">
+  <span class="ws-task-number">1</span>
+  <p class="ws-task-instruction">Hören Sie und sprechen Sie nach.</p>
+</header>
+```
+
+<SourceFiles component="ws-task-head" />
+</DocPage>

@@ -1,0 +1,93 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-grammar),
+  :where(.ws-grammar) *,
+  :where(.ws-grammar) *::before,
+  :where(.ws-grammar) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Grammar: a rule with its examples - the explanation, then example sentences in bold, each with an
+     optional gloss in italics (a translation, a paraphrase). An optional ws-track in the first column links the
+     recording. Variants: plain (default: a textbook explanation), boxed (a tinted "Merke" box) and table (a
+     paradigm table under the explanation: der / die / das, ich / du / er ...). -- */
+  .ws-grammar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 1.2em;
+    break-inside: avoid;
+
+    &:has(> .ws-track) {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    & > .ws-track {
+      grid-row: 1 / span 2;
+      align-self: start;
+      margin-block-start: 0.6em;
+    }
+    & .ws-grammar-body {
+      min-inline-size: 0;
+
+      & > p {
+        margin: 0 0 0.4em;
+        text-wrap: pretty;
+      }
+    }
+    & .ws-grammar-examples {
+      margin: 0;
+      padding-inline-start: 1.4em;
+
+      & > li {
+        margin-block: 0.3em;
+      }
+      & b {
+        font-weight: 700;
+      }
+    }
+    & .ws-grammar-gloss {
+      display: block;
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-style: italic;
+    }
+    & .ws-grammar-table {
+      margin-block-start: 0.5em;
+      border-collapse: collapse;
+
+      & :is(th, td) {
+        padding: 0.3em 1em 0.3em 0;
+        border-block-end: 1px solid var(--border);
+        text-align: start;
+      }
+      & th {
+        font-weight: 650;
+      }
+      & thead th {
+        border-block-end: 1.5px solid var(--_ws-ink, var(--card-foreground));
+      }
+    }
+
+    &[data-variant="boxed"] {
+      padding: 0.8em 1.1em;
+      border-inline-start: 4px solid var(--_ws-accent, var(--primary));
+      border-radius: 0 var(--_ws-radius, var(--radius-md)) var(--_ws-radius, var(--radius-md)) 0;
+      background: var(--_ws-info, var(--muted));
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-grammar[data-variant="boxed"] {
+      print-color-adjust: exact;
+    }
+  }
+}
+
+@media screen {
+  @layer components {
+    /* a table wider than a phone scrolls in its own box; paper has no scroll box */
+    .ws-grammar .ws-grammar-body {
+      overflow-x: auto;
+    }
+  }
+}

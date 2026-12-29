@@ -1,0 +1,81 @@
+---
+title: "Phrases"
+description: "The phrases a speaking or writing task offers, in columns: between round brackets, on a card or as an arrow list."
+slug: "ws-phrases"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-phrases" title="Phrases" component="ws-phrases">
+  The phrases (Redemittel) a speaking or writing task offers, by function or in columns: italic phrases between two round brackets with a rule between the columns (the default), a framed card with a shaded title, or an arrow list.
+</PageHeader>
+
+<SkillPanel component="ws-phrases">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;div class="ws-phrases"&gt;</code> with an optional <code>.ws-phrases-title</code> and one <code>&lt;ul&gt;</code> per column; the brackets are its <code>::before</code> / <code>::after</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul" title="the words, phrases and items as a list"><code>&lt;ul&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" title="number | text columns that keep their alignment"><code>CSS Grid</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-phrases</code>
+    <code>.ws-phrases-title</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>bracket</code> (default), <code>card</code>, <code>list</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Bracket (default)" schema="none" hint="Two columns between round brackets."
+<div class="ws-phrases">
+  <p class="ws-phrases-title">So können Sie schreiben</p>
+  <ul
+    ><li>Im Bundestag sitzen …</li
+    ><li>Die Abgeordneten werden … gewählt.</li></ul
+  >
+  <ul
+    ><li>Im Bundesrat sitzen dagegen …</li
+    ><li>Ein wichtiger Unterschied ist, dass …</li></ul
+  >
+</div>
+```
+
+```html example label="Card" schema="none" hint="A framed card with a shaded title."
+<div class="ws-phrases" data-variant="card">
+  <p class="ws-phrases-title">Meinung sagen</p>
+  <ul
+    ><li>Ich finde, dass …</li
+    ><li>Meiner Meinung nach …</li></ul
+  >
+  <ul
+    ><li>Ich bin dafür / dagegen, weil …</li
+    ><li>Das sehe ich anders.</li></ul
+  >
+</div>
+```
+
+```html example label="List" schema="none" hint="Arrow bullets, no frame."
+<div class="ws-phrases" data-variant="list">
+  <ul
+    ><li>Hallo …,</li
+    ><li>gute Besserung!</li
+    ><li>Viele Grüße</li></ul
+  >
+</div>
+```
+
+<SourceFiles component="ws-phrases" />
+</DocPage>

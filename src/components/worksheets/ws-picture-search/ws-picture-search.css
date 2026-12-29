@@ -1,0 +1,37 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-picture-search),
+  :where(.ws-picture-search) *,
+  :where(.ws-picture-search) *::before,
+  :where(.ws-picture-search) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Picture search: find the things of a word bank in a picture and cross them ("Kreuze die Dinge im Bild
+     an.") - the example word struck through in the bank and crossed in the picture (a ws-picture-mark with
+     data-example), the solution marks shown in the answer key. Words that are not in the picture are the
+     distractors. Variants: stacked (default: the words above the picture) and side (the words in a column beside
+     it). -- */
+  .ws-picture-search {
+    break-inside: avoid;
+
+    & .ws-word-bank {
+      margin-block-end: 1em;
+    }
+    & .ws-picture > :is(img, svg, picture) {
+      border-radius: var(--_ws-radius, var(--radius-md));
+    }
+
+    &[data-variant="side"] .ws-picture-search-body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.38fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.2em;
+
+      & .ws-word-bank {
+        grid-template-columns: minmax(0, 1fr);
+        margin: 0;
+      }
+    }
+  }
+}

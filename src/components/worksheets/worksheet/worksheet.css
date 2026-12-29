@@ -1,0 +1,439 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.worksheet),
+  :where(.worksheet) *,
+  :where(.worksheet) *::before,
+  :where(.worksheet) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Worksheet: an exercise sheet for language and school lessons as one <article>. On screen it is a sheet at
+     paper scale (A4, or A5 with data-size="a5") that follows the theme; in print the page is the sheet - A4 with
+     14mm margins, the footer label and "page n of m" in the page margin boxes, black on white.
+
+     The sheet owns the family palette: every ws-* part (task head, gap, choice, word bank ...) reads the private
+     --_ws-* properties set here and falls back to theme tokens when it stands alone. data-variant picks a preset:
+     textbook (the default: teal instructions, black number squares, green word chips), classic (ink only, bold
+     numbered instructions - the photocopy style), primer (a first-reader style: large rounded type, orange dotted
+     rules, pastel cards) and modern (green display numbers and banners). A school can override any --_ws-*
+     property on its sheet.
+
+     The answer key is a view, not a second file: data-answers="shown" on the sheet (or any ancestor) prints every
+     gap's data-solution, every correct choice, every answer box's data-key and the model answers in the solution
+     colour - the student sheet and the key are the same markup. */
+  .worksheet {
+    --_ws-ink: var(--card-foreground);
+    --_ws-muted: var(--muted-foreground);
+    --_ws-accent: light-dark(oklch(0.46 0.09 215), oklch(0.8 0.08 215));
+    --_ws-number-bg: var(--card-foreground);
+    --_ws-number-fg: var(--card);
+    --_ws-chip: light-dark(oklch(0.94 0.06 125), oklch(0.37 0.05 125));
+    --_ws-info: light-dark(oklch(0.95 0.025 215), oklch(0.31 0.03 215));
+    --_ws-paper: light-dark(oklch(0.975 0.018 90), oklch(0.28 0.012 90));
+    --_ws-solution: light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150));
+    --_ws-example: light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260));
+    --_ws-mark: light-dark(oklch(0.55 0.2 27), oklch(0.72 0.16 27));
+    --_ws-dots: light-dark(oklch(0.78 0.14 65), oklch(0.72 0.13 65));
+    --_ws-rule: color-mix(in oklch, var(--card-foreground) 55%, transparent);
+    --_ws-font: var(--font-sans);
+    --_ws-hand: "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+    --_ws-radius: var(--radius-sm);
+    --_ws-space: 7mm;
+
+    container: worksheet / inline-size;
+    inline-size: 100%;
+    max-inline-size: 210mm;
+    aspect-ratio: 210 / 297;
+    margin-inline: auto;
+    padding: clamp(1rem, 6.7%, 14mm);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--card);
+    color: var(--_ws-ink);
+    box-shadow: var(--shadow-md);
+    font-family: var(--_ws-font);
+    font-size: 11pt;
+    line-height: 1.45;
+    text-align: start;
+
+    /* the photocopy style: ink only, bold numbered instructions, no tints */
+    &[data-variant="classic"] {
+      --_ws-accent: var(--card-foreground);
+      --_ws-chip: transparent;
+      --_ws-info: light-dark(oklch(0.96 0 0), oklch(0.3 0 0));
+      --_ws-paper: transparent;
+      --_ws-example: var(--card-foreground);
+      --_ws-rule: var(--card-foreground);
+      font-size: 11.5pt;
+    }
+    /* a first reader: large rounded type, orange dotted rules, pastel cards */
+    &[data-variant="primer"] {
+      --_ws-accent: var(--card-foreground);
+      --_ws-chip: light-dark(oklch(0.96 0.045 85), oklch(0.34 0.04 85));
+      --_ws-paper: light-dark(oklch(0.965 0.04 85), oklch(0.33 0.035 85));
+      --_ws-info: light-dark(oklch(0.96 0.035 85), oklch(0.32 0.03 85));
+      --_ws-rule: color-mix(in oklch, var(--card-foreground) 45%, transparent);
+      --_ws-font: "Andika", "Sassoon Primary", "Comic Neue", "Trebuchet MS", var(--font-sans);
+      --_ws-radius: 10px;
+      --_ws-space: 10mm;
+      font-size: 14pt;
+      line-height: 1.5;
+    }
+    /* green display numbers and banners */
+    &[data-variant="modern"] {
+      --_ws-accent: light-dark(oklch(0.6 0.16 135), oklch(0.8 0.15 135));
+      --_ws-number-bg: light-dark(oklch(0.6 0.16 135), oklch(0.8 0.15 135));
+      --_ws-number-fg: var(--card);
+      --_ws-chip: light-dark(oklch(0.95 0.04 135), oklch(0.35 0.05 135));
+      --_ws-info: light-dark(oklch(0.96 0.035 135), oklch(0.32 0.04 135));
+      --_ws-paper: light-dark(oklch(0.97 0.01 135), oklch(0.29 0.01 135));
+      --_ws-dots: light-dark(oklch(0.74 0.12 135), oklch(0.7 0.12 135));
+      --_ws-radius: 6px;
+    }
+    &[data-size="a5"] {
+      max-inline-size: 148mm;
+      aspect-ratio: 148 / 210;
+      padding: clamp(1rem, 6.8%, 10mm);
+    }
+    /* as tall as its content: one exercise in a web page, a course platform, a card */
+    &[data-size="fit"] {
+      aspect-ratio: auto;
+      padding: clamp(1rem, 4%, 8mm);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  /* the unit's colour: one hue for the instructions, numbers, tints and the page's head and foot */
+  .worksheet[data-tone] {
+    --_ws-accent: light-dark(oklch(0.48 0.12 var(--_ws-hue, 215)), oklch(0.8 0.1 var(--_ws-hue, 215)));
+    --_ws-chip: light-dark(oklch(0.94 0.032 var(--_ws-hue, 215)), oklch(0.36 0.05 var(--_ws-hue, 215)));
+    --_ws-info: light-dark(oklch(0.96 0.025 var(--_ws-hue, 215)), oklch(0.31 0.03 var(--_ws-hue, 215)));
+    --_ws-dots: light-dark(oklch(0.74 0.11 var(--_ws-hue, 215)), oklch(0.7 0.1 var(--_ws-hue, 215)));
+  }
+  .worksheet[data-tone="teal"] {
+    --_ws-hue: 200;
+  }
+  .worksheet[data-tone="blue"] {
+    --_ws-hue: 255;
+  }
+  .worksheet[data-tone="violet"] {
+    --_ws-hue: 295;
+  }
+  .worksheet[data-tone="rose"] {
+    --_ws-hue: 0;
+  }
+  .worksheet[data-tone="red"] {
+    --_ws-hue: 27;
+  }
+  .worksheet[data-tone="orange"] {
+    --_ws-hue: 50;
+  }
+  .worksheet[data-tone="green"] {
+    --_ws-hue: 145;
+  }
+  .worksheet[data-tone][data-variant="modern"] {
+    --_ws-number-bg: var(--_ws-accent);
+  }
+
+  /* -- a book page (data-page, with "left" or "right" in a bound book): one sheet is one page of paper. The page has
+     no padding of its own, so a ws-page-header and a ws-page-footer bleed to the paper edge and the footer stands
+     at the bottom; the head, the body and they share one margin, --_ws-margin (the margin at the spine is wider). */
+  .worksheet[data-page] {
+    --_ws-margin: clamp(1rem, 6.7cqi, 14mm);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: clip;
+
+    & > .worksheet-head {
+      margin-block-start: 1.2em;
+      margin-inline: var(--_ws-margin);
+    }
+    & > .worksheet-body {
+      flex: 1 0 auto;
+      padding: 0.9em var(--_ws-margin) 1.2em;
+    }
+    & > .worksheet-footer {
+      margin: 0 var(--_ws-margin) 1.2em;
+    }
+  }
+  .worksheet[data-page="left"] > .worksheet-body {
+    padding-inline-end: calc(var(--_ws-margin) + 4mm);
+  }
+  .worksheet[data-page="right"] > .worksheet-body {
+    padding-inline-start: calc(var(--_ws-margin) + 4mm);
+  }
+
+  /* -- head: kicker with level badge, title, subtitle, Name / Datum fields -- */
+  .worksheet-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.5rem 1.5rem;
+    margin-block-end: var(--_ws-space);
+    padding-block-end: 0.75rem;
+    border-block-end: 2px solid var(--_ws-ink);
+    break-after: avoid;
+  }
+  .worksheet-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0 0 0.35em;
+    color: var(--_ws-muted);
+    font-size: 8.5pt;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .worksheet-level {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 2.2em;
+    padding: 0.15em 0.6em;
+    border-radius: 999px;
+    background: var(--_ws-number-bg);
+    color: var(--_ws-number-fg);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  .worksheet-title {
+    margin: 0;
+    font-size: 2em;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .worksheet-subtitle {
+    margin: 0.3em 0 0;
+    color: var(--_ws-muted);
+    text-wrap: pretty;
+  }
+  .worksheet-answers-label {
+    display: none;
+    margin-inline-start: 0.5em;
+    padding: 0.1em 0.6em;
+    border-radius: 999px;
+    background: var(--_ws-solution);
+    color: var(--card);
+    font-size: 0.45em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+  }
+  :where([data-answers="shown"]) .worksheet-answers-label {
+    display: inline-block;
+  }
+  .worksheet-fields {
+    display: grid;
+    grid-template-columns: max-content minmax(32mm, 45mm);
+    align-content: end;
+    gap: 0.55em 0.75em;
+    margin: 0;
+    font-size: 9pt;
+
+    & > div {
+      display: contents;
+    }
+    & dt {
+      color: var(--_ws-muted);
+    }
+    & dd {
+      margin: 0;
+      min-block-size: 1.4em;
+      border-block-end: 1px solid var(--_ws-ink);
+    }
+  }
+  .worksheet[data-variant="primer"] .worksheet-head {
+    border-block-end: 0;
+  }
+  .worksheet[data-variant="modern"] .worksheet-title {
+    color: var(--_ws-accent);
+  }
+  /* a narrow sheet stacks the fields below the title */
+  @container worksheet (max-width: 120mm) {
+    .worksheet-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* -- body: the exercises (ws-* molecules), banners and notes, one rhythm between them -- */
+  .worksheet-body {
+    display: flow-root;
+
+    & > * {
+      margin-block: 0;
+    }
+    /* each exercise is a container: the molecules' column queries follow the exercise's width (a column of a
+       two-column sheet, an A5 page), not the sheet's */
+    & > * {
+      container-type: inline-size;
+    }
+  }
+  /* the rhythm of the sheet wins over a part's own margin (a Note, a Banner) */
+  .worksheet .worksheet-body > * + * {
+    margin-block-start: var(--_ws-space);
+  }
+  .worksheet[data-columns="2"] .worksheet-body {
+    column-count: 2;
+    column-gap: 8mm;
+    column-rule: 1px solid var(--border);
+
+    & > * {
+      break-inside: avoid;
+    }
+    & > * + * {
+      margin-block-start: 0;
+      padding-block-start: var(--_ws-space);
+    }
+  }
+  /* a phone has room for one column */
+  @container worksheet (max-width: 120mm) {
+    .worksheet[data-columns="2"] .worksheet-body {
+      column-count: 1;
+    }
+  }
+  .worksheet-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.35rem 1.5rem;
+    margin-block-start: var(--_ws-space);
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--border);
+    color: var(--_ws-muted);
+    font-size: 8pt;
+  }
+
+  /* -- print: the page is the sheet. The footer label comes from --_worksheet-footer on :root (a page inherits
+     from the root element, not from the sheet - set it there: <html style="--_worksheet-footer: 'DaF · B1'">),
+     the page counter follows the sheet's language. Print only: a :has() on the root is re-checked on every DOM
+     change, and on screen nothing reads these. -- */
+  @media print {
+    :root {
+      --_worksheet-page: "Page";
+      --_worksheet-of: "of";
+    }
+    :root:has(.worksheet:lang(de)) {
+      --_worksheet-page: "Seite";
+      --_worksheet-of: "von";
+    }
+    :root:has(.worksheet),
+    :root:has(.worksheet) > body {
+      background: #fff !important;
+    }
+    .worksheet {
+      page: worksheet;
+      inline-size: auto;
+      max-inline-size: none;
+      aspect-ratio: auto;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background-color: #fff;
+      color: #000;
+      color-scheme: light;
+      print-color-adjust: exact;
+    }
+    .worksheet[data-size="a5"] {
+      page: worksheet-a5;
+      padding: 0;
+    }
+    .worksheet + .worksheet {
+      break-before: page;
+    }
+    /* a book page is the paper: no page margins, the head and the foot reach the edge. At least one sheet high - a page
+       with too much content runs onto the next sheet, it never loses a line */
+    .worksheet[data-page] {
+      page: worksheet-page;
+      inline-size: 210mm;
+      min-block-size: 297mm;
+      overflow: visible;
+    }
+    .worksheet[data-page][data-size="a5"] {
+      page: worksheet-page-a5;
+      inline-size: 148mm;
+      min-block-size: 210mm;
+    }
+    .worksheet-body > * {
+      break-inside: avoid;
+    }
+    .worksheet-body > [data-break="allow"] {
+      break-inside: auto;
+    }
+    .worksheet-footer {
+      display: none;
+    }
+  }
+
+  @page worksheet {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+
+    @bottom-left {
+      content: var(--_worksheet-footer, "");
+      color: #555;
+      font: 8pt var(--font-sans);
+    }
+    @bottom-right {
+      content: var(--_worksheet-page) " " counter(page) " " var(--_worksheet-of) " " counter(pages);
+      color: #555;
+      font: 8pt var(--font-sans);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  @page worksheet-a5 {
+    size: A5;
+    margin: 10mm 10mm 12mm;
+
+    @bottom-left {
+      content: var(--_worksheet-footer, "");
+      color: #555;
+      font: 7.5pt var(--font-sans);
+    }
+    @bottom-right {
+      content: counter(page);
+      color: #555;
+      font: 7.5pt var(--font-sans);
+    }
+  }
+  @page worksheet-page {
+    size: A4;
+    margin: 0;
+  }
+  @page worksheet-page-a5 {
+    size: A5;
+    margin: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .worksheet {
+      border-color: CanvasText;
+      box-shadow: none;
+    }
+    .worksheet-level,
+    .worksheet-answers-label {
+      forced-color-adjust: none;
+      background: CanvasText;
+      color: Canvas;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .worksheet {
+      --_ws-muted: var(--card-foreground);
+      --_ws-rule: var(--card-foreground);
+      border-color: var(--foreground);
+    }
+  }
+}

@@ -1,0 +1,67 @@
+---
+title: "Word Card"
+description: "One word on a card - pastel, outlined or a small chip - with part of the word greyed or stressed."
+slug: "ws-word-card"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-word-card" title="Word Card" component="ws-word-card">
+  One word on a card: the halves of a first reader's matching (Mama - Mama), a label under a picture. <code>&lt;span data-tone="muted"&gt;</code> greys part of the word, <code>&lt;b&gt;</code> stresses one. Pastel card, outlined card or a small chip.
+</PageHeader>
+
+<SkillPanel component="ws-word-card">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;span class="ws-word-card"&gt;</code> with the word.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/--*" title="the sheet's private --_ws-&#42; palette, read with theme-token fallbacks"><code>Custom properties</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-word-card</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>card</code> (default), <code>outline</code>, <code>chip</code>; <code>data-size</code>: <code>sm</code>, <code>lg</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Card (default)" schema="none" hint="A pastel card."
+<p style="display: flex; flex-wrap: wrap; gap: 1em"
+  ><span class="ws-word-card">Mama</span> <span class="ws-word-card">Oma</span> <span class="ws-word-card">Mia</span></p
+>
+```
+
+```html example label="Outline" schema="none" hint="A framed white card; the second syllable grey."
+<p style="display: flex; flex-wrap: wrap; gap: 1em"
+  ><span class="ws-word-card" data-variant="outline">Ma<span data-tone="muted">ma</span></span>
+  <span class="ws-word-card" data-variant="outline">Mi<span data-tone="muted">mi</span></span></p
+>
+```
+
+```html example label="Chip" schema="none" hint="A small chip inside a line; the stressed syllable bold."
+<p
+  >Hören Sie: <span class="ws-word-card" data-variant="chip"><b>Bun</b>destag</span>
+  <span class="ws-word-card" data-variant="chip"><b>Land</b>tag</span></p
+>
+```
+
+```html example label="Sizes" schema="none" hint="sm and lg."
+<p style="display: flex; flex-wrap: wrap; gap: 1em; align-items: center"
+  ><span class="ws-word-card" data-size="sm">Mond</span> <span class="ws-word-card" data-size="lg">Mond</span></p
+>
+```
+
+<SourceFiles component="ws-word-card" />
+</DocPage>

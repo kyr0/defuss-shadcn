@@ -1,0 +1,173 @@
+---
+title: "Reading"
+description: "Short texts of different types, labelled A, B, C, and statements that point at them with an answer box or a gap."
+slug: "ws-reading"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-reading" title="Reading" component="ws-reading">
+  Short texts of different types (<DocLink href="ws-text-card.html">Text Cards</DocLink>, labelled A, B, C) and numbered statements that point at them - each ends in an <DocLink href="ws-answer-box.html">Answer Box</DocLink> for the text's letter or a <DocLink href="ws-gap.html">Gap</DocLink> for a name.
+</PageHeader>
+
+<SkillPanel component="ws-reading">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-reading"&gt;</code>: head, <code>&lt;div class="ws-reading-texts"&gt;</code> of text cards, then <code>&lt;ol class="ws-reading-statements"&gt;</code> - each <code>&lt;li&gt;</code> a statement <code>&lt;span&gt;</code> and an answer box or gap.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" title="number | text columns that keep their alignment"><code>CSS Grid</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_counter_styles/Using_CSS_counters" title="item numbers without hand-written digits"><code>CSS counters</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries" title="columns collapse on a narrow sheet"><code>Container queries</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-reading</code>
+    <code>.ws-reading-texts</code>
+    <code>.ws-reading-statements</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>stacked</code> (default), <code>columns</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-task-head.html">Task Head</DocLink>, <DocLink href="ws-text-card.html">Text Card</DocLink>, <DocLink href="ws-answer-box.html">Answer Box</DocLink>, <DocLink href="ws-gap.html">Gap</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Stacked (default)" schema="none" hint="A news item, a forum post and a notice; statements with answer boxes."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-reading">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <h2 class="ws-task-title">Nachrichten aus dem Land</h2>
+        <p class="ws-task-instruction">Lesen Sie die Texte. Welcher Text passt? Schreiben Sie A, B oder C.</p>
+      </header>
+      <div class="ws-reading-texts">
+        <article class="ws-text-card" data-variant="news">
+          <span class="ws-text-card-label">A</span>
+          <div class="ws-text-card-body"
+            ><h3>Neue Ministerpräsidentin gewählt</h3
+            ><p
+              >Der Landtag hat am Dienstag eine neue Ministerpräsidentin gewählt. Sie stellt ihre Regierung nächste
+              Woche vor.</p
+            ></div
+          >
+        </article>
+        <article class="ws-text-card" data-variant="forum">
+          <span class="ws-text-card-label">B</span>
+          <div class="ws-text-card-body"
+            ><p class="ws-text-card-meta">lena_aus_kiel</p
+            ><p>Ich gehe am Sonntag zum ersten Mal wählen. Meine Wahlbenachrichtigung ist gestern gekommen.</p></div
+          >
+        </article>
+        <article class="ws-text-card" data-variant="notice">
+          <span class="ws-text-card-label">C</span>
+          <div class="ws-text-card-body"
+            ><h3>Wahllokal</h3><p>Am Sonntag ist das Wahllokal in der Schule von 8 bis 18 Uhr geöffnet.</p></div
+          >
+        </article>
+      </div>
+      <ol class="ws-reading-statements">
+        <li
+          ><span>Eine Person wählt zum ersten Mal.</span><span class="ws-answer-box" data-key="B" data-example></span
+        ></li>
+        <li><span>Hier steht, wann man wählen kann.</span><span class="ws-answer-box" data-key="C"></span></li>
+        <li><span>Der Landtag hat eine Person gewählt.</span><span class="ws-answer-box" data-key="A"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Columns" schema="none" hint="Two e-mails side by side; names in gaps."
+<article class="worksheet" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-reading" data-variant="columns">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">3</span>
+        <p class="ws-task-instruction">Lesen Sie die Nachrichten. Wer schreibt was? Ergänzen Sie den Namen.</p>
+      </header>
+      <div class="ws-reading-texts">
+        <article class="ws-text-card" data-variant="mail" aria-label="E-Mail von Jana">
+          <div class="ws-text-card-body"
+            ><p class="ws-text-card-meta"><span>Von: Jana</span></p
+            ><p>Unsere Wohnung ist klein, aber hell. Die Küche ist neu.</p></div
+          >
+        </article>
+        <article class="ws-text-card" data-variant="mail" aria-label="E-Mail von Omid">
+          <div class="ws-text-card-body"
+            ><p class="ws-text-card-meta"><span>Von: Omid</span></p
+            ><p>Mein Haus ist alt und groß. Der Garten ist sehr schön.</p></div
+          >
+        </article>
+      </div>
+      <ol class="ws-reading-statements">
+        <li><span>Die Küche ist neu.</span><span class="ws-gap" data-solution="Jana" data-example></span></li>
+        <li><span>Das Haus hat einen Garten.</span><span class="ws-gap" data-solution="Omid"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown on the sheet."
+<article class="worksheet" data-size="fit" data-answers="shown" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-reading">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <h2 class="ws-task-title">Nachrichten aus dem Land</h2>
+        <p class="ws-task-instruction">Lesen Sie die Texte. Welcher Text passt? Schreiben Sie A, B oder C.</p>
+      </header>
+      <div class="ws-reading-texts">
+        <article class="ws-text-card" data-variant="news">
+          <span class="ws-text-card-label">A</span>
+          <div class="ws-text-card-body"
+            ><h3>Neue Ministerpräsidentin gewählt</h3
+            ><p
+              >Der Landtag hat am Dienstag eine neue Ministerpräsidentin gewählt. Sie stellt ihre Regierung nächste
+              Woche vor.</p
+            ></div
+          >
+        </article>
+        <article class="ws-text-card" data-variant="forum">
+          <span class="ws-text-card-label">B</span>
+          <div class="ws-text-card-body"
+            ><p class="ws-text-card-meta">lena_aus_kiel</p
+            ><p>Ich gehe am Sonntag zum ersten Mal wählen. Meine Wahlbenachrichtigung ist gestern gekommen.</p></div
+          >
+        </article>
+        <article class="ws-text-card" data-variant="notice">
+          <span class="ws-text-card-label">C</span>
+          <div class="ws-text-card-body"
+            ><h3>Wahllokal</h3><p>Am Sonntag ist das Wahllokal in der Schule von 8 bis 18 Uhr geöffnet.</p></div
+          >
+        </article>
+      </div>
+      <ol class="ws-reading-statements">
+        <li
+          ><span>Eine Person wählt zum ersten Mal.</span><span class="ws-answer-box" data-key="B" data-example></span
+        ></li>
+        <li><span>Hier steht, wann man wählen kann.</span><span class="ws-answer-box" data-key="C"></span></li>
+        <li><span>Der Landtag hat eine Person gewählt.</span><span class="ws-answer-box" data-key="A"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-reading" />
+</DocPage>

@@ -1,0 +1,87 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-choice-list),
+  :where(.ws-choice-list) *,
+  :where(.ws-choice-list) *::before,
+  :where(.ws-choice-list) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Choice list: multiple choice - numbered questions, each with its options (ws-choice). Variants: stacked
+     (default: the options under the question), row (the options side by side), columns (two columns of
+     questions - a test page) and inline (the options sit inside the sentence: "Der Bundespräsident wird [ ] von
+     der Bundesversammlung [ ] vom Volk gewählt."). data-multi on an item announces several right answers. -- */
+  .ws-choice-list {
+    /* its columns follow its own width: a narrow card, a column of a two-column sheet */
+    container-type: inline-size;
+    inline-size: 100%;
+    break-inside: avoid;
+
+    & .ws-choice-list-items {
+      display: grid;
+      gap: 0.8em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: ws-choice-list;
+
+      & > li {
+        counter-increment: ws-choice-list;
+        break-inside: avoid;
+      }
+    }
+    & .ws-choice-list-question {
+      margin: 0 0 0.3em;
+      font-weight: 600;
+      text-wrap: pretty;
+
+      &::before {
+        content: counter(ws-choice-list) ".";
+        display: inline-block;
+        min-inline-size: 1.6em;
+      }
+    }
+    & .ws-choice-list-options {
+      display: grid;
+      gap: 0.25em;
+      min-inline-size: 0;
+      margin: 0;
+      padding: 0 0 0 1.6em;
+      border: 0;
+    }
+
+    &[data-variant="row"] .ws-choice-list-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3em 1.6em;
+    }
+    &[data-variant="columns"] .ws-choice-list-items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9em 1.8em;
+    }
+    &[data-variant="inline"] .ws-choice-list-items {
+      gap: 0.45em;
+
+      & > li {
+        padding-inline-start: 1.6em;
+        line-height: 2;
+        text-indent: -1.6em;
+
+        &::before {
+          content: counter(ws-choice-list) ".";
+          display: inline-block;
+          min-inline-size: 1.6em;
+          text-indent: 0;
+        }
+      }
+      & .ws-choice {
+        text-indent: 0;
+      }
+    }
+  }
+  @container (max-width: 110mm) {
+    .ws-choice-list[data-variant="columns"] .ws-choice-list-items {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

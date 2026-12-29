@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>workbook e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/ws-page-footer/ws-page-footer.css" />
+    <link rel="stylesheet" href="/dist/components/ws-choice/ws-choice.css" />
+    <link rel="stylesheet" href="/dist/components/ws-text-card/ws-text-card.css" />
+    <link rel="stylesheet" href="/dist/components/ws-task-head/ws-task-head.css" />
+    <link rel="stylesheet" href="/dist/components/ws-word-bank/ws-word-bank.css" />
+    <link rel="stylesheet" href="/dist/components/ws-write-lines/ws-write-lines.css" />
+    <link rel="stylesheet" href="/dist/components/ws-picture/ws-picture.css" />
+    <link rel="stylesheet" href="/dist/components/ws-thumb/ws-thumb.css" />
+    <link rel="stylesheet" href="/dist/components/ws-gap/ws-gap.css" />
+    <link rel="stylesheet" href="/dist/components/ws-face-scale/ws-face-scale.css" />
+    <link rel="stylesheet" href="/dist/components/ws-note/ws-note.css" />
+    <link rel="stylesheet" href="/dist/components/ws-answer-box/ws-answer-box.css" />
+    <link rel="stylesheet" href="/dist/components/ws-page-header/ws-page-header.css" />
+    <link rel="stylesheet" href="/dist/components/ws-matching/ws-matching.css" />
+    <link rel="stylesheet" href="/dist/components/ws-writing/ws-writing.css" />
+    <link rel="stylesheet" href="/dist/components/ws-draw-grid/ws-draw-grid.css" />
+    <link rel="stylesheet" href="/dist/components/ws-word-forms/ws-word-forms.css" />
+    <link rel="stylesheet" href="/dist/components/ws-self-check/ws-self-check.css" />
+    <link rel="stylesheet" href="/dist/components/ws-ordering/ws-ordering.css" />
+    <link rel="stylesheet" href="/dist/components/ws-true-false/ws-true-false.css" />
+    <link rel="stylesheet" href="/dist/components/ws-category-table/ws-category-table.css" />
+    <link rel="stylesheet" href="/dist/components/ws-reading/ws-reading.css" />
+    <link rel="stylesheet" href="/dist/components/ws-grammar/ws-grammar.css" />
+    <link rel="stylesheet" href="/dist/components/ws-gap-text/ws-gap-text.css" />
+    <link rel="stylesheet" href="/dist/components/worksheet/worksheet.css" />
+    <link rel="stylesheet" href="/dist/components/workbook/workbook.css" />
+    <style>body { padding: 2rem; margin: 0; font-family: sans-serif; } body > section.fx { margin-block-end: 2.5rem; }</style>
+  </head>
+  <body>
+    <!-- generated from pages/worksheets/workbook.mdx's example fences -->
+    <section class="fx" id="fx-open-book">
+<div class="workbook" data-layout="spread" style="--workbook-start: 42">
+  <div class="workbook-page">
+    <article class="worksheet" data-page="left" data-tone="teal" lang="de" aria-label="Seite 42: Meine neue Wohnung">
+      <header class="ws-page-header" data-variant="opener">
+        <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+        <h2 class="ws-page-header-topic">Meine neue Wohnung</h2>
+        <p class="ws-page-header-label">Wohnen</p>
+        <svg
+          class="ws-page-header-art"
+          viewBox="0 0 240 170"
+          role="img"
+          aria-label="Drei Häuser an einer Straße"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <rect width="240" height="170" fill="#cfe6f2" />
+          <circle cx="200" cy="34" r="15" fill="#f7d774" />
+          <path d="M0 132h240v38H0z" fill="#a9b8a0" />
+          <path d="M0 146h240v24H0z" fill="#8a8f98" />
+          <path d="M8 158h26M60 158h26M112 158h26M164 158h26M216 158h24" stroke="#fff" stroke-width="3" />
+          <path d="M18 64h54v76H18z" fill="#e8a87c" />
+          <path d="M12 66 45 38l33 28z" fill="#9b4a3c" />
+          <path d="M28 76h12v14H28zM50 76h12v14H50zM28 100h12v14H28z" fill="#fff4d6" />
+          <path d="M48 104h16v36H48z" fill="#5d4037" />
+          <path d="M86 36h62v104H86z" fill="#7fa7c4" />
+          <path d="M82 30h70v8H82z" fill="#3f5f78" />
+          <path
+            d="M95 48h12v14H95zM127 48h12v14h-12zM95 74h12v14H95zM127 74h12v14h-12zM95 100h12v14H95z"
+            fill="#fff4d6"
+          />
+          <path d="M122 106h20v34h-20z" fill="#2f4558" />
+          <path
+            d="M122 88h22v5h-22zM124 80v8M130 80v8M136 80v8M142 80v8"
+            stroke="#2f4558"
+            stroke-width="1.6"
+            fill="#2f4558"
+          />
+          <path d="M162 78h60v62h-60z" fill="#f2d7a0" />
+          <path d="M156 80h72l-12-26h-48z" fill="#7a5c46" />
+          <path d="M172 92h14v14h-14zM198 92h14v14h-14z" fill="#fff" />
+          <path d="M184 112h16v28h-16z" fill="#4e7a51" />
+          <circle cx="232" cy="106" r="15" fill="#6d9a5f" />
+          <path d="M231 118h3v22h-3z" fill="#5d4037" />
+        </svg>
+        <ul class="ws-page-header-goals" aria-label="Das lernen Sie">
+          <li>Zimmer und Möbel nennen</li>
+          <li>sagen, wo etwas steht</li>
+          <li>Wohnungsanzeigen verstehen</li>
+          <li>eine Wohnung beschreiben</li>
+        </ul>
+      </header>
+      <p class="ws-thumb" style="--ws-thumb-index: 4; --ws-thumb-count: 8"
+        ><span class="ws-thumb-number">4</span> <span class="ws-thumb-name">Wohnen</span></p
+      >
+      <div class="worksheet-body">
+        <section class="ws-reading">
+          <header class="ws-task-head">
+            <span class="ws-task-number">1</span>
+            <h3 class="ws-task-title">Wohnungsanzeigen</h3>
+            <p class="ws-task-instruction">Lesen Sie die Anzeigen. Welche Anzeige passt? Schreiben Sie A, B oder C.</p>
+          </header>
+          <div class="ws-reading-texts">
+            <article class="ws-text-card" data-variant="notice"
+              ><span class="ws-text-card-label">A</span
+              ><div class="ws-text-card-body"
+                ><h4>2-Zimmer-Wohnung, 54 m²</h4
+                ><p>Hell, 3. Stock mit Aufzug, Balkon nach Süden. 620 Euro warm, ab 1. März frei.</p></div
+              ></article
+            >
+            <article class="ws-text-card" data-variant="notice"
+              ><span class="ws-text-card-label">B</span
+              ><div class="ws-text-card-body"
+                ><h4>Zimmer in einer WG</h4
+                ><p
+                  >Wir sind zu dritt und suchen eine nette Person. 16 m², möbliert, große Küche, 5 Minuten zur
+                  U-Bahn.</p
+                ></div
+              ></article
+            >
+            <article class="ws-text-card" data-variant="notice"
+              ><span class="ws-text-card-label">C</span
+              ><div class="ws-text-card-body"
+                ><h4>Haus mit Garten</h4
+                ><p>4 Zimmer, 2 Bäder, Garage und ein großer Garten. Ruhige Lage, Haustiere erlaubt.</p></div
+              ></article
+            >
+          </div>
+          <ol class="ws-reading-statements">
+            <li>Pavel hat einen Hund und zwei Kinder. <span class="ws-answer-box" data-key="C" data-example></span></li>
+            <li>Leyla studiert und hat noch keine Möbel. <span class="ws-answer-box" data-key="B"></span></li>
+            <li>Frau Adler kann keine Treppen steigen. <span class="ws-answer-box" data-key="A"></span></li>
+          </ol>
+        </section>
+        <section class="ws-category-table">
+          <header class="ws-task-head">
+            <span class="ws-task-number">2</span>
+            <h3 class="ws-task-title">Zimmer und Möbel</h3>
+            <p class="ws-task-instruction">Was steht wo? Ordnen Sie die Wörter. Ein Wort passt nicht.</p>
+          </header>
+          <ul class="ws-word-bank" aria-label="Wörter">
+            <li data-state="used">das Sofa</li
+            ><li>das Bett</li
+            ><li>der Herd</li
+            ><li>der Kleiderschrank</li
+            ><li>der Fernseher</li
+            ><li>der Kühlschrank</li
+            ><li data-distractor>die Garage</li>
+          </ul>
+          <table class="ws-category-table-table">
+            <colgroup><col data-tone="1" /><col data-tone="2" /><col data-tone="3" /></colgroup>
+            <thead
+              ><tr
+                ><th scope="col">Wohnzimmer</th><th scope="col">Schlafzimmer</th><th scope="col">Küche</th></tr
+              ></thead
+            >
+            <tbody>
+              <tr
+                ><td><span class="ws-gap" data-solution="das Sofa" data-example></span></td
+                ><td><span class="ws-gap" data-solution="das Bett"></span></td
+                ><td><span class="ws-gap" data-solution="der Herd"></span></td
+              ></tr>
+              <tr
+                ><td><span class="ws-gap" data-solution="der Fernseher"></span></td
+                ><td><span class="ws-gap" data-solution="der Kleiderschrank"></span></td
+                ><td><span class="ws-gap" data-solution="der Kühlschrank"></span></td
+              ></tr>
+            </tbody>
+          </table>
+        </section>
+        <aside class="ws-note" data-variant="tip">
+          <span class="ws-note-label">Tipp</span>
+          <p>In Anzeigen stehen oft Abkürzungen: Zi. = Zimmer, EG = Erdgeschoss, NK = Nebenkosten.</p>
+        </aside>
+      </div>
+      <footer class="ws-page-footer" data-variant="corner">
+        <p class="ws-page-footer-topic">Lektion 4 · Meine neue Wohnung</p>
+        <p class="ws-page-number-words">zweiundvierzig</p>
+        <p class="ws-page-number"></p>
+      </footer>
+    </article>
+  </div>
+  <div class="workbook-page">
+    <article class="worksheet" data-page="right" data-tone="teal" lang="de" aria-label="Seite 43: Wo steht das Sofa?">
+      <header class="ws-page-header" data-variant="corner">
+        <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+        <p class="ws-page-header-topic">Wo steht das Sofa?</p>
+        <p class="ws-page-header-label">Übungen</p>
+        <ol class="ws-page-header-steps" aria-label="Schritte der Lektion"
+          ><li>A</li
+          ><li aria-current="step">B</li
+          ><li>C</li
+          ><li>D</li></ol
+        >
+      </header>
+      <p class="ws-thumb" style="--ws-thumb-index: 4; --ws-thumb-count: 8"
+        ><span class="ws-thumb-number">4</span> <span class="ws-thumb-name">Wohnen</span></p
+      >
+      <div class="worksheet-body">
+        <section class="ws-grammar" data-variant="boxed">
+          <div class="ws-grammar-body">
+            <p><b>Wo?</b> in, auf, an, neben, unter + Dativ</p>
+            <ul class="ws-grammar-examples">
+              <li
+                ><b>Der Tisch steht in der Küche.</b> <span class="ws-grammar-gloss">die Küche → in der Küche</span></li
+              >
+              <li
+                ><b>Das Bild hängt im Wohnzimmer.</b>
+                <span class="ws-grammar-gloss">das Wohnzimmer → in dem (im) Wohnzimmer</span></li
+              >
+            </ul>
+          </div>
+        </section>
+        <section class="ws-gap-text">
+          <header class="ws-task-head">
+            <span class="ws-task-number">3</span>
+            <h3 class="ws-task-title">Wo steht das?</h3>
+            <p class="ws-task-instruction">Ergänzen Sie den Artikel im Dativ.</p>
+          </header>
+          <ol class="ws-gap-text-items">
+            <li
+              >Die Lampe steht auf
+              <span class="ws-gap" data-size="sm" data-solution="dem" data-example></span> Tisch.</li
+            >
+            <li>Der Teppich liegt unter <span class="ws-gap" data-size="sm" data-solution="dem"></span> Sofa.</li>
+            <li>Das Fahrrad steht in <span class="ws-gap" data-size="sm" data-solution="der"></span> Garage.</li>
+            <li>Die Jacken hängen neben <span class="ws-gap" data-size="sm" data-solution="der"></span> Tür.</li>
+          </ol>
+        </section>
+        <section class="ws-true-false">
+          <header class="ws-task-head">
+            <span class="ws-task-number">4</span>
+            <h3 class="ws-task-title">Richtig oder falsch?</h3>
+            <p class="ws-task-instruction">Lesen Sie die Anzeigen auf Seite 42 noch einmal und kreuzen Sie an.</p>
+          </header>
+          <table class="ws-true-false-table">
+            <thead
+              ><tr><th scope="col">Aussage</th><th scope="col">richtig</th><th scope="col">falsch</th></tr></thead
+            >
+            <tbody>
+              <tr
+                ><td>Die Wohnung hat einen Balkon.</td
+                ><td
+                  ><label class="ws-choice" data-correct
+                    ><input type="radio" name="p43-1" aria-label="richtig" /></label></td
+                ><td
+                  ><label class="ws-choice"><input type="radio" name="p43-1" aria-label="falsch" /></label></td
+              ></tr>
+              <tr
+                ><td>In der WG wohnen schon vier Personen.</td
+                ><td
+                  ><label class="ws-choice"><input type="radio" name="p43-2" aria-label="richtig" /></label></td
+                ><td
+                  ><label class="ws-choice" data-correct
+                    ><input type="radio" name="p43-2" aria-label="falsch" /></label></td
+              ></tr>
+              <tr
+                ><td>Im Haus darf man Haustiere haben.</td
+                ><td
+                  ><label class="ws-choice" data-correct
+                    ><input type="radio" name="p43-3" aria-label="richtig" /></label></td
+                ><td
+                  ><label class="ws-choice"><input type="radio" name="p43-3" aria-label="falsch" /></label></td
+              ></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="ws-writing">
+          <header class="ws-task-head">
+            <span class="ws-task-number">5</span>
+            <h3 class="ws-task-title">Meine Wohnung</h3>
+            <p class="ws-task-instruction">Beschreiben Sie Ihre Wohnung. Schreiben Sie fünf Sätze.</p>
+          </header>
+          <div class="ws-write-lines" aria-hidden="true"
+            ><span></span><span></span><span></span><span></span><span></span><span></span
+          ></div>
+        </section>
+      </div>
+      <footer class="ws-page-footer" data-variant="corner">
+        <p class="ws-page-footer-topic">Lektion 4 · Meine neue Wohnung</p>
+        <p class="ws-page-footer-note">Grammatik: Seite 118</p>
+        <p class="ws-page-number-words">dreiundvierzig</p>
+        <p class="ws-page-number"></p>
+      </footer>
+    </article>
+  </div>
+</div>
+    </section>
+    <section class="fx" id="fx-science-practice-english">
+<div class="workbook" style="--workbook-start: 18">
+  <div class="workbook-page">
+    <article class="worksheet" data-page="left" data-tone="blue" lang="en" aria-label="Page 18: The water cycle">
+      <header class="ws-page-header" data-variant="wave">
+        <span class="ws-page-header-unit"><small>Unit</small> 3</span>
+        <p class="ws-page-header-topic">The water cycle</p>
+        <p class="ws-page-header-label">Science</p>
+      </header>
+      <div class="worksheet-body">
+        <section class="ws-matching">
+          <header class="ws-task-head" data-variant="circle">
+            <span class="ws-task-number">1</span>
+            <h3 class="ws-task-title">Where does the water go?</h3>
+            <p class="ws-task-instruction">Look at the picture. Match each word with its explanation.</p>
+          </header>
+          <figure class="ws-picture" data-variant="framed" data-ratio="wide">
+            <svg
+              viewBox="0 0 320 180"
+              role="img"
+              aria-label="A mountain, a river and the sea under a sun and two clouds; arrows show the water moving"
+            >
+              <rect width="320" height="180" fill="#dcefff" />
+              <circle cx="40" cy="34" r="17" fill="#f9d35c" />
+              <path d="M180 130 236 52l22 26 18-16 44 68z" fill="#8a9a86" />
+              <path d="m236 52-15 21 11 5 9-9 8 7 5-3z" fill="#fff" />
+              <path d="M0 124h190l130 6v50H0z" fill="#b9d69a" />
+              <path d="M0 120c24-6 40 5 64 0s38-5 60 2l22 58H0z" fill="#4f9fd0" />
+              <path
+                d="M256 100c-22 14 8 20-24 30s-60 4-104 18"
+                fill="none"
+                stroke="#4f9fd0"
+                stroke-width="7"
+                stroke-linecap="round"
+              />
+              <g fill="#fff" stroke="#8fb3c9" stroke-width="1.5">
+                <path d="M104 46a13 13 0 0 1 25-5 11 11 0 0 1 18 9 9 9 0 0 1-2 17h-38a11 11 0 0 1-3-21z" />
+                <path d="M206 26a12 12 0 0 1 23-5 10 10 0 0 1 17 8 8 8 0 0 1-2 16h-35a10 10 0 0 1-3-19z" />
+              </g>
+              <path d="M214 52v9M224 54v9M234 52v9" stroke="#2f78b7" stroke-width="3" stroke-linecap="round" />
+              <g fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M56 108c-6-14 6-18 0-34m-6 7 6-8 7 7" />
+                <path d="M80 108c-6-14 6-18 0-34m-6 7 6-8 7 7" />
+                <path d="M156 40h36m-8-7 9 7-9 7" />
+              </g>
+            </svg>
+          </figure>
+          <div class="ws-matching-columns">
+            <ol class="ws-matching-left">
+              <li><span class="ws-matching-key">1</span> evaporation</li>
+              <li><span class="ws-matching-key">2</span> condensation</li>
+              <li><span class="ws-matching-key">3</span> precipitation</li>
+              <li><span class="ws-matching-key">4</span> collection</li>
+            </ol>
+            <ul class="ws-matching-right">
+              <li><span class="ws-matching-key">a</span> Water falls as rain, snow or hail.</li>
+              <li><span class="ws-matching-key">b</span> The sun warms the sea and water rises as vapour.</li>
+              <li><span class="ws-matching-key">c</span> Rivers carry the water back to the sea.</li>
+              <li><span class="ws-matching-key">d</span> Vapour cools down and turns into clouds.</li>
+            </ul>
+          </div>
+          <ol class="ws-matching-answers">
+            <li>1. <span class="ws-answer-box" data-key="b" data-example></span></li>
+            <li>2. <span class="ws-answer-box" data-key="d"></span></li>
+            <li>3. <span class="ws-answer-box" data-key="a"></span></li>
+            <li>4. <span class="ws-answer-box" data-key="c"></span></li>
+          </ol>
+        </section>
+        <aside class="ws-note">
+          <span class="ws-note-label">Did you know?</span>
+          <p>The water you drink today is billions of years old. It has been round the cycle many times.</p>
+        </aside>
+      </div>
+      <footer class="ws-page-footer" data-variant="wave">
+        <p class="ws-page-footer-topic">Water</p>
+        <p class="ws-page-footer-note">Answers: page 94</p>
+        <p class="ws-page-number"></p>
+      </footer>
+    </article>
+  </div>
+  <div class="workbook-page">
+    <article class="worksheet" data-page="right" data-tone="blue" lang="en" aria-label="Page 19: Try it yourself">
+      <header class="ws-page-header" data-variant="wave">
+        <span class="ws-page-header-unit"><small>Unit</small> 3</span>
+        <p class="ws-page-header-topic">Try it yourself</p>
+        <p class="ws-page-header-label">Science</p>
+      </header>
+      <div class="worksheet-body">
+        <section class="ws-ordering">
+          <header class="ws-task-head" data-variant="circle">
+            <span class="ws-task-number">2</span>
+            <h3 class="ws-task-title">A cloud in a jar</h3>
+            <p class="ws-task-instruction">Put the steps of the experiment in order. Write the letters in the boxes.</p>
+          </header>
+          <ol class="ws-ordering-items">
+            <li><span class="ws-ordering-label">A</span> Put the lid on the jar, upside down.</li>
+            <li><span class="ws-ordering-label">B</span> Pour a little hot water into the jar.</li>
+            <li><span class="ws-ordering-label">C</span> Watch: small drops run down the glass.</li>
+            <li><span class="ws-ordering-label">D</span> Place three ice cubes on the lid.</li>
+          </ol>
+          <ol class="ws-ordering-answers">
+            <li>1. <span class="ws-answer-box" data-key="B" data-example></span></li>
+            <li>2. <span class="ws-answer-box" data-key="A"></span></li>
+            <li>3. <span class="ws-answer-box" data-key="D"></span></li>
+            <li>4. <span class="ws-answer-box" data-key="C"></span></li>
+          </ol>
+        </section>
+        <section class="ws-draw-grid" data-variant="cards">
+          <header class="ws-task-head" data-variant="circle">
+            <span class="ws-task-number">3</span>
+            <p class="ws-task-instruction">Draw what you see.</p>
+          </header>
+          <ul class="ws-draw-grid-cells">
+            <li><p class="ws-draw-grid-prompt">After one minute</p></li>
+            <li><p class="ws-draw-grid-prompt">After ten minutes</p></li>
+          </ul>
+        </section>
+        <section class="ws-writing">
+          <header class="ws-task-head" data-variant="circle">
+            <span class="ws-task-number">4</span>
+            <p class="ws-task-instruction">Why does it rain in the jar? Explain it in your own words.</p>
+          </header>
+          <div class="ws-write-lines" aria-hidden="true"><span></span><span></span><span></span></div>
+        </section>
+        <section class="ws-self-check">
+          <header class="ws-task-head" data-variant="circle">
+            <span class="ws-task-number">5</span>
+            <h3 class="ws-task-title">Now I can ...</h3>
+          </header>
+          <ul class="ws-self-check-items">
+            <li
+              ><span>name the four steps of the water cycle.</span>
+              <fieldset class="ws-face-scale" aria-label="How well can I do this?"
+                ><label
+                  ><input type="radio" name="s19-1" aria-label="well" /><span
+                    class="ws-face"
+                    data-face="good"
+                  ></span></label
+                ><label
+                  ><input type="radio" name="s19-1" aria-label="so so" /><span
+                    class="ws-face"
+                    data-face="ok"
+                  ></span></label
+                ><label
+                  ><input type="radio" name="s19-1" aria-label="not yet" /><span
+                    class="ws-face"
+                    data-face="bad"
+                  ></span></label></fieldset
+            ></li>
+            <li
+              ><span>explain how a cloud forms.</span>
+              <fieldset class="ws-face-scale" aria-label="How well can I do this?"
+                ><label
+                  ><input type="radio" name="s19-2" aria-label="well" /><span
+                    class="ws-face"
+                    data-face="good"
+                  ></span></label
+                ><label
+                  ><input type="radio" name="s19-2" aria-label="so so" /><span
+                    class="ws-face"
+                    data-face="ok"
+                  ></span></label
+                ><label
+                  ><input type="radio" name="s19-2" aria-label="not yet" /><span
+                    class="ws-face"
+                    data-face="bad"
+                  ></span></label></fieldset
+            ></li>
+          </ul>
+        </section>
+      </div>
+      <footer class="ws-page-footer" data-variant="wave">
+        <p class="ws-page-footer-topic">Water</p>
+        <p class="ws-page-footer-note">Answers: page 94</p>
+        <p class="ws-page-number"></p>
+      </footer>
+    </article>
+  </div>
+</div>
+    </section>
+    <section class="fx" id="fx-maths-pad">
+<div class="workbook" style="--workbook-start: 31">
+  <div class="workbook-page">
+    <article
+      class="worksheet"
+      data-page
+      data-variant="classic"
+      data-tone="red"
+      lang="en"
+      aria-label="Page 31: Measuring lengths"
+    >
+      <header class="ws-page-header" data-variant="notebook">
+        <span class="ws-page-header-unit">7</span>
+        <p class="ws-page-header-topic">Measuring lengths</p>
+        <p class="ws-page-header-label">Maths practice</p>
+      </header>
+      <div class="worksheet-body">
+        <section class="ws-gap-text">
+          <header class="ws-task-head" data-variant="plain">
+            <span class="ws-task-number">1</span>
+            <p class="ws-task-instruction">How long are the lines? Measure with the ruler at the foot of this page.</p>
+          </header>
+          <ol class="ws-gap-text-items">
+            <li
+              ><svg width="32mm" height="4mm" viewBox="0 0 32 4" role="img" aria-label="A line to measure">
+                <path d="M1 2h30M1 .5v3M31 .5v3" stroke="currentColor" stroke-width=".5" fill="none" />
+              </svg>
+              <span class="ws-gap" data-size="sm" data-solution="3" data-example></span> cm</li
+            >
+            <li
+              ><svg width="52mm" height="4mm" viewBox="0 0 52 4" role="img" aria-label="A line to measure">
+                <path d="M1 2h50M1 .5v3M51 .5v3" stroke="currentColor" stroke-width=".5" fill="none" />
+              </svg>
+              <span class="ws-gap" data-size="sm" data-solution="5"></span> cm</li
+            >
+            <li
+              ><svg width="72mm" height="4mm" viewBox="0 0 72 4" role="img" aria-label="A line to measure">
+                <path d="M1 2h70M1 .5v3M71 .5v3" stroke="currentColor" stroke-width=".5" fill="none" />
+              </svg>
+              <span class="ws-gap" data-size="sm" data-solution="7"></span> cm</li
+            >
+          </ol>
+        </section>
+        <section class="ws-word-forms" data-columns="3">
+          <header class="ws-task-head" data-variant="plain">
+            <span class="ws-task-number">2</span>
+            <p class="ws-task-instruction">Add the lengths.</p>
+          </header>
+          <ul class="ws-word-forms-items">
+            <li>3 cm + 4 cm = <span class="ws-gap" data-size="sm" data-solution="7"></span> cm</li>
+            <li>5 cm + 9 cm = <span class="ws-gap" data-size="sm" data-solution="14"></span> cm</li>
+            <li>12 cm + 8 cm = <span class="ws-gap" data-size="sm" data-solution="20"></span> cm</li>
+            <li>20 cm − 6 cm = <span class="ws-gap" data-size="sm" data-solution="14"></span> cm</li>
+            <li>15 cm − 7 cm = <span class="ws-gap" data-size="sm" data-solution="8"></span> cm</li>
+            <li>11 cm − 4 cm = <span class="ws-gap" data-size="sm" data-solution="7"></span> cm</li>
+          </ul>
+        </section>
+        <section class="ws-draw-grid" data-variant="cards" data-size="sm">
+          <header class="ws-task-head" data-variant="plain">
+            <span class="ws-task-number">3</span>
+            <p class="ws-task-instruction">Draw a line with a ruler.</p>
+          </header>
+          <ul class="ws-draw-grid-cells">
+            <li><p class="ws-draw-grid-prompt">5 cm</p></li>
+            <li><p class="ws-draw-grid-prompt">7 cm</p></li>
+          </ul>
+        </section>
+        <section class="ws-writing">
+          <header class="ws-task-head" data-variant="plain">
+            <span class="ws-task-number">4</span>
+            <p class="ws-task-instruction"
+              >Find three things on your desk. Measure them and write down how long they are.</p
+            >
+          </header>
+          <div class="ws-write-lines" data-variant="dotted" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></div>
+        </section>
+      </div>
+      <footer class="ws-page-footer" data-variant="ruler">
+        <p class="ws-page-footer-topic">Measuring lengths</p>
+        <p class="ws-page-number"></p>
+      </footer>
+    </article>
+  </div>
+</div>
+    </section>
+    <section class="fx" id="fx-first-reader-a5">
+<div class="workbook">
+  <div class="workbook-page">
+    <article
+      class="worksheet"
+      data-page
+      data-variant="primer"
+      data-size="a5"
+      data-tone="orange"
+      lang="de"
+      aria-label="Seite 13: Wörter mit M"
+    >
+      <header class="ws-page-header" data-variant="board">
+        <span class="ws-page-header-unit">M</span>
+        <p class="ws-page-header-topic">Wörter mit M</p>
+        <p class="ws-page-header-label">Deutsch · Klasse 1</p>
+      </header>
+      <div class="worksheet-body">
+        <section class="ws-draw-grid">
+          <header class="ws-task-head" data-variant="rule">
+            <p class="ws-task-instruction">Lies und male.</p>
+          </header>
+          <ul class="ws-draw-grid-cells">
+            <li><p class="ws-draw-grid-prompt">Male einen Mond.</p></li>
+            <li><p class="ws-draw-grid-prompt">Male eine Maus.</p></li>
+          </ul>
+        </section>
+        <section class="ws-writing">
+          <header class="ws-task-head" data-variant="rule">
+            <p class="ws-task-instruction">Schreibe die Wörter.</p>
+          </header>
+          <div class="ws-write-lines" data-variant="school" aria-hidden="true"><span></span><span></span></div>
+        </section>
+      </div>
+      <footer class="ws-page-footer" data-variant="trail">
+        <p class="ws-page-footer-topic">Das M</p>
+        <ol class="ws-page-footer-trail" aria-label="Seiten der Lektion"
+          ><li>10</li
+          ><li>11</li
+          ><li>12</li
+          ><li aria-current="page"><span class="ws-page-number">13</span></li
+          ><li>14</li
+          ><li>15</li
+          ><li>16</li
+          ><li>17</li></ol
+        >
+      </footer>
+    </article>
+  </div>
+</div>
+    </section>
+  </body>
+</html>

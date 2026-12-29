@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>ws-category-table e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/ws-task-head/ws-task-head.css" />
+    <link rel="stylesheet" href="/dist/components/ws-word-bank/ws-word-bank.css" />
+    <link rel="stylesheet" href="/dist/components/ws-gap/ws-gap.css" />
+    <link rel="stylesheet" href="/dist/components/ws-category-table/ws-category-table.css" />
+    <link rel="stylesheet" href="/dist/components/worksheet/worksheet.css" />
+    <style>body { padding: 2rem; margin: 0; font-family: sans-serif; } body > section.fx { margin-block-end: 2.5rem; }</style>
+  </head>
+  <body>
+    <!-- generated from pages/worksheets/ws-category-table.mdx's example fences -->
+    <section class="fx" id="fx-tinted-default">
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-category-table">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Bund und Land im Vergleich</h2>
+        <p class="ws-task-instruction">Ergänzen Sie die Tabelle. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">der Bundestag</li
+        ><li>der Landtag</li
+        ><li>die Bundesregierung</li
+        ><li>die Landesregierung</li
+        ><li>der/die Bundeskanzler/in</li
+        ><li>der/die Ministerpräsident/in</li
+        ><li data-distractor>der Bundesrat</li>
+      </ul>
+      <table class="ws-category-table-table">
+        <colgroup><col /><col data-tone="1" /><col data-tone="2" /></colgroup>
+        <thead
+          ><tr
+            ><th scope="col"><span class="sr-only">Organ</span></th
+            ><th scope="col">im Bund</th><th scope="col">im Bundesland</th></tr
+          ></thead
+        >
+        <tbody>
+          <tr
+            ><th scope="row">das Parlament</th
+            ><td><span class="ws-gap" data-solution="der Bundestag" data-example></span></td
+            ><td><span class="ws-gap" data-solution="der Landtag"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">die Regierung</th><td><span class="ws-gap" data-solution="die Bundesregierung"></span></td
+            ><td><span class="ws-gap" data-solution="die Landesregierung"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">Chef/in der Regierung</th
+            ><td><span class="ws-gap" data-solution="der/die Bundeskanzler/in"></span></td
+            ><td><span class="ws-gap" data-solution="der/die Ministerpräsident/in"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-lined">
+<article class="worksheet" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-category-table" data-variant="lined">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">3</span>
+        <p class="ws-task-instruction">Ordne die Nomen: der, die oder das?</p>
+      </header>
+      <ul class="ws-word-bank" data-variant="plain" aria-label="Nomen">
+        <li>Tisch</li
+        ><li>Lampe</li
+        ><li>Buch</li
+        ><li>Stuhl</li
+        ><li>Tasche</li
+        ><li>Fenster</li>
+      </ul>
+      <table class="ws-category-table-table">
+        <thead
+          ><tr><th scope="col">der</th><th scope="col">die</th><th scope="col">das</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td><span class="ws-gap" data-solution="Tisch"></span></td
+            ><td><span class="ws-gap" data-solution="Lampe"></span></td
+            ><td><span class="ws-gap" data-solution="Buch"></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="Stuhl"></span></td
+            ><td><span class="ws-gap" data-solution="Tasche"></span></td
+            ><td><span class="ws-gap" data-solution="Fenster"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-boxed">
+<article class="worksheet" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-category-table" data-variant="boxed">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">9</span>
+        <p class="ws-task-instruction">Ergänzen Sie die Formen von „sein“.</p>
+      </header>
+      <table class="ws-category-table-table">
+        <caption>sein</caption>
+        <tbody>
+          <tr
+            ><th scope="row">ich</th
+            ><td><span class="ws-gap" data-solution="bin" data-example data-size="sm"></span></td
+            ><th scope="row">wir</th><td><span class="ws-gap" data-solution="sind" data-size="sm"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">du</th><td><span class="ws-gap" data-solution="bist" data-size="sm"></span></td
+            ><th scope="row">ihr</th><td><span class="ws-gap" data-solution="seid" data-size="sm"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">er / sie / es</th><td><span class="ws-gap" data-solution="ist" data-size="sm"></span></td
+            ><th scope="row">sie / Sie</th><td><span class="ws-gap" data-solution="sind" data-size="sm"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-answers-shown">
+<article class="worksheet" data-size="fit" data-answers="shown" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-category-table">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Bund und Land im Vergleich</h2>
+        <p class="ws-task-instruction">Ergänzen Sie die Tabelle. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">der Bundestag</li
+        ><li>der Landtag</li
+        ><li>die Bundesregierung</li
+        ><li>die Landesregierung</li
+        ><li>der/die Bundeskanzler/in</li
+        ><li>der/die Ministerpräsident/in</li
+        ><li data-distractor>der Bundesrat</li>
+      </ul>
+      <table class="ws-category-table-table">
+        <colgroup><col /><col data-tone="1" /><col data-tone="2" /></colgroup>
+        <thead
+          ><tr
+            ><th scope="col"><span class="sr-only">Organ</span></th
+            ><th scope="col">im Bund</th><th scope="col">im Bundesland</th></tr
+          ></thead
+        >
+        <tbody>
+          <tr
+            ><th scope="row">das Parlament</th
+            ><td><span class="ws-gap" data-solution="der Bundestag" data-example></span></td
+            ><td><span class="ws-gap" data-solution="der Landtag"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">die Regierung</th><td><span class="ws-gap" data-solution="die Bundesregierung"></span></td
+            ><td><span class="ws-gap" data-solution="die Landesregierung"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">Chef/in der Regierung</th
+            ><td><span class="ws-gap" data-solution="der/die Bundeskanzler/in"></span></td
+            ><td><span class="ws-gap" data-solution="der/die Ministerpräsident/in"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+    </section>
+  </body>
+</html>

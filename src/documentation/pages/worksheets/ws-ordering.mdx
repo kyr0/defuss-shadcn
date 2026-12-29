@@ -1,0 +1,145 @@
+---
+title: "Ordering"
+description: "Put events or steps in order: lettered sentences and an answer row of boxes, or a position box before each sentence."
+slug: "ws-ordering"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-ordering" title="Ordering" component="ws-ordering">
+  Put events or steps in order: lettered sentences (A-E) in scrambled order, then an answer row (1. [B] 2. [ ] ...), or a box before each sentence for its position. The key is <DocLink href="ws-answer-box.html">Answer Box</DocLink>'s <code>data-key</code>.
+</PageHeader>
+
+<SkillPanel component="ws-ordering">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;section class="ws-ordering"&gt;</code>: head, <code>&lt;ul class="ws-ordering-items"&gt;</code> (each <code>&lt;li&gt;</code> a <code>.ws-ordering-label</code> and the sentence; in <code>numbered</code> an answer box first), then <code>&lt;ol class="ws-ordering-answers"&gt;</code> (<code>boxes</code>).</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout" title="number | text columns that keep their alignment"><code>CSS Grid</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/ul" title="the words, phrases and items as a list"><code>&lt;ul&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/attr" title="the answer is the element's own data attribute, printed by ::after - one source for sheet and key"><code>attr()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:where" title="the answer view is a zero-specificity ancestor match - data-answers on any ancestor"><code>:where()</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-ordering</code>
+    <code>.ws-ordering-items</code>
+    <code>.ws-ordering-label</code>
+    <code>.ws-ordering-answers</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>boxes</code> (default), <code>numbered</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Composes">
+<SkillText><DocLink href="ws-task-head.html">Task Head</DocLink>, <DocLink href="ws-answer-box.html">Answer Box</DocLink></SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Boxes (default)" schema="none" hint="Five events, an answer row; the first solved."
+<article class="worksheet" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-ordering">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <h2 class="ws-task-title">Nach der Landtagswahl: Was passiert im Bundesrat?</h2>
+        <p class="ws-task-instruction"
+          >In welcher Reihenfolge passiert das? Schreiben Sie die Buchstaben in die Kästchen.</p
+        >
+      </header>
+      <ul class="ws-ordering-items">
+        <li><span class="ws-ordering-label">A</span> Die Mehrheit im Bundesrat ändert sich.</li>
+        <li><span class="ws-ordering-label">B</span> Die Bürgerinnen und Bürger wählen einen neuen Landtag.</li>
+        <li><span class="ws-ordering-label">C</span> Das Regieren wird für die Bundesregierung schwieriger.</li>
+        <li
+          ><span class="ws-ordering-label">D</span> Die neue Landesregierung schickt andere Vertreterinnen und Vertreter
+          in den Bundesrat.</li
+        >
+        <li><span class="ws-ordering-label">E</span> Der Landtag wählt eine neue Ministerpräsidentin.</li>
+      </ul>
+      <ol class="ws-ordering-answers">
+        <li>1. <span class="ws-answer-box" data-key="B" data-example></span></li
+        ><li>2. <span class="ws-answer-box" data-key="E"></span></li
+        ><li>3. <span class="ws-answer-box" data-key="D"></span></li
+        ><li>4. <span class="ws-answer-box" data-key="A"></span></li
+        ><li>5. <span class="ws-answer-box" data-key="C"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Numbered" schema="none" hint="A position box before each sentence, photocopy style."
+<article class="worksheet" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-ordering" data-variant="numbered">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">5</span>
+        <p class="ws-task-instruction">Was macht Tom am Morgen? Nummeriere.</p>
+      </header>
+      <ul class="ws-ordering-items">
+        <li
+          ><span class="ws-answer-box" data-key="3"></span> <span class="ws-ordering-label">A</span> Er frühstückt.</li
+        >
+        <li
+          ><span class="ws-answer-box" data-key="1" data-example></span> <span class="ws-ordering-label">B</span> Er
+          steht auf.</li
+        >
+        <li
+          ><span class="ws-answer-box" data-key="4"></span> <span class="ws-ordering-label">C</span> Er fährt zur
+          Arbeit.</li
+        >
+        <li><span class="ws-answer-box" data-key="2"></span> <span class="ws-ordering-label">D</span> Er duscht.</li>
+      </ul>
+    </section>
+  </div>
+</article>
+```
+
+## Answer key
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown prints the letters."
+<article class="worksheet" data-size="fit" data-answers="shown" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-ordering">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <h2 class="ws-task-title">Nach der Landtagswahl: Was passiert im Bundesrat?</h2>
+        <p class="ws-task-instruction"
+          >In welcher Reihenfolge passiert das? Schreiben Sie die Buchstaben in die Kästchen.</p
+        >
+      </header>
+      <ul class="ws-ordering-items">
+        <li><span class="ws-ordering-label">A</span> Die Mehrheit im Bundesrat ändert sich.</li>
+        <li><span class="ws-ordering-label">B</span> Die Bürgerinnen und Bürger wählen einen neuen Landtag.</li>
+        <li><span class="ws-ordering-label">C</span> Das Regieren wird für die Bundesregierung schwieriger.</li>
+        <li
+          ><span class="ws-ordering-label">D</span> Die neue Landesregierung schickt andere Vertreterinnen und Vertreter
+          in den Bundesrat.</li
+        >
+        <li><span class="ws-ordering-label">E</span> Der Landtag wählt eine neue Ministerpräsidentin.</li>
+      </ul>
+      <ol class="ws-ordering-answers">
+        <li>1. <span class="ws-answer-box" data-key="B" data-example></span></li
+        ><li>2. <span class="ws-answer-box" data-key="E"></span></li
+        ><li>3. <span class="ws-answer-box" data-key="D"></span></li
+        ><li>4. <span class="ws-answer-box" data-key="A"></span></li
+        ><li>5. <span class="ws-answer-box" data-key="C"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+<SourceFiles component="ws-ordering" />
+</DocPage>

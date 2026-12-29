@@ -1,0 +1,75 @@
+---
+title: "Face Scale"
+description: "A self-assessment of one statement: three radios drawn as faces or traffic lights in CSS."
+slug: "ws-face-scale"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-face-scale" title="Face Scale" component="ws-face-scale">
+  A learner's self-assessment of one can-do statement: three native radios drawn as faces (good, so-so, not yet) or as traffic lights. On screen the learner picks one; the print shows three empty faces. The faces are CSS - a border, two radial-gradient eyes and a border-arc mouth.
+</PageHeader>
+
+<SkillPanel component="ws-face-scale">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;fieldset class="ws-face-scale"&gt;</code> with three <code>&lt;label&gt;</code>s, each an <code>&lt;input type="radio"&gt;</code> and a <code>&lt;span class="ws-face" data-face="good|ok|bad"&gt;</code>.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/fieldset" title="groups the options of one item"><code>&lt;fieldset&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio" title="one right answer per group (same name)"><code>&lt;input type="radio"&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/radial-gradient" title="dotted rules, eyes of a face"><code>radial-gradient()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has" title="the layout follows the parts that are present"><code>:has()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors" title="boxes, marks and labels in system colours"><code>forced-colors</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-face-scale</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText><code>data-variant</code>: <code>faces</code> (default), <code>traffic</code>; <code>data-size</code>: <code>sm</code>, <code>lg</code>.</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Looks
+
+```html example label="Faces (default)" schema="none" hint="Three faces; the middle one picked."
+<fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+  <label><input type="radio" name="f1" aria-label="gut" /><span class="ws-face" data-face="good"></span></label>
+  <label
+    ><input type="radio" name="f1" aria-label="es geht" checked /><span class="ws-face" data-face="ok"></span
+  ></label>
+  <label><input type="radio" name="f1" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span></label>
+</fieldset>
+```
+
+```html example label="Traffic" schema="none" hint="Green, amber and red dots."
+<fieldset class="ws-face-scale" data-variant="traffic" aria-label="Wie gut kann ich das?">
+  <label><input type="radio" name="f2" aria-label="gut" /><span class="ws-face" data-face="good"></span></label>
+  <label><input type="radio" name="f2" aria-label="es geht" /><span class="ws-face" data-face="ok"></span></label>
+  <label><input type="radio" name="f2" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span></label>
+</fieldset>
+```
+
+```html example label="Sizes" schema="none" hint="sm and lg."
+<fieldset class="ws-face-scale" data-size="sm" aria-label="klein">
+  <label><input type="radio" name="f3" aria-label="gut" /><span class="ws-face" data-face="good"></span></label>
+  <label><input type="radio" name="f3" aria-label="es geht" /><span class="ws-face" data-face="ok"></span></label>
+  <label><input type="radio" name="f3" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span></label>
+</fieldset>
+<fieldset class="ws-face-scale" data-size="lg" aria-label="groß">
+  <label><input type="radio" name="f4" aria-label="gut" /><span class="ws-face" data-face="good"></span></label>
+  <label><input type="radio" name="f4" aria-label="es geht" /><span class="ws-face" data-face="ok"></span></label>
+  <label><input type="radio" name="f4" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span></label>
+</fieldset>
+```
+
+<SourceFiles component="ws-face-scale" />
+</DocPage>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>ws-choice e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/ws-choice/ws-choice.css" />
+    <style>body { padding: 2rem; margin: 0; font-family: sans-serif; } body > section.fx { margin-block-end: 2.5rem; }</style>
+  </head>
+  <body>
+    <!-- generated from pages/worksheets/ws-choice.mdx's example fences -->
+    <section class="fx" id="fx-box-default">
+<div style="display: grid; gap: 0.3em">
+  <label class="ws-choice"><input type="checkbox" /> der Bundestag</label>
+  <label class="ws-choice"><input type="checkbox" /> der Bundesrat</label>
+  <label class="ws-choice"><input type="checkbox" /> das Bundesverfassungsgericht</label>
+</div>
+    </section>
+    <section class="fx" id="fx-circle">
+<div style="display: grid; gap: 0.3em">
+  <label class="ws-choice" data-variant="circle"><input type="radio" name="c1" /> alle vier Jahre</label>
+  <label class="ws-choice" data-variant="circle"><input type="radio" name="c1" /> alle fünf Jahre</label>
+</div>
+    </section>
+    <section class="fx" id="fx-pill-inside-a-sentence">
+<p style="line-height: 2"
+  >Die Bundesversammlung trifft sich normalerweise
+  <label class="ws-choice" data-variant="pill"><input type="radio" name="c2" /> jedes Jahr</label>
+  <label class="ws-choice" data-variant="pill" data-correct><input type="radio" name="c2" /> alle fünf Jahre</label>.</p
+>
+    </section>
+    <section class="fx" id="fx-syllable-first-reader">
+<div style="display: grid; gap: 0.2em">
+  <label class="ws-choice" data-variant="syllable" data-example
+    ><input type="radio" name="c3" tabindex="-1" /> Ma</label
+  >
+  <label class="ws-choice" data-variant="syllable"><input type="radio" name="c3" /> Mo</label>
+  <label class="ws-choice" data-variant="syllable"><input type="radio" name="c3" /> Mi</label>
+</div>
+    </section>
+    <section class="fx" id="fx-ticked-and-disabled">
+<div style="display: grid; gap: 0.3em">
+  <label class="ws-choice"><input type="checkbox" checked /> angekreuzt</label>
+  <label class="ws-choice"><input type="checkbox" disabled /> nicht verfügbar</label>
+</div>
+    </section>
+    <section class="fx" id="fx-sizes">
+<div style="display: grid; gap: 0.3em">
+  <label class="ws-choice" data-size="sm"><input type="checkbox" /> klein</label>
+  <label class="ws-choice" data-size="lg"><input type="checkbox" /> groß</label>
+</div>
+    </section>
+    <section class="fx" id="fx-answers-shown">
+<div data-answers="shown" style="display: grid; gap: 0.3em">
+  <label class="ws-choice" data-correct><input type="radio" name="c4" /> von der Bundesversammlung gewählt</label>
+  <label class="ws-choice"><input type="radio" name="c4" /> direkt vom Volk gewählt</label>
+</div>
+    </section>
+  </body>
+</html>

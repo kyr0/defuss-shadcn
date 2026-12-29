@@ -1,0 +1,432 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-page-footer),
+  :where(.ws-page-footer) *,
+  :where(.ws-page-footer) *::before,
+  :where(.ws-page-footer) *::after,
+  .ws-page-footer::before,
+  .ws-page-footer::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Page footer: the foot of a textbook or practice-book page - the topic, an optional note (a link to the
+     grammar, the solutions) and the page number, optionally also in words (zweiundvierzig). An empty
+     .ws-page-number counts the pages of a workbook; a number in the markup is printed as written.
+
+     The number sits at the outer edge: last on a right page (and on a page without a side), first on a left page
+     (data-page="left" on the sheet, data-side="left" on the footer). Variants: line (default: a rule), circle (the
+     number in a disc on a dotted rule), corner (a quarter disc in the outer corner), tab (a tab that rises from the
+     bottom edge), band (a full bar), wave (a bar with a wavy edge), ruler (a centimetre scale, true to size on
+     paper), pencil (a pencil that points at the number), dogear (a folded corner) and trail (the pages of the unit
+     as stepping stones). data-tone picks the unit's colour. -- */
+  .ws-page-footer {
+    --_ws-foot-ink: var(--_ws-ink, var(--card-foreground));
+    --_ws-foot-accent: var(--_ws-accent, var(--primary));
+    --_ws-foot-pad: var(--_ws-margin, 1.1em);
+    --_ws-foot-flip: 1;
+
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 0.35em 0.9em;
+    margin: 0;
+    padding: 0.6em var(--_ws-foot-pad) 0.95em;
+    color: var(--_ws-foot-ink);
+    font-size: 0.85em;
+    line-height: 1.25;
+    break-before: avoid;
+    break-inside: avoid;
+
+    &[data-tone] {
+      --_ws-foot-accent: light-dark(oklch(0.48 0.12 var(--_ws-hue, 215)), oklch(0.8 0.1 var(--_ws-hue, 215)));
+    }
+    &[data-tone="teal"] {
+      --_ws-hue: 200;
+    }
+    &[data-tone="blue"] {
+      --_ws-hue: 255;
+    }
+    &[data-tone="violet"] {
+      --_ws-hue: 295;
+    }
+    &[data-tone="rose"] {
+      --_ws-hue: 0;
+    }
+    &[data-tone="red"] {
+      --_ws-hue: 27;
+    }
+    &[data-tone="orange"] {
+      --_ws-hue: 50;
+    }
+    &[data-tone="green"] {
+      --_ws-hue: 145;
+    }
+
+    & > p {
+      margin: 0;
+    }
+    & .ws-page-footer-topic {
+      min-inline-size: 0;
+      margin-inline-end: auto;
+      font-weight: 600;
+    }
+    & .ws-page-footer-note {
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-size: 0.92em;
+    }
+    & .ws-page-number-words {
+      color: var(--_ws-foot-accent);
+      font-style: italic;
+    }
+    & .ws-page-number {
+      flex: none;
+      min-inline-size: 1.4em;
+      font-size: 1.35em;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      text-align: center;
+
+      &:empty::before {
+        content: counter(ws-page);
+      }
+    }
+
+    /* line: a rule above */
+    &:where(:not([data-variant]), [data-variant="line"])::before {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: var(--_ws-foot-pad);
+      border-block-start: 1px solid var(--_ws-foot-accent);
+    }
+
+    /* circle: the number in a disc on a dotted rule, the texts below it */
+    &[data-variant="circle"] {
+      padding-block-start: 1.9em;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 1.05em;
+        inset-inline: var(--_ws-foot-pad);
+        block-size: 6px;
+        background: radial-gradient(circle, var(--_ws-dots, var(--_ws-foot-accent)) 0 1.5px, transparent 2px) 0 50% /
+          9px 6px repeat-x;
+      }
+      & .ws-page-number {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 50%;
+        display: grid;
+        place-items: center;
+        min-inline-size: 2.1em;
+        block-size: 2.1em;
+        border: 0.25em solid var(--card);
+        border-radius: 50%;
+        background: var(--_ws-foot-accent);
+        color: var(--card);
+        font-size: 1.25em;
+        translate: -50% 0;
+      }
+    }
+
+    /* corner: a quarter disc with a pale ring in the outer corner */
+    &[data-variant="corner"] {
+      min-block-size: 5em;
+      align-items: flex-end;
+
+      &::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        inline-size: 5.4em;
+        block-size: 5.4em;
+        border-start-start-radius: 100%;
+        background: radial-gradient(
+          circle at var(--_ws-foot-outer, 100%) 100%,
+          var(--_ws-foot-accent) 0 4.2em,
+          color-mix(in oklab, var(--_ws-foot-accent) 28%, transparent) 4.25em
+        );
+      }
+      & .ws-page-number {
+        position: absolute;
+        inset-block-end: 0.65em;
+        inset-inline-end: 0.5em;
+        color: var(--card);
+        font-size: 1.6em;
+      }
+      &:where(:not([data-side="left"])) {
+        padding-inline-end: 6.6em;
+      }
+    }
+
+    /* tab: a tab that rises from the bottom edge */
+    &[data-variant="tab"] {
+      align-items: flex-end;
+      padding-block-end: 0;
+
+      & > p:not(.ws-page-number) {
+        padding-block-end: 0.95em;
+      }
+      & .ws-page-number {
+        min-inline-size: 2.6em;
+        padding: 0.55em 0.5em 0.8em;
+        border-radius: 0.4em 0.4em 0 0;
+        background: var(--_ws-foot-accent);
+        color: var(--card);
+      }
+    }
+
+    /* band: a full bar, the number on paper */
+    &[data-variant="band"] {
+      padding-block: 0.55em;
+      background: var(--_ws-foot-accent);
+      color: var(--card);
+
+      & .ws-page-footer-note,
+      & .ws-page-number-words {
+        color: inherit;
+      }
+      & .ws-page-number {
+        min-inline-size: 2em;
+        padding: 0.25em 0.4em;
+        border-radius: 3px;
+        background: var(--card);
+        color: var(--_ws-foot-accent);
+      }
+    }
+
+    /* wave: a bar that starts in two waves */
+    &[data-variant="wave"] {
+      padding-block: 2em 0.7em;
+      color: var(--card);
+
+      &::before,
+      &::after {
+        --_ws-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cpath d='M0 16h120V8C100-2 80-2 60 8S20 18 0 8z'/%3E%3C/svg%3E");
+
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0.7em 0 0;
+        background: var(--_ws-foot-accent);
+        mask:
+          linear-gradient(#000 0 0) 0 100% / 100% calc(100% - 1.15em) no-repeat,
+          var(--_ws-wave) 0 0 / 9em 1.2em repeat-x;
+      }
+      &::after {
+        z-index: -2;
+        inset-block-start: 0;
+        opacity: 0.35;
+        mask-position:
+          0 100%,
+          4em 0;
+      }
+      & .ws-page-footer-note,
+      & .ws-page-number-words {
+        color: inherit;
+      }
+    }
+
+    /* ruler: a centimetre scale; on paper 1cm is 1cm, so a page can ask the learner to measure with it */
+    &[data-variant="ruler"] {
+      --_ws-scale: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200mm' height='9mm' viewBox='0 0 200 9'%3E%3Cdefs%3E%3Cpattern id='m' width='10' height='9' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.1 0v4M1 0v2M2 0v2M3 0v2M4 0v2M5 0v3M6 0v2M7 0v2M8 0v2M9 0v2' stroke='%23000' stroke-width='.2'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='200' height='9' fill='url(%23m)'/%3E%3Cg font-family='sans-serif' font-size='3' text-anchor='middle'%3E%3Ctext x='1.1' y='7.6'%3E0%3C/text%3E%3Ctext x='10' y='7.6'%3E1%3C/text%3E%3Ctext x='20' y='7.6'%3E2%3C/text%3E%3Ctext x='30' y='7.6'%3E3%3C/text%3E%3Ctext x='40' y='7.6'%3E4%3C/text%3E%3Ctext x='50' y='7.6'%3E5%3C/text%3E%3Ctext x='60' y='7.6'%3E6%3C/text%3E%3Ctext x='70' y='7.6'%3E7%3C/text%3E%3Ctext x='80' y='7.6'%3E8%3C/text%3E%3Ctext x='90' y='7.6'%3E9%3C/text%3E%3Ctext x='100' y='7.6'%3E10%3C/text%3E%3Ctext x='110' y='7.6'%3E11%3C/text%3E%3Ctext x='120' y='7.6'%3E12%3C/text%3E%3Ctext x='130' y='7.6'%3E13%3C/text%3E%3Ctext x='140' y='7.6'%3E14%3C/text%3E%3Ctext x='150' y='7.6'%3E15%3C/text%3E%3Ctext x='160' y='7.6'%3E16%3C/text%3E%3Ctext x='170' y='7.6'%3E17%3C/text%3E%3Ctext x='180' y='7.6'%3E18%3C/text%3E%3Ctext x='190' y='7.6'%3E19%3C/text%3E%3C/g%3E%3C/svg%3E");
+
+      padding-block-start: calc(9mm + 1em);
+
+      /* the ruler's body, then its scale in ink */
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-start: 0.2em;
+        inset-inline: var(--_ws-foot-pad);
+        block-size: 9mm;
+      }
+      &::before {
+        z-index: -1;
+        border-radius: 1mm;
+        background: light-dark(oklch(0.94 0.06 95), oklch(0.36 0.045 95));
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--_ws-foot-ink) 35%, transparent);
+      }
+      &::after {
+        margin-inline: 2mm;
+        background: var(--_ws-foot-ink);
+        mask: var(--_ws-scale) 0 0 / 200mm 9mm no-repeat;
+      }
+    }
+
+    /* pencil: it points at the number */
+    &[data-variant="pencil"] {
+      & .ws-page-footer-topic {
+        margin: 0;
+      }
+      & :is(.ws-page-footer-note, .ws-page-number-words, .ws-page-number) {
+        order: 2;
+      }
+      &::before {
+        content: "";
+        order: 1;
+        flex: 1;
+        min-inline-size: 5em;
+        block-size: 0.85em;
+        border-radius: 0.2em 0 0 0.2em;
+        background:
+          linear-gradient(oklch(1 0 0 / 0.35), transparent 35% 65%, oklch(0 0 0 / 0.25)),
+          linear-gradient(
+            90deg,
+            light-dark(oklch(0.78 0.1 10), oklch(0.7 0.1 10)) 0 1em,
+            oklch(0.76 0.01 250) 1em 1.7em,
+            var(--_ws-foot-accent) 1.7em calc(100% - 1.7em),
+            oklch(0.86 0.06 75) calc(100% - 1.7em) calc(100% - 0.55em),
+            oklch(0.28 0 0) calc(100% - 0.55em)
+          );
+        clip-path: polygon(0 0, calc(100% - 1.7em) 0, 100% 50%, calc(100% - 1.7em) 100%, 0 100%);
+        scale: var(--_ws-foot-flip) 1;
+      }
+    }
+
+    /* dogear: the outer corner folded up, the next page under it */
+    &[data-variant="dogear"] {
+      padding-block: 1.6em 1.1em;
+
+      &:where(:not([data-side="left"])) {
+        padding-inline-end: calc(var(--_ws-foot-pad) + 3.6em);
+      }
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block-end: 0;
+        inset-inline-end: 0;
+        inline-size: 4em;
+        block-size: 4em;
+        background: linear-gradient(
+          135deg,
+          color-mix(in oklab, var(--_ws-foot-accent) 30%, var(--card)) 0 30%,
+          color-mix(in oklab, var(--_ws-foot-accent) 62%, var(--card)) 49.5%,
+          light-dark(oklch(0.9 0 0), oklch(0.1 0 0)) 50.5%,
+          var(--background) 66%
+        );
+        border-start-start-radius: 0.5em;
+        box-shadow: -2px -2px 5px -2px color-mix(in oklab, var(--_ws-foot-ink) 35%, transparent);
+        scale: var(--_ws-foot-flip) 1;
+      }
+    }
+
+    /* trail: the pages of the unit as stepping stones, the current one with its number */
+    &[data-variant="trail"] .ws-page-footer-trail {
+      display: flex;
+      align-items: center;
+      gap: 0.35em;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      & > li {
+        display: grid;
+        place-items: center;
+        inline-size: 0.75em;
+        block-size: 0.6em;
+        border-radius: 50%;
+        background: color-mix(in oklab, var(--_ws-foot-accent) 35%, transparent);
+        font-size: 1em;
+      }
+      /* the number of another page is read, not shown */
+      & > li:not([aria-current]) {
+        overflow: hidden;
+        text-indent: 300%;
+        white-space: nowrap;
+      }
+      /* a path of stones rises and falls */
+      & > li:nth-child(even) {
+        translate: 0 -0.35em;
+      }
+      & > li[aria-current] {
+        inline-size: auto;
+        min-inline-size: 2.3em;
+        block-size: 2em;
+        padding-inline: 0.4em;
+        background: var(--_ws-foot-accent);
+        color: var(--card);
+        translate: none;
+      }
+    }
+  }
+
+  /* -- a left page mirrors the foot: the number at the left edge, the topic at the right -- */
+  .ws-page-footer:is([data-side="left"], [data-page="left"] > *) {
+    --_ws-foot-flip: -1;
+    --_ws-foot-outer: 0%;
+
+    flex-direction: row-reverse;
+
+    & .ws-page-footer-topic {
+      margin-inline: auto 0;
+    }
+    &[data-variant="corner"] {
+      padding-inline: 6.6em var(--_ws-foot-pad);
+
+      &::after {
+        inset-inline: 0 auto;
+        border-start-start-radius: 0;
+        border-start-end-radius: 100%;
+      }
+      & .ws-page-number {
+        inset-inline: 0.5em auto;
+      }
+    }
+    &[data-variant="dogear"] {
+      padding-inline: calc(var(--_ws-foot-pad) + 3.6em) var(--_ws-foot-pad);
+
+      &::after {
+        inset-inline: 0 auto;
+      }
+    }
+    &[data-variant="pencil"] .ws-page-footer-topic {
+      margin: 0;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-page-footer {
+      print-color-adjust: exact;
+    }
+    /* nothing lies under a printed page */
+    .ws-page-footer[data-variant="dogear"]::after {
+      box-shadow: none;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-page-footer {
+      border-block-start: 1px solid CanvasText;
+
+      & .ws-page-number,
+      & .ws-page-footer-trail > li[aria-current] {
+        forced-color-adjust: none;
+        background: Canvas;
+        color: CanvasText;
+      }
+      &:not([data-variant="ruler"])::before,
+      &:not([data-variant="ruler"])::after {
+        display: none;
+      }
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-page-footer:not([data-variant="band"], [data-variant="wave"]) .ws-page-footer-note {
+      color: var(--card-foreground);
+    }
+  }
+}

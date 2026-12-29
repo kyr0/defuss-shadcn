@@ -1,0 +1,150 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-picture),
+  :where(.ws-picture) *,
+  :where(.ws-picture) *::before,
+  :where(.ws-picture) *::after {
+    box-sizing: border-box;
+  }
+
+  /* -- Picture: an image (an <img>, a <picture> or an inline <svg>) as an exercise needs it - a photo, a drawing
+     on a pastel blob, a framed print, with an optional letter label (A, B ...) and a caption. Marks
+     (.ws-picture-mark, placed by --ws-picture-x / --ws-picture-y in % of the figure) cross things in the picture: data-example always, the others
+     when an ancestor has data-answers="shown". data-tone="mono" prints the photo in grey; on an illustration
+     data-tone picks the blob colour (green, yellow, blue, rose). -- */
+  .ws-picture {
+    position: relative;
+    display: grid;
+    gap: 0.3em;
+    inline-size: 100%;
+    margin: 0;
+
+    & > :is(img, svg, picture) {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    & > picture > img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+    & > figcaption {
+      color: var(--_ws-muted, var(--muted-foreground));
+      font-size: 0.85em;
+      line-height: 1.3;
+      text-align: center;
+    }
+    & .ws-picture-label {
+      position: absolute;
+      inset-block-start: 0.35em;
+      inset-inline-start: 0.35em;
+      display: inline-grid;
+      place-items: center;
+      min-inline-size: 1.5em;
+      block-size: 1.5em;
+      padding-inline: 0.2em;
+      border-radius: 2px;
+      background: var(--card);
+      color: var(--_ws-mark, var(--destructive));
+      font-weight: 750;
+      line-height: 1;
+      box-shadow: var(--shadow-xs);
+    }
+    & .ws-picture-mark {
+      position: absolute;
+      inset-inline-start: var(--ws-picture-x, 50%);
+      inset-block-start: var(--ws-picture-y, 50%);
+      display: none;
+      inline-size: 2.4em;
+      block-size: 2.4em;
+      translate: -50% -50%;
+      color: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+      background:
+        linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%),
+        linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%);
+      pointer-events: none;
+    }
+    & .ws-picture-mark[data-example] {
+      display: block;
+      color: var(--_ws-mark, var(--destructive));
+    }
+
+    &[data-variant="photo"] > :is(img, svg, picture) {
+      border-radius: 0;
+    }
+    /* a drawing on a pastel blob, no frame */
+    &[data-variant="illustration"] {
+      --_ws-blob: light-dark(oklch(0.9 0.07 125), oklch(0.42 0.06 125));
+
+      & > :is(img, svg, picture) {
+        aspect-ratio: 1;
+        object-fit: contain;
+        padding: 8%;
+        border-radius: 38% 46% 40% 44% / 44% 38% 46% 40%;
+        background: var(--_ws-blob);
+      }
+      &[data-tone="yellow"] {
+        --_ws-blob: light-dark(oklch(0.93 0.07 95), oklch(0.45 0.06 95));
+      }
+      &[data-tone="blue"] {
+        --_ws-blob: light-dark(oklch(0.92 0.045 230), oklch(0.42 0.05 230));
+      }
+      &[data-tone="rose"] {
+        --_ws-blob: light-dark(oklch(0.92 0.045 20), oklch(0.42 0.05 20));
+      }
+      &[data-tone="none"] {
+        --_ws-blob: transparent;
+      }
+    }
+    &[data-variant="framed"] {
+      padding: 0.35em;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow-xs);
+    }
+    &[data-tone="mono"] > :is(img, svg, picture) {
+      filter: grayscale(1) contrast(1.05);
+    }
+
+    /* a wide picture: a scene, a diagram, a map */
+    &[data-ratio="wide"] > :is(img, svg, picture) {
+      aspect-ratio: 16 / 9;
+    }
+
+    &[data-size="sm"] {
+      inline-size: 22mm;
+    }
+    &[data-size="md"] {
+      inline-size: 34mm;
+    }
+    &[data-size="lg"] {
+      inline-size: 52mm;
+    }
+  }
+
+  :where([data-answers="shown"]) .ws-picture .ws-picture-mark {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-picture .ws-picture-mark {
+      forced-color-adjust: none;
+      color: CanvasText;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    .ws-picture[data-variant="framed"],
+    .ws-picture .ws-picture-label {
+      box-shadow: none;
+    }
+  }
+}
