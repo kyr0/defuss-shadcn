@@ -467,6 +467,7 @@ export const NAV = [
         ] },
     { heading: 'Worksheets', icon: 'notebook-pen', items: [
             { label: 'Worksheets Overview', href: 'worksheets.html' },
+            { label: 'Practice', href: 'ws-practice.html' },
             { label: 'Workbook', href: 'workbook.html' },
             { label: 'Worksheet', href: 'worksheet.html' },
             { label: 'Page Header', href: 'ws-page-header.html' },
@@ -505,6 +506,7 @@ export const NAV = [
                     { label: 'Answer Box', href: 'ws-answer-box.html' },
                     { label: 'Choice', href: 'ws-choice.html' },
                     { label: 'Write Lines', href: 'ws-write-lines.html' },
+                    { label: 'Trace', href: 'ws-trace.html' },
                     { label: 'Word Bank', href: 'ws-word-bank.html' },
                     { label: 'Word Card', href: 'ws-word-card.html' },
                     { label: 'Tiles', href: 'ws-tiles.html' },

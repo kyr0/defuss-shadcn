@@ -5,7 +5,8 @@
       "date": "December 30, 2026",
       "commits": [
         "feat(worksheets): solve every exercise on screen - Practice and Trace"
-      ]
+      ],
+      "hash": "dfac785c2"
     },
     {
       "version": "v0.10.5",

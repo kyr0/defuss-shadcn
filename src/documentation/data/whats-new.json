@@ -2,13 +2,14 @@
   "version": 1,
   "releases": [
     {
-      "version": "unreleased",
+      "version": "0.10.6",
       "created": [
         "ws-practice",
         "ws-trace"
       ],
       "updated": [
         "index",
+        "installation",
         "system-in-numbers",
         "workbook",
         "worksheet",

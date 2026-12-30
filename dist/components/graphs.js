@@ -1,7 +1,7 @@
 // dist/components/graph-explorer/graph-explorer.js
 var __df$core = globalThis.df$;
 var __df$shared = __df$core && __df$core.shadcn && __df$core.shadcn.shared;
-if (!__df$shared || __df$shared.abi !== "0.10.5") {
+if (!__df$shared || __df$shared.abi !== "0.10.6") {
   throw new Error("defuss-shadcn: runtime incomplete; load core before component scripts, or load all alone");
 }
 var { defussGlobals, defussQuery, componentState, bindComponent, unbindComponent } = __df$shared;
@@ -7012,5 +7012,5 @@ function graphExplorerWorker(self) {
   };
 }
 
-//# debugId=FC4867673043D47664756E2164756E21
+//# debugId=52A1BAADFF51280464756E2164756E21
 //# sourceMappingURL=graphs.js.map
