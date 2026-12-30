@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/dist/components/ws-picture/ws-picture.css" />
     <link rel="stylesheet" href="/dist/components/ws-banner/ws-banner.css" />
     <link rel="stylesheet" href="/dist/components/ws-track/ws-track.css" />
+    <link rel="stylesheet" href="/dist/components/ws-trace/ws-trace.css" />
     <link rel="stylesheet" href="/dist/components/ws-model-answer/ws-model-answer.css" />
     <link rel="stylesheet" href="/dist/components/ws-gap/ws-gap.css" />
     <link rel="stylesheet" href="/dist/components/ws-face-scale/ws-face-scale.css" />
@@ -38,7 +39,7 @@
   <body>
     <!-- generated from pages/worksheets/worksheet.mdx's example fences -->
     <section class="fx" id="fx-textbook-a4">
-<article class="worksheet" lang="de" aria-label="Arbeitsblatt: Die Verfassungsorgane des Bundes">
+<article class="worksheet ws-practice" lang="de" aria-label="Arbeitsblatt: Die Verfassungsorgane des Bundes">
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"
@@ -298,7 +299,12 @@
 </article>
     </section>
     <section class="fx" id="fx-classic-photocopy-style">
-<article class="worksheet" data-variant="classic" lang="de" aria-label="Arbeitsblatt: Der, die, das: Genus und Plural">
+<article
+  class="worksheet ws-practice"
+  data-variant="classic"
+  lang="de"
+  aria-label="Arbeitsblatt: Der, die, das: Genus und Plural"
+>
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Grammatik · Nomen</p>
@@ -428,7 +434,7 @@
 </article>
     </section>
     <section class="fx" id="fx-primer-first-reader">
-<article class="worksheet" data-variant="primer" lang="de" aria-label="Arbeitsblatt: Wörter mit M">
+<article class="worksheet ws-practice" data-variant="primer" lang="de" aria-label="Arbeitsblatt: Wörter mit M">
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">Alpha</span> Lesen und schreiben</p>
@@ -820,10 +826,41 @@
         </svg>
       </header>
       <ul class="ws-draw-grid-cells">
-        <li><p class="ws-draw-grid-prompt">Male ein Ei.</p></li>
-        <li><p class="ws-draw-grid-prompt">Male einen Mond.</p></li>
-        <li><p class="ws-draw-grid-prompt">Male eine Maus.</p></li>
-        <li><p class="ws-draw-grid-prompt">Male eine Melone.</p></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male ein Ei.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+              <path d="M50 10C68 10 84 40 84 60A34 32 0 0 1 16 60C16 40 32 10 50 10Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male einen Mond.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+              <path d="M66 12A40 40 0 1 0 88 70A36 36 0 0 1 66 12Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Maus.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Maus">
+              <path
+                d="M14 66C14 44 36 34 58 42A11 11 0 1 1 76 48C84 52 92 60 94 66C84 74 70 76 56 76H28C20 76 14 72 14 66ZM14 66C4 62 4 48 12 44"
+              />
+              <circle data-decor cx="80" cy="60" r="2" fill="currentColor" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Melone.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Melone">
+              <path d="M8 36H92A42 42 0 0 1 8 36ZM20 36A30 30 0 0 0 80 36" />
+              <path
+                data-decor
+                d="M36 44v5M50 48v5M64 44v5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              /></svg></div
+        ></li>
       </ul>
     </section>
   </div>
@@ -831,7 +868,7 @@
 </article>
     </section>
     <section class="fx" id="fx-modern">
-<article class="worksheet" data-variant="modern" lang="de" aria-label="Arbeitsblatt: Adjektive">
+<article class="worksheet ws-practice" data-variant="modern" lang="de" aria-label="Arbeitsblatt: Adjektive">
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Kapitel 4 · Wie ist das?</p>
@@ -1334,7 +1371,12 @@
 </article>
     </section>
     <section class="fx" id="fx-two-columns-test">
-<article class="worksheet" data-columns="2" lang="de" aria-label="Arbeitsblatt: Teste dich: Bund und Länder">
+<article
+  class="worksheet ws-practice"
+  data-columns="2"
+  lang="de"
+  aria-label="Arbeitsblatt: Teste dich: Bund und Länder"
+>
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">B1</span> Test</p>
@@ -1472,7 +1514,7 @@
     </section>
     <section class="fx" id="fx-a5">
 <article
-  class="worksheet"
+  class="worksheet ws-practice"
   data-variant="classic"
   data-size="a5"
   lang="de"
@@ -1545,7 +1587,7 @@
 </article>
     </section>
     <section class="fx" id="fx-fit-one-exercise">
-<article class="worksheet" data-size="fit" lang="de" aria-label="Arbeitsblatt: Wer wählt wen?">
+<article class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Arbeitsblatt: Wer wählt wen?">
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">B1</span> Online-Kurs · Lektion 3</p>

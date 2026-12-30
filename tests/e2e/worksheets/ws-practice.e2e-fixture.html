@@ -1,0 +1,1934 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ws-practice e2e fixture</title>
+    <link rel="stylesheet" href="/dist/theme/utils/default-semantic-tokens.css" />
+    <link rel="stylesheet" href="/dist/components/all.css" />
+    <script type="module" src="/dist/components/all.js"></script>
+    <style>body { padding: 2rem; margin: 0; font-family: sans-serif; } body > section.fx { margin-block-end: 2.5rem; } @media (max-width: 600px) { body { padding: 0.75rem; } }</style>
+  </head>
+  <body>
+    <!-- generated from the example fences of pages/worksheets/ -->
+    <section class="fx" id="fx-ws-practice-a-sheet-to-solve">
+<article
+  class="worksheet ws-practice"
+  id="wsp-sheet"
+  data-size="fit"
+  lang="de"
+  aria-label="Übung: Im Bundestag"
+  data-state-demo
+>
+  <div class="worksheet-body">
+    <section class="ws-gap-text">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <p class="ws-task-instruction">Ergänzen Sie den Text. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">Abgeordnete</li
+        ><li>Fraktion</li
+        ><li>Gesetze</li
+        ><li data-distractor>Bundesrat</li
+        ><li>gewählt</li>
+      </ul>
+      <p style="line-height: 2.1">
+        Im Bundestag sitzen <span class="ws-gap" data-solution="Abgeordnete" data-example></span>. Sie werden alle vier
+        Jahre <span class="ws-gap" data-solution="gewählt"></span>. Abgeordnete einer Partei bilden eine
+        <span class="ws-gap" data-solution="Fraktion"></span>. Der Bundestag beschließt die
+        <span class="ws-gap" data-solution="Gesetze"></span>.
+      </p>
+    </section>
+    <section class="ws-matching">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction">Was passt zusammen?</p>
+      </header>
+      <div class="ws-matching-columns">
+        <ol class="ws-matching-left">
+          <li><span class="ws-matching-key">1</span> der Bundestag</li>
+          <li><span class="ws-matching-key">2</span> der Bundesrat</li>
+          <li><span class="ws-matching-key">3</span> die Bundesregierung</li>
+        </ol>
+        <ol class="ws-matching-right">
+          <li><span class="ws-matching-key">a</span> vertritt die Länder.</li>
+          <li><span class="ws-matching-key">b</span> führt die Gesetze aus.</li>
+          <li><span class="ws-matching-key">c</span> ist das Parlament.</li>
+        </ol>
+      </div>
+      <ol class="ws-matching-answers">
+        <li>1 <span class="ws-answer-box" data-key="c"></span></li>
+        <li>2 <span class="ws-answer-box" data-key="a"></span></li>
+        <li>3 <span class="ws-answer-box" data-key="b"></span></li>
+      </ol>
+    </section>
+    <section class="ws-sentence-build">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <p class="ws-task-instruction">Bilden Sie einen Satz. Beginnen Sie mit dem Subjekt.</p>
+      </header>
+      <ol class="ws-sentence-build-items">
+        <li>
+          <ul class="ws-tiles"
+            ><li>wählt</li
+            ><li>der Bundestag</li
+            ><li>die Kanzlerin</li></ul
+          >
+          <div class="ws-write-lines"><span data-solution="Der Bundestag wählt die Kanzlerin."></span></div>
+        </li>
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-practice-draw-over-the-path">
+<article id="ws-practice-draw-over-the-path" class="worksheet ws-practice" data-size="fit" data-variant="primer" lang="de" aria-label="Übung: Malen">
+  <div class="worksheet-body">
+    <section class="ws-draw-grid">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Male nach.</p>
+      </header>
+      <ul class="ws-draw-grid-cells">
+        <li
+          ><p class="ws-draw-grid-prompt">Male ein Ei.</p
+          ><div class="ws-trace"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+              <path d="M50 10C68 10 84 40 84 60A34 32 0 0 1 16 60C16 40 32 10 50 10Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male einen Mond.</p
+          ><div class="ws-trace"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+              <path d="M66 12A40 40 0 1 0 88 70A36 36 0 0 1 66 12Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Schreibe ein M.</p
+          ><div class="ws-trace" data-tolerance="8"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="M"><path d="M18 88V14L50 60L82 14V88" /></svg></div
+        ></li>
+        <li><p class="ws-draw-grid-prompt">Male deine Mama.</p></li>
+      </ul>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-practice-checked-at-once">
+<div lang="de">
+  <p style="margin: 0 0 0.5rem; font-weight: 600">Ergänzen Sie die Sätze.</p>
+  <div id="ws-practice-checked-at-once" class="ws-practice" data-check="live">
+    <p style="line-height: 2.3">
+      Der Bundestag <span class="ws-gap" data-solution="wählt"></span> die Kanzlerin. Er sitzt in
+      <span class="ws-gap" data-solution="Berlin" data-accept="der Hauptstadt|Berlin-Mitte"></span>.
+    </p>
+  </div>
+</div>
+    </section>
+    <section class="fx" id="fx-ws-practice-your-own-buttons">
+<div class="flex flex-col gap-4">
+  <div class="ws-practice" id="wsp-own" data-bar="none" lang="en">
+    <p style="line-height: 2.3">
+      Water boils at <span class="ws-gap" data-solution="100" data-size="sm"></span> °C and freezes at
+      <span class="ws-gap" data-solution="0" data-size="sm"></span> °C.
+    </p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <button class="btn" type="button" data-size="sm" id="wsp-check">Hand in</button>
+    <button class="btn" type="button" data-size="sm" data-variant="outline" id="wsp-reset">Try again</button>
+    <output class="text-sm text-muted-foreground" id="wsp-out">Nothing handed in yet.</output>
+  </div>
+</div>
+<script type="module">
+  const sheet = df$('#wsp-own');
+  df$('#wsp-check').on('click', () => df$.shadcn.wsPractice.check('#wsp-own'));
+  df$('#wsp-reset').on('click', () => {
+    df$.shadcn.wsPractice.reset('#wsp-own');
+    df$('#wsp-out').text('Nothing handed in yet.');
+  });
+  sheet.on('ws-practice-check', (e) => {
+    const answers = sheet.get(0).api.getState().config.answers;
+    df$('#wsp-out').text(`${e.detail.right} of ${e.detail.total} right - ${JSON.stringify(answers)}`);
+  });
+</script>
+    </section>
+    <section class="fx" id="fx-ws-gap-text-prose-default">
+<article id="ws-gap-text-prose-default" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-gap-text">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Der Bundestag</h2>
+        <p class="ws-task-instruction">Lesen Sie den Text und ergänzen Sie die Wörter. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">Abgeordnete</li
+        ><li>vier</li
+        ><li>Fraktion</li
+        ><li>beschließt</li
+        ><li>wählt</li
+        ><li>kontrolliert</li
+        ><li>Berlin</li
+        ><li data-distractor>fünf</li>
+      </ul>
+      <p class="ws-gap-text-body"
+        >Der Bundestag ist das Parlament für ganz Deutschland. Seine Mitglieder heißen
+        <span class="ws-gap" data-solution="Abgeordnete" data-example></span>. Die Bürgerinnen und Bürger wählen sie
+        alle <span class="ws-gap" data-solution="vier" data-size="sm"></span> Jahre. Die Abgeordneten einer Partei
+        bilden zusammen eine <span class="ws-gap" data-solution="Fraktion"></span>. Der Bundestag
+        <span class="ws-gap" data-solution="beschließt"></span> die Gesetze für ganz Deutschland. Er
+        <span class="ws-gap" data-solution="wählt"></span> den Bundeskanzler oder die Bundeskanzlerin und er
+        <span class="ws-gap" data-solution="kontrolliert"></span> die Bundesregierung. Der Bundestag hat seinen Sitz in
+        <span class="ws-gap" data-solution="Berlin"></span>.</p
+      >
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-gap-text-dialogue">
+<article id="ws-gap-text-dialogue" class="worksheet ws-practice" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-gap-text" data-variant="dialogue">
+      <header class="ws-task-head">
+        <span class="ws-task-number">5</span>
+        <p class="ws-task-instruction">Ergänzen Sie das Gespräch.</p>
+      </header>
+      <dl class="ws-gap-text-dialogue">
+        <dt>Ana</dt><dd>Woher <span class="ws-gap" data-solution="kommst" data-example></span> du?</dd> <dt>Tarek</dt
+        ><dd>Ich <span class="ws-gap" data-solution="komme"></span> aus Syrien. Und du?</dd> <dt>Ana</dt
+        ><dd>Aus Brasilien. Wo <span class="ws-gap" data-solution="wohnst"></span> du jetzt?</dd> <dt>Tarek</dt
+        ><dd>Ich <span class="ws-gap" data-solution="wohne"></span> in Leipzig.</dd>
+      </dl>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-picture-gaps-grid">
+<article id="ws-picture-gaps-grid" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-picture-gaps" data-variant="grid">
+      <header class="ws-task-head" data-variant="square">
+        <span class="ws-task-number">3</span>
+        <p class="ws-task-instruction">Was passt? Ergänzen Sie das Adjektiv.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Adjektive">
+        <li data-state="used">lang</li
+        ><li>heiß</li
+        ><li>alt</li
+        ><li>groß</li
+        ><li>klein</li
+        ><li data-distractor>neu</li>
+      </ul>
+      <ol class="ws-picture-gaps-items">
+        <li
+          ><figure class="ws-picture" data-variant="illustration" data-tone="green"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Langer Weg">
+              <path d="M0 46h100v54H0z" fill="#d7ecd0" />
+              <path
+                d="M44 46h12l30 54H14z"
+                fill="#d6d6d6"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M50 52v8M50 68v10M50 86v12" stroke="#fff" stroke-width="3" />
+              <path
+                d="M0 46h100"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></figure
+          ><p class="ws-picture-gaps-text"
+            >Der Weg ist <span class="ws-gap" data-solution="lang" data-example></span>.</p
+          ></li
+        >
+        <li
+          ><figure class="ws-picture" data-variant="illustration" data-tone="rose"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Tasse Tee">
+              <path
+                d="M22 46h46v18a20 20 0 0 1-20 20h-6a20 20 0 0 1-20-20z"
+                fill="#f0e2d0"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M68 52h6a9 9 0 0 1 0 18h-8"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M36 36q-6-8 0-16M48 36q-6-8 0-16M60 36q-6-8 0-16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></figure
+          ><p class="ws-picture-gaps-text">Der Tee ist <span class="ws-gap" data-solution="heiß"></span>.</p></li
+        >
+        <li
+          ><figure class="ws-picture" data-variant="illustration" data-tone="yellow"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Altes Haus">
+              <path
+                d="M18 48 50 18l32 30v42H18z"
+                fill="#e3d2b8"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M28 56h14v14H28zM58 56h14v14H58z"
+                fill="#fff"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M28 56l14 14M72 56 58 70" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M44 90V76h12v14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path d="M30 34l6 4M64 30l-4 6" stroke="currentColor" stroke-width="2" /></svg></figure
+          ><p class="ws-picture-gaps-text">Das Haus ist <span class="ws-gap" data-solution="alt"></span>.</p></li
+        >
+        <li
+          ><figure class="ws-picture" data-variant="illustration" data-tone="blue"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Baum und Busch">
+              <path
+                d="M30 92V60"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="30"
+                cy="38"
+                r="24"
+                fill="#8fcf8f"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <ellipse
+                cx="74"
+                cy="80"
+                rx="16"
+                ry="12"
+                fill="#a8d8a8"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M6 92h88"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg></figure
+          ><p class="ws-picture-gaps-text"
+            >Der Baum ist <span class="ws-gap" data-solution="groß"></span>, der Busch ist
+            <span class="ws-gap" data-solution="klein"></span>.</p
+          ></li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-choice-list-row">
+<article id="ws-choice-list-row" class="worksheet ws-practice" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-choice-list" data-variant="row">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction">Welcher Artikel passt? Kreuze an.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li
+          ><p class="ws-choice-list-question">Tisch</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-correct data-example><input type="radio" name="ws-choice-list-row-cr1" /> der</label>
+            <label class="ws-choice"><input type="radio" name="ws-choice-list-row-cr1" /> die</label>
+            <label class="ws-choice"><input type="radio" name="ws-choice-list-row-cr1" /> das</label></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Lampe</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice"><input type="radio" name="ws-choice-list-row-cr2" /> der</label>
+            <label class="ws-choice" data-correct><input type="radio" name="ws-choice-list-row-cr2" /> die</label>
+            <label class="ws-choice"><input type="radio" name="ws-choice-list-row-cr2" /> das</label></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Buch</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice"><input type="radio" name="ws-choice-list-row-cr3" /> der</label>
+            <label class="ws-choice"><input type="radio" name="ws-choice-list-row-cr3" /> die</label>
+            <label class="ws-choice" data-correct><input type="radio" name="ws-choice-list-row-cr3" /> das</label></fieldset
+          ></li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-choice-list-columns">
+<article id="ws-choice-list-columns" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-choice-list" data-variant="columns">
+      <header class="ws-task-head" data-variant="circle">
+        <span class="ws-task-number">1</span>
+        <p class="ws-task-instruction">Kreuzen Sie an. Manchmal sind zwei Antworten richtig.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li data-multi
+          ><p class="ws-choice-list-question">Zur Legislative im Bund gehören …</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="checkbox" name="ws-choice-list-columns-cc1" /> der Bundestag.</label
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="checkbox" name="ws-choice-list-columns-cc1" /> der Bundesrat.</label
+            ><label class="ws-choice" data-variant="circle"
+              ><input type="checkbox" name="ws-choice-list-columns-cc1" /> die Bundesregierung.</label
+            ></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Das Staatsoberhaupt ist …</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-variant="circle"><input type="radio" name="ws-choice-list-columns-cc2" /> der Bundeskanzler.</label
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="radio" name="ws-choice-list-columns-cc2" /> der Bundespräsident.</label
+            ><label class="ws-choice" data-variant="circle"
+              ><input type="radio" name="ws-choice-list-columns-cc2" /> der Bundestagspräsident.</label
+            ></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Das Bundesverfassungsgericht hat seinen Sitz in …</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-variant="circle"><input type="radio" name="ws-choice-list-columns-cc3" /> Berlin.</label
+            ><label class="ws-choice" data-variant="circle"><input type="radio" name="ws-choice-list-columns-cc3" /> Bonn.</label
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="radio" name="ws-choice-list-columns-cc3" /> Karlsruhe.</label
+            ></fieldset
+          ></li
+        >
+        <li
+          ><p class="ws-choice-list-question">Die Bundesregierung heißt auch …</p
+          ><fieldset class="ws-choice-list-options"
+            ><label class="ws-choice" data-correct data-variant="circle"
+              ><input type="radio" name="ws-choice-list-columns-cc4" /> Bundeskabinett.</label
+            ><label class="ws-choice" data-variant="circle"><input type="radio" name="ws-choice-list-columns-cc4" /> Bundesrat.</label
+            ><label class="ws-choice" data-variant="circle"
+              ><input type="radio" name="ws-choice-list-columns-cc4" /> Bundesversammlung.</label
+            ></fieldset
+          ></li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-choice-list-inline">
+<article id="ws-choice-list-inline" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-choice-list" data-variant="inline">
+      <header class="ws-task-head">
+        <span class="ws-task-number">4</span>
+        <h2 class="ws-task-title">Was passt?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Sätze und kreuzen Sie die richtige Ergänzung an.</p>
+      </header>
+      <ol class="ws-choice-list-items">
+        <li
+          >Der Bundespräsident oder die Bundespräsidentin wird
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ws-choice-list-inline-ci1" /> von der Bundesversammlung gewählt.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ws-choice-list-inline-ci1" /> direkt vom Volk gewählt.</label
+          ></li
+        >
+        <li
+          >Die Bundesversammlung trifft sich normalerweise
+          <label class="ws-choice" data-variant="pill"><input type="radio" name="ws-choice-list-inline-ci2" /> jedes Jahr.</label>
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ws-choice-list-inline-ci2" /> alle fünf Jahre.</label
+          ></li
+        >
+        <li
+          >Neue Gesetze für ganz Deutschland
+          <label class="ws-choice" data-correct data-variant="pill"
+            ><input type="radio" name="ws-choice-list-inline-ci3" /> kann die Bundesregierung vorschlagen.</label
+          >
+          <label class="ws-choice" data-variant="pill"
+            ><input type="radio" name="ws-choice-list-inline-ci3" /> beschließt das Bundesverfassungsgericht.</label
+          ></li
+        >
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-true-false-table-default">
+<article id="ws-true-false-table-default" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-true-false">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <h2 class="ws-task-title">Richtig oder falsch?</h2>
+        <p class="ws-task-instruction">Lesen Sie die Aussagen und kreuzen Sie an.</p>
+      </header>
+      <table class="ws-true-false-table">
+        <thead
+          ><tr><th scope="col">Aussage</th><th scope="col">richtig</th><th scope="col">falsch</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td>Ein anderes Wort für die Bundesregierung ist „Bundeskabinett“.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="ws-true-false-table-default-tf1" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="ws-true-false-table-default-tf1" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundespräsident oder die Bundespräsidentin leitet die Bundesregierung.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="ws-true-false-table-default-tf2" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="ws-true-false-table-default-tf2" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>In der Bundesversammlung sitzen nur die Abgeordneten des Bundestags.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="ws-true-false-table-default-tf3" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="ws-true-false-table-default-tf3" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Der Bundeskanzler oder die Bundeskanzlerin schlägt die Bundesministerinnen und Bundesminister vor.</td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="ws-true-false-table-default-tf4" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="ws-true-false-table-default-tf4" aria-label="falsch" /></label></td
+          ></tr>
+          <tr
+            ><td>Die Mitglieder des Bundesrats werden direkt vom Volk gewählt.</td
+            ><td
+              ><label class="ws-choice"><input type="radio" name="ws-true-false-table-default-tf5" aria-label="richtig" /></label></td
+            ><td
+              ><label class="ws-choice" data-correct><input type="radio" name="ws-true-false-table-default-tf5" aria-label="falsch" /></label></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-matching-list-default">
+<article id="ws-matching-list-default" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-matching">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <h2 class="ws-task-title">Wichtige Begriffe</h2>
+        <p class="ws-task-instruction"
+          >Was bedeuten die Wörter? Verbinden Sie und schreiben Sie die Buchstaben in die Kästchen. Eine Erklärung passt
+          nicht.</p
+        >
+      </header>
+      <div class="ws-matching-columns">
+        <ol class="ws-matching-left">
+          <li><span class="ws-matching-key">1</span> die Fraktion</li>
+          <li><span class="ws-matching-key">2</span> der/die Abgeordnete</li>
+          <li><span class="ws-matching-key">3</span> die Legislative</li>
+          <li><span class="ws-matching-key">4</span> das Staatsoberhaupt</li>
+        </ol>
+        <ul class="ws-matching-right">
+          <li><span class="ws-matching-key">a</span> die höchste Vertreterin oder der höchste Vertreter des Staates</li>
+          <li
+            ><span class="ws-matching-key">b</span> Hier arbeitet der Bundeskanzler oder die Bundeskanzlerin
+            meistens.</li
+          >
+          <li><span class="ws-matching-key">c</span> die Abgeordneten einer Partei im Parlament</li>
+          <li
+            ><span class="ws-matching-key">d</span> ein Mitglied in einem Parlament, das die Bürgerinnen und Bürger
+            gewählt haben</li
+          >
+          <li
+            ><span class="ws-matching-key">e</span> Sie macht die Gesetze. Im Bund gehören der Bundestag und der
+            Bundesrat dazu.</li
+          >
+        </ul>
+      </div>
+      <ol class="ws-matching-answers">
+        <li>1. <span class="ws-answer-box" data-key="c" data-example></span></li>
+        <li>2. <span class="ws-answer-box" data-key="d"></span></li>
+        <li>3. <span class="ws-answer-box" data-key="e"></span></li>
+        <li>4. <span class="ws-answer-box" data-key="a"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-matching-cards-first-reader">
+<article id="ws-matching-cards-first-reader" class="worksheet ws-practice" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-matching" data-variant="cards">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Gleiche Wörter: Verbinde.</p>
+        <svg
+          class="ws-task-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+          <path d="M14 5l5 5" />
+        </svg>
+      </header>
+      <div class="ws-matching-columns">
+        <ul class="ws-matching-left">
+          <li data-key="Mama"
+            ><figure class="ws-picture" data-variant="illustration" data-tone="none"
+              ><svg viewBox="0 0 100 100" role="img" aria-label="Mama">
+                <circle
+                  cx="50"
+                  cy="52"
+                  r="26"
+                  fill="#f6d2b8"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M24 48q4-26 26-26t26 26q-8-12-26-12T24 48z"
+                  fill="#8b5a2b"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path d="M76 40q14 6 8 22" fill="none" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round" />
+                <circle cx="41" cy="52" r="2.5" fill="currentColor" />
+                <circle cx="59" cy="52" r="2.5" fill="currentColor" />
+                <path
+                  d="M42 64q8 7 16 0"
+                  fill="#e57373"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 84q16 10 32 0"
+                  fill="#f6c945"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></figure
+            ><span class="ws-word-card">Ma<span data-tone="muted">ma</span></span></li
+          >
+          <li data-key="Oma"
+            ><figure class="ws-picture" data-variant="illustration" data-tone="none"
+              ><svg viewBox="0 0 100 100" role="img" aria-label="Oma">
+                <circle
+                  cx="50"
+                  cy="54"
+                  r="26"
+                  fill="#f6d2b8"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M22 52q0-30 28-30t28 30q-6-16-28-16T22 52z"
+                  fill="#c8c8c8"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="41" cy="54" r="6" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <circle cx="59" cy="54" r="6" fill="none" stroke="currentColor" stroke-width="2.2" />
+                <path d="M47 54h6" stroke="currentColor" stroke-width="2.2" />
+                <path
+                  d="M42 67q8 6 16 0"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M32 86q18 8 36 0"
+                  fill="#d9534f"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></figure
+            ><span class="ws-word-card">O<span data-tone="muted">ma</span></span></li
+          >
+          <li data-key="Mia"
+            ><figure class="ws-picture" data-variant="illustration" data-tone="none"
+              ><svg viewBox="0 0 100 100" role="img" aria-label="Mia">
+                <circle
+                  cx="50"
+                  cy="54"
+                  r="25"
+                  fill="#e8b98f"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M20 56q-6-34 30-34t30 34q-4-10-10-12-2-8-20-8T30 44q-6 2-10 12z"
+                  fill="#5a3b22"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="41" cy="55" r="2.5" fill="currentColor" />
+                <circle cx="59" cy="55" r="2.5" fill="currentColor" />
+                <path
+                  d="M42 66q8 7 16 0"
+                  fill="#e57373"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M34 86q16 8 32 0"
+                  fill="#f4a3a3"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg></figure
+            ><span class="ws-word-card">Mi<span data-tone="muted">a</span></span></li
+          >
+          <li data-key="Mimi"
+            ><figure class="ws-picture" data-variant="illustration" data-tone="none"
+              ><svg viewBox="0 0 100 100" role="img" aria-label="Katze Mimi">
+                <path
+                  d="M26 40 30 14l16 16h8l16-16 4 26"
+                  fill="#bdbdbd"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <ellipse
+                  cx="50"
+                  cy="56"
+                  rx="28"
+                  ry="24"
+                  fill="#bdbdbd"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="40"
+                  cy="52"
+                  r="4"
+                  fill="#f6d55c"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="60"
+                  cy="52"
+                  r="4"
+                  fill="#f6d55c"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path d="M46 62h8l-4 4z" fill="currentColor" />
+                <path
+                  d="M50 66v4M28 64l-12-2M28 68l-12 4M72 64l12-2M72 68l12 4"
+                  stroke="currentColor"
+                  stroke-width="2"
+                /></svg></figure
+            ><span class="ws-word-card">Mi<span data-tone="muted">mi</span></span></li
+          >
+        </ul>
+        <svg
+          class="ws-matching-example"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          style="grid-row: 1 / 3"
+        >
+          <path d="M2 25 C 45 25, 55 75, 98 75" />
+        </svg>
+        <ul class="ws-matching-right">
+          <li><span class="ws-word-card" data-variant="outline">Mia</span></li>
+          <li><span class="ws-word-card" data-variant="outline">Mama</span></li>
+          <li><span class="ws-word-card" data-variant="outline">Mimi</span></li>
+          <li><span class="ws-word-card" data-variant="outline">Oma</span></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-matching-across">
+<article id="ws-matching-across" class="worksheet ws-practice" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-matching" data-variant="across">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">4</span>
+        <p class="ws-task-instruction">Was passt zusammen? Verbinde.</p>
+      </header>
+      <div class="ws-matching-columns">
+        <ol class="ws-matching-left">
+          <li><span class="ws-matching-key">1</span> der Bundestag</li>
+          <li><span class="ws-matching-key">2</span> der Bundesrat</li>
+          <li><span class="ws-matching-key">3</span> die Bundesregierung</li>
+        </ol>
+        <ul class="ws-matching-right">
+          <li><span class="ws-matching-key">a</span> schlägt Gesetze vor</li>
+          <li><span class="ws-matching-key">b</span> beschließt die Gesetze</li>
+          <li><span class="ws-matching-key">c</span> vertritt die Länder</li>
+        </ul>
+      </div>
+      <ol class="ws-matching-answers">
+        <li>1. <span class="ws-answer-box" data-key="b"></span></li>
+        <li>2. <span class="ws-answer-box" data-key="c"></span></li>
+        <li>3. <span class="ws-answer-box" data-key="a"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-picture-choice-syllable-first-reader">
+<article id="ws-picture-choice-syllable-first-reader" class="worksheet ws-practice" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-picture-choice">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Welcher Anfang passt? Kreuze an.</p>
+        <svg
+          class="ws-task-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+          <path d="M14 5l5 5" />
+        </svg>
+      </header>
+      <ul class="ws-picture-choice-items">
+        <li>
+          <figure class="ws-picture" data-variant="illustration"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+              <path
+                d="M64 14a36 36 0 1 0 22 62A31 31 0 0 1 64 14z"
+                fill="#f6d55c"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="60" cy="44" r="2.6" fill="currentColor" />
+              <path
+                d="M52 60q6 5 13 1"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></figure>
+          <fieldset class="ws-picture-choice-options" aria-label="Anfang">
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc1" /> Ma</label>
+            <label class="ws-choice" data-correct data-example data-variant="syllable"
+              ><input type="radio" name="ws-picture-choice-syllable-first-reader-pc1" /> Mo</label
+            >
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc1" /> Mi</label>
+          </fieldset>
+        </li>
+        <li>
+          <figure class="ws-picture" data-variant="illustration" data-tone="yellow"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Milch">
+              <path
+                d="M40 10h20v12l9 13v51a5 5 0 0 1-5 5H36a5 5 0 0 1-5-5V35l9-13z"
+                fill="#fff"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M31 50h38v22H31z"
+                fill="#9cc9e8"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M40 22h20"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></figure>
+          <fieldset class="ws-picture-choice-options" aria-label="Anfang">
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc2" /> Mo</label>
+            <label class="ws-choice" data-correct data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc2" /> Mi</label>
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc2" /> Mu</label>
+          </fieldset>
+        </li>
+        <li>
+          <figure class="ws-picture" data-variant="illustration" data-tone="blue"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Maus">
+              <rect
+                x="30"
+                y="30"
+                width="40"
+                height="58"
+                rx="20"
+                fill="#e8e8ee"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M50 30v20M30 50h40"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M50 30C50 18 60 16 66 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></figure>
+          <fieldset class="ws-picture-choice-options" aria-label="Anfang">
+            <label class="ws-choice" data-correct data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc3" /> Ma</label>
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc3" /> Me</label>
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc3" /> Mu</label>
+          </fieldset>
+        </li>
+        <li>
+          <figure class="ws-picture" data-variant="illustration" data-tone="rose"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Muschel">
+              <path
+                d="M50 86 14 46a40 40 0 0 1 72 0z"
+                fill="#f3d9b1"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M50 86 30 32M50 86 50 26M50 86 70 32M50 86 22 40M50 86 78 40"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M42 86h16"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></figure>
+          <fieldset class="ws-picture-choice-options" aria-label="Anfang">
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc4" /> Mi</label>
+            <label class="ws-choice" data-correct data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc4" /> Mu</label>
+            <label class="ws-choice" data-variant="syllable"><input type="radio" name="ws-picture-choice-syllable-first-reader-pc4" /> Mo</label>
+          </fieldset>
+        </li>
+      </ul>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-picture-search-stacked-default">
+<article id="ws-picture-search-stacked-default" class="worksheet ws-practice" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-picture-search">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Kreuze die Dinge im Bild an.</p>
+        <svg
+          class="ws-task-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+          <path d="M14 5l5 5" />
+        </svg>
+      </header>
+      <div class="ws-picture-search-body">
+        <ul class="ws-word-bank" data-variant="cards" aria-label="Wörter">
+          <li data-state="used">Haus</li
+          ><li>H<span data-tone="muted">erz</span></li
+          ><li>H<span data-tone="muted">ase</span></li
+          ><li>H<span data-tone="muted">und</span></li
+          ><li>H<span data-tone="muted">ut</span></li
+          ><li data-distractor>H<span data-tone="muted">ose</span></li>
+        </ul>
+        <figure class="ws-picture"
+          ><svg
+            viewBox="0 -20 400 300"
+            role="img"
+            aria-label="Ein Park: ein Haus mit einem Herz, ein Hase, ein Hund und ein Hut auf dem Weg"
+          >
+            <rect y="-20" width="400" height="170" fill="#cfe8fb" />
+            <rect y="150" width="400" height="130" fill="#bfe3b0" />
+            <path d="M0 225q120-30 220 0t180 0v55H0z" fill="#efe3c6" />
+            <ellipse cx="300" cy="40" rx="34" ry="14" fill="#fff" />
+            <path
+              d="M52 150V102l40-34 40 34v48z"
+              fill="#f6dd7a"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M44 106 92 64l48 42"
+              fill="#e5735b"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M82 150v-26h18v26"
+              fill="#c98b5a"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M118 70c-6-8-18-2-12 8l12 12 12-12c6-10-6-16-12-8z"
+              fill="#e0607e"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M228 150v-30"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle
+              cx="228"
+              cy="96"
+              r="30"
+              fill="#7cc47c"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M352 150v-24"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <ellipse
+              cx="352"
+              cy="104"
+              rx="22"
+              ry="30"
+              fill="#a6d48c"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M30 200q-2-28 6-40M40 200q4-28 0-40"
+              fill="#d9b48a"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <ellipse
+              cx="38"
+              cy="208"
+              rx="14"
+              ry="16"
+              fill="#d9b48a"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="34" cy="204" r="2" fill="currentColor" />
+            <path
+              d="M150 218q20-22 60-12l24-6-4 16q-10 14-40 14h-30z"
+              fill="#b07a4f"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M222 196l14-12 4 14"
+              fill="#8a5a36"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="226" cy="204" r="2.5" fill="currentColor" />
+            <path
+              d="M160 228l-10 14M200 230l6 14"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <ellipse
+              cx="300"
+              cy="232"
+              rx="30"
+              ry="8"
+              fill="#e9c46a"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M282 230q2-20 18-20t18 20"
+              fill="#e9c46a"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path d="M283 226h34" stroke="#3a7d44" stroke-width="5" />
+          </svg>
+          <span class="ws-picture-mark" data-example style="--ws-picture-x: 23%; --ws-picture-y: 43%"></span>
+          <span class="ws-picture-mark" style="--ws-picture-x: 29.5%; --ws-picture-y: 33%"></span>
+          <span class="ws-picture-mark" style="--ws-picture-x: 9.5%; --ws-picture-y: 75%"></span>
+          <span class="ws-picture-mark" style="--ws-picture-x: 47.5%; --ws-picture-y: 77%"></span>
+          <span class="ws-picture-mark" style="--ws-picture-x: 75%; --ws-picture-y: 82%"></span>
+        </figure>
+      </div>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-draw-grid-cards-with-a-line">
+<article id="ws-draw-grid-cards-with-a-line" class="worksheet ws-practice" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-draw-grid" data-variant="cards" data-columns="3" data-size="sm">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Male und schreibe.</p>
+        <svg
+          class="ws-task-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M16 3l5 5L9 20l-6 1 1-6z" />
+          <path d="M14 5l5 5" />
+        </svg>
+      </header>
+      <ul class="ws-draw-grid-cells">
+        <li
+          ><p class="ws-draw-grid-prompt">Male ein Ei.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+              <path d="M50 10C68 10 84 40 84 60A34 32 0 0 1 16 60C16 40 32 10 50 10Z" /></svg></div
+          ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male einen Mond.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+              <path d="M66 12A40 40 0 1 0 88 70A36 36 0 0 1 66 12Z" /></svg></div
+          ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Maus.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Maus">
+              <path
+                d="M14 66C14 44 36 34 58 42A11 11 0 1 1 76 48C84 52 92 60 94 66C84 74 70 76 56 76H28C20 76 14 72 14 66ZM14 66C4 62 4 48 12 44"
+              />
+              <circle data-decor cx="80" cy="60" r="2" fill="currentColor" /></svg></div
+          ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Melone.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Melone">
+              <path d="M8 36H92A42 42 0 0 1 8 36ZM20 36A30 30 0 0 0 80 36" />
+              <path
+                data-decor
+                d="M36 44v5M50 48v5M64 44v5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              /></svg></div
+          ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
+        ></li>
+      </ul>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-word-forms-table">
+<article id="ws-word-forms-table" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-word-forms" data-variant="table">
+      <header class="ws-task-head">
+        <span class="ws-task-number">4</span>
+        <h2 class="ws-task-title">Der, die oder das?</h2>
+        <p class="ws-task-instruction">Ergänzen Sie den Artikel und den Plural.</p>
+      </header>
+      <table class="ws-word-forms-table">
+        <thead
+          ><tr><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead
+        >
+        <tbody>
+          <tr
+            ><td><span class="ws-gap" data-solution="der" data-size="sm" data-example></span> Landtag</td
+            ><td><span class="ws-gap" data-solution="die Landtage" data-example></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="die" data-size="sm"></span> Fraktion</td
+            ><td><span class="ws-gap" data-solution="die Fraktionen"></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="das" data-size="sm"></span> Parlament</td
+            ><td><span class="ws-gap" data-solution="die Parlamente"></span></td
+          ></tr>
+          <tr
+            ><td><span class="ws-gap" data-solution="die" data-size="sm"></span> Regierung</td
+            ><td><span class="ws-gap" data-solution="die Regierungen"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-sentence-build-tiles">
+<article id="ws-sentence-build-tiles" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-sentence-build">
+      <header class="ws-task-head" data-level="sub">
+        <span class="ws-task-number">a</span>
+        <p class="ws-task-instruction">Bilden Sie Sätze im Passiv.</p>
+      </header>
+      <ol class="ws-sentence-build-items">
+        <li>
+          <ul class="ws-tiles" aria-label="Wörter"
+            ><li>gewählt</li
+            ><li>vom Landtag</li
+            ><li>wird</li
+            ><li>die Ministerpräsidentin</li></ul
+          >
+          <div class="ws-write-lines"
+            ><span data-solution="Die Ministerpräsidentin wird vom Landtag gewählt." data-example></span
+          ></div>
+        </li>
+        <li>
+          <ul class="ws-tiles" aria-label="Wörter"
+            ><li>ernannt</li
+            ><li>werden</li
+            ><li>die Bundesminister</li
+            ><li>vom Bundespräsidenten</li></ul
+          >
+          <div class="ws-write-lines"
+            ><span data-solution="Die Bundesminister werden vom Bundespräsidenten ernannt."></span
+          ></div>
+        </li>
+        <li>
+          <ul class="ws-tiles" aria-label="Wörter"
+            ><li>alle vier Jahre</li
+            ><li>der Bundestag</li
+            ><li>gewählt</li
+            ><li>wird</li></ul
+          >
+          <div class="ws-write-lines"><span data-solution="Der Bundestag wird alle vier Jahre gewählt."></span></div>
+        </li>
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-sentence-build-transform">
+<article id="ws-sentence-build-transform" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-sentence-build" data-variant="transform">
+      <header class="ws-task-head" data-level="sub">
+        <span class="ws-task-number">b</span>
+        <p class="ws-task-instruction">Schreiben Sie die Sätze im Passiv.</p>
+      </header>
+      <ol class="ws-sentence-build-items">
+        <li>
+          <p class="ws-sentence-build-prompt">Die Bundesversammlung wählt die Bundespräsidentin.</p>
+          <div class="ws-write-lines"
+            ><span data-solution="Die Bundespräsidentin wird von der Bundesversammlung gewählt."></span
+          ></div>
+        </li>
+        <li>
+          <p class="ws-sentence-build-prompt">Der Bundestag beschließt die Gesetze.</p>
+          <div class="ws-write-lines"><span data-solution="Die Gesetze werden vom Bundestag beschlossen."></span></div>
+        </li>
+        <li>
+          <p class="ws-sentence-build-prompt">Der Bundesrat kontrolliert den Bundestag.</p>
+          <div class="ws-write-lines"><span data-solution="Der Bundestag wird vom Bundesrat kontrolliert."></span></div>
+        </li>
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-category-table-tinted-default">
+<article id="ws-category-table-tinted-default" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-category-table">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <h2 class="ws-task-title">Bund und Land im Vergleich</h2>
+        <p class="ws-task-instruction">Ergänzen Sie die Tabelle. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">der Bundestag</li
+        ><li>der Landtag</li
+        ><li>die Bundesregierung</li
+        ><li>die Landesregierung</li
+        ><li>der/die Bundeskanzler/in</li
+        ><li>der/die Ministerpräsident/in</li
+        ><li data-distractor>der Bundesrat</li>
+      </ul>
+      <table class="ws-category-table-table">
+        <colgroup><col /><col data-tone="1" /><col data-tone="2" /></colgroup>
+        <thead
+          ><tr
+            ><th scope="col"><span class="sr-only">Organ</span></th
+            ><th scope="col">im Bund</th><th scope="col">im Bundesland</th></tr
+          ></thead
+        >
+        <tbody>
+          <tr
+            ><th scope="row">das Parlament</th
+            ><td><span class="ws-gap" data-solution="der Bundestag" data-example></span></td
+            ><td><span class="ws-gap" data-solution="der Landtag"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">die Regierung</th><td><span class="ws-gap" data-solution="die Bundesregierung"></span></td
+            ><td><span class="ws-gap" data-solution="die Landesregierung"></span></td
+          ></tr>
+          <tr
+            ><th scope="row">Chef/in der Regierung</th
+            ><td><span class="ws-gap" data-solution="der/die Bundeskanzler/in"></span></td
+            ><td><span class="ws-gap" data-solution="der/die Ministerpräsident/in"></span></td
+          ></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-ordering-boxes-default">
+<article id="ws-ordering-boxes-default" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-ordering">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <h2 class="ws-task-title">Nach der Landtagswahl: Was passiert im Bundesrat?</h2>
+        <p class="ws-task-instruction"
+          >In welcher Reihenfolge passiert das? Schreiben Sie die Buchstaben in die Kästchen.</p
+        >
+      </header>
+      <ul class="ws-ordering-items">
+        <li><span class="ws-ordering-label">A</span> Die Mehrheit im Bundesrat ändert sich.</li>
+        <li><span class="ws-ordering-label">B</span> Die Bürgerinnen und Bürger wählen einen neuen Landtag.</li>
+        <li><span class="ws-ordering-label">C</span> Das Regieren wird für die Bundesregierung schwieriger.</li>
+        <li
+          ><span class="ws-ordering-label">D</span> Die neue Landesregierung schickt andere Vertreterinnen und Vertreter
+          in den Bundesrat.</li
+        >
+        <li><span class="ws-ordering-label">E</span> Der Landtag wählt eine neue Ministerpräsidentin.</li>
+      </ul>
+      <ol class="ws-ordering-answers">
+        <li>1. <span class="ws-answer-box" data-key="B" data-example></span></li
+        ><li>2. <span class="ws-answer-box" data-key="E"></span></li
+        ><li>3. <span class="ws-answer-box" data-key="D"></span></li
+        ><li>4. <span class="ws-answer-box" data-key="A"></span></li
+        ><li>5. <span class="ws-answer-box" data-key="C"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-ordering-numbered">
+<article id="ws-ordering-numbered" class="worksheet ws-practice" data-size="fit" data-variant="classic" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-ordering" data-variant="numbered">
+      <header class="ws-task-head" data-variant="plain">
+        <span class="ws-task-number">5</span>
+        <p class="ws-task-instruction">Was macht Tom am Morgen? Nummeriere.</p>
+      </header>
+      <ul class="ws-ordering-items">
+        <li
+          ><span class="ws-answer-box" data-key="3"></span> <span class="ws-ordering-label">A</span> Er frühstückt.</li
+        >
+        <li
+          ><span class="ws-answer-box" data-key="1" data-example></span> <span class="ws-ordering-label">B</span> Er
+          steht auf.</li
+        >
+        <li
+          ><span class="ws-answer-box" data-key="4"></span> <span class="ws-ordering-label">C</span> Er fährt zur
+          Arbeit.</li
+        >
+        <li><span class="ws-answer-box" data-key="2"></span> <span class="ws-ordering-label">D</span> Er duscht.</li>
+      </ul>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-writing-message">
+<article id="ws-writing-message" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-writing" data-variant="message">
+      <header class="ws-task-head">
+        <span class="ws-task-number">5</span>
+        <h2 class="ws-task-title">Eine Nachricht an Mariam</h2>
+        <p class="ws-task-instruction">Antworten Sie Mariam. Schreiben Sie circa 60 Wörter.</p>
+      </header>
+      <p class="ws-writing-situation"
+        >Ich habe die letzte Stunde verpasst. Was ist eigentlich der Unterschied zwischen dem Bundestag und dem
+        Bundesrat?</p
+      >
+      <ul class="ws-writing-points">
+        <li>Wer sitzt im Bundestag und wer im Bundesrat?</li>
+        <li>Werden die Mitglieder gewählt?</li>
+        <li>Nennen Sie eine Aufgabe von jedem Organ.</li>
+      </ul>
+      <div class="ws-phrases">
+        <p class="ws-phrases-title">So können Sie schreiben</p>
+        <ul
+          ><li>Im Bundestag sitzen …</li
+          ><li>Die Abgeordneten werden … gewählt.</li></ul
+        >
+        <ul
+          ><li>Im Bundesrat sitzen dagegen …</li
+          ><li>Ein wichtiger Unterschied ist, dass …</li></ul
+        >
+      </div>
+      <div class="ws-write-lines" aria-hidden="true"
+        ><span></span><span></span><span></span><span></span><span></span><span></span
+      ></div>
+      <div class="ws-model-answer">
+        <p class="ws-model-answer-title">Lösungsvorschlag</p>
+        <p
+          >Hallo Mariam, gute Besserung! Im Bundestag sitzen die Abgeordneten. Sie werden alle vier Jahre vom Volk
+          gewählt. Der Bundestag beschließt die Gesetze. Im Bundesrat sitzen dagegen Vertreterinnen und Vertreter der 16
+          Landesregierungen. Sie werden nicht direkt gewählt. Der Bundesrat kontrolliert den Bundestag und kann Gesetze
+          stoppen. Viele Grüße</p
+        >
+      </div>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-writing-exam">
+<article id="ws-writing-exam" class="worksheet ws-practice" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-writing" data-variant="exam">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction"
+          >Sie möchten zum ersten Mal wählen. Schreiben Sie eine E-Mail an das Bürgerbüro.</p
+        >
+      </header>
+      <ul class="ws-writing-meta"
+        ><li>20 Minuten</li
+        ><li>circa 80 Wörter</li></ul
+      >
+      <ul class="ws-writing-points">
+        <li>Wann ist die nächste Wahl?</li>
+        <li>Wo ist Ihr Wahllokal?</li>
+        <li>Welche Dokumente brauchen Sie?</li>
+      </ul>
+      <div class="ws-write-lines" data-variant="box" aria-hidden="true"
+        ><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span
+      ></div>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-self-check-list-default">
+<article id="ws-self-check-list-default" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-self-check">
+      <header class="ws-task-head">
+        <span class="ws-task-number">6</span>
+        <h2 class="ws-task-title">Jetzt kann ich …</h2>
+      </header>
+      <ul class="ws-self-check-items">
+        <li
+          ><span>die Verfassungsorgane des Bundes nennen und ihre Aufgaben erklären.</span>
+          <fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="ws-self-check-list-default-sc1" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="ws-self-check-list-default-sc1" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="ws-self-check-list-default-sc1" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+        <li
+          ><span>sagen, wer den Bundeskanzler, den Bundespräsidenten und den Ministerpräsidenten wählt.</span>
+          <fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="ws-self-check-list-default-sc2" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="ws-self-check-list-default-sc2" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="ws-self-check-list-default-sc2" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+        <li
+          ><span>Sätze im Passiv bilden: Die Kanzlerin wird vom Bundestag gewählt.</span>
+          <fieldset class="ws-face-scale" aria-label="Wie gut kann ich das?">
+            <label
+              ><input type="radio" name="ws-self-check-list-default-sc3" aria-label="gut" /><span class="ws-face" data-face="good"></span
+            ></label>
+            <label
+              ><input type="radio" name="ws-self-check-list-default-sc3" aria-label="es geht" /><span class="ws-face" data-face="ok"></span
+            ></label>
+            <label
+              ><input type="radio" name="ws-self-check-list-default-sc3" aria-label="noch nicht" /><span class="ws-face" data-face="bad"></span
+            ></label> </fieldset
+        ></li>
+      </ul>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-reading-stacked-default">
+<article id="ws-reading-stacked-default" class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-reading">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <h2 class="ws-task-title">Nachrichten aus dem Land</h2>
+        <p class="ws-task-instruction">Lesen Sie die Texte. Welcher Text passt? Schreiben Sie A, B oder C.</p>
+      </header>
+      <div class="ws-reading-texts">
+        <article class="ws-text-card" data-variant="news">
+          <span class="ws-text-card-label">A</span>
+          <div class="ws-text-card-body"
+            ><h3>Neue Ministerpräsidentin gewählt</h3
+            ><p
+              >Der Landtag hat am Dienstag eine neue Ministerpräsidentin gewählt. Sie stellt ihre Regierung nächste
+              Woche vor.</p
+            ></div
+          >
+        </article>
+        <article class="ws-text-card" data-variant="forum">
+          <span class="ws-text-card-label">B</span>
+          <div class="ws-text-card-body"
+            ><p class="ws-text-card-meta">lena_aus_kiel</p
+            ><p>Ich gehe am Sonntag zum ersten Mal wählen. Meine Wahlbenachrichtigung ist gestern gekommen.</p></div
+          >
+        </article>
+        <article class="ws-text-card" data-variant="notice">
+          <span class="ws-text-card-label">C</span>
+          <div class="ws-text-card-body"
+            ><h3>Wahllokal</h3><p>Am Sonntag ist das Wahllokal in der Schule von 8 bis 18 Uhr geöffnet.</p></div
+          >
+        </article>
+      </div>
+      <ol class="ws-reading-statements">
+        <li
+          ><span>Eine Person wählt zum ersten Mal.</span><span class="ws-answer-box" data-key="B" data-example></span
+        ></li>
+        <li><span>Hier steht, wann man wählen kann.</span><span class="ws-answer-box" data-key="C"></span></li>
+        <li><span>Der Landtag hat eine Person gewählt.</span><span class="ws-answer-box" data-key="A"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-reading-columns">
+<article id="ws-reading-columns" class="worksheet ws-practice" data-size="fit" data-variant="modern" lang="de" aria-label="Übung">
+  <div class="worksheet-body">
+    <section class="ws-reading" data-variant="columns">
+      <header class="ws-task-head" data-variant="large">
+        <span class="ws-task-number">3</span>
+        <p class="ws-task-instruction">Lesen Sie die Nachrichten. Wer schreibt was? Ergänzen Sie den Namen.</p>
+      </header>
+      <div class="ws-reading-texts">
+        <article class="ws-text-card" data-variant="mail" aria-label="E-Mail von Jana">
+          <div class="ws-text-card-body"
+            ><p class="ws-text-card-meta"><span>Von: Jana</span></p
+            ><p>Unsere Wohnung ist klein, aber hell. Die Küche ist neu.</p></div
+          >
+        </article>
+        <article class="ws-text-card" data-variant="mail" aria-label="E-Mail von Omid">
+          <div class="ws-text-card-body"
+            ><p class="ws-text-card-meta"><span>Von: Omid</span></p
+            ><p>Mein Haus ist alt und groß. Der Garten ist sehr schön.</p></div
+          >
+        </article>
+      </div>
+      <ol class="ws-reading-statements">
+        <li><span>Die Küche ist neu.</span><span class="ws-gap" data-solution="Jana" data-example></span></li>
+        <li><span>Das Haus hat einen Garten.</span><span class="ws-gap" data-solution="Omid"></span></li>
+      </ol>
+    </section>
+  </div>
+</article>
+    </section>
+    <section class="fx" id="fx-ws-trace-letters-on-a-line">
+<div id="ws-trace-letters-on-a-line" class="ws-practice" lang="de">
+  <div class="ws-trace" data-variant="ruled" data-size="fill">
+    <svg viewBox="0 0 300 100" role="img" aria-label="M m i">
+      <path data-decor d="M0 45H300" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="6 5" />
+      <path
+        d="M30 85V15L60 60L90 15V85M130 85V45M130 60C133 42 157 42 157 60V85M157 60C160 42 184 42 184 60V85M230 45V85M230 27V29"
+      />
+    </svg>
+  </div>
+</div>
+    </section>
+    <section class="fx" id="fx-ws-write-lines-dotted">
+<div id="ws-write-lines-dotted" class="ws-practice" lang="de">
+  <div class="ws-write-lines" data-variant="dotted" aria-hidden="true"><span></span><span></span></div>
+</div>
+    </section>
+    <section class="fx" id="fx-ws-write-lines-school-four-lines">
+<div id="ws-write-lines-school-four-lines" class="ws-practice" lang="de">
+  <div class="ws-write-lines" data-variant="school" aria-hidden="true"><span></span><span></span></div>
+</div>
+    </section>
+    <section class="fx" id="fx-ws-write-lines-box">
+<div id="ws-write-lines-box" class="ws-practice" lang="de">
+  <div class="ws-write-lines" data-variant="box" aria-hidden="true"
+    ><span></span><span></span><span></span><span></span
+  ></div>
+</div>
+    </section>
+    <section class="fx" id="fx-workbook-open-book">
+<div id="workbook-open-book" class="workbook ws-practice" data-layout="spread" style="--workbook-start: 42">
+  <div class="workbook-page">
+    <article class="worksheet" data-page="left" data-tone="teal" lang="de" aria-label="Seite 42: Meine neue Wohnung">
+      <header class="ws-page-header" data-variant="opener">
+        <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+        <h2 class="ws-page-header-topic">Meine neue Wohnung</h2>
+        <p class="ws-page-header-label">Wohnen</p>
+        <svg
+          class="ws-page-header-art"
+          viewBox="0 0 240 170"
+          role="img"
+          aria-label="Drei Häuser an einer Straße"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <rect width="240" height="170" fill="#cfe6f2" />
+          <circle cx="200" cy="34" r="15" fill="#f7d774" />
+          <path d="M0 132h240v38H0z" fill="#a9b8a0" />
+          <path d="M0 146h240v24H0z" fill="#8a8f98" />
+          <path d="M8 158h26M60 158h26M112 158h26M164 158h26M216 158h24" stroke="#fff" stroke-width="3" />
+          <path d="M18 64h54v76H18z" fill="#e8a87c" />
+          <path d="M12 66 45 38l33 28z" fill="#9b4a3c" />
+          <path d="M28 76h12v14H28zM50 76h12v14H50zM28 100h12v14H28z" fill="#fff4d6" />
+          <path d="M48 104h16v36H48z" fill="#5d4037" />
+          <path d="M86 36h62v104H86z" fill="#7fa7c4" />
+          <path d="M82 30h70v8H82z" fill="#3f5f78" />
+          <path
+            d="M95 48h12v14H95zM127 48h12v14h-12zM95 74h12v14H95zM127 74h12v14h-12zM95 100h12v14H95z"
+            fill="#fff4d6"
+          />
+          <path d="M122 106h20v34h-20z" fill="#2f4558" />
+          <path
+            d="M122 88h22v5h-22zM124 80v8M130 80v8M136 80v8M142 80v8"
+            stroke="#2f4558"
+            stroke-width="1.6"
+            fill="#2f4558"
+          />
+          <path d="M162 78h60v62h-60z" fill="#f2d7a0" />
+          <path d="M156 80h72l-12-26h-48z" fill="#7a5c46" />
+          <path d="M172 92h14v14h-14zM198 92h14v14h-14z" fill="#fff" />
+          <path d="M184 112h16v28h-16z" fill="#4e7a51" />
+          <circle cx="232" cy="106" r="15" fill="#6d9a5f" />
+          <path d="M231 118h3v22h-3z" fill="#5d4037" />
+        </svg>
+        <ul class="ws-page-header-goals" aria-label="Das lernen Sie">
+          <li>Zimmer und Möbel nennen</li>
+          <li>sagen, wo etwas steht</li>
+          <li>Wohnungsanzeigen verstehen</li>
+          <li>eine Wohnung beschreiben</li>
+        </ul>
+      </header>
+      <p class="ws-thumb" style="--ws-thumb-index: 4; --ws-thumb-count: 8"
+        ><span class="ws-thumb-number">4</span> <span class="ws-thumb-name">Wohnen</span></p
+      >
+      <div class="worksheet-body">
+        <section class="ws-reading">
+          <header class="ws-task-head">
+            <span class="ws-task-number">1</span>
+            <h3 class="ws-task-title">Wohnungsanzeigen</h3>
+            <p class="ws-task-instruction">Lesen Sie die Anzeigen. Welche Anzeige passt? Schreiben Sie A, B oder C.</p>
+          </header>
+          <div class="ws-reading-texts">
+            <article class="ws-text-card" data-variant="notice"
+              ><span class="ws-text-card-label">A</span
+              ><div class="ws-text-card-body"
+                ><h4>2-Zimmer-Wohnung, 54 m²</h4
+                ><p>Hell, 3. Stock mit Aufzug, Balkon nach Süden. 620 Euro warm, ab 1. März frei.</p></div
+              ></article
+            >
+            <article class="ws-text-card" data-variant="notice"
+              ><span class="ws-text-card-label">B</span
+              ><div class="ws-text-card-body"
+                ><h4>Zimmer in einer WG</h4
+                ><p
+                  >Wir sind zu dritt und suchen eine nette Person. 16 m², möbliert, große Küche, 5 Minuten zur
+                  U-Bahn.</p
+                ></div
+              ></article
+            >
+            <article class="ws-text-card" data-variant="notice"
+              ><span class="ws-text-card-label">C</span
+              ><div class="ws-text-card-body"
+                ><h4>Haus mit Garten</h4
+                ><p>4 Zimmer, 2 Bäder, Garage und ein großer Garten. Ruhige Lage, Haustiere erlaubt.</p></div
+              ></article
+            >
+          </div>
+          <ol class="ws-reading-statements">
+            <li>Pavel hat einen Hund und zwei Kinder. <span class="ws-answer-box" data-key="C" data-example></span></li>
+            <li>Leyla studiert und hat noch keine Möbel. <span class="ws-answer-box" data-key="B"></span></li>
+            <li>Frau Adler kann keine Treppen steigen. <span class="ws-answer-box" data-key="A"></span></li>
+          </ol>
+        </section>
+        <section class="ws-category-table">
+          <header class="ws-task-head">
+            <span class="ws-task-number">2</span>
+            <h3 class="ws-task-title">Zimmer und Möbel</h3>
+            <p class="ws-task-instruction">Was steht wo? Ordnen Sie die Wörter. Ein Wort passt nicht.</p>
+          </header>
+          <ul class="ws-word-bank" aria-label="Wörter">
+            <li data-state="used">das Sofa</li
+            ><li>das Bett</li
+            ><li>der Herd</li
+            ><li>der Kleiderschrank</li
+            ><li>der Fernseher</li
+            ><li>der Kühlschrank</li
+            ><li data-distractor>die Garage</li>
+          </ul>
+          <table class="ws-category-table-table">
+            <colgroup><col data-tone="1" /><col data-tone="2" /><col data-tone="3" /></colgroup>
+            <thead
+              ><tr
+                ><th scope="col">Wohnzimmer</th><th scope="col">Schlafzimmer</th><th scope="col">Küche</th></tr
+              ></thead
+            >
+            <tbody>
+              <tr
+                ><td><span class="ws-gap" data-solution="das Sofa" data-example></span></td
+                ><td><span class="ws-gap" data-solution="das Bett"></span></td
+                ><td><span class="ws-gap" data-solution="der Herd"></span></td
+              ></tr>
+              <tr
+                ><td><span class="ws-gap" data-solution="der Fernseher"></span></td
+                ><td><span class="ws-gap" data-solution="der Kleiderschrank"></span></td
+                ><td><span class="ws-gap" data-solution="der Kühlschrank"></span></td
+              ></tr>
+            </tbody>
+          </table>
+        </section>
+        <aside class="ws-note" data-variant="tip">
+          <span class="ws-note-label">Tipp</span>
+          <p>In Anzeigen stehen oft Abkürzungen: Zi. = Zimmer, EG = Erdgeschoss, NK = Nebenkosten.</p>
+        </aside>
+      </div>
+      <footer class="ws-page-footer" data-variant="corner">
+        <p class="ws-page-footer-topic">Lektion 4 · Meine neue Wohnung</p>
+        <p class="ws-page-number-words">zweiundvierzig</p>
+        <p class="ws-page-number"></p>
+      </footer>
+    </article>
+  </div>
+  <div class="workbook-page">
+    <article class="worksheet" data-page="right" data-tone="teal" lang="de" aria-label="Seite 43: Wo steht das Sofa?">
+      <header class="ws-page-header" data-variant="corner">
+        <span class="ws-page-header-unit"><small>Lektion</small> 4</span>
+        <p class="ws-page-header-topic">Wo steht das Sofa?</p>
+        <p class="ws-page-header-label">Übungen</p>
+        <ol class="ws-page-header-steps" aria-label="Schritte der Lektion"
+          ><li>A</li
+          ><li aria-current="step">B</li
+          ><li>C</li
+          ><li>D</li></ol
+        >
+      </header>
+      <p class="ws-thumb" style="--ws-thumb-index: 4; --ws-thumb-count: 8"
+        ><span class="ws-thumb-number">4</span> <span class="ws-thumb-name">Wohnen</span></p
+      >
+      <div class="worksheet-body">
+        <section class="ws-grammar" data-variant="boxed">
+          <div class="ws-grammar-body">
+            <p><b>Wo?</b> in, auf, an, neben, unter + Dativ</p>
+            <ul class="ws-grammar-examples">
+              <li
+                ><b>Der Tisch steht in der Küche.</b> <span class="ws-grammar-gloss">die Küche → in der Küche</span></li
+              >
+              <li
+                ><b>Das Bild hängt im Wohnzimmer.</b>
+                <span class="ws-grammar-gloss">das Wohnzimmer → in dem (im) Wohnzimmer</span></li
+              >
+            </ul>
+          </div>
+        </section>
+        <section class="ws-gap-text">
+          <header class="ws-task-head">
+            <span class="ws-task-number">3</span>
+            <h3 class="ws-task-title">Wo steht das?</h3>
+            <p class="ws-task-instruction">Ergänzen Sie den Artikel im Dativ.</p>
+          </header>
+          <ol class="ws-gap-text-items">
+            <li
+              >Die Lampe steht auf
+              <span class="ws-gap" data-size="sm" data-solution="dem" data-example></span> Tisch.</li
+            >
+            <li>Der Teppich liegt unter <span class="ws-gap" data-size="sm" data-solution="dem"></span> Sofa.</li>
+            <li>Das Fahrrad steht in <span class="ws-gap" data-size="sm" data-solution="der"></span> Garage.</li>
+            <li>Die Jacken hängen neben <span class="ws-gap" data-size="sm" data-solution="der"></span> Tür.</li>
+          </ol>
+        </section>
+        <section class="ws-true-false">
+          <header class="ws-task-head">
+            <span class="ws-task-number">4</span>
+            <h3 class="ws-task-title">Richtig oder falsch?</h3>
+            <p class="ws-task-instruction">Lesen Sie die Anzeigen auf Seite 42 noch einmal und kreuzen Sie an.</p>
+          </header>
+          <table class="ws-true-false-table">
+            <thead
+              ><tr><th scope="col">Aussage</th><th scope="col">richtig</th><th scope="col">falsch</th></tr></thead
+            >
+            <tbody>
+              <tr
+                ><td>Die Wohnung hat einen Balkon.</td
+                ><td
+                  ><label class="ws-choice" data-correct
+                    ><input type="radio" name="workbook-open-book-p43-1" aria-label="richtig" /></label></td
+                ><td
+                  ><label class="ws-choice"><input type="radio" name="workbook-open-book-p43-1" aria-label="falsch" /></label></td
+              ></tr>
+              <tr
+                ><td>In der WG wohnen schon vier Personen.</td
+                ><td
+                  ><label class="ws-choice"><input type="radio" name="workbook-open-book-p43-2" aria-label="richtig" /></label></td
+                ><td
+                  ><label class="ws-choice" data-correct
+                    ><input type="radio" name="workbook-open-book-p43-2" aria-label="falsch" /></label></td
+              ></tr>
+              <tr
+                ><td>Im Haus darf man Haustiere haben.</td
+                ><td
+                  ><label class="ws-choice" data-correct
+                    ><input type="radio" name="workbook-open-book-p43-3" aria-label="richtig" /></label></td
+                ><td
+                  ><label class="ws-choice"><input type="radio" name="workbook-open-book-p43-3" aria-label="falsch" /></label></td
+              ></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="ws-writing">
+          <header class="ws-task-head">
+            <span class="ws-task-number">5</span>
+            <h3 class="ws-task-title">Meine Wohnung</h3>
+            <p class="ws-task-instruction">Beschreiben Sie Ihre Wohnung. Schreiben Sie fünf Sätze.</p>
+          </header>
+          <div class="ws-write-lines" aria-hidden="true"
+            ><span></span><span></span><span></span><span></span><span></span><span></span
+          ></div>
+        </section>
+      </div>
+      <footer class="ws-page-footer" data-variant="corner">
+        <p class="ws-page-footer-topic">Lektion 4 · Meine neue Wohnung</p>
+        <p class="ws-page-footer-note">Grammatik: Seite 118</p>
+        <p class="ws-page-number-words">dreiundvierzig</p>
+        <p class="ws-page-number"></p>
+      </footer>
+    </article>
+  </div>
+</div>
+    </section>
+    <section class="fx" id="fx-large-lines">
+<div class="ws-practice" id="wsp-large"><div class="ws-write-lines" data-size="lg"><span></span><span></span></div></div>
+    </section>
+  </body>
+</html>

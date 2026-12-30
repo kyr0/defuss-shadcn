@@ -68706,6 +68706,680 @@
   }
 }
 
+/* ── components/ws-practice/ws-practice.css ── */
+@layer components {
+  /* -- Practice: a worksheet solved on screen. Everything here styles what the runtime puts into the CSS-only parts of
+     a sheet - fields over the gaps, crosses, lines, ink, the bar - so a sheet without the class, without scripting or
+     on paper looks as it did. Results never speak by colour alone: every mark carries a sign. -- */
+  .ws-practice {
+    --_ws-ok: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    --_ws-bad: var(--_ws-mark, light-dark(oklch(0.55 0.2 27), oklch(0.72 0.16 27)));
+    --_ws-almost: light-dark(oklch(0.52 0.12 70), oklch(0.8 0.13 80));
+    --_ws-pen: light-dark(oklch(0.42 0.16 262), oklch(0.8 0.11 262));
+
+    & [hidden] {
+      display: none !important;
+    }
+  }
+
+  /* -- text: the field lies over the blank and writes in the learner's ink and in the hand of the
+     solved examples (ws-gap, ws-answer-box and ws-write-lines set the same face) -- */
+  .ws-practice .ws-practice-input {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    outline: 0;
+    background: none;
+    color: var(--_ws-pen);
+    font: inherit;
+    font-family: var(--_ws-hand, "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive);
+    font-size: 1.1em;
+    font-weight: 400;
+    letter-spacing: inherit;
+    text-align: inherit;
+    resize: none;
+    appearance: none;
+
+    &:focus-visible {
+      background: color-mix(in oklab, var(--ring) 16%, transparent);
+      outline: 2px solid var(--ring);
+      outline-offset: 1px;
+    }
+  }
+  .ws-practice .ws-gap > .ws-practice-input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    padding-inline: 0.2em;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .ws-practice .ws-answer-box {
+    position: relative;
+
+    & > .ws-practice-input {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      line-height: 1;
+      text-align: center;
+    }
+  }
+  .ws-practice .worksheet-fields dd > .ws-practice-input {
+    display: block;
+    inline-size: 100%;
+    line-height: 1.4;
+  }
+
+  /* lines: the text grows line by line and draws its own ruling */
+  .ws-practice .ws-write-lines {
+    --_ws-line: 8.5mm;
+    --_ws-ruling: linear-gradient(
+      transparent calc(100% - 1px),
+      var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) calc(100% - 1px)
+    );
+
+    position: relative;
+
+    &[data-variant="school"] {
+      --_ws-line: 13mm;
+    }
+    &[data-variant="dotted"] {
+      --_ws-ruling: radial-gradient(
+        circle at 50% calc(100% - 1px),
+        var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) 0.75px,
+        transparent 1px
+      );
+    }
+    &[data-size="sm"] {
+      --_ws-line: 6.5mm;
+    }
+    &[data-size="lg"] {
+      --_ws-line: 11mm;
+    }
+    & > :not([data-ce-chrome]):has(> .ws-practice-input) {
+      block-size: auto;
+      min-block-size: var(--_ws-line);
+    }
+    & .ws-practice-input {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      min-block-size: var(--_ws-line);
+      field-sizing: content;
+      /* the lines of the sheet hold their text at the bottom; a text of several lines starts on the first */
+      align-content: start;
+      padding-inline: 0.2em;
+      border: 0;
+      background: var(--_ws-ruling) 0 0 / 5px var(--_ws-line);
+      line-height: var(--_ws-line);
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+    /* one line of its own: the line below it is the sheet's */
+    & > * > .ws-practice-input {
+      margin-block-end: -1px;
+    }
+    /* a text over the whole block takes the place of its lines */
+    & > .ws-practice-input {
+      min-block-size: calc(var(--_ws-lines, 1) * var(--_ws-line));
+    }
+    & > .ws-practice-input ~ :not([data-ce-chrome]) {
+      display: none;
+    }
+    &[data-variant="box"] .ws-practice-input {
+      background: none;
+    }
+    &[data-variant="school"] > * > .ws-practice-input {
+      block-size: var(--_ws-line);
+      margin: 0;
+      background: none;
+      field-sizing: fixed;
+      font-size: 1.5em;
+      white-space: nowrap;
+    }
+  }
+  .ws-practice .ws-write-lines > .ws-practice-count {
+    display: block;
+    block-size: auto;
+    border: 0;
+    background: none;
+    color: var(--_ws-muted, var(--muted-foreground));
+    font-size: 8pt;
+    text-align: end;
+  }
+
+  /* -- things to press: words, tiles, items to order and to match -- */
+  .ws-practice [data-practice-source] {
+    cursor: pointer;
+    user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+  }
+  .ws-practice [data-practice-source="word"] {
+    cursor: grab;
+    touch-action: none;
+  }
+  .ws-practice :is(.ws-word-bank, .ws-tiles) > [data-practice-source][data-state="used"] {
+    opacity: 0.6;
+  }
+  .ws-practice .ws-tiles > [data-practice-source][data-state="used"] {
+    text-decoration: line-through 1.5px;
+  }
+  /* a list scrolls the page up and down; sideways the finger draws the line */
+  .ws-practice .ws-matching-columns [data-practice-source] {
+    touch-action: pan-y;
+  }
+  .ws-practice
+    .ws-matching-columns
+    > :is(.ws-matching-left, .ws-matching-right)
+    > [data-practice-source]:where(.ws-matching[data-variant="across"] *) {
+    touch-action: pan-x;
+  }
+  .ws-practice .ws-matching-columns [data-selected] {
+    outline: 2px solid var(--_ws-pen);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .ws-practice .ws-matching-columns [data-practice-source]:hover {
+      background: color-mix(in oklab, var(--_ws-pen) 8%, var(--card));
+    }
+  }
+  .ws-practice-ghost {
+    position: fixed;
+    z-index: 60;
+    inset-block-start: 0;
+    left: 0;
+    margin: -1.2em 0 0 0.6em;
+    padding: 0.15em 0.7em;
+    border: 1px solid var(--_ws-pen);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--_ws-pen);
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: var(--shadow-md);
+    pointer-events: none;
+  }
+
+  /* the lines of a matching: percent of the columns, so they follow every size */
+  .ws-practice .ws-matching-columns {
+    position: relative;
+  }
+  .ws-practice-lines {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    & path {
+      fill: none;
+      stroke: var(--_ws-pen);
+      stroke-width: 2.5px;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+    & [data-line="right"],
+    & [data-line="solution"] {
+      stroke: var(--_ws-ok);
+    }
+    & [data-line="wrong"] {
+      stroke: var(--_ws-bad);
+      stroke-dasharray: 7px 5px;
+    }
+    & [data-line="example"] {
+      stroke: var(--_ws-example, light-dark(oklch(0.45 0.14 260), oklch(0.8 0.1 260)));
+      opacity: 0.7;
+    }
+  }
+
+  /* -- drawing -- */
+  .ws-practice .ws-draw-grid-cells > li {
+    position: relative;
+
+    & > .ws-trace {
+      flex: 1 0 auto;
+      align-self: center;
+      margin-block: 0.4em;
+    }
+  }
+  .ws-practice-canvas {
+    display: block;
+    flex: 1 1 0;
+    inline-size: 100%;
+    min-block-size: 30mm;
+    overflow: hidden;
+  }
+  .ws-practice [data-practice-surface] {
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+    & > [data-ce-chrome] {
+      fill: none;
+      stroke: var(--_ws-pen);
+      stroke-width: 3.5px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: none;
+      vector-effect: non-scaling-stroke;
+      pointer-events: none;
+    }
+    & > .ws-practice-missed {
+      stroke: light-dark(oklch(0.86 0.15 90 / 0.6), oklch(0.75 0.14 85 / 0.45));
+      stroke-width: 10px;
+    }
+    & > .ws-practice-stray {
+      stroke: var(--_ws-bad);
+    }
+    & > .ws-practice-cursor {
+      display: none;
+      stroke-width: 2px;
+
+      &[data-down] {
+        fill: var(--_ws-pen);
+      }
+    }
+    &:focus-visible > .ws-practice-cursor {
+      display: block;
+    }
+  }
+  .ws-practice-tools {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0.25rem;
+    display: flex;
+    gap: 0.25rem;
+  }
+  /* on a phone one cell per row: a finger needs the room */
+  @container (max-width: 120mm) {
+    .ws-practice .ws-draw-grid .ws-draw-grid-cells {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .ws-practice .ws-draw-grid-cells .ws-trace {
+      max-inline-size: 60mm;
+    }
+  }
+  [data-answers="shown"] .ws-practice-tools {
+    display: none;
+  }
+  /* a small cell: the buttons stand beside the drawing, not on it */
+  .ws-practice .ws-draw-grid-cells .ws-practice-tools {
+    flex-direction: column;
+  }
+  .ws-practice .ws-draw-grid-cells .ws-trace > .ws-practice-tools {
+    inset-inline-end: -1.5rem;
+  }
+  .ws-practice-tool {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: color-mix(in oklab, var(--card) 88%, transparent);
+    color: var(--_ws-muted, var(--muted-foreground));
+    cursor: pointer;
+
+    & svg {
+      inline-size: 1rem;
+      block-size: 1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    &:hover {
+      color: var(--card-foreground);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 1px;
+    }
+  }
+
+  /* -- crossing things in a picture -- */
+  .ws-practice-picture {
+    position: absolute;
+    inset: 0;
+    cursor: crosshair;
+    touch-action: manipulation;
+    user-select: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+  }
+  .ws-practice-aim,
+  .ws-practice-cross {
+    position: absolute;
+    inline-size: 2.2em;
+    block-size: 2.2em;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .ws-practice-aim {
+    display: none;
+    border: 2px dashed var(--_ws-pen);
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--card) 40%, transparent);
+  }
+  .ws-practice-picture:focus-visible > .ws-practice-aim {
+    display: block;
+  }
+  .ws-practice-cross {
+    --_ink: var(--_ws-pen);
+
+    background:
+      linear-gradient(
+        45deg,
+        transparent calc(50% - 2px),
+        var(--_ink) calc(50% - 2px) calc(50% + 2px),
+        transparent calc(50% + 2px)
+      ),
+      linear-gradient(
+        -45deg,
+        transparent calc(50% - 2px),
+        var(--_ink) calc(50% - 2px) calc(50% + 2px),
+        transparent calc(50% + 2px)
+      );
+    filter: drop-shadow(0 0 1.5px var(--card));
+
+    &[data-result] {
+      border: 2.5px solid var(--_ink);
+      border-radius: 50%;
+    }
+    &[data-result="right"] {
+      --_ink: var(--_ws-ok);
+    }
+    &[data-result="wrong"] {
+      --_ink: var(--_ws-bad);
+
+      border-style: dashed;
+    }
+  }
+
+  /* -- results: a sign at the corner of every answer -- */
+  .ws-practice-mark {
+    display: none;
+  }
+  .ws-practice [data-result] {
+    --_ws-now: var(--_ws-bad);
+    --_ws-sign: "✗";
+  }
+  .ws-practice [data-result="right"] {
+    --_ws-now: var(--_ws-ok);
+    --_ws-sign: "✓";
+  }
+  .ws-practice [data-result="close"] {
+    --_ws-now: var(--_ws-almost);
+    --_ws-sign: "≈";
+  }
+  .ws-practice [data-result="missing"] {
+    --_ws-now: var(--_ws-almost);
+    --_ws-sign: "?";
+  }
+  .ws-practice [data-result] > .ws-practice-mark {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: -1em;
+    inset-inline-end: -0.5em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    inline-size: auto;
+    min-inline-size: 1.5em;
+    block-size: 1.5em;
+    padding-inline: 0.2em;
+    border: 0;
+    border-radius: 999px;
+    background: var(--_ws-now);
+    color: var(--card);
+    font-family: var(--font-sans);
+    font-size: 8pt;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+
+    &::before {
+      content: var(--_ws-sign);
+    }
+    &:not(:empty) {
+      padding-inline: 0.55em;
+    }
+  }
+  .ws-practice :is(.ws-gap, .ws-answer-box)[data-result] {
+    border-color: var(--_ws-now);
+  }
+  .ws-practice :is(.ws-gap, .ws-answer-box, .ws-write-lines, .ws-write-lines > *)[data-result] > .ws-practice-input {
+    color: var(--_ws-now);
+  }
+  .ws-practice .ws-write-lines [data-result] > .ws-practice-mark {
+    inset-block-start: 0.1em;
+    inset-inline-end: 0;
+  }
+  .ws-practice .ws-choice[data-result] {
+    position: relative;
+
+    & > input {
+      border-color: var(--_ws-now);
+      color: var(--_ws-now);
+    }
+    & > .ws-practice-mark {
+      position: static;
+      flex: none;
+      align-self: center;
+    }
+    /* no answer: every option waits, one sign each would be noise */
+    &[data-result="missing"] > input {
+      border-style: dashed;
+    }
+    &[data-result="missing"] > .ws-practice-mark {
+      display: none;
+    }
+  }
+  /* a table cell or a syllable circle has no room beside it */
+  .ws-practice td > .ws-choice[data-result] > .ws-practice-mark {
+    position: absolute;
+    inset-inline: 100% auto;
+    margin-inline-start: 0.25em;
+  }
+  .ws-practice .ws-matching-left > li[data-result] > .ws-practice-mark {
+    inset-block-start: 0;
+    inset-inline: 0 auto;
+  }
+  .ws-practice .ws-trace[data-result] > .ws-practice-mark,
+  .ws-practice .ws-picture[data-result] > .ws-practice-mark {
+    inset-block: auto 0.3rem;
+    inset-inline-end: 0.3rem;
+    font-size: 9pt;
+  }
+
+  /* -- the key: the learner's answers step back, the printed ones show -- */
+  [data-answers="shown"]
+    :is(.ws-gap[data-solution], .ws-answer-box[data-key], .ws-write-lines > [data-solution])
+    > .ws-practice-input,
+  [data-answers="shown"].ws-practice .ws-practice-ink,
+  [data-answers="shown"].ws-practice .ws-picture > .ws-practice-picture {
+    visibility: hidden;
+  }
+  [data-answers="shown"] .ws-write-lines > [data-solution] > .ws-practice-input {
+    position: absolute;
+  }
+  [data-answers="shown"] .ws-write-lines > .ws-practice-input[data-graded] {
+    display: none;
+  }
+  [data-answers="shown"].ws-practice .ws-write-lines > .ws-practice-input[data-graded] ~ :not([data-ce-chrome]) {
+    display: block;
+  }
+  [data-answers="shown"].ws-practice .ws-choice:not([data-correct], [data-example]) > input:checked {
+    background-image: none;
+  }
+
+  /* -- the bar -- */
+  .ws-practice-bar {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-block-start: 1.25rem;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--border);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-align: start;
+  }
+  .worksheet[data-page] > .ws-practice-bar {
+    margin: 0 var(--_ws-margin) 1em;
+  }
+  .workbook > .ws-practice-bar {
+    flex: 0 1 100%;
+    max-inline-size: 210mm;
+  }
+  .ws-practice-score {
+    flex: 1 1 8rem;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+
+    &[data-result] {
+      color: var(--_ws-ok);
+      font-weight: 600;
+    }
+  }
+  @media (max-width: 32rem) {
+    .ws-practice-score {
+      flex-basis: 100%;
+    }
+    .ws-practice-button {
+      flex: 1 1 auto;
+    }
+  }
+  .ws-practice-button {
+    min-block-size: 2.25rem;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--background);
+    color: var(--foreground);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--accent);
+      color: var(--accent-foreground);
+    }
+    &[data-main] {
+      border-color: transparent;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+    &[data-main]:hover {
+      background: color-mix(in oklch, var(--primary) 90%, transparent);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+  }
+
+  /* -- a finger: targets of 2.5rem and type a phone does not zoom into -- */
+  @media (pointer: coarse) {
+    .ws-practice .ws-practice-input {
+      font-size: max(1em, 16px);
+    }
+    .ws-practice .ws-answer-box:not([data-example]) {
+      min-inline-size: 2.5rem;
+      min-block-size: 2.5rem;
+    }
+    .ws-practice .ws-gap {
+      line-height: 1.6;
+
+      & > .ws-practice-input,
+      &::after {
+        line-height: 1.6;
+      }
+    }
+    .ws-practice :is([data-practice-source="word"], [data-practice-source="tile"]) {
+      padding-block: 0.5em;
+    }
+    .ws-practice .ws-choice {
+      padding-block: 0.4em;
+    }
+    .ws-practice-tool,
+    .ws-practice-button {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+  }
+}
+
+@media print {
+  @layer components {
+    /* paper has no buttons; what was written, drawn and checked prints */
+    .ws-practice-bar,
+    .ws-practice-tools,
+    .ws-practice-count {
+      display: none !important;
+    }
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-practice :is(.ws-word-bank, .ws-tiles) > [data-practice-source][data-state="used"] {
+      opacity: 1;
+    }
+    .ws-practice-button,
+    .ws-practice-tool {
+      border-color: currentColor;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-practice [data-result] > .ws-practice-mark {
+      border: 1px solid CanvasText;
+    }
+    .ws-practice-cross {
+      --_ink: CanvasText;
+
+      forced-color-adjust: none;
+    }
+    .ws-practice-lines path,
+    .ws-practice [data-practice-surface] > [data-ce-chrome] {
+      stroke: CanvasText;
+    }
+  }
+}
+
 /* ── components/ws-reading/ws-reading.css ── */
 @layer components {
   /* border-box on any page, with a reset or without one */
@@ -69215,8 +69889,9 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.2em 1.2em;
-        margin: -0.7em -1em 0.6em;
-        padding: 0.4em 1em;
+        /* out to the edges of the body: its padding, in the smaller type of the head */
+        margin: calc(-0.7em / 0.85) calc(-1em / 0.85) 0.6em;
+        padding: 0.4em calc(1em / 0.85);
         border-block-end: 1px solid var(--border);
         background: var(--_ws-chip, var(--muted));
         color: var(--_ws-muted, var(--muted-foreground));
@@ -69240,8 +69915,8 @@
         display: flex;
         align-items: center;
         gap: 0.5em;
-        margin: 0 -1em 0.5em;
-        padding: 0.3em 1em;
+        margin: 0 calc(-1em / 0.85) 0.5em;
+        padding: 0.3em calc(1em / 0.85);
         border-block-end: 1px solid var(--border);
         background: var(--_ws-chip, var(--muted));
         font-size: 0.85em;
@@ -69256,10 +69931,10 @@
         }
       }
     }
-    /* a notice on a board: a pin, a dashed edge */
+    /* a notice on a board: a pin through its top edge, a dashed edge */
     &[data-variant="notice"] .ws-text-card-body {
       position: relative;
-      padding-block-start: 1.1em;
+      padding-block-start: 0.8em;
       border: 1.5px dashed var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
       background: var(--card);
       box-shadow: none;
@@ -69267,13 +69942,18 @@
       &::before {
         content: "";
         position: absolute;
-        inset-block-start: 0.35em;
-        inset-inline-start: 50%;
-        inline-size: 0.7em;
-        block-size: 0.7em;
+        inset-block-start: -0.75px;
+        left: 50%;
+        inline-size: 0.85em;
+        block-size: 0.85em;
         border-radius: 50%;
-        background: var(--_ws-mark, var(--destructive));
-        translate: -50% 0;
+        /* the head of the pin, lit from above; the ring of paper keeps the dashes off it */
+        background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.65) 0 12%, transparent 40%)
+          var(--_ws-mark, var(--destructive));
+        box-shadow:
+          0 0 0 3px var(--card),
+          0 0.2em 0.2em 1px rgb(0 0 0 / 0.3);
+        translate: -50% -50%;
       }
     }
   }
@@ -69492,6 +70172,91 @@
     /* a shadow prints as a grey box in some viewers */
     .ws-tiles > * {
       box-shadow: none !important;
+    }
+  }
+}
+
+/* ── components/ws-trace/ws-trace.css ── */
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-trace),
+  :where(.ws-trace) * {
+    box-sizing: border-box;
+  }
+
+  /* -- Trace: a path to draw over - a light grey dotted line, on paper and on screen. The shapes of its one inline
+     SVG are the expected drawing; a part with data-decor is background (a guide line, the finished half of a
+     picture) and is drawn as authored. An ancestor with data-answers="shown" draws the path solid in the solution
+     colour. data-size sets the width: sm, md (default), lg or fill (the whole cell); data-variant="frame" draws the
+     box around it, "ruled" the line letters stand on. Inside a ws-practice the drawing is checked against the
+     path. -- */
+  .ws-trace {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 60mm;
+    color: var(--_ws-ink, var(--card-foreground));
+
+    & > svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      overflow: visible;
+    }
+    & > svg :is(path, circle, ellipse, line, polyline, polygon, rect):not([data-decor], [data-decor] *) {
+      fill: none;
+      stroke: color-mix(in oklch, var(--card-foreground) 38%, var(--card));
+      /* dots: dashes of no length with round ends, in screen pixels whatever the size of the drawing */
+      stroke-width: 3px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 0 7px;
+      vector-effect: non-scaling-stroke;
+    }
+    & > svg [data-decor] {
+      vector-effect: non-scaling-stroke;
+    }
+
+    &[data-size="sm"] {
+      max-inline-size: 30mm;
+    }
+    &[data-size="lg"] {
+      max-inline-size: 90mm;
+    }
+    &[data-size="fill"] {
+      max-inline-size: none;
+    }
+    &[data-variant="frame"] {
+      padding: 2mm;
+      border: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      border-radius: var(--_ws-radius, var(--radius-sm));
+    }
+    &[data-variant="ruled"] {
+      border-block: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+    }
+  }
+
+  :where([data-answers="shown"])
+    .ws-trace
+    > svg
+    :is(path, circle, ellipse, line, polyline, polygon, rect):not([data-decor], [data-decor] *, [data-ce-chrome]) {
+    stroke: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    stroke-dasharray: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-trace > svg :is(path, circle, ellipse, line, polyline, polygon, rect):not([data-decor], [data-decor] *) {
+      stroke: var(--muted-foreground);
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-trace > svg :is(path, circle, ellipse, line, polyline, polygon, rect):not([data-decor], [data-decor] *) {
+      stroke: GrayText;
     }
   }
 }
@@ -69935,15 +70700,15 @@
     & > * {
       position: relative;
       display: block;
-      block-size: 8.5mm;
+      align-content: end;
+      min-block-size: 8.5mm;
       border-block-end: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
     }
     & > [data-solution]::after {
-      position: absolute;
-      inset-inline-start: 0.2em;
-      inset-block-end: 0.18em;
+      /* in the flow: a sentence longer than its line wraps and the line grows with it */
+      display: block;
+      padding: 0 0.2em 0.18em;
       line-height: 1.15;
-      white-space: nowrap;
     }
     & > [data-example]::after {
       content: attr(data-solution);
@@ -69959,6 +70724,8 @@
     /* the four-line ruling: ascender, x-height (dashed), baseline (strong), descender */
     &[data-variant="school"] > * {
       block-size: 13mm;
+      white-space: nowrap;
+      align-content: normal;
       border: 0;
       background:
         linear-gradient(var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) 0 0) 0 12% / 100%
@@ -69973,6 +70740,11 @@
         linear-gradient(var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) 0 0) 0 96% / 100%
           1px no-repeat;
     }
+    &[data-variant="school"] > [data-solution]::after {
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-end: 0;
+    }
     &[data-variant="box"] {
       padding: 0.2em 0.9em 0.6em;
       border: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
@@ -69984,10 +70756,10 @@
     }
 
     &[data-size="sm"] > * {
-      block-size: 6.5mm;
+      min-block-size: 6.5mm;
     }
     &[data-size="lg"] > * {
-      block-size: 11mm;
+      min-block-size: 11mm;
     }
   }
 

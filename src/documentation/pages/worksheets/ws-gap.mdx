@@ -42,7 +42,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ## Rules
 
 ```html example label="Line (default)" schema="none" hint="The first gap is solved by hand (data-example); every gap is as wide as its answer in bold."
-<p style="line-height: 2.1"
+<p class="ws-practice" style="line-height: 2.1"
   >Der Bundestag ist das Parlament für ganz Deutschland. Seine Mitglieder heißen
   <span class="ws-gap" data-solution="Abgeordnete" data-example></span>. Die Bürgerinnen und Bürger wählen sie alle
   <span class="ws-gap" data-solution="vier" data-size="sm"></span> Jahre. Der Bundestag
@@ -51,7 +51,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ```
 
 ```html example label="Box" schema="none" hint="A framed box: tables, word forms."
-<p style="line-height: 2.3"
+<p class="ws-practice" style="line-height: 2.3"
   ><span class="ws-gap" data-variant="box" data-solution="der" data-size="sm"></span> Bundestag ·
   <span class="ws-gap" data-variant="box" data-solution="die" data-size="sm"></span> Fraktion ·
   <span class="ws-gap" data-variant="box" data-solution="das" data-size="sm"></span> Parlament</p
@@ -59,20 +59,22 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ```
 
 ```html example label="Dotted" schema="none" hint="A dotted rule - the look of a first reader."
-<p style="line-height: 2.1"
+<p class="ws-practice" style="line-height: 2.1"
   >Das ist <span class="ws-gap" data-variant="dotted" data-solution="Mama" data-example></span>. Das ist
   <span class="ws-gap" data-variant="dotted" data-solution="Mia"></span>.</p
 >
 ```
 
 ```html example label="Shade" schema="none" hint="A shaded field without a rule."
-<p style="line-height: 2.1">Ich <span class="ws-gap" data-variant="shade" data-solution="wohne"></span> in Leipzig.</p>
+<p class="ws-practice" style="line-height: 2.1"
+  >Ich <span class="ws-gap" data-variant="shade" data-solution="wohne"></span> in Leipzig.</p
+>
 ```
 
 ## Sizes
 
 ```html example label="Five sizes" schema="none" hint="sm, md, lg and xl set the minimum; end is a word ending."
-<p style="line-height: 2.3"
+<p class="ws-practice" style="line-height: 2.3"
   >sm <span class="ws-gap" data-size="sm"></span> md <span class="ws-gap" data-size="md"></span> lg
   <span class="ws-gap" data-size="lg"></span
 ></p>

@@ -2,7 +2,7 @@
 
 # Component catalog
 
-319 components by sidebar section. **Type**: ATM Atom, MOL Molecule, ORG Organism, BLK Block, TPL Template. **States**: the names `el.api.setState(name)` accepts (`default` only = no state API). **JS**: ships a script.
+321 components by sidebar section. **Type**: ATM Atom, MOL Molecule, ORG Organism, BLK Block, TPL Template. **States**: the names `el.api.setState(name)` accepts (`default` only = no state API). **JS**: ships a script.
 
 Each name links to its component skill (markup, variants, sizes, ARIA, states) in the defuss-shadcn skill next to this one. Not there (this folder installed alone)? Fetch `https://raw.githubusercontent.com/kyr0/defuss-shadcn/v0.10.5/skills/defuss-shadcn/references/components/<name>.md`.
 
@@ -290,6 +290,7 @@ Each name links to its component skill (markup, variants, sizes, ARIA, states) i
 
 | Component | Type | States | JS | When |
 | --- | --- | --- | --- | --- |
+| [Practice](../../defuss-shadcn/references/components/ws-practice.md) `ws-practice` | ORG | default, checked, solution | yes | Any worksheet, workbook, exercise or paragraph with gaps that a learner answers on screen. A sheet that is only printed does not need it; a branching form with steps is a Questionnaire. |
 | [Workbook](../../defuss-shadcn/references/components/workbook.md) `workbook` | TPL | default | - | Several designed pages that belong together: a unit of a textbook, a practice book, a booklet. One exercise sheet that flows over as many pages as it needs is a Worksheet; a research text is a Paper. |
 | [Worksheet](../../defuss-shadcn/references/components/worksheet.md) `worksheet` | ORG | default | - | Exercise sheets, revision sheets, tests and first-reader pages to print or to show on a tablet. Designed textbook pages that belong together are a Workbook. A business letter is a Letter; a research text is a Paper; a quiz that is graded online is a Form. |
 | [Page Header](../../defuss-shadcn/references/components/ws-page-header.md) `ws-page-header` | ATM | default | - | At the top of a book page (a worksheet with data-page), on every page of a workbook. The Name / Date head of a single sheet is the worksheet's own head (worksheet-head); a heading between exercises is a Banner. |
@@ -318,6 +319,7 @@ Each name links to its component skill (markup, variants, sizes, ARIA, states) i
 | [Answer Box](../../defuss-shadcn/references/components/ws-answer-box.md) `ws-answer-box` | ATM | default | - | Wherever the learner writes a single letter or number - matching, ordering, which text a statement belongs to. A word or a phrase goes in a Gap. |
 | [Choice](../../defuss-shadcn/references/components/ws-choice.md) `ws-choice` | ATM | default | - | Every option of multiple choice, true / false and a first reader's syllable choice. A list of questions with options is a Choice List; a statement table is True / False. |
 | [Write Lines](../../defuss-shadcn/references/components/ws-write-lines.md) `ws-write-lines` | ATM | default | - | Wherever the learner writes a sentence or a text - corrections, transformations, a message. A single word goes in a Gap. |
+| [Trace](../../defuss-shadcn/references/components/ws-trace.md) `ws-trace` | ATM | default | - | Tracing letters, numbers and shapes, or a drawing with a model to follow. An empty cell for a free drawing is the Draw Grid alone. |
 | [Word Bank](../../defuss-shadcn/references/components/ws-word-bank.md) `ws-word-bank` | ATM | default | - | Above a gap text, a table, a picture search - wherever the learner picks from given words. Scrambled words of one sentence are Tiles; one large word is a Word Card. |
 | [Word Card](../../defuss-shadcn/references/components/ws-word-card.md) `ws-word-card` | ATM | default | - | A single word that is a thing to match or to read aloud. A row of words to pick from is a Word Bank. |
 | [Tiles](../../defuss-shadcn/references/components/ws-tiles.md) `ws-tiles` | ATM | default | - | Inside a sentence-building item. The words for a whole exercise are a Word Bank. |

@@ -41,25 +41,33 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ## Rulings
 
 ```html example label="Ruled (default)" schema="none" hint="Three lines; the first solved by hand."
-<div class="ws-write-lines">
-  <span data-solution="Der Bundespräsident leitet nicht die Bundesregierung." data-example></span>
-  <span></span>
-  <span></span>
+<div class="ws-practice" lang="de">
+  <div class="ws-write-lines">
+    <span data-solution="Der Bundespräsident leitet nicht die Bundesregierung." data-example></span>
+    <span></span>
+    <span></span>
+  </div>
 </div>
 ```
 
 ```html example label="Dotted" schema="none" hint="A dotted rule per line."
-<div class="ws-write-lines" data-variant="dotted" aria-hidden="true"><span></span><span></span></div>
+<div class="ws-practice" lang="de">
+  <div class="ws-write-lines" data-variant="dotted" aria-hidden="true"><span></span><span></span></div>
+</div>
 ```
 
 ```html example label="School (four lines)" schema="none" hint="The four-line ruling of a first reader: ascender, x-height dashed, baseline strong, descender."
-<div class="ws-write-lines" data-variant="school" aria-hidden="true"><span></span><span></span></div>
+<div class="ws-practice" lang="de">
+  <div class="ws-write-lines" data-variant="school" aria-hidden="true"><span></span><span></span></div>
+</div>
 ```
 
 ```html example label="Box" schema="none" hint="The lines inside a frame: a writing area."
-<div class="ws-write-lines" data-variant="box" aria-hidden="true"
-  ><span></span><span></span><span></span><span></span
-></div>
+<div class="ws-practice" lang="de">
+  <div class="ws-write-lines" data-variant="box" aria-hidden="true"
+    ><span></span><span></span><span></span><span></span
+  ></div>
+</div>
 ```
 
 ## Answer key
@@ -70,14 +78,17 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
     <span data-solution="Die Bundespräsidentin wird von der Bundesversammlung gewählt."></span>
     <span data-solution="Die Gesetze werden vom Bundestag beschlossen."></span>
   </div>
+  <div class="ws-write-lines" data-variant="school"><span data-solution="Mama"></span></div>
 </div>
 ```
 
 ## Line height
 
 ```html example label="Sizes" schema="none" hint="sm and lg line heights."
-<div class="ws-write-lines" data-size="sm" aria-hidden="true"><span></span><span></span></div>
-<div class="ws-write-lines" data-size="lg" aria-hidden="true"><span></span><span></span></div>
+<div class="ws-practice" lang="de">
+  <div class="ws-write-lines" data-size="sm" aria-hidden="true"><span></span><span></span></div>
+  <div class="ws-write-lines" data-size="lg" aria-hidden="true"><span></span><span></span></div>
+</div>
 ```
 
 <SourceFiles component="ws-write-lines" />

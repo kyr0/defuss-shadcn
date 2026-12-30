@@ -15,8 +15,8 @@ Themeable, stateful components, built on semantic HTML, modern CSS, and vanilla 
 
 Built using [Verified Agentic Engineering (VAE)](https://vae.defuss.org) - a site built the same way can say so with the [VAE Bookmark](https://shadcn.defuss.org/website/vae-bookmark.html) block.
 
-**319 components - 99 with JavaScript, 220 CSS-only - 861.9 KiB minified + compressed - 443.6 KiB as the all.css/all.js bundle**
-220 of 319 components need no JavaScript - native HTML and modern CSS cover them entirely.
+**321 components - 100 with JavaScript, 221 CSS-only - 876.6 KiB minified + compressed - 456.5 KiB as the all.css/all.js bundle**
+221 of 321 components need no JavaScript - native HTML and modern CSS cover them entirely.
 <!-- parity anchor: README and index (AGENTS.md) - the footprint sentence and pillar set must match src/documentation/pages/index.mdx; commit both files together -->
 The footprint is measured from the shipped `dist/` files on every build and published as [`dist/stats.json`](dist/stats.json); `verify` fails the build if this sentence and that file disagree.
 
@@ -33,7 +33,7 @@ defuss-shadcn ships the components as files. Tokens are CSS custom properties in
 - 🎨 **Themeable** - full shadcn semantic token model. 43 [tweakcn](https://tweakcn.com) presets ship as drop-in theme files - swap one and every component updates instantly; light and dark are two palettes of one identity (the same radius in both, gated)
 - 📘 **Component Skills** - every component includes a structured skill - markup, variants, sizes, density, named states, ARIA, and wiring conventions - grounded in web standards; every interactive component also ships a machine-readable `*.schema.json` contract (states, types, defaults, actions) that drives its docs controls and is verifier-enforced; three task skills - `shadcn-plan`, `shadcn-theme`, `shadcn-review` - plan UI from the existing components, write themes and review markup, each with a bundled checker where a program can decide
 - 🔁 **Observable state** - interactive components expose a State API (`el.api.setState('open')`, `el.api.getState()`), so agents and tests can drive every documented state by name without knowing the implementation - each component's end-to-end test asserts every one of its states, and `bun run screenshots` renders them in light and dark when a change needs a look
-- ♿ **Accessible** - built on native HTML elements and WAI-ARIA patterns (menus and menubars with nested submenus, tabs, dialogs, trees, comboboxes, one-time-code fields, virtualized lists, map regions walked and picked by keyboard, workflow ports connected by keyboard). Keyboard navigation, focus management, and screen reader support by default
+- ♿ **Accessible** - built on native HTML elements and WAI-ARIA patterns (menus and menubars with nested submenus, tabs, dialogs, trees, comboboxes, one-time-code fields, virtualized lists, map regions walked and picked by keyboard, workflow ports connected by keyboard, worksheets solved by finger, mouse or keyboard). Keyboard navigation, focus management, and screen reader support by default
 - 🧩 **Standalone HTML** - plain HTML, CSS and ES modules, no framework, no build pipeline; the interactive components run on one tiny core runtime, `df$` - [defuss-query](https://www.npmjs.com/package/defuss-query) (DOM selection and events) and [defuss-morph](https://www.npmjs.com/package/defuss-morph) (HTML reconciling) plus the shared State API helpers, shipped once as `core.js` inside `all.js`
 
 The documentation site dogfoods the CDN install: every demo loads `all.css` / `all.js` and its theme from the jsDelivr CDN, pinned to the release it documents (the index page names that release) - if it renders, the CDN install works.

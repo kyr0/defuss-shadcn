@@ -42,7 +42,16 @@ A `<section class="ws-draw-grid">`: head, then `<ul class="ws-draw-grid-cells">`
 ```
 
 
-Composes: Task Head (`ws-task-head`), Write Lines (`ws-write-lines`).
+Composes: Task Head (`ws-task-head`), Trace (`ws-trace`), Write Lines (`ws-write-lines`).
+
+A path to draw over goes after the prompt:
+
+```html
+<li>
+  <p class="ws-draw-grid-prompt">Male ein Ei.</p>
+  <div class="ws-trace" data-size="sm"><svg viewBox="0 0 100 100" role="img" aria-label="Ei"><path d="M50 10C68 10 84 48 84 72A34 34 0 0 1 16 72C16 48 32 10 50 10Z"/></svg></div>
+</li>
+```
 
 ---
 

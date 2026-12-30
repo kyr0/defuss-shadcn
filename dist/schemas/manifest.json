@@ -107,6 +107,7 @@
     "visual-editor": "./visual-editor.schema.json",
     "window": "./window.schema.json",
     "window-manager": "./window-manager.schema.json",
-    "workflow": "./workflow.schema.json"
+    "workflow": "./workflow.schema.json",
+    "ws-practice": "./ws-practice.schema.json"
   }
 }

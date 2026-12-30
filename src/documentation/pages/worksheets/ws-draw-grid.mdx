@@ -9,7 +9,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 <DocPage meta={meta}>
 
 <PageHeader slug="ws-draw-grid" title="Draw Grid" component="ws-draw-grid">
-  Draw what a sentence asks for (Lies und male.): a grid of empty cells, the prompt at the top of each. One ruled table or separate rounded cards; a <DocLink href="ws-write-lines.html">Write Lines</DocLink> block at the end of a cell asks for the word too.
+  Draw what a sentence asks for (Lies und male.): a grid of empty cells, the prompt at the top of each. One ruled table or separate rounded cards; a <DocLink href="ws-write-lines.html">Write Lines</DocLink> block at the end of a cell asks for the word too. A <DocLink href="ws-trace.html">Trace</DocLink> in a cell shows a dotted path to draw over, and <DocLink href="ws-practice.html">Practice</DocLink> checks how close the drawing comes; a cell without one is free drawing.
 </PageHeader>
 
 <SkillPanel component="ws-draw-grid">
@@ -46,7 +46,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ## Variants
 
 ```html example label="Grid (default)" schema="none" hint="The primer sheet: four cells in one ruled table."
-<article class="worksheet" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+<article class="worksheet ws-practice" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
   <div class="worksheet-body">
     <section class="ws-draw-grid">
       <header class="ws-task-head" data-variant="rule">
@@ -66,10 +66,41 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
         </svg>
       </header>
       <ul class="ws-draw-grid-cells">
-        <li><p class="ws-draw-grid-prompt">Male ein Ei.</p></li>
-        <li><p class="ws-draw-grid-prompt">Male einen Mond.</p></li>
-        <li><p class="ws-draw-grid-prompt">Male eine Maus.</p></li>
-        <li><p class="ws-draw-grid-prompt">Male eine Melone.</p></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male ein Ei.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+              <path d="M50 10C68 10 84 40 84 60A34 32 0 0 1 16 60C16 40 32 10 50 10Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male einen Mond.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+              <path d="M66 12A40 40 0 1 0 88 70A36 36 0 0 1 66 12Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Maus.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Maus">
+              <path
+                d="M14 66C14 44 36 34 58 42A11 11 0 1 1 76 48C84 52 92 60 94 66C84 74 70 76 56 76H28C20 76 14 72 14 66ZM14 66C4 62 4 48 12 44"
+              />
+              <circle data-decor cx="80" cy="60" r="2" fill="currentColor" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Melone.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Melone">
+              <path d="M8 36H92A42 42 0 0 1 8 36ZM20 36A30 30 0 0 0 80 36" />
+              <path
+                data-decor
+                d="M36 44v5M50 48v5M64 44v5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              /></svg></div
+        ></li>
       </ul>
     </section>
   </div>
@@ -77,7 +108,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ```
 
 ```html example label="Cards with a line" schema="none" hint="Separate cards, three per row, small cells, the school ruling to write the word."
-<article class="worksheet" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+<article class="worksheet ws-practice" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
   <div class="worksheet-body">
     <section class="ws-draw-grid" data-variant="cards" data-columns="3" data-size="sm">
       <header class="ws-task-head" data-variant="rule">
@@ -99,18 +130,41 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
       <ul class="ws-draw-grid-cells">
         <li
           ><p class="ws-draw-grid-prompt">Male ein Ei.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+              <path d="M50 10C68 10 84 40 84 60A34 32 0 0 1 16 60C16 40 32 10 50 10Z" /></svg></div
           ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
         ></li>
         <li
           ><p class="ws-draw-grid-prompt">Male einen Mond.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+              <path d="M66 12A40 40 0 1 0 88 70A36 36 0 0 1 66 12Z" /></svg></div
           ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
         ></li>
         <li
           ><p class="ws-draw-grid-prompt">Male eine Maus.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Maus">
+              <path
+                d="M14 66C14 44 36 34 58 42A11 11 0 1 1 76 48C84 52 92 60 94 66C84 74 70 76 56 76H28C20 76 14 72 14 66ZM14 66C4 62 4 48 12 44"
+              />
+              <circle data-decor cx="80" cy="60" r="2" fill="currentColor" /></svg></div
           ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
         ></li>
         <li
           ><p class="ws-draw-grid-prompt">Male eine Melone.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Melone">
+              <path d="M8 36H92A42 42 0 0 1 8 36ZM20 36A30 30 0 0 0 80 36" />
+              <path
+                data-decor
+                d="M36 44v5M50 48v5M64 44v5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              /></svg></div
           ><div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div
         ></li>
       </ul>
@@ -122,7 +176,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ## Sizes
 
 ```html example label="Large cells" schema="none" hint="data-size=lg: 80mm cells - room for a scene."
-<article class="worksheet" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
+<article class="worksheet ws-practice" data-size="fit" data-variant="primer" lang="de" aria-label="Übung">
   <div class="worksheet-body">
     <section class="ws-draw-grid" data-size="lg">
       <header class="ws-task-head" data-variant="rule">

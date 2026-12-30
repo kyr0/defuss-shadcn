@@ -85,8 +85,9 @@
         display: flex;
         flex-wrap: wrap;
         gap: 0.2em 1.2em;
-        margin: -0.7em -1em 0.6em;
-        padding: 0.4em 1em;
+        /* out to the edges of the body: its padding, in the smaller type of the head */
+        margin: calc(-0.7em / 0.85) calc(-1em / 0.85) 0.6em;
+        padding: 0.4em calc(1em / 0.85);
         border-block-end: 1px solid var(--border);
         background: var(--_ws-chip, var(--muted));
         color: var(--_ws-muted, var(--muted-foreground));
@@ -110,8 +111,8 @@
         display: flex;
         align-items: center;
         gap: 0.5em;
-        margin: 0 -1em 0.5em;
-        padding: 0.3em 1em;
+        margin: 0 calc(-1em / 0.85) 0.5em;
+        padding: 0.3em calc(1em / 0.85);
         border-block-end: 1px solid var(--border);
         background: var(--_ws-chip, var(--muted));
         font-size: 0.85em;
@@ -126,10 +127,10 @@
         }
       }
     }
-    /* a notice on a board: a pin, a dashed edge */
+    /* a notice on a board: a pin through its top edge, a dashed edge */
     &[data-variant="notice"] .ws-text-card-body {
       position: relative;
-      padding-block-start: 1.1em;
+      padding-block-start: 0.8em;
       border: 1.5px dashed var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
       background: var(--card);
       box-shadow: none;
@@ -137,13 +138,18 @@
       &::before {
         content: "";
         position: absolute;
-        inset-block-start: 0.35em;
-        inset-inline-start: 50%;
-        inline-size: 0.7em;
-        block-size: 0.7em;
+        inset-block-start: -0.75px;
+        left: 50%;
+        inline-size: 0.85em;
+        block-size: 0.85em;
         border-radius: 50%;
-        background: var(--_ws-mark, var(--destructive));
-        translate: -50% 0;
+        /* the head of the pin, lit from above; the ring of paper keeps the dashes off it */
+        background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.65) 0 12%, transparent 40%)
+          var(--_ws-mark, var(--destructive));
+        box-shadow:
+          0 0 0 3px var(--card),
+          0 0.2em 0.2em 1px rgb(0 0 0 / 0.3);
+        translate: -50% -50%;
       }
     }
   }

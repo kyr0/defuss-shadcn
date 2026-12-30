@@ -1,6 +1,6 @@
 ---
 title: "Parts"
-description: "The 17 parts worksheets are made of - gaps, boxes, lines, word banks, pictures, notes - each usable alone in any page."
+description: "The 18 parts worksheets are made of - gaps, boxes, lines, word banks, pictures, notes - each usable alone in any page."
 slug: "ws-parts"
 ---
 
@@ -9,7 +9,7 @@ import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/inde
 <DocPage meta={meta}>
 
 <PageHeader slug="ws-parts" title="Parts" introStyle="max-width:42rem;">
-  The seventeen parts the exercises are made of. Each is one element with its variants, works alone in any page and takes the palette of the sheet it lies on.
+  The eighteen parts the exercises are made of. Each is one element with its variants, works alone in any page and takes the palette of the sheet it lies on.
 </PageHeader>
 
 <div class="table-container mb-6">
@@ -23,6 +23,7 @@ import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/inde
 <tr class="table-row"><td class="table-cell"><DocLink href="ws-answer-box.html">Answer Box</DocLink></td><td class="table-cell">a box for one letter or number</td></tr>
 <tr class="table-row"><td class="table-cell"><DocLink href="ws-choice.html">Choice</DocLink></td><td class="table-cell">one option to tick</td></tr>
 <tr class="table-row"><td class="table-cell"><DocLink href="ws-write-lines.html">Write Lines</DocLink></td><td class="table-cell">lines to write on, also in the school ruling</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-trace.html">Trace</DocLink></td><td class="table-cell">a dotted path to draw over: shapes, letters, missing halves</td></tr>
 <tr class="table-row"><td class="table-cell"><DocLink href="ws-word-bank.html">Word Bank</DocLink></td><td class="table-cell">the words to pick from</td></tr>
 <tr class="table-row"><td class="table-cell"><DocLink href="ws-word-card.html">Word Card</DocLink></td><td class="table-cell">one word on a card</td></tr>
 <tr class="table-row"><td class="table-cell"><DocLink href="ws-tiles.html">Tiles</DocLink></td><td class="table-cell">the scrambled words of a sentence</td></tr>
@@ -40,7 +41,7 @@ import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/inde
 ## Alone in a text
 
 ```html example label="Parts in running text" schema="none" hint="A Gap, a Choice and an Answer Box in an ordinary paragraph and list - no sheet, no exercise around them."
-<div style="display: grid; gap: 1rem; line-height: 2">
+<div class="ws-practice" style="display: grid; gap: 1rem; line-height: 2">
   <p style="margin: 0"
     >Water boils at <span class="ws-gap" data-size="sm" data-solution="100"></span> degrees and freezes at
     <span class="ws-gap" data-size="sm" data-solution="0"></span>.</p

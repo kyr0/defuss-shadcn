@@ -49,7 +49,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ## A textbook
 
 ```html example standalone label="Open book" schema="none" hint="A unit opener on page 42 and its exercises on page 43. data-layout=spread shows both side by side where there is room - open it full screen; print gives two A4 pages." previewStyle="align-items:stretch;padding:1.5rem;"
-<div class="workbook" data-layout="spread" style="--workbook-start: 42">
+<div class="workbook ws-practice" data-layout="spread" style="--workbook-start: 42">
   <div class="workbook-page">
     <article class="worksheet" data-page="left" data-tone="teal" lang="de" aria-label="Seite 42: Meine neue Wohnung">
       <header class="ws-page-header" data-variant="opener">
@@ -299,7 +299,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ## A practice book
 
 ```html example label="Science practice (English)" schema="none" hint="The default layout, one page below the other: a picture to match, an experiment to order, a page to draw on. The pages count from 18." previewStyle="align-items:stretch;padding:1.5rem;"
-<div class="workbook" style="--workbook-start: 18">
+<div class="workbook ws-practice" style="--workbook-start: 18">
   <div class="workbook-page">
     <article class="worksheet" data-page="left" data-tone="blue" lang="en" aria-label="Page 18: The water cycle">
       <header class="ws-page-header" data-variant="wave">
@@ -482,7 +482,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ## Single pages
 
 ```html example label="Maths pad" schema="none" hint="A page without a side (data-page alone) in the photocopy style: a spiral binding on top, a true ruler at the foot to measure the lines with." previewStyle="align-items:stretch;padding:1.5rem;"
-<div class="workbook" style="--workbook-start: 31">
+<div class="workbook ws-practice" style="--workbook-start: 31">
   <div class="workbook-page">
     <article
       class="worksheet"
@@ -570,7 +570,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ```
 
 ```html example label="First reader (A5)" schema="none" hint="An A5 page for the first year at school: a chalkboard, large cells, the school ruling, the trail through the unit." previewStyle="align-items:stretch;padding:1.5rem;"
-<div class="workbook">
+<div class="workbook ws-practice">
   <div class="workbook-page">
     <article
       class="worksheet"
@@ -592,8 +592,21 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
             <p class="ws-task-instruction">Lies und male.</p>
           </header>
           <ul class="ws-draw-grid-cells">
-            <li><p class="ws-draw-grid-prompt">Male einen Mond.</p></li>
-            <li><p class="ws-draw-grid-prompt">Male eine Maus.</p></li>
+            <li
+              ><p class="ws-draw-grid-prompt">Male einen Mond.</p
+              ><div class="ws-trace" data-size="sm"
+                ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+                  <path d="M66 12A40 40 0 1 0 88 70A36 36 0 0 1 66 12Z" /></svg></div
+            ></li>
+            <li
+              ><p class="ws-draw-grid-prompt">Male eine Maus.</p
+              ><div class="ws-trace" data-size="sm"
+                ><svg viewBox="0 0 100 100" role="img" aria-label="Maus">
+                  <path
+                    d="M14 66C14 44 36 34 58 42A11 11 0 1 1 76 48C84 52 92 60 94 66C84 74 70 76 56 76H28C20 76 14 72 14 66ZM14 66C4 62 4 48 12 44"
+                  />
+                  <circle data-decor cx="80" cy="60" r="2" fill="currentColor" /></svg></div
+            ></li>
           </ul>
         </section>
         <section class="ws-writing">

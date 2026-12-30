@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "ws-practice",
+  "states": {
+    "checked": {
+      "type": "boolean",
+      "default": false,
+      "target": { "kind": "selector", "selector": ".ws-practice" },
+      "mutation": { "kind": "api", "name": "checked", "args": {} },
+      "observation": { "kind": "api", "name": "@state" },
+      "editor": { "component": "checkbox" }
+    },
+    "solution": {
+      "type": "boolean",
+      "default": false,
+      "target": { "kind": "selector", "selector": ".ws-practice" },
+      "mutation": { "kind": "api", "name": "solution", "args": {} },
+      "observation": { "kind": "api", "name": "@state" },
+      "editor": { "component": "checkbox" }
+    }
+  },
+  "actions": {}
+}

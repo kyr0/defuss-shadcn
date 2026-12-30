@@ -66,6 +66,7 @@ The box is 1em of the option text; `syllable` sets the text to 1.7em.
 ## Notes
 
 - **Answer key** - the answer lives on the element (`data-solution` / `data-key` / `data-correct`). `data-answers="shown"` on the sheet or any ancestor prints it in the solution colour; the learner's sheet and the key are the same markup. `data-example` shows it by hand on the solved first item.
+- **On screen** - inside an element with the class `ws-practice` a learner solves it with touch, mouse or keyboard and has it checked ([Practice](ws-practice.md)).
 - **Palette** - inside a `.worksheet` the colours come from the sheet's private `--_ws-*` properties, so one `data-variant` on the sheet restyles every part; outside a sheet they fall back to theme tokens (`--card-foreground`, `--muted`, `--primary`). The hues without a token (solution green, example blue, mark red, chip green) are literals in the component CSS, as the token boundary rule asks.
 - **On screen** - the inputs work: a learner can tick on a tablet; `checked` is drawn as a cross. Print shows what is ticked, so print an empty sheet.
 - **Not a form control in a form** - the inputs are for ticking, not for submitting; a graded online quiz is a Form with its own validation.

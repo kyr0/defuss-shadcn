@@ -78,4 +78,5 @@ Composes: Task Head (`ws-task-head`), Word Bank (`ws-word-bank`), Gap (`ws-gap`)
 ## Notes
 
 - **Answer key** - the answer lives on the element (`data-solution` / `data-key` / `data-correct`). `data-answers="shown"` on the sheet or any ancestor prints it in the solution colour; the learner's sheet and the key are the same markup. `data-example` shows it by hand on the solved first item.
+- **On screen** - inside an element with the class `ws-practice` a learner solves it with touch, mouse or keyboard and has it checked ([Practice](../ws-practice/component-skill.md)).
 - **Tints** - hue literals in the component CSS (the token boundary), light and dark via `light-dark()`; they print (`print-color-adjust: exact`).

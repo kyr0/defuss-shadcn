@@ -2,6 +2,240 @@
   "version": 1,
   "releases": [
     {
+      "version": "unreleased",
+      "created": [
+        "ws-practice",
+        "ws-trace"
+      ],
+      "updated": [
+        "index",
+        "system-in-numbers",
+        "workbook",
+        "worksheet",
+        "worksheets",
+        "ws-answer-box",
+        "ws-category-table",
+        "ws-choice",
+        "ws-choice-list",
+        "ws-draw-grid",
+        "ws-exercises",
+        "ws-gap",
+        "ws-gap-text",
+        "ws-matching",
+        "ws-model-answer",
+        "ws-ordering",
+        "ws-parts",
+        "ws-picture",
+        "ws-picture-choice",
+        "ws-picture-gaps",
+        "ws-picture-search",
+        "ws-reading",
+        "ws-self-check",
+        "ws-sentence-build",
+        "ws-text-card",
+        "ws-true-false",
+        "ws-word-forms",
+        "ws-write-lines",
+        "ws-writing"
+      ],
+      "examples": {
+        "system-in-numbers": {
+          "created": [],
+          "updated": [
+            "Design System Report"
+          ]
+        },
+        "workbook": {
+          "created": [],
+          "updated": [
+            "Open book",
+            "Science practice (English)",
+            "Maths pad",
+            "First reader (A5)"
+          ]
+        },
+        "worksheet": {
+          "created": [],
+          "updated": [
+            "Textbook (A4)",
+            "Classic (photocopy style)",
+            "Primer (first reader)",
+            "Modern",
+            "Two columns (test)",
+            "A5",
+            "Fit (one exercise)"
+          ]
+        },
+        "worksheets": {
+          "created": [],
+          "updated": [
+            "One markup: the sheet and its key"
+          ]
+        },
+        "ws-answer-box": {
+          "created": [],
+          "updated": [
+            "Box (default)",
+            "Circle and line",
+            "Sizes"
+          ]
+        },
+        "ws-category-table": {
+          "created": [],
+          "updated": [
+            "Tinted (default)",
+            "Lined",
+            "Boxed"
+          ]
+        },
+        "ws-choice": {
+          "created": [],
+          "updated": [
+            "Pill (inside a sentence)"
+          ]
+        },
+        "ws-choice-list": {
+          "created": [],
+          "updated": [
+            "Stacked (default)",
+            "Row",
+            "Columns",
+            "Inline"
+          ]
+        },
+        "ws-draw-grid": {
+          "created": [],
+          "updated": [
+            "Grid (default)",
+            "Cards with a line",
+            "Large cells"
+          ]
+        },
+        "ws-exercises": {
+          "created": [],
+          "updated": [
+            "One exercise, no sheet"
+          ]
+        },
+        "ws-gap": {
+          "created": [],
+          "updated": [
+            "Line (default)",
+            "Box",
+            "Dotted",
+            "Shade",
+            "Five sizes"
+          ]
+        },
+        "ws-gap-text": {
+          "created": [],
+          "updated": [
+            "Prose (default)",
+            "Sentences",
+            "Hint (Nominativ)",
+            "Dialogue"
+          ]
+        },
+        "ws-matching": {
+          "created": [],
+          "updated": [
+            "List (default)",
+            "Cards (first reader)",
+            "Across"
+          ]
+        },
+        "ws-ordering": {
+          "created": [],
+          "updated": [
+            "Boxes (default)",
+            "Numbered"
+          ]
+        },
+        "ws-parts": {
+          "created": [],
+          "updated": [
+            "Parts in running text"
+          ]
+        },
+        "ws-picture-choice": {
+          "created": [],
+          "updated": [
+            "Syllable (first reader)",
+            "Words"
+          ]
+        },
+        "ws-picture-gaps": {
+          "created": [],
+          "updated": [
+            "Rows (default)",
+            "Grid"
+          ]
+        },
+        "ws-picture-search": {
+          "created": [],
+          "updated": [
+            "Stacked (default)",
+            "Side"
+          ]
+        },
+        "ws-reading": {
+          "created": [],
+          "updated": [
+            "Stacked (default)",
+            "Columns"
+          ]
+        },
+        "ws-self-check": {
+          "created": [],
+          "updated": [
+            "List (default)",
+            "Table"
+          ]
+        },
+        "ws-sentence-build": {
+          "created": [],
+          "updated": [
+            "Tiles",
+            "Transform"
+          ]
+        },
+        "ws-true-false": {
+          "created": [],
+          "updated": [
+            "Table (default)",
+            "Zebra"
+          ]
+        },
+        "ws-word-forms": {
+          "created": [],
+          "updated": [
+            "Prefix (Genus)",
+            "Pairs (Plural)",
+            "Table"
+          ]
+        },
+        "ws-write-lines": {
+          "created": [],
+          "updated": [
+            "Ruled (default)",
+            "Dotted",
+            "School (four lines)",
+            "Box",
+            "Answers shown",
+            "Sizes"
+          ]
+        },
+        "ws-writing": {
+          "created": [],
+          "updated": [
+            "Message",
+            "Plain",
+            "Exam"
+          ]
+        }
+      }
+    },
+    {
       "version": "0.10.5",
       "created": [
         "workbook",

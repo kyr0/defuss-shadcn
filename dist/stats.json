@@ -1,9 +1,9 @@
 {
-  "total": 319,
+  "total": 321,
   "byType": {
-    "ATM": 110,
+    "ATM": 111,
     "MOL": 58,
-    "ORG": 10,
+    "ORG": 11,
     "BLK": 136,
     "TPL": 5
   },
@@ -18,23 +18,23 @@
     "Website": 36
   },
   "tokens": 52,
-  "examples": 2302,
+  "examples": 2311,
   "unitTestFiles": 60,
-  "withJs": 99,
-  "withoutJs": 220,
-  "totalSize": 5386860,
-  "totalSizeMinified": 2713724,
-  "totalSizeGz": 1521656,
-  "totalSizeGzMinified": 882566,
+  "withJs": 100,
+  "withoutJs": 221,
+  "totalSize": 5474227,
+  "totalSizeMinified": 2757804,
+  "totalSizeGz": 1545973,
+  "totalSizeGzMinified": 897677,
   "bundle": {
-    "jsSize": 1404355,
-    "jsSizeMinified": 820300,
-    "cssSize": 1883982,
-    "cssSizeMinified": 1090371,
-    "totalSizeGz": 711782,
-    "totalSizeGzMinified": 454263,
-    "jsSizeGzMinified": 259193,
-    "cssSizeGzMinified": 195070
+    "jsSize": 1454879,
+    "jsSizeMinified": 850174,
+    "cssSize": 1905501,
+    "cssSizeMinified": 1104247,
+    "totalSizeGz": 730015,
+    "totalSizeGzMinified": 467493,
+    "jsSizeGzMinified": 269724,
+    "cssSizeGzMinified": 197769
   },
   "core": {
     "jsSize": 196607,
@@ -905,6 +905,7 @@
     "worksheets": {
       "heading": "Worksheets",
       "members": [
+        "ws-practice",
         "workbook",
         "worksheet",
         "ws-page-header",
@@ -933,6 +934,7 @@
         "ws-answer-box",
         "ws-choice",
         "ws-write-lines",
+        "ws-trace",
         "ws-word-bank",
         "ws-word-card",
         "ws-tiles",
@@ -948,16 +950,17 @@
         "Primitives"
       ],
       "files": [
-        "sections/worksheets.css"
+        "sections/worksheets.css",
+        "sections/worksheets.js"
       ],
-      "jsSize": 0,
-      "jsSizeMinified": 0,
-      "cssSize": 141859,
-      "cssSizeMinified": 79143,
-      "totalSizeGz": 27000,
-      "totalSizeGzMinified": 14845,
-      "jsSizeGzMinified": 0,
-      "cssSizeGzMinified": 14845
+      "jsSize": 50713,
+      "jsSizeMinified": 29871,
+      "cssSize": 163378,
+      "cssSizeMinified": 93051,
+      "totalSizeGz": 46009,
+      "totalSizeGzMinified": 28832,
+      "jsSizeGzMinified": 11264,
+      "cssSizeGzMinified": 17568
     },
     "website": {
       "heading": "Website",
@@ -1127,7 +1130,7 @@
     "count": 29,
     "minGzMinified": 4997,
     "maxGzMinified": 67405,
-    "meanGzMinified": 24123
+    "meanGzMinified": 24605
   },
   "components": {
     "about-intro": {
@@ -5082,6 +5085,19 @@
       "totalSize": 1217,
       "totalSizeMinified": 526
     },
+    "ws-practice": {
+      "name": "ws-practice",
+      "type": "ORG",
+      "withJs": true,
+      "jsSize": 65962,
+      "jsSizeMinified": 30033,
+      "cssSize": 17859,
+      "cssSizeMinified": 12161,
+      "totalSizeGz": 23030,
+      "totalSizeGzMinified": 14423,
+      "totalSize": 83821,
+      "totalSizeMinified": 42194
+    },
     "ws-reading": {
       "name": "ws-reading",
       "type": "MOL",
@@ -5153,12 +5169,12 @@
       "withJs": false,
       "jsSize": 0,
       "jsSizeMinified": 0,
-      "cssSize": 4643,
-      "cssSizeMinified": 2873,
-      "totalSizeGz": 1328,
-      "totalSizeGzMinified": 931,
-      "totalSize": 4643,
-      "totalSizeMinified": 2873
+      "cssSize": 5095,
+      "cssSizeMinified": 3024,
+      "totalSizeGz": 1497,
+      "totalSizeGzMinified": 996,
+      "totalSize": 5095,
+      "totalSizeMinified": 3024
     },
     "ws-thumb": {
       "name": "ws-thumb",
@@ -5185,6 +5201,19 @@
       "totalSizeGzMinified": 465,
       "totalSize": 1681,
       "totalSizeMinified": 938
+    },
+    "ws-trace": {
+      "name": "ws-trace",
+      "type": "ATM",
+      "withJs": false,
+      "jsSize": 0,
+      "jsSizeMinified": 0,
+      "cssSize": 2831,
+      "cssSizeMinified": 1611,
+      "totalSizeGz": 1040,
+      "totalSizeGzMinified": 591,
+      "totalSize": 2831,
+      "totalSizeMinified": 1611
     },
     "ws-track": {
       "name": "ws-track",
@@ -5257,12 +5286,12 @@
       "withJs": false,
       "jsSize": 0,
       "jsSizeMinified": 0,
-      "cssSize": 3272,
-      "cssSizeMinified": 2059,
-      "totalSizeGz": 1170,
-      "totalSizeGzMinified": 778,
-      "totalSize": 3272,
-      "totalSizeMinified": 2059
+      "cssSize": 3535,
+      "cssSizeMinified": 2183,
+      "totalSizeGz": 1248,
+      "totalSizeGzMinified": 810,
+      "totalSize": 3535,
+      "totalSizeMinified": 2183
     },
     "ws-writing": {
       "name": "ws-writing",

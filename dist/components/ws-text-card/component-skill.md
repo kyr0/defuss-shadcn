@@ -43,7 +43,7 @@ An `<article class="ws-text-card">` with an optional `.ws-text-card-label` and a
 
 | Attribute | Values | Effect |
 | --- | --- | --- |
-| `data-variant` | `card` (default), `chat`, `mail`, `news`, `forum`, `notice` | a paper card, speaker / message rows, an e-mail with a head line, a news item under a heavy rule in a serif face, a forum post with a browser bar, or a pinned notice with a dashed edge |
+| `data-variant` | `card` (default), `chat`, `mail`, `news`, `forum`, `notice` | a paper card, speaker / message rows, an e-mail with a head line, a news item under a heavy rule in a serif face, a forum post with a browser bar, or a notice with a pin through its dashed top edge |
 
 ## Sizes
 

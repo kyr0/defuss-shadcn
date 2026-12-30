@@ -96,9 +96,18 @@ export function componentRoots(components: readonly PartComponent[]): { roots: P
   return { roots, rootless };
 }
 
-/** The root an element is an instance of: a declared root before a derived one; null when none. */
+/**
+ * The root an element is an instance of: a declared root before a derived one; null when none. An element with the
+ * classes of two components is the first class's - `class="ws-reading ws-practice"` is a Reading that can be solved.
+ */
 export function rootOf(el: Element, roots: readonly PartRoot[]): PartRoot | null {
-  return roots.find((r) => r.declared && el.matches(r.selector)) ?? roots.find((r) => !r.declared && el.matches(r.selector)) ?? null;
+  const declared = roots.find((r) => r.declared && el.matches(r.selector));
+  if (declared) return declared;
+  for (const k of el.classList) {
+    const derived = roots.find((r) => !r.declared && r.selector === `.${k}`);
+    if (derived) return derived;
+  }
+  return null;
 }
 
 /** The native states that make a part of their own: a disabled button, a checked switch, an open accordion item. */

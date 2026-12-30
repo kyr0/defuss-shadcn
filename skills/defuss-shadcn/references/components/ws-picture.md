@@ -72,3 +72,4 @@ The picture fills its column by default; `sm` (22mm), `md` (34mm) and `lg` (52mm
 - **Photos** - use the hosted photos (`images/photos/<id>-<w>x<h>.webp`), never a third-party image host.
 - **Drawings** - an inline SVG prints sharp; draw in `currentColor` for lines so it follows the ink.
 - **Answer key** - the answer lives on the element (`data-solution` / `data-key` / `data-correct`). `data-answers="shown"` on the sheet or any ancestor prints it in the solution colour; the learner's sheet and the key are the same markup. `data-example` shows it by hand on the solved first item.
+- **On screen** - inside an element with the class `ws-practice` a learner solves it with touch, mouse or keyboard and has it checked ([Practice](ws-practice.md)).

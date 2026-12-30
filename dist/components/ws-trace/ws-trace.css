@@ -1,0 +1,83 @@
+@layer components {
+  /* border-box on any page, with a reset or without one */
+  :where(.ws-trace),
+  :where(.ws-trace) * {
+    box-sizing: border-box;
+  }
+
+  /* -- Trace: a path to draw over - a light grey dotted line, on paper and on screen. The shapes of its one inline
+     SVG are the expected drawing; a part with data-decor is background (a guide line, the finished half of a
+     picture) and is drawn as authored. An ancestor with data-answers="shown" draws the path solid in the solution
+     colour. data-size sets the width: sm, md (default), lg or fill (the whole cell); data-variant="frame" draws the
+     box around it, "ruled" the line letters stand on. Inside a ws-practice the drawing is checked against the
+     path. -- */
+  .ws-trace {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 60mm;
+    color: var(--_ws-ink, var(--card-foreground));
+
+    & > svg {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      overflow: visible;
+    }
+    & > svg :is(path, circle, ellipse, line, polyline, polygon, rect):not([data-decor], [data-decor] *) {
+      fill: none;
+      stroke: color-mix(in oklch, var(--card-foreground) 38%, var(--card));
+      /* dots: dashes of no length with round ends, in screen pixels whatever the size of the drawing */
+      stroke-width: 3px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 0 7px;
+      vector-effect: non-scaling-stroke;
+    }
+    & > svg [data-decor] {
+      vector-effect: non-scaling-stroke;
+    }
+
+    &[data-size="sm"] {
+      max-inline-size: 30mm;
+    }
+    &[data-size="lg"] {
+      max-inline-size: 90mm;
+    }
+    &[data-size="fill"] {
+      max-inline-size: none;
+    }
+    &[data-variant="frame"] {
+      padding: 2mm;
+      border: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+      border-radius: var(--_ws-radius, var(--radius-sm));
+    }
+    &[data-variant="ruled"] {
+      border-block: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
+    }
+  }
+
+  :where([data-answers="shown"])
+    .ws-trace
+    > svg
+    :is(path, circle, ellipse, line, polyline, polygon, rect):not([data-decor], [data-decor] *, [data-ce-chrome]) {
+    stroke: var(--_ws-solution, light-dark(oklch(0.45 0.13 150), oklch(0.8 0.14 150)));
+    stroke-dasharray: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  @layer components {
+    .ws-trace > svg :is(path, circle, ellipse, line, polyline, polygon, rect):not([data-decor], [data-decor] *) {
+      stroke: var(--muted-foreground);
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  @layer components {
+    .ws-trace > svg :is(path, circle, ellipse, line, polyline, polygon, rect):not([data-decor], [data-decor] *) {
+      stroke: GrayText;
+    }
+  }
+}

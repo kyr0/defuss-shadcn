@@ -1,6 +1,6 @@
 ---
 title: "Worksheets"
-description: "Worksheets, textbook pages and practice books as plain HTML: numbered pages with running heads and feet, 16 exercises, 17 parts, and the answer key in the same markup."
+description: "Worksheets, textbook pages and practice books as plain HTML: numbered pages with running heads and feet, 16 exercises and 18 parts that print, and that a learner solves and checks on a phone, a tablet or a computer."
 slug: "worksheets"
 ---
 
@@ -9,14 +9,14 @@ import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/inde
 <DocPage meta={meta}>
 
 <PageHeader slug="worksheets" title="Worksheets" introStyle="max-width:42rem;">
-  Worksheets, textbook pages and practice books as plain HTML. A <DocLink href="worksheet.html">Worksheet</DocLink> holds exercises and prints on A4 or A5; a <DocLink href="workbook.html">Workbook</DocLink> binds designed pages with a <DocLink href="ws-page-header.html">Page Header</DocLink>, a <DocLink href="ws-page-footer.html">Page Footer</DocLink> and page numbers. No script: the answer key is the same markup with one attribute.
+  Worksheets, textbook pages and practice books as plain HTML. A <DocLink href="worksheet.html">Worksheet</DocLink> holds exercises and prints on A4 or A5; a <DocLink href="workbook.html">Workbook</DocLink> binds designed pages with a <DocLink href="ws-page-header.html">Page Header</DocLink>, a <DocLink href="ws-page-footer.html">Page Footer</DocLink> and page numbers. The answer key is the same markup with one attribute, and the class of <DocLink href="ws-practice.html">Practice</DocLink> makes any of it solvable on screen.
 </PageHeader>
 
 ```html example label="One markup: the sheet and its key" schema="none" hint="The same exercises twice. data-answers=shown on the second sheet prints every answer in green; the first gap is solved by hand on both." previewStyle="align-items:stretch;padding:1.5rem;"
 <div
   style="display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); align-items: start; gap: 1.5rem"
 >
-  <article class="worksheet" data-size="fit" data-tone="blue" lang="de" aria-label="Arbeitsblatt: Im Café">
+  <article class="worksheet ws-practice" data-size="fit" data-tone="blue" lang="de" aria-label="Arbeitsblatt: Im Café">
     <header class="worksheet-head">
       <div>
         <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Essen und Trinken</p>
@@ -114,6 +114,10 @@ import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/inde
 </div>
 ```
 
+## Solve it on screen
+
+<DocText>Paper needs no script. Add the class <code>ws-practice</code> to a book, a sheet or one exercise and the same markup is an interactive one: type into gaps and lines, press or drag the words of a bank, draw the lines of a matching, cross out things in a picture, draw over a dotted path. It works with a finger, a pen, a mouse and the keyboard; Check compares every answer with the key, a drawing with the path it should follow. <DocLink href="ws-practice.html">Practice</DocLink> has the details.</DocText>
+
 ## From a page to a part
 
 <DocText>The section is built in layers, and every layer works alone: a whole book, one sheet, one exercise on a course page, or a single part in running text.</DocText>
@@ -125,7 +129,7 @@ import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/inde
 <tr class="table-row"><td class="table-cell">Book</td><td class="table-cell"><DocLink href="workbook.html">Workbook</DocLink>, <DocLink href="ws-page-header.html">Page Header</DocLink>, <DocLink href="ws-page-footer.html">Page Footer</DocLink>, <DocLink href="ws-thumb.html">Thumb Index</DocLink></td><td class="table-cell">designed pages with a running head, page numbers and facing pages: a unit of a textbook, a practice book</td></tr>
 <tr class="table-row"><td class="table-cell">Sheet</td><td class="table-cell"><DocLink href="worksheet.html">Worksheet</DocLink></td><td class="table-cell">one exercise sheet with a title and Name / Datum fields; it flows over as many printed pages as it needs</td></tr>
 <tr class="table-row"><td class="table-cell">Exercise</td><td class="table-cell"><DocLink href="ws-exercises.html">16 exercises</DocLink></td><td class="table-cell">gap text, multiple choice, matching, ordering, drawing, writing ... each one a section with its own head</td></tr>
-<tr class="table-row"><td class="table-cell">Part</td><td class="table-cell"><DocLink href="ws-parts.html">17 parts</DocLink></td><td class="table-cell">a gap, a box to tick, lines to write on, a word bank, a picture, a note: the atoms the exercises are made of</td></tr>
+<tr class="table-row"><td class="table-cell">Part</td><td class="table-cell"><DocLink href="ws-parts.html">18 parts</DocLink></td><td class="table-cell">a gap, a box to tick, lines to write on, a word bank, a picture, a path to draw over, a note: the atoms the exercises are made of</td></tr>
 </tbody>
 </table>
 </div>
@@ -176,6 +180,6 @@ import { DocPage, PageHeader, DocText, DocLink } from "../../lib/components/inde
   <li>The answer never stands on the learner's sheet as text - it is an attribute.</li>
 </ul>
 
-<DocText>Choices, boxes to tick and face scales are native radios and checkboxes, so a learner can also fill them in on a tablet and a form can send them. Gaps and lines are for handwriting. A test that branches, checks and stores answers is a <DocLink href="questionnaire.html">Questionnaire</DocLink>.</DocText>
+<DocText>Choices, boxes to tick and face scales are native radios and checkboxes, so a form can send them even without the script. The answers of a sheet are in its markup, so Practice is for learning, not for exams; a test that branches and sends its answers is a <DocLink href="questionnaire.html">Questionnaire</DocLink>.</DocText>
 
 </DocPage>

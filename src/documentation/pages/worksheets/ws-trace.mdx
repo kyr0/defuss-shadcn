@@ -1,0 +1,110 @@
+---
+title: "Trace"
+description: "A path to draw over: a light grey dotted line from one SVG path, printed for a pencil and checked on screen against what the learner drew."
+slug: "ws-trace"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-trace" title="Trace" component="ws-trace">
+  A path to draw over: letters, numbers, shapes, a simple picture. The expected drawing is one inline SVG path, shown as a light grey dotted line. On paper it is there for a pencil; inside a <DocLink href="ws-practice.html">Practice</DocLink> the learner draws over it with a finger, a pen or a mouse, and the sheet says how close the drawing came.
+</PageHeader>
+
+<SkillPanel component="ws-trace">
+  <SkillField label="Native basis">
+<SkillText>A <code>&lt;div class="ws-trace"&gt;</code> around one <code>&lt;svg viewBox&gt;</code>: its shapes are the expected drawing, shapes with <code>data-decor</code> the background.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/SVG/Element/svg" title="the drawing scales with its cell"><code>&lt;svg&gt;</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/stroke-dasharray" title="dashes of no length with round ends are dots"><code>stroke-dasharray</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/vector-effect" title="the dots keep their size at every scale"><code>vector-effect</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-trace</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText dense>• <code>data-size</code> - <code>sm</code>, <code>md</code> (default), <code>lg</code>, <code>fill</code>; <code>data-variant</code> - <code>frame</code>, <code>ruled</code></SkillText>
+  <SkillText dense>• <code>data-decor</code> on a shape - background, not to be drawn</SkillText>
+  <SkillText dense>• <code>data-tolerance</code> (percent of the shorter side, default 6), <code>data-pass</code> (percent, default 65) - how strict a Practice checks</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Variants
+
+```html example label="Shape (default)" schema="none" hint="Draw over the dotted line, then press Prüfen. The percentage is how close your drawing is to the path; what you left out turns yellow, what went astray red."
+<div class="ws-practice" lang="de">
+  <div class="ws-trace">
+    <svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+      <path d="M50 10C68 10 84 40 84 60A34 32 0 0 1 16 60C16 40 32 10 50 10Z" />
+    </svg>
+  </div>
+</div>
+```
+
+```html example label="Letters on a line" schema="none" hint="A row of letters between two rules, with the middle line as background. One path holds all strokes; their order does not matter." previewStyle="align-items:stretch;"
+<div class="ws-practice" lang="de">
+  <div class="ws-trace" data-variant="ruled" data-size="fill">
+    <svg viewBox="0 0 300 100" role="img" aria-label="M m i">
+      <path data-decor d="M0 45H300" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-dasharray="6 5" />
+      <path
+        d="M30 85V15L60 60L90 15V85M130 85V45M130 60C133 42 157 42 157 60V85M157 60C160 42 184 42 184 60V85M230 45V85M230 27V29"
+      />
+    </svg>
+  </div>
+</div>
+```
+
+```html example label="Finish the picture" schema="none" hint="data-decor draws the given half; only the dotted half is the learner's."
+<div class="ws-practice" lang="de">
+  <div class="ws-trace" data-variant="frame">
+    <svg viewBox="0 0 100 100" role="img" aria-label="Die andere Hälfte vom Haus">
+      <path
+        data-decor
+        d="M50 12L14 44V88H50"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linejoin="round"
+      />
+      <path d="M50 12L86 44V88H50" />
+    </svg>
+  </div>
+</div>
+```
+
+## Sizes
+
+```html example label="Small and large" schema="none" hint="sm is 30mm wide at most, lg 90mm; fill takes the whole cell."
+<div class="ws-practice" lang="de" style="display: flex; flex-wrap: wrap; gap: 1.5rem">
+  <div class="ws-trace" data-size="sm"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Kreis"><circle cx="50" cy="50" r="38" /></svg
+  ></div>
+  <div class="ws-trace" data-size="lg"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Dreieck"><polygon points="50,12 90,84 10,84" /></svg
+  ></div>
+</div>
+```
+
+```html example label="Answers shown" schema="none" hint="data-answers=shown draws the path solid in the solution colour."
+<div data-answers="shown">
+  <div class="ws-trace"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+      <path d="M66 12A40 40 0 1 0 88 70A36 36 0 0 1 66 12Z" /></svg
+  ></div>
+  <div class="ws-trace" data-size="sm"
+    ><svg viewBox="0 0 100 100" role="img" aria-label="Kreis"><circle cx="50" cy="50" r="38" /></svg
+  ></div>
+</div>
+```
+
+<SourceFiles component="ws-trace" />
+</DocPage>

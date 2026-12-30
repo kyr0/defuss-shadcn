@@ -15,3 +15,17 @@
 ```html example part label="Write Lines (school, sm)"
 <div class="ws-write-lines" data-variant="school" data-size="sm" aria-hidden="true"><span></span></div>
 ```
+
+```html example part label="Write Lines (dotted)"
+<div class="ws-write-lines" data-variant="dotted" aria-hidden="true"><span></span><span></span></div>
+```
+
+```html example part label="Write Lines (school)"
+<div class="ws-write-lines" data-variant="school" aria-hidden="true"><span></span><span></span></div>
+```
+
+```html example part label="Write Lines (box)"
+<div class="ws-write-lines" data-variant="box" aria-hidden="true"
+  ><span></span><span></span><span></span><span></span
+></div>
+```

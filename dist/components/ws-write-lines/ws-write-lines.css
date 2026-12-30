@@ -18,15 +18,15 @@
     & > * {
       position: relative;
       display: block;
-      block-size: 8.5mm;
+      align-content: end;
+      min-block-size: 8.5mm;
       border-block-end: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
     }
     & > [data-solution]::after {
-      position: absolute;
-      inset-inline-start: 0.2em;
-      inset-block-end: 0.18em;
+      /* in the flow: a sentence longer than its line wraps and the line grows with it */
+      display: block;
+      padding: 0 0.2em 0.18em;
       line-height: 1.15;
-      white-space: nowrap;
     }
     & > [data-example]::after {
       content: attr(data-solution);
@@ -42,6 +42,8 @@
     /* the four-line ruling: ascender, x-height (dashed), baseline (strong), descender */
     &[data-variant="school"] > * {
       block-size: 13mm;
+      white-space: nowrap;
+      align-content: normal;
       border: 0;
       background:
         linear-gradient(var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) 0 0) 0 12% / 100%
@@ -56,6 +58,11 @@
         linear-gradient(var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent)) 0 0) 0 96% / 100%
           1px no-repeat;
     }
+    &[data-variant="school"] > [data-solution]::after {
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-end: 0;
+    }
     &[data-variant="box"] {
       padding: 0.2em 0.9em 0.6em;
       border: 1px solid var(--_ws-rule, color-mix(in oklch, var(--card-foreground) 55%, transparent));
@@ -67,10 +74,10 @@
     }
 
     &[data-size="sm"] > * {
-      block-size: 6.5mm;
+      min-block-size: 6.5mm;
     }
     &[data-size="lg"] > * {
-      block-size: 11mm;
+      min-block-size: 11mm;
     }
   }
 

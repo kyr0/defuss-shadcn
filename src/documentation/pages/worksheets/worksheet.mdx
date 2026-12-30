@@ -72,7 +72,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ## Sheet styles
 
 ```html example standalone label="Textbook (A4)" schema="none" hint="The default style: a B1 revision sheet - matching, gap text, true / false, inline choice, a writing task and a self-check. Open it full screen and print: three A4 pages with Seite 1 von 3 in the margin, no exercise split." previewStyle="align-items:stretch;padding:1.5rem;"
-<article class="worksheet" lang="de" aria-label="Arbeitsblatt: Die Verfassungsorgane des Bundes">
+<article class="worksheet ws-practice" lang="de" aria-label="Arbeitsblatt: Die Verfassungsorgane des Bundes">
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"
@@ -333,7 +333,12 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ```
 
 ```html example label="Classic (photocopy style)" schema="none" hint="data-variant=classic: ink only, bold numbered instructions with a section label, an underlined Beispiel, the key printed at the end of the sheet." previewStyle="align-items:stretch;padding:1.5rem;"
-<article class="worksheet" data-variant="classic" lang="de" aria-label="Arbeitsblatt: Der, die, das: Genus und Plural">
+<article
+  class="worksheet ws-practice"
+  data-variant="classic"
+  lang="de"
+  aria-label="Arbeitsblatt: Der, die, das: Genus und Plural"
+>
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Grammatik · Nomen</p>
@@ -464,7 +469,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ```
 
 ```html example label="Primer (first reader)" schema="none" hint="data-variant=primer: large rounded type, orange dotted rules with a pencil, pastel blobs and cards, examples crossed in red." previewStyle="align-items:stretch;padding:1.5rem;"
-<article class="worksheet" data-variant="primer" lang="de" aria-label="Arbeitsblatt: Wörter mit M">
+<article class="worksheet ws-practice" data-variant="primer" lang="de" aria-label="Arbeitsblatt: Wörter mit M">
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">Alpha</span> Lesen und schreiben</p>
@@ -856,10 +861,41 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
         </svg>
       </header>
       <ul class="ws-draw-grid-cells">
-        <li><p class="ws-draw-grid-prompt">Male ein Ei.</p></li>
-        <li><p class="ws-draw-grid-prompt">Male einen Mond.</p></li>
-        <li><p class="ws-draw-grid-prompt">Male eine Maus.</p></li>
-        <li><p class="ws-draw-grid-prompt">Male eine Melone.</p></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male ein Ei.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+              <path d="M50 10C68 10 84 40 84 60A34 32 0 0 1 16 60C16 40 32 10 50 10Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male einen Mond.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+              <path d="M66 12A40 40 0 1 0 88 70A36 36 0 0 1 66 12Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Maus.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Maus">
+              <path
+                d="M14 66C14 44 36 34 58 42A11 11 0 1 1 76 48C84 52 92 60 94 66C84 74 70 76 56 76H28C20 76 14 72 14 66ZM14 66C4 62 4 48 12 44"
+              />
+              <circle data-decor cx="80" cy="60" r="2" fill="currentColor" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male eine Melone.</p
+          ><div class="ws-trace" data-size="sm"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Melone">
+              <path d="M8 36H92A42 42 0 0 1 8 36ZM20 36A30 30 0 0 0 80 36" />
+              <path
+                data-decor
+                d="M36 44v5M50 48v5M64 44v5"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+              /></svg></div
+        ></li>
       </ul>
     </section>
   </div>
@@ -868,7 +904,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ```
 
 ```html example label="Modern" schema="none" hint="data-variant=modern: green display numbers, a grammar box with a track, a 4 zum Üben banner." previewStyle="align-items:stretch;padding:1.5rem;"
-<article class="worksheet" data-variant="modern" lang="de" aria-label="Arbeitsblatt: Adjektive">
+<article class="worksheet ws-practice" data-variant="modern" lang="de" aria-label="Arbeitsblatt: Adjektive">
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">A1</span> Kapitel 4 · Wie ist das?</p>
@@ -1377,7 +1413,12 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ## Layouts
 
 ```html example label="Two columns (test)" schema="none" hint="data-columns=2: the body in two columns; every exercise is a container, so its own columns collapse in the narrow column." previewStyle="align-items:stretch;padding:1.5rem;"
-<article class="worksheet" data-columns="2" lang="de" aria-label="Arbeitsblatt: Teste dich: Bund und Länder">
+<article
+  class="worksheet ws-practice"
+  data-columns="2"
+  lang="de"
+  aria-label="Arbeitsblatt: Teste dich: Bund und Länder"
+>
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">B1</span> Test</p>
@@ -1516,7 +1557,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 
 ```html example label="A5" schema="none" hint="data-size=a5: an A5 sheet that prints on A5." previewStyle="align-items:stretch;padding:1.5rem;"
 <article
-  class="worksheet"
+  class="worksheet ws-practice"
   data-variant="classic"
   data-size="a5"
   lang="de"
@@ -1590,7 +1631,7 @@ import { DocPage, PageHeader, SkillPanel, SourceFiles, DocLink, SkillField, Skil
 ```
 
 ```html example label="Fit (one exercise)" schema="none" hint="data-size=fit: as tall as its content - one exercise in a course page; no Name / Datum fields." previewStyle="align-items:stretch;padding:1.5rem;"
-<article class="worksheet" data-size="fit" lang="de" aria-label="Arbeitsblatt: Wer wählt wen?">
+<article class="worksheet ws-practice" data-size="fit" lang="de" aria-label="Arbeitsblatt: Wer wählt wen?">
   <header class="worksheet-head">
     <div>
       <p class="worksheet-kicker"><span class="worksheet-level">B1</span> Online-Kurs · Lektion 3</p>

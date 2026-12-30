@@ -9,7 +9,7 @@ description: Build UI prototypes and pages with defuss-shadcn - shadcn-style com
 
 # defuss-shadcn 0.10.5 - Agent Skill
 
-319 components (220 CSS-only, 99 with a small ES module) built on native HTML elements, themed entirely by CSS custom properties (tweakcn-compatible tokens). You write **plain HTML markup** with the documented classes and `data-*` attributes; the shipped CSS styles it and the shipped JS wires behavior from those attributes. There is nothing to compile.
+321 components (221 CSS-only, 100 with a small ES module) built on native HTML elements, themed entirely by CSS custom properties (tweakcn-compatible tokens). You write **plain HTML markup** with the documented classes and `data-*` attributes; the shipped CSS styles it and the shipped JS wires behavior from those attributes. There is nothing to compile.
 
 ## 0. Quick start - do exactly this, in this order
 
@@ -365,9 +365,9 @@ Each link is the page's source (MDX: frontmatter + prose + ` ```html example ` f
 
 ### Worksheets
 
-- [Worksheets Overview](../../src/documentation/pages/worksheets/worksheets.mdx) - Worksheets, textbook pages and practice books as plain HTML: numbered pages with running heads and feet, 16 exercises, 17 parts, and the answer key in the same markup.
+- [Worksheets Overview](../../src/documentation/pages/worksheets/worksheets.mdx) - Worksheets, textbook pages and practice books as plain HTML: numbered pages with running heads and feet, 16 exercises and 18 parts that print, and that a learner solves and checks on a phone, a tablet or a computer.
 - [Exercises](../../src/documentation/pages/worksheets/ws-exercises.mdx) - Which exercise for which task: 16 whole exercises for worksheets and textbook pages, with the variant for each case.
-- [Parts](../../src/documentation/pages/worksheets/ws-parts.mdx) - The 17 parts worksheets are made of - gaps, boxes, lines, word banks, pictures, notes - each usable alone in any page.
+- [Parts](../../src/documentation/pages/worksheets/ws-parts.mdx) - The 18 parts worksheets are made of - gaps, boxes, lines, word banks, pictures, notes - each usable alone in any page.
 
 ### Website
 
@@ -1340,6 +1340,12 @@ Grouped like the documentation sidebar. **Type:** ATM atom · MOL molecule (comp
 
 ### Worksheets
 
+#### Practice · ORG · JS
+
+- **Why:** One class makes a printed worksheet solvable on a phone, a tablet and a desktop - the runtime reads the answer key the markup already carries, so paper, screen and key stay one source.
+- **When:** Any worksheet, workbook, exercise or paragraph with gaps that a learner answers on screen. A sheet that is only printed does not need it; a branching form with steps is a Questionnaire.
+- **States:** `default`, `checked`, `solution` · **Skill:** [references/components/ws-practice.md](references/components/ws-practice.md) · **Examples:** [src/documentation/pages/worksheets/ws-practice.mdx](../../src/documentation/pages/worksheets/ws-practice.mdx)
+
 #### Workbook · TPL · CSS
 
 - **Why:** A textbook or practice book as HTML - pages that number themselves, facing pages that scale like an open book, one sheet of paper per page in print - made of worksheets with a Page Header and a Page Footer.
@@ -1507,6 +1513,12 @@ Grouped like the documentation sidebar. **Type:** ATM atom · MOL molecule (comp
 - **Why:** Exactly the lines a task asks for - one element per line - ruled, dotted, a first reader's four-line ruling or a framed area, each line able to carry its solved sentence.
 - **When:** Wherever the learner writes a sentence or a text - corrections, transformations, a message. A single word goes in a Gap.
 - **States:** `default` · **Skill:** [references/components/ws-write-lines.md](references/components/ws-write-lines.md) · **Examples:** [src/documentation/pages/worksheets/ws-write-lines.mdx](../../src/documentation/pages/worksheets/ws-write-lines.mdx)
+
+#### Trace · ATM · CSS
+
+- **Why:** The expected drawing is one SVG path - printed as a light grey dotted line to draw over, and the same path is what a Practice checks the learner's strokes against.
+- **When:** Tracing letters, numbers and shapes, or a drawing with a model to follow. An empty cell for a free drawing is the Draw Grid alone.
+- **States:** `default` · **Skill:** [references/components/ws-trace.md](references/components/ws-trace.md) · **Examples:** [src/documentation/pages/worksheets/ws-trace.mdx](../../src/documentation/pages/worksheets/ws-trace.mdx)
 
 #### Word Bank · ATM · CSS
 

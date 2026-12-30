@@ -3130,6 +3130,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Screenshots:** screenshots/{light,dark}/ws-picture-search.png
 **Skill:** [components/worksheets/ws-picture-search/component-skill.md](components/worksheets/ws-picture-search/component-skill.md)
 
+## Practice
+
+**Type:** ORG
+**Why:** One class makes a printed worksheet solvable on a phone, a tablet and a desktop - the runtime reads the answer key the markup already carries, so paper, screen and key stay one source.
+**When:** Any worksheet, workbook, exercise or paragraph with gaps that a learner answers on screen. A sheet that is only printed does not need it; a branching form with steps is a Questionnaire.
+**Files:** dist/components/ws-practice/ws-practice.css + dist/components/ws-practice/ws-practice.js
+**Supported states:** default, checked, solution
+**Screenshots:** screenshots/{light,dark}/ws-practice.png, screenshots/{light,dark}/ws-practice-checked.png, screenshots/{light,dark}/ws-practice-solution.png
+**Skill:** [components/worksheets/ws-practice/component-skill.md](components/worksheets/ws-practice/component-skill.md)
+
 ## Reading
 
 **Type:** MOL
@@ -3209,6 +3219,16 @@ In the **source repository** additionally: `screenshots/{light,dark}/{name}.png`
 **Supported states:** default
 **Screenshots:** screenshots/{light,dark}/ws-tiles.png
 **Skill:** [components/worksheets/ws-tiles/component-skill.md](components/worksheets/ws-tiles/component-skill.md)
+
+## Trace
+
+**Type:** ATM
+**Why:** The expected drawing is one SVG path - printed as a light grey dotted line to draw over, and the same path is what a Practice checks the learner's strokes against.
+**When:** Tracing letters, numbers and shapes, or a drawing with a model to follow. An empty cell for a free drawing is the Draw Grid alone.
+**Files:** dist/components/ws-trace/ws-trace.css
+**Supported states:** default
+**Screenshots:** screenshots/{light,dark}/ws-trace.png
+**Skill:** [components/worksheets/ws-trace/component-skill.md](components/worksheets/ws-trace/component-skill.md)
 
 ## Track
 

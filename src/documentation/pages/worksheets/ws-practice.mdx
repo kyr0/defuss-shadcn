@@ -1,0 +1,243 @@
+---
+title: "Practice"
+description: "Solve a worksheet on screen: one class makes gaps, boxes, choices, matching, ordering, picture and drawing exercises work with a finger, a mouse and the keyboard, and checks them against the answer key in the markup."
+slug: "ws-practice"
+---
+
+import { DocPage, PageHeader, SkillPanel, SourceFiles, SourceNote, StatesSection, ApiSection, DocLink, DocText, SkillField, SkillText, SkillRow, ApiPill } from "../../lib/components/index";
+
+<DocPage meta={meta}>
+
+<PageHeader slug="ws-practice" title="Practice" component="ws-practice">
+  Solve a worksheet on a phone, a tablet or a desktop. Put the class <code>ws-practice</code> on a <DocLink href="worksheet.html">Worksheet</DocLink>, a <DocLink href="workbook.html">Workbook</DocLink>, one exercise or a paragraph with gaps: words are typed, tapped or dragged into gaps, items matched by lines, things crossed in a picture, dotted paths drawn over. The bar checks everything against the answer key the sheet already carries. Without the class the same markup is a sheet of paper.
+</PageHeader>
+
+<SkillPanel component="ws-practice">
+  <SkillField label="Native basis">
+<SkillText>The sheet's own markup. The runtime lays <code>&lt;input&gt;</code> and <code>&lt;textarea&gt;</code> over gaps, boxes and lines, uses the radios and checkboxes that are there, and draws into inline SVG.</SkillText>
+  </SkillField>
+
+  <SkillField label="Web Platform APIs">
+<SkillRow>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events" title="one path for finger, pen and mouse"><code>Pointer Events</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/PointerEvent/getCoalescedEvents" title="every point of a fast stroke"><code>getCoalescedEvents()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/API/SVGGeometryElement/getPointAtLength" title="the expected path in equal steps"><code>getPointAtLength()</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/touch-action" title="a drawing does not scroll the page"><code>touch-action</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/CSS/field-sizing" title="a line grows with its text"><code>field-sizing</code></ApiPill>
+    <ApiPill href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output" title="the score is announced"><code>&lt;output&gt;</code></ApiPill>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Classes">
+<SkillRow>
+    <code>.ws-practice</code>
+  </SkillRow>
+  </SkillField>
+
+  <SkillField label="Data attributes">
+<SkillText dense>• <code>data-check="live"</code> - an answer is checked when it is finished; <code>data-reveal="none"</code> - no Show solution; <code>data-bar="none"</code> - no bar</SkillText>
+  <SkillText dense>• <code>data-persist</code> - <code>session</code> (default), <code>local</code>, <code>none</code></SkillText>
+  <SkillText dense>• <code>data-accept="a|b"</code> on a gap, box or line - further right answers</SkillText>
+  <SkillText dense>• <code>data-tolerance</code>, <code>data-pass</code> on a <DocLink href="ws-trace.html">Trace</DocLink> - how strict a drawing is checked</SkillText>
+  </SkillField>
+</SkillPanel>
+
+## Examples
+
+```html example label="A sheet to solve" hint="Tap a word and it goes into the next gap, or drag it onto one, or type. Match by tapping two items or drawing a line. Prüfen marks every answer; Lösung zeigen shows the key." previewStyle="align-items:stretch;padding:1.5rem;"
+<article
+  class="worksheet ws-practice"
+  id="wsp-sheet"
+  data-size="fit"
+  lang="de"
+  aria-label="Übung: Im Bundestag"
+  data-state-demo
+>
+  <div class="worksheet-body">
+    <section class="ws-gap-text">
+      <header class="ws-task-head">
+        <span class="ws-task-number">1</span>
+        <p class="ws-task-instruction">Ergänzen Sie den Text. Ein Wort passt nicht.</p>
+      </header>
+      <ul class="ws-word-bank" aria-label="Wörter">
+        <li data-state="used">Abgeordnete</li
+        ><li>Fraktion</li
+        ><li>Gesetze</li
+        ><li data-distractor>Bundesrat</li
+        ><li>gewählt</li>
+      </ul>
+      <p style="line-height: 2.1">
+        Im Bundestag sitzen <span class="ws-gap" data-solution="Abgeordnete" data-example></span>. Sie werden alle vier
+        Jahre <span class="ws-gap" data-solution="gewählt"></span>. Abgeordnete einer Partei bilden eine
+        <span class="ws-gap" data-solution="Fraktion"></span>. Der Bundestag beschließt die
+        <span class="ws-gap" data-solution="Gesetze"></span>.
+      </p>
+    </section>
+    <section class="ws-matching">
+      <header class="ws-task-head">
+        <span class="ws-task-number">2</span>
+        <p class="ws-task-instruction">Was passt zusammen?</p>
+      </header>
+      <div class="ws-matching-columns">
+        <ol class="ws-matching-left">
+          <li><span class="ws-matching-key">1</span> der Bundestag</li>
+          <li><span class="ws-matching-key">2</span> der Bundesrat</li>
+          <li><span class="ws-matching-key">3</span> die Bundesregierung</li>
+        </ol>
+        <ol class="ws-matching-right">
+          <li><span class="ws-matching-key">a</span> vertritt die Länder.</li>
+          <li><span class="ws-matching-key">b</span> führt die Gesetze aus.</li>
+          <li><span class="ws-matching-key">c</span> ist das Parlament.</li>
+        </ol>
+      </div>
+      <ol class="ws-matching-answers">
+        <li>1 <span class="ws-answer-box" data-key="c"></span></li>
+        <li>2 <span class="ws-answer-box" data-key="a"></span></li>
+        <li>3 <span class="ws-answer-box" data-key="b"></span></li>
+      </ol>
+    </section>
+    <section class="ws-sentence-build">
+      <header class="ws-task-head">
+        <span class="ws-task-number">3</span>
+        <p class="ws-task-instruction">Bilden Sie einen Satz. Beginnen Sie mit dem Subjekt.</p>
+      </header>
+      <ol class="ws-sentence-build-items">
+        <li>
+          <ul class="ws-tiles"
+            ><li>wählt</li
+            ><li>der Bundestag</li
+            ><li>die Kanzlerin</li></ul
+          >
+          <div class="ws-write-lines"><span data-solution="Der Bundestag wählt die Kanzlerin."></span></div>
+        </li>
+      </ol>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Draw over the path" schema="none" hint="Follow the dotted line with a finger, a pen or the mouse; the arrow keys draw too (Space puts the pen down). The check compares your strokes with the path and shows how close they are. The last cell is free." previewStyle="align-items:stretch;padding:1.5rem;"
+<article class="worksheet ws-practice" data-size="fit" data-variant="primer" lang="de" aria-label="Übung: Malen">
+  <div class="worksheet-body">
+    <section class="ws-draw-grid">
+      <header class="ws-task-head" data-variant="rule">
+        <p class="ws-task-instruction">Male nach.</p>
+      </header>
+      <ul class="ws-draw-grid-cells">
+        <li
+          ><p class="ws-draw-grid-prompt">Male ein Ei.</p
+          ><div class="ws-trace"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Ei">
+              <path d="M50 10C68 10 84 40 84 60A34 32 0 0 1 16 60C16 40 32 10 50 10Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Male einen Mond.</p
+          ><div class="ws-trace"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="Mond">
+              <path d="M66 12A40 40 0 1 0 88 70A36 36 0 0 1 66 12Z" /></svg></div
+        ></li>
+        <li
+          ><p class="ws-draw-grid-prompt">Schreibe ein M.</p
+          ><div class="ws-trace" data-tolerance="8"
+            ><svg viewBox="0 0 100 100" role="img" aria-label="M"><path d="M18 88V14L50 60L82 14V88" /></svg></div
+        ></li>
+        <li><p class="ws-draw-grid-prompt">Male deine Mama.</p></li>
+      </ul>
+    </section>
+  </div>
+</article>
+```
+
+```html example label="Checked at once" schema="none" hint="data-check=live: an answer is checked when you leave its field. data-accept lists further right answers; ae for ä or a missing capital counts as almost right."
+<div lang="de">
+  <p style="margin: 0 0 0.5rem; font-weight: 600">Ergänzen Sie die Sätze.</p>
+  <div class="ws-practice" data-check="live">
+    <p style="line-height: 2.3">
+      Der Bundestag <span class="ws-gap" data-solution="wählt"></span> die Kanzlerin. Er sitzt in
+      <span class="ws-gap" data-solution="Berlin" data-accept="der Hauptstadt|Berlin-Mitte"></span>.
+    </p>
+  </div>
+</div>
+```
+
+```html example label="Your own buttons" schema="none" hint="data-bar=none: the page checks through df$.shadcn.wsPractice and listens to ws-practice-check. Keep the answers wherever you like - they are plain JSON."
+<div class="flex flex-col gap-4">
+  <div class="ws-practice" id="wsp-own" data-bar="none" lang="en">
+    <p style="line-height: 2.3">
+      Water boils at <span class="ws-gap" data-solution="100" data-size="sm"></span> °C and freezes at
+      <span class="ws-gap" data-solution="0" data-size="sm"></span> °C.
+    </p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <button class="btn" type="button" data-size="sm" id="wsp-check">Hand in</button>
+    <button class="btn" type="button" data-size="sm" data-variant="outline" id="wsp-reset">Try again</button>
+    <output class="text-sm text-muted-foreground" id="wsp-out">Nothing handed in yet.</output>
+  </div>
+</div>
+<script type="module">
+  const sheet = df$('#wsp-own');
+  df$('#wsp-check').on('click', () => df$.shadcn.wsPractice.check('#wsp-own'));
+  df$('#wsp-reset').on('click', () => {
+    df$.shadcn.wsPractice.reset('#wsp-own');
+    df$('#wsp-out').text('Nothing handed in yet.');
+  });
+  sheet.on('ws-practice-check', (e) => {
+    const answers = sheet.get(0).api.getState().config.answers;
+    df$('#wsp-out').text(`${e.detail.right} of ${e.detail.total} right - ${JSON.stringify(answers)}`);
+  });
+</script>
+```
+
+## What the learner does
+
+<div class="table-container mb-6">
+<table class="table">
+<thead><tr class="table-row"><th class="table-head" scope="col">Exercise</th><th class="table-head" scope="col">Finger or mouse</th><th class="table-head" scope="col">Keyboard</th></tr></thead>
+<tbody>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-gap.html">Gaps</DocLink> with a <DocLink href="ws-word-bank.html">Word Bank</DocLink></td><td class="table-cell">tap a word, drag it onto a gap, or type; tap a used word to take it back</td><td class="table-cell">type, Enter goes on</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-matching.html">Matching</DocLink></td><td class="table-cell">tap two items or draw the line; again to undo it</td><td class="table-cell">Tab, Enter on both items, or the letters in the boxes</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-ordering.html">Ordering</DocLink>, <DocLink href="ws-sentence-build.html">Sentence Building</DocLink></td><td class="table-cell">tap the items in order</td><td class="table-cell">Tab, Enter, or type</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-choice-list.html">Choices</DocLink></td><td class="table-cell">tick</td><td class="table-cell">arrows, Space</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-picture-search.html">Picture Search</DocLink></td><td class="table-cell">tap a thing to cross it, tap the cross to remove it</td><td class="table-cell">arrows move the pointer, Enter crosses</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-trace.html">Trace</DocLink>, <DocLink href="ws-draw-grid.html">Draw Grid</DocLink></td><td class="table-cell">draw</td><td class="table-cell">arrows move the pen, Space puts it down, Backspace undoes</td></tr>
+<tr class="table-row"><td class="table-cell"><DocLink href="ws-writing.html">Writing</DocLink></td><td class="table-cell">type; the lines grow with the text</td><td class="table-cell">type</td></tr>
+</tbody>
+</table>
+</div>
+
+<DocText>
+  The answer key is in the page source, so this is for practice. A graded test keeps its key on a server and reads the learner's answers from <code>api.getState()</code>.
+</DocText>
+
+<StatesSection>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Named states via the shared State API, bound on each <code>.ws-practice</code>:</p>
+  <ul class="text-sm text-muted-foreground m-0 mb-3 ps-5">
+    <li><code>default</code> - solving, no results</li>
+    <li><code>checked</code> - every answer marked, the points in the bar</li>
+    <li><code>solution</code> - the answer key shows, the answers are kept</li>
+  </ul>
+  <p class="text-sm text-muted-foreground m-0 mb-3">Every state takes <code>\{ answers, marks \}</code>: the answers by field id, and the fields whose result shows.</p>
+  <p class="text-sm text-muted-foreground">The first example carries <code>data-state-demo</code>; <code>bun run screenshots</code> drives it via <code>el.api.setState(name)</code> and captures <code>screenshots/\{mode\}/ws-practice-\{state\}.png</code>.</p>
+
+Machine contract - verified against <a class="link" href="../schemas/ws-practice.schema.json"><code>ws-practice.schema.json</code></a> by <code>bun run verify</code>:
+
+```states
+| State | Type | Values | Default | Description |
+| --- | --- | --- | --- | --- |
+| `checked` | `boolean` | `true`, `false` | `false` | The answers are checked (`setState('checked')`). |
+| `solution` | `boolean` | `true`, `false` | `false` | The answer key shows (`setState('solution')`). |
+```
+
+</StatesSection>
+
+<ApiSection component="ws-practice" />
+
+<SourceFiles component="ws-practice" section="css">
+  <SourceNote for="css">The fields over the blanks, lines, ink and crosses, the results and the bar.</SourceNote>
+</SourceFiles>
+
+<SourceFiles component="ws-practice" section="js">
+  <SourceNote for="js">Finding the fields, comparing words and drawings, the input by pointer and keyboard, the bar and the State API.</SourceNote>
+</SourceFiles>
+
+</DocPage>
